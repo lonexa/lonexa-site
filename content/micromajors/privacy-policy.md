@@ -1,6 +1,6 @@
 # Privacy Policy — MicroMajors
 
-**Last updated: 7 September 2026**
+**Last updated: 1 November 2026**
 
 MicroMajors is published by **Lonexa LLC** (Kentucky, United States).
 
@@ -19,12 +19,13 @@ this policy follows from that one fact.
 
 | | Where it lives |
 |---|---|
-| Your email address | On our server. It is how you sign in, and it is the only thing we hold that identifies you as a person |
+| Your email address | On our server. It is how you sign in, and it is the only thing we hold that identifies you as a person (plus your name and profile picture if you sign in with Google) |
+| Crash reports | Sent to **Sentry** when the app crashes, with no account, no IP address and nothing from your game in them |
 | Your team, your players, your training, your match history | **On our server**, and cached on your device so the app opens instantly |
 | Match replays | On our server, so you can watch a game back |
 | What the AI writes | A recap of a game that has already been played — see *Artificial intelligence* below |
 | Advertising identifiers | **Never collected. There is no advertising in this game and no advertising SDK in it** |
-| Analytics | **None.** There is no analytics SDK in this app and we do not record which screens you open |
+| Usage | **When you open the app and for how long, and when the Deluxe Trainer page is shown**, kept with your account on our server. No analytics company, no analytics SDK, and **we do not record which screens you open** |
 
 ---
 
@@ -35,9 +36,17 @@ this policy follows from that one fact.
 To create an account we store your **email address**. Your password is handled by
 our authentication provider and is never stored by us in a form we can read.
 
+If you choose **Sign in with Google**, Google tells us your email address, your
+name and the address of your profile picture, and nothing else (we ask only for
+the `email` and `profile` permissions). They are stored with your account by our
+authentication provider. The game does not show your name or picture anywhere,
+and you can always use an email address and password instead.
+
 Your email address is used to sign you in, to send you a sign-in or password
 reset code, and to reach you about your account. It is not shown to other
-players, it is not used for marketing, and it is not shared with anyone.
+players, it is not used for marketing, and it is not shared with anyone except
+the services that run the account on our behalf: **Supabase**, which hosts our
+server and handles sign-in, and **Resend**, which delivers the emails.
 
 ### What you name
 
@@ -61,6 +70,21 @@ settings.
 This is stored on our server and cached on your device. The cache is what makes
 the app open without waiting; the server copy is the one that counts.
 
+### How you use the app, and only this much
+
+We record two things about how the app is used, on our own server, with your
+account and nobody else's involvement:
+
+- **Sessions**: when the app comes to the front, how long it stays there, and
+  which version of the app it was. This is how we know whether people come back
+  and how long a visit lasts.
+- **The Deluxe Trainer page being shown**, and which button opened it. This is
+  how we know whether that page is any use.
+
+That is the whole list, and the server refuses to record anything else: we do
+not record which screens you open, what you tap, or anything you type. These
+records are deleted with your account.
+
 ### What we do not collect
 
 We do not collect your location, your contacts, your photos, your device's
@@ -73,10 +97,20 @@ advertisers or data brokers, and there is no advertising SDK in this app.
 
 ### Crash reports
 
-MicroMajors does **not** currently send crash reports to any third party. If that
-changes before release, this policy will say so before the change takes effect,
-and such a report would contain the error, the app version and the device model —
-never your team, your players, or anything you did in the game.
+If the app crashes or hits an error it could not handle, a report is sent to
+**Sentry**, our crash-reporting provider, so we can find and fix it. A report
+contains the error, the stack trace, the app version and the device model and
+operating system version.
+
+- **No IP address and no account identifier is kept.** A report carries a
+  random identifier for this installation of the app, so we can tell one
+  repeated crash from many, and the country it came from; neither is linked to
+  you or your account.
+- **Network activity is recorded only as which kind of request was made and
+  whether it worked** — never its contents, and never the part of the address
+  that names a team or a player. Nothing the app logged is included.
+- Your team, your players, your email address and anything you typed are never
+  included.
 
 ---
 
@@ -133,10 +167,11 @@ MicroMajors sells tickets — the in-game currency — and a one-time upgrade. T
 is no subscription.
 
 Purchases are processed by the **Google Play Store**. We never see your card
-number or your payment details. Our purchase partner **RevenueCat** receives a
-record that a purchase happened, so the game can credit it to your account, and
-we keep our own record of the transaction so that a purchase which fails to
-credit can be put right.
+number or your payment details. Our purchase partner **RevenueCat** receives
+your account's random identifier (not your email address) and the record that a
+purchase happened, so the game can credit it to your account, and we keep our
+own record of the transaction so that a purchase which fails to credit can be
+put right.
 
 ---
 
