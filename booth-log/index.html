@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Hand-written marketing page. Search terms checked 2026-12-05 against Google
+     autocomplete and Play search. build.mjs never touches this file. Every claim,
+     and the price, must match the live app (see README.md). -->
+<title>Booth Log: craft show sales tracker for vendors (Android)</title>
+<meta name="description" content="Craft show and craft fair sales tracker for vendors. Tap each sale, then see what the show paid per hour after booth fee, travel and materials. Works offline.">
+<link rel="canonical" href="https://lonexa.ai/booth-log/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Booth Log: craft show sales tracker">
+<meta property="og:description" content="Craft show and craft fair sales tracker for vendors. Tap each sale, then see what the show paid per hour after booth fee, travel and materials. Works offline.">
+<meta property="og:url" content="https://lonexa.ai/booth-log/">
+<meta property="og:image" content="https://lonexa.ai/assets/booth-log/1-paid-per-hour.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Booth Log",
+  "operatingSystem": "Android",
+  "applicationCategory": "BusinessApplication",
+  "url": "https://lonexa.ai/booth-log/",
+  "installUrl": "https://play.google.com/store/apps/details?id=ai.lonexa.boothlog",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Lonexa LLC",
+    "url": "https://lonexa.ai"
+  },
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Download",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "name": "Booth Log Pro (one-time in-app purchase)",
+      "price": "12.99",
+      "priceCurrency": "USD"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I keep track of sales at a craft show?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add your products once, with a price and what each costs to make. At the show, tap an item each time it sells and pick cash, card or other. Booth Log keeps the running total and the count of each item, so at the end of the day you know what sold and what the cash tin should hold."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work out my profit after the booth fee?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. When you settle up a show you enter the booth fee, travel and hours worked. Booth Log takes those and your materials cost out of the takings, then shows the net and the net per hour, line by line."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work without internet at the fair?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Everything is stored on your phone, so it works with no signal at all. There is no sign-up and no cloud."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it take card payments?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Keep your card reader. Booth Log records that a sale was paid by card so your totals add up; it does not process the payment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Booth Log cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is free to download, and selling, the pack list, stock checks and each show’s result are free. Booth Log Pro is a one-time US$12.99 in-app purchase (local price in Canada, Australia and New Zealand) that adds the season ranking, yearly totals and accountant-ready exports. There is no subscription and there are no ads."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it for craft fairs only?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It suits any vendor table: craft shows, art fairs, farmers markets, flea markets, holiday markets, artist alley and pop-ups."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there an iPhone version?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not yet. Booth Log is on Android, in the US, Canada, Australia and New Zealand."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
+    <nav>
+      <a href="/">Lonexa</a>
+      <a href="#faq">Questions</a>
+      <a href="/booth-log/privacy/">Privacy</a>
+    </nav>
+  </header>
+</div>
+
+<div class="shell">
+  <div class="hero">
+    <p class="eyebrow">Booth Log &middot; Android &middot; Craft show sales tracker</p>
+    <h1>A craft show sales tracker that tells you what the show paid per hour.</h1>
+    <p class="lede">
+      Tap each sale at your table. When you pack up, Booth Log takes out the booth fee, travel and what your stock cost to make, then divides by the hours you worked. <strong>That is the number to plan next season with.</strong>
+    </p>
+    <p>
+      Free to download. <strong>Booth Log Pro is a one-time US$12.99 purchase</strong>, not a subscription. No ads, no account.
+    </p>
+    <p>
+      <a class="cta" href="https://play.google.com/store/apps/details?id=ai.lonexa.boothlog">Get it on Google Play &rarr;</a>
+    </p>
+  </div>
+
+  <div class="shots" role="group" aria-label="Screenshots">
+    <img src="/assets/booth-log/1-paid-per-hour.png" width="1080" height="1920" loading="lazy" decoding="async" alt="Settle-up screen: $457.50 taken, less materials, booth fee and travel, leaves $217.75 net, or $29.03 per hour over 7.5 hours.">
+    <img src="/assets/booth-log/3-one-tap.png" width="1080" height="1920" loading="lazy" decoding="async" alt="The sell screen: one tap per item sold at the craft fair table.">
+    <img src="/assets/booth-log/4-settle-up.png" width="1080" height="1920" loading="lazy" decoding="async" alt="Entering the booth fee, travel and hours worked once per show.">
+    <img src="/assets/booth-log/5-pack-list.png" width="1080" height="1920" loading="lazy" decoding="async" alt="The pack list: count stock out in the morning.">
+    <img src="/assets/booth-log/2-rank-shows.png" width="1080" height="1920" loading="lazy" decoding="async" alt="Booth Log Pro: a season of craft shows ranked by profit per hour.">
+  </div>
+
+  <hr class="increment-rule">
+</div>
+
+<div class="shell">
+  <section>
+    <p class="section-label">The question</p>
+    <h2>Which shows are actually worth it?</h2>
+    <p>
+      The busiest show is not always the best one. A two-day festival can bring in more cash and still pay you less for your time than a quiet Saturday market, once the booth fee, the drive and the cost of the stock come out.
+    </p>
+    <p>
+      Most vendors track craft fair sales in a notebook or a spreadsheet and work this out later, if ever. Booth Log does the sum as you go, from the sales you tapped, and shows every line so you can check it.
+    </p>
+  </section>
+  <hr class="increment-rule">
+</div>
+<div class="shell">
+  <section>
+    <p class="section-label">At the table</p>
+    <h2>Built for selling, not bookkeeping.</h2>
+    <ul>
+      <li><strong>One tap per sale.</strong> Tap the item and it is sold. Slip up? Undo.</li>
+      <li><strong>Cash, card and other payments kept separate</strong>, so the cash tin reconciles at the end of the day.</li>
+      <li><strong>Big buttons</strong> you can hit with cold hands while a customer waits.</li>
+      <li><strong>No signal needed.</strong> A field, a barn or a basement hall is fine.</li>
+    </ul>
+  </section>
+  <hr class="increment-rule">
+</div>
+<div class="shell">
+  <section>
+    <p class="section-label">Before and after</p>
+    <h2>Your craft fair sales log, start to finish.</h2>
+    <ul>
+      <li>A pack list: count stock out in the morning and back in at night.</li>
+      <li>A stock check that says by how much when the counts and your sales disagree.</li>
+      <li>Booth fee, travel and hours worked, entered once per show.</li>
+      <li>Cost to make for each product, locked in at the moment each item sells.</li>
+    </ul>
+  </section>
+  <hr class="increment-rule">
+</div>
+<div class="shell">
+  <section>
+    <p class="section-label">Price</p>
+    <h2>Free to sell with. One purchase for the season.</h2>
+    <p>
+      Selling, the pack list, stock checks and the full result for each show are free. <strong>Booth Log Pro is a single US$12.99 purchase</strong> that adds the season view: every show ranked by profit per hour, totals for the year, and a CSV and PDF summary to hand your accountant.
+    </p>
+    <p>
+      A plain CSV of everything you have recorded is free, always, whether or not you buy Pro.
+    </p>
+  </section>
+  <hr class="increment-rule">
+</div>
+
+<div class="shell">
+  <section id="faq">
+    <p class="section-label">Questions</p>
+    <h2>Craft show sales tracker: common questions</h2>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>How do I keep track of sales at a craft show?</h3></div>
+      <p>Add your products once, with a price and what each costs to make. At the show, tap an item each time it sells and pick cash, card or other. Booth Log keeps the running total and the count of each item, so at the end of the day you know what sold and what the cash tin should hold.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>Does it work out my profit after the booth fee?</h3></div>
+      <p>Yes. When you settle up a show you enter the booth fee, travel and hours worked. Booth Log takes those and your materials cost out of the takings, then shows the net and the net per hour, line by line.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>Does it work without internet at the fair?</h3></div>
+      <p>Yes. Everything is stored on your phone, so it works with no signal at all. There is no sign-up and no cloud.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>Does it take card payments?</h3></div>
+      <p>No. Keep your card reader. Booth Log records that a sale was paid by card so your totals add up; it does not process the payment.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>How much does Booth Log cost?</h3></div>
+      <p>It is free to download, and selling, the pack list, stock checks and each show&rsquo;s result are free. Booth Log Pro is a one-time US$12.99 in-app purchase (local price in Canada, Australia and New Zealand) that adds the season ranking, yearly totals and accountant-ready exports. There is no subscription and there are no ads.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>Is it for craft fairs only?</h3></div>
+      <p>It suits any vendor table: craft shows, art fairs, farmers markets, flea markets, holiday markets, artist alley and pop-ups.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>Is there an iPhone version?</h3></div>
+      <p>Not yet. Booth Log is on Android, in the US, Canada, Australia and New Zealand.</p>
+    </div>
+  </section>
+</div>
+
+<section class="contact">
+  <div class="shell">
+    <p class="section-label">Get it</p>
+    <h2>Booth Log for Android</h2>
+    <p style="margin-top:1rem">
+      Free to download; Pro is a one-time US$12.99. <a class="cta" href="https://play.google.com/store/apps/details?id=ai.lonexa.boothlog">Get it on Google Play &rarr;</a>
+    </p>
+    <p>
+      Available in the US, Canada, Australia and New Zealand. There is no iPhone version yet, and we would rather say so than imply otherwise.
+      Questions: <a href="mailto:support@lonexa.ai">support@lonexa.ai</a>.
+    </p>
+    <div class="doclinks">
+      <a href="/booth-log/privacy/">Privacy Policy</a>
+      <a href="/booth-log/terms/">Terms of Service</a>
+    </div>
+  </div>
+</section>
+
+<div class="shell">
+  <footer>
+    <span>&copy; 2026 Lonexa LLC. A Kentucky limited liability company.</span>
+    <span>
+      <a href="/booth-log/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
+      <a href="/booth-log/terms/">Terms</a>
+    </span>
+  </footer>
+</div>
+
+</body>
+</html>
