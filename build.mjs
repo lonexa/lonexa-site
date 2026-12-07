@@ -102,6 +102,12 @@ const APPS = [
     name: 'Cut Chaser',
     docs: ['privacy', 'terms'],
   },
+  {
+    // Local profile: no account and no server, so no /delete/.
+    slug: 'trainee-hours',
+    name: 'Trainee Hours',
+    docs: ['privacy', 'terms'],
+  },
 ];
 
 /** What each document is called, and where it comes from. */

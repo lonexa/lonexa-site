@@ -59,6 +59,7 @@ that does not exist.
 | Steady Increment | `steady-increment` | privacy, terms, delete | `../exerciseapp/docs/legal/` |
 | Booth Log | `booth-log` | privacy, terms | `../lonexa-booth-log/docs/legal/` |
 | MicroMajors | `micromajors` | privacy, terms, delete | `../MicroMajors/docs/legal/` |
+| Trainee Hours | `trainee-hours` | privacy, terms | `../lonexa-trainee-hours/docs/legal/` |
 
 ## Editing the legal pages
 
