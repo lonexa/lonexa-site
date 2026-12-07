@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Hand-written marketing page. Search terms ("BCBA fieldwork tracker",
+     "supervision hours", "monthly verification form", "2027 BACB requirements")
+     taken from the SC06 brief and checked against the Play rivals in
+     lonexaAppMachine/catalog/market/SC06.json on 2026-12-07. build.mjs never
+     touches this file. Every claim, and the price, must match the app (see
+     README.md). The app is not on Google Play yet: when it is, add the Play
+     link (both CTAs and installUrl in the JSON-LD), as on /tubkeeper/. -->
+<title>Trainee Hours: BCBA fieldwork tracker for the 2022 and 2027 rules</title>
+<meta name="description" content="BCBA fieldwork tracker for Android. Log supervision hours and see if each month meets the BACB's 2022 and 2027 requirements, with the reasons in plain words. Free; Pro is one-time.">
+<link rel="canonical" href="https://lonexa.ai/trainee-hours/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Trainee Hours: BCBA fieldwork tracker">
+<meta property="og:description" content="BCBA fieldwork tracker for Android. Log supervision hours and see if each month meets the BACB's 2022 and 2027 requirements, with the reasons in plain words. Free; Pro is one-time.">
+<meta property="og:url" content="https://lonexa.ai/trainee-hours/">
+<meta property="og:image" content="https://lonexa.ai/assets/trainee-hours/1-fieldwork-tracker.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Trainee Hours",
+  "operatingSystem": "Android",
+  "applicationCategory": "EducationalApplication",
+  "url": "https://lonexa.ai/trainee-hours/",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Lonexa LLC",
+    "url": "https://lonexa.ai"
+  },
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Download",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "name": "Trainee Hours Pro (one-time in-app purchase)",
+      "price": "9.99",
+      "priceCurrency": "USD"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What changes in the 2027 BACB fieldwork requirements?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "From January 1, 2027 the monthly cap rises from 130 to 160 hours, concentrated supervised fieldwork needs 7.5% supervision instead of 10%, and observation becomes 60 minutes a month (90 for concentrated) instead of one observation. The totals stay at 2,000 supervised or 1,500 concentrated hours within five years. Trainee Hours checks each month against both sets of numbers and links to the BACB documents they come from."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which rules should I track, 2022 or 2027?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The rules that apply depend on when you apply for the exam. If you are not sure which side of January 1, 2027 that will be, the BACB suggests keeping records that meet both. Trainee Hours shows both verdicts for every month, side by side."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it fill in the Monthly Fieldwork Verification Form?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With Pro, it makes printable sheets in the layout of the BACB's 2022 and 2027 monthly verification forms, one per supervisor, plus the final summary. They are worksheets, not the official forms: the BACB accepts only its current forms from bacb.com, so you copy the figures across and sign there."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Trainee Hours decide whether my hours count?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It checks your logged sessions against the BACB's published numbers and says which ones a month meets. Your supervisor signs the forms and the BACB decides what counts. Where the BACB has not published a 2027 figure yet, the app says so and does not check it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Trainee Hours cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is free to download, and logging, both monthly checks and progress toward 2,000 or 1,500 hours are free. Trainee Hours Pro is a one-time US$9.99 in-app purchase that adds the printable sheets, CSV export and more than one supervisor. No subscription, no ads."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it affiliated with the BACB?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Trainee Hours is an independent app from Lonexa LLC. It is not affiliated with, endorsed by or sponsored by the Behavior Analyst Certification Board."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
+    <nav>
+      <a href="/">Lonexa</a>
+      <a href="#faq">Questions</a>
+      <a href="/trainee-hours/privacy/">Privacy</a>
+    </nav>
+  </header>
+</div>
+
+<div class="shell">
+  <div class="hero">
+    <p class="eyebrow">Trainee Hours &middot; Android &middot; BCBA fieldwork tracker</p>
+    <h1>A BCBA fieldwork tracker that checks every month against the 2022 and 2027 rules.</h1>
+    <p class="lede">
+      Log supervision hours and independent hours after each session. Trainee Hours shows whether the month meets the BACB&rsquo;s numbers <strong>under both rule sets</strong>, says in plain words what is still missing, and counts your progress toward 2,000 supervised or 1,500 concentrated hours.
+    </p>
+    <p>
+      Free to download. <strong>Trainee Hours Pro is a one-time US$9.99 purchase</strong>, not a subscription. No account; your records stay on your phone.
+    </p>
+    <p>
+      Coming to Google Play for Android. This page will link to it as soon as it is live.
+    </p>
+  </div>
+
+  <div class="shots" role="group" aria-label="Screenshots">
+    <img src="/assets/trainee-hours/1-fieldwork-tracker.png" width="1080" height="1920" loading="lazy" decoding="async" alt="Month screen for November 2026: 82.5 hours, 9.6% supervised, 60 minutes observed, meeting both the 2022 and the 2027 numbers.">
+    <img src="/assets/trainee-hours/2-2027-requirements.png" width="1080" height="1920" loading="lazy" decoding="async" alt="January 2027 meets the 2022 numbers but is 15 minutes of observation short under the 2027 requirements.">
+    <img src="/assets/trainee-hours/3-supervision-hours.png" width="1080" height="1920" loading="lazy" decoding="async" alt="Logging a supervised session: date, hours, individual or group, restricted or unrestricted, observation minutes and supervisor.">
+    <img src="/assets/trainee-hours/4-progress.png" width="1080" height="1920" loading="lazy" decoding="async" alt="Progress toward 2,000 hours under each rule set, with months that count, months short and hours lost.">
+    <img src="/assets/trainee-hours/5-verification-form.png" width="1080" height="1920" loading="lazy" decoding="async" alt="A Pro worksheet in the layout of the BACB 2027 monthly verification form for November 2026.">
+  </div>
+
+  <hr class="increment-rule">
+</div>
+
+<div class="shell">
+  <section>
+    <p class="section-label">2027 BACB requirements</p>
+    <h2>New fieldwork rules start on January 1, 2027.</h2>
+    <p>
+      The monthly cap goes from 130 to 160 hours, concentrated supervision drops from 10% to 7.5%, and observation becomes 60 minutes a month (90 for concentrated) instead of one observation. If you don&rsquo;t know which side of that date you&rsquo;ll apply on, the BACB suggests meeting both. Trainee Hours checks every month both ways:
+    </p>
+    <ul>
+      <li>The 20-hour monthly minimum and the 130 or 160-hour cap.</li>
+      <li>The supervised percentage: 5% supervised, 10% or 7.5% concentrated.</li>
+      <li>Observation with a client, by count for 2022 and by minutes for 2027.</li>
+      <li>Supervisor contacts under 2022, and group supervision at most half of supervised time.</li>
+      <li>The 60% unrestricted share and your five-year window.</li>
+    </ul>
+  </section>
+  <hr class="increment-rule">
+</div>
+<div class="shell">
+  <section>
+    <p class="section-label">Supervision hours, in plain words</p>
+    <h2>Know what a month still needs before it ends.</h2>
+    <p>
+      Each problem is one sentence with the gap in it, such as &ldquo;Only 45 min of observation with a client; 1 h is needed. 15 min more.&rdquo; Every number the app checks is listed on a Rules &amp; sources screen with the BACB document and page it comes from. Where the BACB hasn&rsquo;t published a 2027 figure yet, the app says so and doesn&rsquo;t check it rather than guess.
+    </p>
+  </section>
+  <hr class="increment-rule">
+</div>
+<div class="shell">
+  <section>
+    <p class="section-label">Monthly verification form</p>
+    <h2>Sheets in the layout of the M-FVF, one per supervisor.</h2>
+    <p>
+      With Pro, each month becomes a printable sheet in the layout of the BACB&rsquo;s 2022 or 2027 Monthly Fieldwork Verification Form, with the hours, percentage and observation already added up, plus the final summary for each supervisor. They are worksheets, not the official forms: the BACB only accepts its current forms from bacb.com, so you copy the figures across and sign there.
+    </p>
+  </section>
+  <hr class="increment-rule">
+</div>
+<div class="shell">
+  <section>
+    <p class="section-label">Price</p>
+    <h2>Free to track. One purchase for the forms.</h2>
+    <p>
+      Logging, both monthly checks and your progress are free, with no session limit. <strong>Trainee Hours Pro is a single US$9.99 purchase</strong> that adds the monthly and final sheets, CSV export of every session, and more than one supervisor or organization. It never renews.
+    </p>
+  </section>
+  <hr class="increment-rule">
+</div>
+
+<div class="shell">
+  <section id="faq">
+    <p class="section-label">Questions</p>
+    <h2>BCBA fieldwork hours: common questions</h2>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>What changes in the 2027 BACB fieldwork requirements?</h3></div>
+      <p>From January 1, 2027 the monthly cap rises from 130 to 160 hours, concentrated supervised fieldwork needs 7.5% supervision instead of 10%, and observation becomes 60 minutes a month (90 for concentrated) instead of one observation. The totals stay at 2,000 supervised or 1,500 concentrated hours within five years. Trainee Hours checks each month against both sets of numbers and links to the BACB documents they come from.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>Which rules should I track, 2022 or 2027?</h3></div>
+      <p>The rules that apply depend on when you apply for the exam. If you are not sure which side of January 1, 2027 that will be, the BACB suggests keeping records that meet both. Trainee Hours shows both verdicts for every month, side by side.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>Does it fill in the Monthly Fieldwork Verification Form?</h3></div>
+      <p>With Pro, it makes printable sheets in the layout of the BACB&rsquo;s 2022 and 2027 monthly verification forms, one per supervisor, plus the final summary. They are worksheets, not the official forms: the BACB accepts only its current forms from bacb.com, so you copy the figures across and sign there.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>Does Trainee Hours decide whether my hours count?</h3></div>
+      <p>No. It checks your logged sessions against the BACB&rsquo;s published numbers and says which ones a month meets. Your supervisor signs the forms and the BACB decides what counts. Where the BACB has not published a 2027 figure yet, the app says so and does not check it.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>How much does Trainee Hours cost?</h3></div>
+      <p>It is free to download, and logging, both monthly checks and progress toward 2,000 or 1,500 hours are free. Trainee Hours Pro is a one-time US$9.99 in-app purchase that adds the printable sheets, CSV export and more than one supervisor. No subscription, no ads.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>Is it affiliated with the BACB?</h3></div>
+      <p>No. Trainee Hours is an independent app from Lonexa LLC. It is not affiliated with, endorsed by or sponsored by the Behavior Analyst Certification Board.</p>
+    </div>
+  </section>
+</div>
+
+<section class="contact">
+  <div class="shell">
+    <p class="section-label">Get it</p>
+    <h2>Trainee Hours for Android</h2>
+    <p style="margin-top:1rem">
+      Free to download; Pro is a one-time US$9.99. Coming to Google Play.
+    </p>
+    <p>
+      There is no iPhone version yet, and we would rather say so than imply otherwise.
+      Questions: <a href="mailto:support@lonexa.ai">support@lonexa.ai</a>.
+    </p>
+    <div class="doclinks">
+      <a href="/trainee-hours/privacy/">Privacy Policy</a>
+      <a href="/trainee-hours/terms/">Terms of Service</a>
+    </div>
+  </div>
+</section>
+
+<div class="shell">
+  <footer>
+    <span>&copy; 2026 Lonexa LLC. A Kentucky limited liability company.</span>
+    <span>
+      <a href="/trainee-hours/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
+      <a href="/trainee-hours/terms/">Terms</a>
+    </span>
+  </footer>
+</div>
+
+</body>
+</html>

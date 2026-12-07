@@ -1,0 +1,55 @@
+# Privacy Policy — Trainee Hours
+
+**Trainee Hours**
+Last updated: 2026-12-07
+
+Trainee Hours is published by Lonexa LLC.
+
+## What we collect
+
+**None of your records.**
+
+Trainee Hours has no account and no sign-in. The sessions you log (dates,
+hours, supervised or independent, observation minutes, notes), the supervisors
+you add (names and certification numbers), and your own name, BACB ID and
+fieldwork start date are kept in a database on your phone. They are never sent
+to us or to anyone else. We cannot see them, we cannot recover them, and we
+hold no copy.
+
+There are no ads, no advertising identifier and no analytics SDK. The app does
+not use your location, camera, contacts, microphone or photos. It does not
+connect to the BACB or to any supervisor or employer system.
+
+## Crash reports
+
+If the app crashes, or a screen fails to load, a diagnostic report may be sent
+to our error-tracking provider (Sentry) so the fault can be fixed. It contains
+technical information about the failure: the error message, where in the code
+it happened, the app version, and the device model and Android version. The
+app is set up so these reports do not include personal information such as
+your IP address, and it does not add your sessions, supervisors or any other
+record you entered.
+
+## Purchases
+
+Purchases are handled by Google Play and by RevenueCat, which records that a
+purchase happened, against an anonymous identifier, so the app can unlock Pro
+and restore it later. We never see your payment details, and RevenueCat does
+not receive your fieldwork records.
+
+## App updates
+
+When the app starts, it may ask Expo's update service whether a newer version
+of the app's code is available, and download it if so. That request carries
+the app version, the platform (Android) and a random installation identifier
+used only for delivering updates. It does not carry your records.
+
+## Your data
+
+Because your records never leave your phone, uninstalling the app deletes them.
+Export first if you want to keep them: with Pro, the app writes a spreadsheet
+(CSV) of every session and printable PDF sheets for each month.
+
+## Contact
+
+privacy@lonexa.ai
