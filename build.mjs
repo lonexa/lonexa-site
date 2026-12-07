@@ -15,7 +15,9 @@
  *   node build.mjs
  */
 
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
 /**
  * Each document is emitted as `<dir>/index.html` so it serves at a clean
@@ -366,5 +368,101 @@ for (const redirect of REDIRECTS) {
   console.log(`redirect ${`/${redirect.from}/`.padEnd(11)} -> ${redirect.to}`);
 }
 
+/**
+ * sitemap.xml and robots.txt, written from whatever pages are on disk.
+ *
+ * These are derived from the files rather than listed by hand, so a new
+ * hand-written marketing page shows up in the sitemap the next time anyone
+ * runs the build, and a deleted one drops out. The build still never writes
+ * a marketing page; it only reads them.
+ *
+ * Left out on purpose:
+ *  - any page carrying <meta name="robots" content="noindex"> (the top-level
+ *    redirect stubs at /privacy/, /terms/, /delete/);
+ *  - every <app>/delete/ page: it exists for Play's account-deletion rule, not as
+ *    something to rank;
+ *  - 404.html (not an index.html, so never picked up).
+ *
+ * <lastmod> is the date of the last commit that touched the file. A file with
+ * uncommitted changes (or not yet committed at all) gets today's date, since
+ * that is when it will go live once committed.
+ */
+const ORIGIN = 'https://lonexa.ai';
+const ROOT = fileURLToPath(new URL('./', import.meta.url));
+const SKIP_DIRS = new Set(['.git', 'node_modules', 'content', 'assets', 'scripts']);
+
+function findPages(dir = '') {
+  const found = [];
+  for (const entry of readdirSync(ROOT + dir, { withFileTypes: true })) {
+    if (entry.isDirectory()) {
+      if (!SKIP_DIRS.has(entry.name) && !entry.name.startsWith('.')) {
+        found.push(...findPages(`${dir}${entry.name}/`));
+      }
+    } else if (entry.name === 'index.html') {
+      found.push(`${dir}index.html`);
+    }
+  }
+  return found;
+}
+
+function git(...args) {
+  try {
+    return execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  } catch {
+    return null;
+  }
+}
+
+const today = new Date().toISOString().slice(0, 10);
+function lastmod(file) {
+  const dirty = git('status', '--porcelain', '--', file);
+  if (dirty === null) return null; // no git: omit <lastmod> rather than guess
+  if (dirty) return today;
+  return git('log', '-1', '--format=%cs', '--', file) || today;
+}
+
+/**
+ * Every Play link carries an install referrer naming the page it came from,
+ * so Play Console's acquisition report can say which page sent an install.
+ * The marketing pages are hand-written, so the build cannot add it for you;
+ * it fails instead, and prints the exact href to paste in.
+ */
+const PLAY_HREF = /href="(https:\/\/play\.google\.com\/store\/apps\/details\?id=[^"]*)"/g;
+const playReferrer = (dir) =>
+  `&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3D${dir.replace(/\/$/, '').split('/').join('-') || 'home'}`;
+
+const urls = [];
+for (const file of findPages().sort()) {
+  const html = readFileSync(ROOT + file, 'utf8');
+  const dir = file.replace(/index\.html$/, '');
+
+  for (const [, href] of html.matchAll(PLAY_HREF)) {
+    const want = href.replace(/&amp;referrer=.*$/, '') + playReferrer(dir);
+    if (href !== want) {
+      console.error(`FAIL ${file}: Play link without this page's referrer.\n     have href="${href}"\n     want href="${want}"`);
+      failed = true;
+    }
+  }
+
+  if (/<meta\s+name="robots"\s+content="[^"]*noindex/i.test(html)) continue;
+  if (/(^|\/)delete\/$/.test(dir)) continue;
+  urls.push({ loc: `${ORIGIN}/${dir}`, lastmod: lastmod(file) });
+}
+// Home first; the rest alphabetical, which groups each app's pages together.
+urls.sort((a, b) => (a.loc === `${ORIGIN}/` ? -1 : b.loc === `${ORIGIN}/` ? 1 : a.loc.localeCompare(b.loc)));
+
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls
+  .map((u) => `  <url>\n    <loc>${u.loc}</loc>\n${u.lastmod ? `    <lastmod>${u.lastmod}</lastmod>\n` : ''}  </url>`)
+  .join('\n')}
+</urlset>
+`;
+writeFileSync(ROOT + 'sitemap.xml', sitemap);
+console.log(`sitemap.xml          ${urls.length} URLs`);
+
+writeFileSync(ROOT + 'robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
+console.log('robots.txt');
+
 if (failed) process.exit(1);
-console.log('ok — no maintainer notes in output');
+console.log('ok — no maintainer notes in output; every Play link tagged');
