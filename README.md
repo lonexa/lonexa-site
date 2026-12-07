@@ -61,6 +61,7 @@ that does not exist.
 | Booth Log | `booth-log` | privacy, terms | `../lonexa-booth-log/docs/legal/` |
 | MicroMajors | `micromajors` | privacy, terms, delete | `../MicroMajors/docs/legal/` |
 | Trainee Hours | `trainee-hours` | privacy, terms | `../lonexa-trainee-hours/docs/legal/` |
+| Maker Cost | `maker-cost` | privacy, terms | `../lonexa-maker-cost/docs/legal/` |
 
 ## Sitemap, robots.txt and Play links
 

@@ -110,6 +110,12 @@ const APPS = [
     name: 'Trainee Hours',
     docs: ['privacy', 'terms'],
   },
+  {
+    // Local profile: no account and no server, so no /delete/.
+    slug: 'maker-cost',
+    name: 'Maker Cost',
+    docs: ['privacy', 'terms'],
+  },
 ];
 
 /** What each document is called, and where it comes from. */
