@@ -1,6 +1,6 @@
 # Privacy Policy — MicroMajors
 
-**Last updated: 1 November 2026**
+**Last updated: 7 December 2026**
 
 MicroMajors is published by **Lonexa LLC** (Kentucky, United States).
 
@@ -75,8 +75,8 @@ the app open without waiting; the server copy is the one that counts.
 We record two things about how the app is used, on our own server, with your
 account and nobody else's involvement:
 
-- **Sessions**: when the app comes to the front, how long it stays there, and
-  which version of the app it was. This is how we know whether people come back
+- **Sessions**: when the app comes to the front, how long it stays there,
+  which version of the app it was, and the platform (Android). This is how we know whether people come back
   and how long a visit lasts.
 - **The Deluxe Trainer page being shown**, and which button opened it. This is
   how we know whether that page is any use.
@@ -91,6 +91,17 @@ We do not collect your location, your contacts, your photos, your device's
 advertising identifier, or any health or biometric data. The app asks for no
 runtime permissions, and it explicitly blocks the microphone and screen-overlay
 permissions that its libraries would otherwise declare.
+
+The app does not use push notifications: it never registers this device for
+them and never sends a notification token to us or anyone else.
+
+### App updates
+
+Small updates to the game are delivered by **Expo**, the service the app is
+built on. When the app checks for an update it tells Expo's update server which
+build it is running (its version, platform and update channel) along with a
+random identifier for this installation, so the right update is sent. Nothing
+about your account or your team is included.
 
 **We have never sold personal data and will not.** We do not share it with
 advertisers or data brokers, and there is no advertising SDK in this app.
@@ -168,10 +179,11 @@ is no subscription.
 
 Purchases are processed by the **Google Play Store**. We never see your card
 number or your payment details. Our purchase partner **RevenueCat** receives
-your account's random identifier (not your email address) and the record that a
-purchase happened, so the game can credit it to your account, and we keep our
-own record of the transaction so that a purchase which fails to credit can be
-put right.
+your account's random identifier (not your email address), the record that a
+purchase happened, and the basic technical details its software sends with every
+request (the app version and the device's operating system), so the game can
+credit it to your account, and we keep our own record of the transaction so
+that a purchase which fails to credit can be put right.
 
 ---
 

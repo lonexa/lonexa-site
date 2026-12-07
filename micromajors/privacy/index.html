@@ -30,7 +30,7 @@
     <a class="backlink" href="/">&larr; Lonexa</a>
     <h1>Privacy Policy — MicroMajors</h1>
 
-<p class="updated"><strong>Last updated: 7 September 2026</strong></p>
+<p class="updated"><strong>Last updated: 7 December 2026</strong></p>
 
 <p>MicroMajors is published by <strong>Lonexa LLC</strong> (Kentucky, United States).</p>
 
@@ -45,12 +45,13 @@
 <div class="table-wrap"><table>
 <thead><tr><th></th><th>Where it lives</th></tr></thead>
 <tbody>
-<tr><td>Your email address</td><td>On our server. It is how you sign in, and it is the only thing we hold that identifies you as a person</td></tr>
+<tr><td>Your email address</td><td>On our server. It is how you sign in, and it is the only thing we hold that identifies you as a person (plus your name and profile picture if you sign in with Google)</td></tr>
+<tr><td>Crash reports</td><td>Sent to <strong>Sentry</strong> when the app crashes, with no account, no IP address and nothing from your game in them</td></tr>
 <tr><td>Your team, your players, your training, your match history</td><td><strong>On our server</strong>, and cached on your device so the app opens instantly</td></tr>
 <tr><td>Match replays</td><td>On our server, so you can watch a game back</td></tr>
 <tr><td>What the AI writes</td><td>A recap of a game that has already been played — see <em>Artificial intelligence</em> below</td></tr>
 <tr><td>Advertising identifiers</td><td><strong>Never collected. There is no advertising in this game and no advertising SDK in it</strong></td></tr>
-<tr><td>Analytics</td><td><strong>None.</strong> There is no analytics SDK in this app and we do not record which screens you open</td></tr>
+<tr><td>Usage</td><td><strong>When you open the app and for how long, and when the Deluxe Trainer page is shown</strong>, kept with your account on our server. No analytics company, no analytics SDK, and <strong>we do not record which screens you open</strong></td></tr>
 </tbody>
 </table></div>
 
@@ -62,7 +63,9 @@
 
 <p>To create an account we store your <strong>email address</strong>. Your password is handled by our authentication provider and is never stored by us in a form we can read.</p>
 
-<p>Your email address is used to sign you in, to send you a sign-in or password reset code, and to reach you about your account. It is not shown to other players, it is not used for marketing, and it is not shared with anyone.</p>
+<p>If you choose <strong>Sign in with Google</strong>, Google tells us your email address, your name and the address of your profile picture, and nothing else (we ask only for the <code>email</code> and <code>profile</code> permissions). They are stored with your account by our authentication provider. The game does not show your name or picture anywhere, and you can always use an email address and password instead.</p>
+
+<p>Your email address is used to sign you in, to send you a sign-in or password reset code, and to reach you about your account. It is not shown to other players, it is not used for marketing, and it is not shared with anyone except the services that run the account on our behalf: <strong>Supabase</strong>, which hosts our server and handles sign-in, and <strong>Resend</strong>, which delivers the emails.</p>
 
 <h3>What you name</h3>
 
@@ -76,15 +79,38 @@
 
 <p>This is stored on our server and cached on your device. The cache is what makes the app open without waiting; the server copy is the one that counts.</p>
 
+<h3>How you use the app, and only this much</h3>
+
+<p>We record two things about how the app is used, on our own server, with your account and nobody else's involvement:</p>
+
+<ul>
+<li><strong>Sessions</strong>: when the app comes to the front, how long it stays there, which version of the app it was, and the platform (Android). This is how we know whether people come back and how long a visit lasts.</li>
+<li><strong>The Deluxe Trainer page being shown</strong>, and which button opened it. This is how we know whether that page is any use.</li>
+</ul>
+
+<p>That is the whole list, and the server refuses to record anything else: we do not record which screens you open, what you tap, or anything you type. These records are deleted with your account.</p>
+
 <h3>What we do not collect</h3>
 
 <p>We do not collect your location, your contacts, your photos, your device's advertising identifier, or any health or biometric data. The app asks for no runtime permissions, and it explicitly blocks the microphone and screen-overlay permissions that its libraries would otherwise declare.</p>
+
+<p>The app does not use push notifications: it never registers this device for them and never sends a notification token to us or anyone else.</p>
+
+<h3>App updates</h3>
+
+<p>Small updates to the game are delivered by <strong>Expo</strong>, the service the app is built on. When the app checks for an update it tells Expo's update server which build it is running (its version, platform and update channel) along with a random identifier for this installation, so the right update is sent. Nothing about your account or your team is included.</p>
 
 <p><strong>We have never sold personal data and will not.</strong> We do not share it with advertisers or data brokers, and there is no advertising SDK in this app.</p>
 
 <h3>Crash reports</h3>
 
-<p>MicroMajors does <strong>not</strong> currently send crash reports to any third party. If that changes before release, this policy will say so before the change takes effect, and such a report would contain the error, the app version and the device model — never your team, your players, or anything you did in the game.</p>
+<p>If the app crashes or hits an error it could not handle, a report is sent to <strong>Sentry</strong>, our crash-reporting provider, so we can find and fix it. A report contains the error, the stack trace, the app version and the device model and operating system version.</p>
+
+<ul>
+<li><strong>No IP address and no account identifier is kept.</strong> A report carries a random identifier for this installation of the app, so we can tell one repeated crash from many, and the country it came from; neither is linked to you or your account.</li>
+<li><strong>Network activity is recorded only as which kind of request was made and whether it worked</strong> — never its contents, and never the part of the address that names a team or a player. Nothing the app logged is included.</li>
+<li>Your team, your players, your email address and anything you typed are never included.</li>
+</ul>
 
 <hr>
 
@@ -120,7 +146,7 @@
 
 <p>MicroMajors sells tickets — the in-game currency — and a one-time upgrade. There is no subscription.</p>
 
-<p>Purchases are processed by the <strong>Google Play Store</strong>. We never see your card number or your payment details. Our purchase partner <strong>RevenueCat</strong> receives a record that a purchase happened, so the game can credit it to your account, and we keep our own record of the transaction so that a purchase which fails to credit can be put right.</p>
+<p>Purchases are processed by the <strong>Google Play Store</strong>. We never see your card number or your payment details. Our purchase partner <strong>RevenueCat</strong> receives your account's random identifier (not your email address), the record that a purchase happened, and the basic technical details its software sends with every request (the app version and the device's operating system), so the game can credit it to your account, and we keep our own record of the transaction so that a purchase which fails to credit can be put right.</p>
 
 <hr>
 
