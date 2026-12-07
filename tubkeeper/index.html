@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Hand-written marketing page. Search terms checked 2026-12-05 against Google
+     autocomplete and Play search. build.mjs never touches this file. Every claim,
+     and the price, must match the live app (see README.md). -->
+<title>Tubkeeper: hot tub chemical log &amp; spa chemical calculator</title>
+<meta name="description" content="Hot tub chemical log and spa chemical calculator. Enter test strip readings, see what to fix first and how much to add for your gallons. Chlorine or bromine.">
+<link rel="canonical" href="https://lonexa.ai/tubkeeper/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tubkeeper: hot tub chemical log">
+<meta property="og:description" content="Hot tub chemical log and spa chemical calculator. Enter test strip readings, see what to fix first and how much to add for your gallons. Chlorine or bromine.">
+<meta property="og:url" content="https://lonexa.ai/tubkeeper/">
+<meta property="og:image" content="https://lonexa.ai/assets/tubkeeper/1-safe-to-soak.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Tubkeeper",
+  "operatingSystem": "Android",
+  "applicationCategory": "LifestyleApplication",
+  "url": "https://lonexa.ai/tubkeeper/",
+  "installUrl": "https://play.google.com/store/apps/details?id=ai.lonexa.tubkeeper",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Lonexa LLC",
+    "url": "https://lonexa.ai"
+  },
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Download",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "name": "Tubkeeper Pro (one-time in-app purchase)",
+      "price": "6.99",
+      "priceCurrency": "USD"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What order should I add hot tub chemicals in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Generally alkalinity first, then pH, then calcium hardness, then sanitizer, one chemical at a time with a wait before retesting. Tubkeeper puts each test’s fixes in that order and says when a step has to wait for an earlier one. Always follow your product’s label."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much chemical do I add for my hot tub’s gallons?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the volume, how far the reading is off and the strength of your product. Tubkeeper works it out from the gallons you enter and the strength printed on your bottle, and splits a big correction into smaller rounds. The exact amounts are part of Tubkeeper Pro."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work with test strips and bromine?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It works with test strips or liquid test kits, and with chlorine or bromine tubs of any size."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my hot tub water safe to soak in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tubkeeper compares your latest readings with CDC guidance for hot tubs and says whether they are in range, and why not if they are not. It calculates from the readings you enter; it does not test water and cannot certify it as safe."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often should I drain my hot tub?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A common rule is the tub’s volume in gallons divided by three, divided by the average number of bathers per day, giving the number of days. Tubkeeper uses that, moves the date as you log who soaked, and never goes past the maximum interval you set."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Tubkeeper cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is free to download, and logging, range checks, fix order, drain date, history and export are free. Tubkeeper Pro is a one-time US$6.99 in-app purchase that adds exact dose amounts and reminders. No subscription, no ads."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there an iPhone version?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not yet. Tubkeeper is on Android, in the United States (it uses gallons and °F)."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
+    <nav>
+      <a href="/">Lonexa</a>
+      <a href="#faq">Questions</a>
+      <a href="/tubkeeper/privacy/">Privacy</a>
+    </nav>
+  </header>
+</div>
+
+<div class="shell">
+  <div class="hero">
+    <p class="eyebrow">Tubkeeper &middot; Android &middot; Hot tub chemical log</p>
+    <h1>A hot tub chemical log that tells you what to add, and in what order.</h1>
+    <p class="lede">
+      Tap in your test strip or test kit readings. Tubkeeper shows what is out of range, whether the water is ready for a soak, <strong>what to fix first</strong>, and how much of your own product to add for your tub&rsquo;s gallons. It also tells you when to drain.
+    </p>
+    <p>
+      Free to download. <strong>Tubkeeper Pro is a one-time US$6.99 purchase</strong>, not a subscription. No account; your log stays on your phone.
+    </p>
+    <p>
+      <a class="cta" href="https://play.google.com/store/apps/details?id=ai.lonexa.tubkeeper">Get it on Google Play &rarr;</a>
+    </p>
+  </div>
+
+  <div class="shots" role="group" aria-label="Screenshots">
+    <img src="/assets/tubkeeper/1-safe-to-soak.png" width="1080" height="1920" loading="lazy" decoding="async" alt="Today screen: a 420-gallon chlorine tub flagged not ready for a soak, with free chlorine low and pH high against CDC limits.">
+    <img src="/assets/tubkeeper/3-test-strip.png" width="1080" height="1920" loading="lazy" decoding="async" alt="Logging a test: tap in each test strip reading.">
+    <img src="/assets/tubkeeper/4-drain-schedule.png" width="1080" height="1920" loading="lazy" decoding="async" alt="The drain and refill date, worked out from how much the tub is used.">
+    <img src="/assets/tubkeeper/5-history.png" width="1080" height="1920" loading="lazy" decoding="async" alt="History: every test, chemical added and chore in one list.">
+    <img src="/assets/tubkeeper/6-chlorine-bromine.png" width="1080" height="1920" loading="lazy" decoding="async" alt="Chlorine or bromine, each with its own target range.">
+  </div>
+
+  <hr class="increment-rule">
+</div>
+
+<div class="shell">
+  <section>
+    <p class="section-label">Made for hot tubs, not pools</p>
+    <h2>A spa holds a few hundred gallons and drifts fast.</h2>
+    <p>
+      Pool calculators assume tens of thousands of gallons. A hot tub runs hot, is small, and moves quickly, so Tubkeeper is built around that:
+    </p>
+    <ul>
+      <li>Chlorine or bromine, each with its own target range.</li>
+      <li>Doses scaled to your tub&rsquo;s volume and the strength printed on your product.</li>
+      <li>Fixes in the order that works: alkalinity, then pH, then calcium hardness, then sanitizer.</li>
+      <li>Large corrections split into smaller rounds, with a retest in between.</li>
+      <li>pH balance adjusted for water temperature and cyanuric acid.</li>
+    </ul>
+  </section>
+  <hr class="increment-rule">
+</div>
+<div class="shell">
+  <section>
+    <p class="section-label">Ready to soak?</p>
+    <h2>A plain answer after every test.</h2>
+    <p>
+      After each test Tubkeeper says whether the water is in range for a soak, using CDC guidance for hot tubs, and explains why when it is not. Targets come from a hot tub manufacturer&rsquo;s published water care guidance, with the source one tap away, and every dose shows its arithmetic.
+    </p>
+  </section>
+  <hr class="increment-rule">
+</div>
+<div class="shell">
+  <section>
+    <p class="section-label">Your hot tub chemical log sheet, on your phone</p>
+    <h2>Every test, dose and chore, kept.</h2>
+    <p>
+      Instead of a paper log sheet by the tub: every test, every chemical you added and every filter rinse or drain, in one list. Export it as a spreadsheet for free, for your own records or your spa dealer. The next drain date follows how much the tub is actually used, never later than the maximum you set.
+    </p>
+  </section>
+  <hr class="increment-rule">
+</div>
+<div class="shell">
+  <section>
+    <p class="section-label">Price</p>
+    <h2>Free to log. One purchase for the doses.</h2>
+    <p>
+      Logging readings, the range checks, the order to fix things in, the drain date, history and export are free. <strong>Tubkeeper Pro is a single US$6.99 purchase</strong> that adds the exact amount of each product for your tub, with the working shown, and reminders when a test, a filter job or a drain is due.
+    </p>
+  </section>
+  <hr class="increment-rule">
+</div>
+
+<div class="shell">
+  <section id="faq">
+    <p class="section-label">Questions</p>
+    <h2>Hot tub chemicals: common questions</h2>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>What order should I add hot tub chemicals in?</h3></div>
+      <p>Generally alkalinity first, then pH, then calcium hardness, then sanitizer, one chemical at a time with a wait before retesting. Tubkeeper puts each test&rsquo;s fixes in that order and says when a step has to wait for an earlier one. Always follow your product&rsquo;s label.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>How much chemical do I add for my hot tub&rsquo;s gallons?</h3></div>
+      <p>It depends on the volume, how far the reading is off and the strength of your product. Tubkeeper works it out from the gallons you enter and the strength printed on your bottle, and splits a big correction into smaller rounds. The exact amounts are part of Tubkeeper Pro.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>Does it work with test strips and bromine?</h3></div>
+      <p>Yes. It works with test strips or liquid test kits, and with chlorine or bromine tubs of any size.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>Is my hot tub water safe to soak in?</h3></div>
+      <p>Tubkeeper compares your latest readings with CDC guidance for hot tubs and says whether they are in range, and why not if they are not. It calculates from the readings you enter; it does not test water and cannot certify it as safe.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>How often should I drain my hot tub?</h3></div>
+      <p>A common rule is the tub&rsquo;s volume in gallons divided by three, divided by the average number of bathers per day, giving the number of days. Tubkeeper uses that, moves the date as you log who soaked, and never goes past the maximum interval you set.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>How much does Tubkeeper cost?</h3></div>
+      <p>It is free to download, and logging, range checks, fix order, drain date, history and export are free. Tubkeeper Pro is a one-time US$6.99 in-app purchase that adds exact dose amounts and reminders. No subscription, no ads.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>Is there an iPhone version?</h3></div>
+      <p>Not yet. Tubkeeper is on Android, in the United States (it uses gallons and &deg;F).</p>
+    </div>
+  </section>
+</div>
+
+<section class="contact">
+  <div class="shell">
+    <p class="section-label">Get it</p>
+    <h2>Tubkeeper for Android</h2>
+    <p style="margin-top:1rem">
+      Free to download; Pro is a one-time US$6.99. <a class="cta" href="https://play.google.com/store/apps/details?id=ai.lonexa.tubkeeper">Get it on Google Play &rarr;</a>
+    </p>
+    <p>
+      Available in the United States. There is no iPhone version yet, and we would rather say so than imply otherwise.
+      Questions: <a href="mailto:support@lonexa.ai">support@lonexa.ai</a>.
+    </p>
+    <div class="doclinks">
+      <a href="/tubkeeper/privacy/">Privacy Policy</a>
+      <a href="/tubkeeper/terms/">Terms of Service</a>
+    </div>
+  </div>
+</section>
+
+<div class="shell">
+  <footer>
+    <span>&copy; 2026 Lonexa LLC. A Kentucky limited liability company.</span>
+    <span>
+      <a href="/tubkeeper/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
+      <a href="/tubkeeper/terms/">Terms</a>
+    </span>
+  </footer>
+</div>
+
+</body>
+</html>

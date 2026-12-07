@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Hand-written marketing page. Search terms checked 2026-12-05 against Google
+     autocomplete and Play search. build.mjs never touches this file. Every claim,
+     and the price, must match the live app (see README.md). -->
+<title>ThriftWorth: donation tracker app with a donation value guide</title>
+<meta name="description" content="Charitable donation tracker: value donated clothes and household items from a published guide, keep receipt photos, and watch IRS thresholds. No account.">
+<link rel="canonical" href="https://lonexa.ai/thriftworth/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="ThriftWorth: charitable donation tracker">
+<meta property="og:description" content="Charitable donation tracker: value donated clothes and household items from a published guide, keep receipt photos, and watch IRS thresholds. No account.">
+<meta property="og:url" content="https://lonexa.ai/thriftworth/">
+<meta property="og:image" content="https://lonexa.ai/assets/thriftworth/1-ready-for-tax-time.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ThriftWorth",
+  "operatingSystem": "Android",
+  "applicationCategory": "FinanceApplication",
+  "url": "https://lonexa.ai/thriftworth/",
+  "installUrl": "https://play.google.com/store/apps/details?id=ai.lonexa.thriftworth",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Lonexa LLC",
+    "url": "https://lonexa.ai"
+  },
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Download",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "name": "ThriftWorth Pro (one-time in-app purchase)",
+      "price": "7.99",
+      "priceCurrency": "USD"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I value clothing I donate to Goodwill or the Salvation Army?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fair market value is what the item would sell for used, in its condition. ThriftWorth suggests a value from the Salvation Army Donation Value Guide for each item and condition, and you can change it. The Salvation Army does not set values and neither does the app: you choose every figure."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What app can I use now that ItsDeductible is gone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Intuit announced it would discontinue ItsDeductible in October 2025. ThriftWorth is one option for the same job: logging noncash donations, valuing items from a guide and keeping receipts. It does not import ItsDeductible data, and it is a separate app from a different company."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need receipts for donated items?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The IRS asks for a written acknowledgment from the charity for any single contribution of $250 or more, and Form 8283 once your noncash donations pass $500 for the year. ThriftWorth reminds you at both points and keeps a photo of each receipt inside the app, so clearing your camera roll will not delete it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does ThriftWorth file my taxes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It keeps records and fills in a worksheet you can copy from. It is not tax advice and does not file anything. Whether you itemize, and what you can deduct, is between you and your tax preparer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does ThriftWorth cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is free to download, and logging, valuing, photos, totals and spreadsheet export are free. ThriftWorth Pro is a one-time US$7.99 in-app purchase that adds the Form 8283 worksheet PDF and the per-drop-off statements. No subscription."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is my donation data stored?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On your phone only. Nothing is uploaded and there is no sign-in. You can export a spreadsheet of every donation at any time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there an iPhone version?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not yet. ThriftWorth is on Android, in the United States, because the tax rules it checks are US rules."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
+    <nav>
+      <a href="/">Lonexa</a>
+      <a href="#faq">Questions</a>
+      <a href="/thriftworth/privacy/">Privacy</a>
+    </nav>
+  </header>
+</div>
+
+<div class="shell">
+  <div class="hero">
+    <p class="eyebrow">ThriftWorth &middot; Android &middot; Donation tracker</p>
+    <h1>A donation tracker app that values what you gave and keeps the receipt.</h1>
+    <p class="lede">
+      Log each drop-off at the donation door, value every item from a <strong>published donation value guide</strong> built into the app, photograph the receipt, and have a clean record ready when you do your taxes.
+    </p>
+    <p>
+      Free to download and to log with. <strong>ThriftWorth Pro is a one-time US$7.99 purchase</strong> for the tax-time PDFs. No subscription, no account.
+    </p>
+    <p>
+      <a class="cta" href="https://play.google.com/store/apps/details?id=ai.lonexa.thriftworth">Get it on Google Play &rarr;</a>
+    </p>
+  </div>
+
+  <div class="shots" role="group" aria-label="Screenshots">
+    <img src="/assets/thriftworth/1-ready-for-tax-time.png" width="1080" height="1920" loading="lazy" decoding="async" alt="The year at a glance: total donated value, ready for tax time.">
+    <img src="/assets/thriftworth/2-log-a-drop-off.png" width="1080" height="1920" loading="lazy" decoding="async" alt="Logging a drop-off at a thrift store in under a minute.">
+    <img src="/assets/thriftworth/3-published-guide.png" width="1080" height="1920" loading="lazy" decoding="async" alt="Picking an item and seeing its value range from the published guide.">
+    <img src="/assets/thriftworth/5-receipt.png" width="1080" height="1920" loading="lazy" decoding="async" alt="A photo of the donation receipt, saved inside the app.">
+    <img src="/assets/thriftworth/6-irs-thresholds.png" width="1080" height="1920" loading="lazy" decoding="async" alt="The running total checked against IRS thresholds.">
+    <img src="/assets/thriftworth/7-form-8283.png" width="1080" height="1920" loading="lazy" decoding="async" alt="ThriftWorth Pro: a Form 8283 Section A worksheet.">
+  </div>
+
+  <hr class="increment-rule">
+</div>
+
+<div class="shell">
+  <section>
+    <p class="section-label">Why keep a record</p>
+    <h2>Remembering in April does not work.</h2>
+    <p>
+      Noncash charitable donations can be deductible if you itemize, but the IRS expects you to know what you gave, when, and what it was worth. Logging it at the donation door takes a minute; reconstructing it months later rarely works.
+    </p>
+  </section>
+  <hr class="increment-rule">
+</div>
+<div class="shell">
+  <section>
+    <p class="section-label">Clothing and household donation values</p>
+    <h2>Values from a guide, not a guess.</h2>
+    <p>
+      Choose an item, the quantity and its condition. ThriftWorth suggests a fair market value from the Salvation Army Donation Value Guide, which is built into the app and works offline. Good condition uses the low end of the range and like new the high end.
+    </p>
+    <p>
+      You can change any figure. One that falls outside the guide&rsquo;s range is marked as your own estimate, so you always know which numbers came from where.
+    </p>
+  </section>
+  <hr class="increment-rule">
+</div>
+<div class="shell">
+  <section>
+    <p class="section-label">Tax rules, checked as you go</p>
+    <h2>The thresholds, watched for you.</h2>
+    <ul>
+      <li>Your running total for the year, against the $500 point where Form 8283 is required.</li>
+      <li>A reminder to get a written acknowledgment for a single gift of $250 or more.</li>
+      <li>Extra details prompted for any item worth over $500.</li>
+      <li>Similar items added up across charities, with a warning at $5,000.</li>
+    </ul>
+    <p>
+      Each check links to the IRS publication it is based on.
+    </p>
+  </section>
+  <hr class="increment-rule">
+</div>
+<div class="shell">
+  <section>
+    <p class="section-label">Price</p>
+    <h2>Free to log. One purchase at tax time.</h2>
+    <p>
+      Logging drop-offs, valuing items, photos, the yearly total and a spreadsheet export are free. <strong>ThriftWorth Pro is a one-time US$7.99 purchase</strong> that creates two PDFs: a Form 8283 Section A worksheet with each line filled in, in the form&rsquo;s own order, and a statement for each drop-off listing its items, values and photos.
+    </p>
+  </section>
+  <hr class="increment-rule">
+</div>
+
+<div class="shell">
+  <section id="faq">
+    <p class="section-label">Questions</p>
+    <h2>Donation tracker: common questions</h2>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>How do I value clothing I donate to Goodwill or the Salvation Army?</h3></div>
+      <p>Fair market value is what the item would sell for used, in its condition. ThriftWorth suggests a value from the Salvation Army Donation Value Guide for each item and condition, and you can change it. The Salvation Army does not set values and neither does the app: you choose every figure.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>What app can I use now that ItsDeductible is gone?</h3></div>
+      <p>Intuit announced it would discontinue ItsDeductible in October 2025. ThriftWorth is one option for the same job: logging noncash donations, valuing items from a guide and keeping receipts. It does not import ItsDeductible data, and it is a separate app from a different company.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>Do I need receipts for donated items?</h3></div>
+      <p>The IRS asks for a written acknowledgment from the charity for any single contribution of $250 or more, and Form 8283 once your noncash donations pass $500 for the year. ThriftWorth reminds you at both points and keeps a photo of each receipt inside the app, so clearing your camera roll will not delete it.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>Does ThriftWorth file my taxes?</h3></div>
+      <p>No. It keeps records and fills in a worksheet you can copy from. It is not tax advice and does not file anything. Whether you itemize, and what you can deduct, is between you and your tax preparer.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>How much does ThriftWorth cost?</h3></div>
+      <p>It is free to download, and logging, valuing, photos, totals and spreadsheet export are free. ThriftWorth Pro is a one-time US$7.99 in-app purchase that adds the Form 8283 worksheet PDF and the per-drop-off statements. No subscription.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>Where is my donation data stored?</h3></div>
+      <p>On your phone only. Nothing is uploaded and there is no sign-in. You can export a spreadsheet of every donation at any time.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>Is there an iPhone version?</h3></div>
+      <p>Not yet. ThriftWorth is on Android, in the United States, because the tax rules it checks are US rules.</p>
+    </div>
+  </section>
+</div>
+
+<section class="contact">
+  <div class="shell">
+    <p class="section-label">Get it</p>
+    <h2>ThriftWorth for Android</h2>
+    <p style="margin-top:1rem">
+      Free to download; Pro is a one-time US$7.99. <a class="cta" href="https://play.google.com/store/apps/details?id=ai.lonexa.thriftworth">Get it on Google Play &rarr;</a>
+    </p>
+    <p>
+      Available in the United States. There is no iPhone version yet, and we would rather say so than imply otherwise.
+      Questions: <a href="mailto:support@lonexa.ai">support@lonexa.ai</a>.
+    </p>
+    <div class="doclinks">
+      <a href="/thriftworth/privacy/">Privacy Policy</a>
+      <a href="/thriftworth/terms/">Terms of Service</a>
+    </div>
+  </div>
+</section>
+
+<div class="shell">
+  <footer>
+    <span>&copy; 2026 Lonexa LLC. A Kentucky limited liability company.</span>
+    <span>
+      <a href="/thriftworth/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
+      <a href="/thriftworth/terms/">Terms</a>
+    </span>
+  </footer>
+</div>
+
+</body>
+</html>
