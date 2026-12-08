@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="scripts/booth-log-guides.mjs from data/booth-log-guides.json (checked 2026-12-08)">
+<title>Craft fair profit calculator: was this show worth it?</title>
+<meta name="description" content="Free craft fair profit calculator. Sales, booth fee, mileage, materials and hours in; profit per hour and break-even sales out. No sign-up, nothing saved.">
+<link rel="canonical" href="https://lonexa.ai/booth-log/guides/">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Craft fair profit calculator: was this show worth it?">
+<meta property="og:description" content="Free craft fair profit calculator. Sales, booth fee, mileage, materials and hours in; profit per hour and break-even sales out. No sign-up, nothing saved.">
+<meta property="og:url" content="https://lonexa.ai/booth-log/guides/">
+<meta property="og:image" content="https://lonexa.ai/assets/booth-log/1-paid-per-hour.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I work out if a craft fair was worth it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Take your sales, subtract what the sold items cost you in materials, the booth fee and travel. That is the net. Divide it by every hour the show took, including setup and packing down. If that hourly figure is more than you would accept for your time, the show was worth it on money alone. In the example on this page, $480.00 in sales came to $28.64 an hour."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What counts as travel?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Whatever getting there cost: fuel or a per-mile figure, tolls, parking, and a room if you stayed over. The calculator uses the IRS business rate of 76¢ a mile (for driving from 1 July 2026) as a stand-in for what driving costs; type your own if you prefer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I put for materials?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "What the items you sold cost you to make, as a share of their price. If a $20 item takes $6 of supplies, that is 30%. Booth Log works this out per item from the cost you enter for each product, frozen at the moment it sells."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the calculator save or send what I type?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It runs in your browser, with no tracking, no cookies and nothing stored."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
+    <nav>
+      <a href="/booth-log/">Booth Log</a>
+      <a href="/booth-log/guides/">Guides</a>
+      <a href="/booth-log/privacy/">Privacy</a>
+    </nav>
+  </header>
+</div>
+
+<div class="shell doc">
+  <div class="doc-inner">
+    <a class="backlink" href="/booth-log/">&larr; Booth Log</a>
+    <h1>Craft fair profit calculator: was this show worth it?</h1>
+
+    <p class="lede">Type in one show: sales, booth fee, miles, materials and hours. You get what the show paid you per hour after every cost, and the sales it takes just to break even.</p>
+
+    <h2 id="calculator">Was this show worth it? Calculator</h2>
+    <p>Change any box. It runs Booth Log&rsquo;s own settle-up code in your browser; nothing you type is sent anywhere or saved. Hours can be typed as 7.5 or 7:30.</p>
+    <form class="calc" id="calc" data-preset="{&quot;salesCents&quot;:&quot;480&quot;,&quot;boothFeeCents&quot;:&quot;75&quot;,&quot;miles&quot;:&quot;42&quot;,&quot;centsPerMile&quot;:&quot;76&quot;,&quot;otherTravelCents&quot;:&quot;0&quot;,&quot;materialsPct&quot;:&quot;30&quot;,&quot;minutes&quot;:&quot;8&quot;,&quot;avgPriceCents&quot;:&quot;20&quot;}">
+      <noscript><p>The calculator needs JavaScript. The worked examples on this page work without it.</p></noscript>
+    </form>
+    <script type="module" src="/assets/booth-log/guides/show.js"></script>
+
+    <h2>How the answer is worked out</h2>
+    <p>These are the five sums Booth Log does when you settle up a show. With the calculator&rsquo;s starting example (a one-day show, $480.00 in sales):</p>
+    <ol class="working">
+      <li>Travel: 42 miles &times; 76&cent; = <span class="num" data-calc="worthIt" data-args="{&quot;boothFeeCents&quot;:7500,&quot;miles&quot;:42,&quot;centsPerMile&quot;:76,&quot;otherTravelCents&quot;:0,&quot;materialsPct&quot;:30,&quot;minutes&quot;:480,&quot;salesCents&quot;:48000,&quot;avgPriceCents&quot;:2000}" data-field="mileageCents" data-fmt="cents">$31.92</span>.</li>
+      <li>Materials: 30% of <span class="num" data-calc="worthIt" data-args="{&quot;boothFeeCents&quot;:7500,&quot;miles&quot;:42,&quot;centsPerMile&quot;:76,&quot;otherTravelCents&quot;:0,&quot;materialsPct&quot;:30,&quot;minutes&quot;:480,&quot;salesCents&quot;:48000,&quot;avgPriceCents&quot;:2000}" data-field="ledger.grossCents" data-fmt="cents">$480.00</span> in sales = <span class="num" data-calc="worthIt" data-args="{&quot;boothFeeCents&quot;:7500,&quot;miles&quot;:42,&quot;centsPerMile&quot;:76,&quot;otherTravelCents&quot;:0,&quot;materialsPct&quot;:30,&quot;minutes&quot;:480,&quot;salesCents&quot;:48000,&quot;avgPriceCents&quot;:2000}" data-field="materialsCents" data-fmt="cents">$144.00</span>.</li>
+      <li>Net: <span class="num" data-calc="worthIt" data-args="{&quot;boothFeeCents&quot;:7500,&quot;miles&quot;:42,&quot;centsPerMile&quot;:76,&quot;otherTravelCents&quot;:0,&quot;materialsPct&quot;:30,&quot;minutes&quot;:480,&quot;salesCents&quot;:48000,&quot;avgPriceCents&quot;:2000}" data-field="ledger.grossCents" data-fmt="cents">$480.00</span> &minus; <span class="num" data-calc="worthIt" data-args="{&quot;boothFeeCents&quot;:7500,&quot;miles&quot;:42,&quot;centsPerMile&quot;:76,&quot;otherTravelCents&quot;:0,&quot;materialsPct&quot;:30,&quot;minutes&quot;:480,&quot;salesCents&quot;:48000,&quot;avgPriceCents&quot;:2000}" data-field="ledger.cogsCents" data-fmt="cents">$144.00</span> materials &minus; <span class="num" data-calc="worthIt" data-args="{&quot;boothFeeCents&quot;:7500,&quot;miles&quot;:42,&quot;centsPerMile&quot;:76,&quot;otherTravelCents&quot;:0,&quot;materialsPct&quot;:30,&quot;minutes&quot;:480,&quot;salesCents&quot;:48000,&quot;avgPriceCents&quot;:2000}" data-field="ledger.boothFeeCents" data-fmt="cents">$75.00</span> booth fee &minus; <span class="num" data-calc="worthIt" data-args="{&quot;boothFeeCents&quot;:7500,&quot;miles&quot;:42,&quot;centsPerMile&quot;:76,&quot;otherTravelCents&quot;:0,&quot;materialsPct&quot;:30,&quot;minutes&quot;:480,&quot;salesCents&quot;:48000,&quot;avgPriceCents&quot;:2000}" data-field="ledger.travelCents" data-fmt="cents">$31.92</span> travel = <span class="num" data-calc="worthIt" data-args="{&quot;boothFeeCents&quot;:7500,&quot;miles&quot;:42,&quot;centsPerMile&quot;:76,&quot;otherTravelCents&quot;:0,&quot;materialsPct&quot;:30,&quot;minutes&quot;:480,&quot;salesCents&quot;:48000,&quot;avgPriceCents&quot;:2000}" data-field="ledger.netCents" data-fmt="signed">+$229.08</span>.</li>
+      <li>Per hour: <span class="num" data-calc="worthIt" data-args="{&quot;boothFeeCents&quot;:7500,&quot;miles&quot;:42,&quot;centsPerMile&quot;:76,&quot;otherTravelCents&quot;:0,&quot;materialsPct&quot;:30,&quot;minutes&quot;:480,&quot;salesCents&quot;:48000,&quot;avgPriceCents&quot;:2000}" data-field="ledger.netCents" data-fmt="cents">$229.08</span> &times; 60 &divide; 480 minutes (<span class="num" data-calc="worthIt" data-args="{&quot;boothFeeCents&quot;:7500,&quot;miles&quot;:42,&quot;centsPerMile&quot;:76,&quot;otherTravelCents&quot;:0,&quot;materialsPct&quot;:30,&quot;minutes&quot;:480,&quot;salesCents&quot;:48000,&quot;avgPriceCents&quot;:2000}" data-field="ledger.minutes" data-fmt="duration">8h</span>) = <strong><span class="num" data-calc="worthIt" data-args="{&quot;boothFeeCents&quot;:7500,&quot;miles&quot;:42,&quot;centsPerMile&quot;:76,&quot;otherTravelCents&quot;:0,&quot;materialsPct&quot;:30,&quot;minutes&quot;:480,&quot;salesCents&quot;:48000,&quot;avgPriceCents&quot;:2000}" data-field="ledger.netPerHourCents" data-fmt="cents">$28.64</span> an hour</strong>.</li>
+      <li>Break even: each $1 of sales keeps <span class="num" data-calc="worthIt" data-args="{&quot;boothFeeCents&quot;:7500,&quot;miles&quot;:42,&quot;centsPerMile&quot;:76,&quot;otherTravelCents&quot;:0,&quot;materialsPct&quot;:30,&quot;minutes&quot;:480,&quot;salesCents&quot;:48000,&quot;avgPriceCents&quot;:2000}" data-field="marginPerDollarCents" data-fmt="count">70</span>&cent; after materials, so the <span class="num" data-calc="worthIt" data-args="{&quot;boothFeeCents&quot;:7500,&quot;miles&quot;:42,&quot;centsPerMile&quot;:76,&quot;otherTravelCents&quot;:0,&quot;materialsPct&quot;:30,&quot;minutes&quot;:480,&quot;salesCents&quot;:48000,&quot;avgPriceCents&quot;:2000}" data-field="fixedCostsCents" data-fmt="cents">$106.92</span> of booth fee and travel takes <span class="num" data-calc="worthIt" data-args="{&quot;boothFeeCents&quot;:7500,&quot;miles&quot;:42,&quot;centsPerMile&quot;:76,&quot;otherTravelCents&quot;:0,&quot;materialsPct&quot;:30,&quot;minutes&quot;:480,&quot;salesCents&quot;:48000,&quot;avgPriceCents&quot;:2000}" data-field="breakEvenSalesCents" data-fmt="cents">$153.00</span> in sales to cover (rounded up to the dollar).</li>
+    </ol>
+    <p>The app does it the same way, except materials come from each item&rsquo;s own cost, frozen when it sold, and travel is one dollar figure you type in. Booth fee, travel and materials are all real costs, so a show can take in plenty and still lose money: the net can be negative, and the app shows it as a loss.</p>
+    <p class="small">The shows on this page are made-up examples to show the arithmetic, not averages. We have not found a survey of craft fair sales we would trust, so this page does not quote one.</p>
+
+    <h2>Guides to one question each</h2>
+    <ul>
+      <li><a href="/booth-log/guides/is-a-craft-fair-worth-it/">Is a craft fair worth it?</a>: why the busiest show is not always the best one</li>
+      <li><a href="/booth-log/guides/craft-fair-break-even/">Craft fair break-even</a>: the sales it takes to cover the booth fee and travel</li>
+      <li><a href="/booth-log/guides/how-much-booth-fee-is-too-much/">How much booth fee is too much?</a>: the most a booth can cost at the sales you expect</li>
+      <li><a href="/booth-log/guides/craft-fair-profit-per-hour/">Craft fair profit per hour</a>: which hours to count, and why it changes the answer</li>
+      <li><a href="/booth-log/guides/craft-fair-mileage/">Craft show mileage</a>: the drive at the 2026 IRS rate of 76¢ a mile</li>
+      <li><a href="/booth-log/guides/how-much-can-you-make-at-a-craft-fair/">How much can you make at a craft fair?</a>: what you keep at each level of sales</li>
+      <li><a href="/booth-log/guides/how-much-inventory-to-bring-to-a-craft-show/">How much inventory to bring</a>: start from break-even, then pack by your own counts</li>
+      <li><a href="/booth-log/guides/how-to-track-sales-at-a-craft-fair/">How to track sales at a craft fair</a>: what to record for each sale, and how to total it</li>
+    </ul>
+
+    <h2>Sources</h2>
+    <ul>
+      <li>The arithmetic: Booth Log&rsquo;s own code (settle-up, net per hour and break-even), copied unchanged.</li>
+      <li>Mileage rate: <a href="https://www.irs.gov/tax-professionals/standard-mileage-rates">IRS standard mileage rates</a>, 72.5&cent; a mile from 1 January 2026 and 76&cent; from 1 July 2026.</li>
+    </ul>
+
+    <h2>More guides</h2>
+    <ul>
+      <li><a href="/booth-log/guides/is-a-craft-fair-worth-it/">Is a craft fair worth it?</a></li>
+      <li><a href="/booth-log/guides/craft-fair-break-even/">Craft fair break-even</a></li>
+      <li><a href="/booth-log/guides/how-much-booth-fee-is-too-much/">How much booth fee is too much?</a></li>
+      <li><a href="/booth-log/guides/craft-fair-profit-per-hour/">Craft fair profit per hour</a></li>
+      <li><a href="/booth-log/guides/craft-fair-mileage/">Craft show mileage</a></li>
+      <li><a href="/booth-log/guides/how-much-can-you-make-at-a-craft-fair/">How much can you make at a craft fair?</a></li>
+      <li><a href="/booth-log/guides/how-much-inventory-to-bring-to-a-craft-show/">How much inventory to bring</a></li>
+      <li><a href="/booth-log/guides/how-to-track-sales-at-a-craft-fair/">How to track sales at a craft fair</a></li>
+    </ul>
+
+    <h2>Questions</h2>
+    <h3>How do I work out if a craft fair was worth it?</h3>
+    <p>Take your sales, subtract what the sold items cost you in materials, the booth fee and travel. That is the net. Divide it by every hour the show took, including setup and packing down. If that hourly figure is more than you would accept for your time, the show was worth it on money alone. In the example on this page, $480.00 in sales came to <span class="num" data-calc="worthIt" data-args="{&quot;boothFeeCents&quot;:7500,&quot;miles&quot;:42,&quot;centsPerMile&quot;:76,&quot;otherTravelCents&quot;:0,&quot;materialsPct&quot;:30,&quot;minutes&quot;:480,&quot;salesCents&quot;:48000,&quot;avgPriceCents&quot;:2000}" data-field="ledger.netPerHourCents" data-fmt="cents">$28.64</span> an hour.</p>
+    <h3>What counts as travel?</h3>
+    <p>Whatever getting there cost: fuel or a per-mile figure, tolls, parking, and a room if you stayed over. The calculator uses the IRS business rate of 76&cent; a mile (for driving from 1 July 2026) as a stand-in for what driving costs; type your own if you prefer.</p>
+    <h3>What should I put for materials?</h3>
+    <p>What the items you sold cost you to make, as a share of their price. If a $20 item takes $6 of supplies, that is 30%. Booth Log works this out per item from the cost you enter for each product, frozen at the moment it sells.</p>
+    <h3>Does the calculator save or send what I type?</h3>
+    <p>No. It runs in your browser, with no tracking, no cookies and nothing stored.</p>
+
+    <h2>Let the app keep the numbers at the table</h2>
+    <p>
+      <a href="/booth-log/">Booth Log</a> is our Android sales tracker for craft show and market vendors. Add your
+      products once with a price and what each costs to make, tap each sale (cash, card or other), and when you pack
+      up, type the booth fee, travel and hours. It shows the net and the net per hour line by line, using the same
+      code as this page. On the selling screen it also counts how many more of your best item would cover the day.
+    </p>
+    <p>
+      Free to download, with no account, no ads and no signal needed; your records stay on your phone. Free covers
+      selling, the pack list and count-back, every show&rsquo;s full result with its net per hour, and a CSV of
+      everything. <strong>Booth Log Pro is a one-time US$12.99 purchase</strong>, not a subscription, that ranks
+      every show by what it paid per hour, adds up the season, and makes a season CSV and PDF for your accountant.
+    </p>
+    <p style="margin-top:1.5rem">
+      <a class="cta" href="https://play.google.com/store/apps/details?id=ai.lonexa.boothlog&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3Dbooth-log-guides">Get Booth Log on Google Play &rarr;</a>
+    </p>
+  </div>
+</div>
+
+<div class="shell">
+  <footer>
+    <span>&copy; 2026 Lonexa LLC. No ads, no affiliate links. Not affiliated with, endorsed by or sponsored by any craft fair, market organizer, payment company or marketplace. Not tax advice.</span>
+    <span>
+      <a href="/booth-log/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
+      <a href="/booth-log/terms/">Terms</a>
+    </span>
+  </footer>
+</div>
+
+</body>
+</html>
