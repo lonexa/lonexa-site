@@ -1,0 +1,610 @@
+{
+ "checked": "2026-12-08",
+ "app": {
+  "repo": "lonexa-tubkeeper",
+  "branch": "origin/main",
+  "commit": "a5a287b",
+  "files": [
+   "src/domain/chemistry.ts",
+   "src/domain/ranges.ts"
+  ]
+ },
+ "sizes": {
+  "chlorine": [
+   200,
+   250,
+   300,
+   350,
+   400,
+   450,
+   500,
+   700
+  ],
+  "alkalinity": [
+   200,
+   250,
+   300,
+   350,
+   400,
+   500
+  ],
+  "ph-down": [
+   250,
+   300,
+   350,
+   500
+  ],
+  "ph-up": [
+   300
+  ],
+  "calcium": [
+   300
+  ]
+ },
+ "queries": [
+  {
+   "q": "hot tub alkalinity calculator",
+   "job": "alkalinity",
+   "size": null,
+   "sources": [
+    "Bing autocomplete"
+   ]
+  },
+  {
+   "q": "how much alkalinity increaser to add to hot tub",
+   "job": "alkalinity",
+   "size": null,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much alkalinity increaser to add to spa",
+   "job": "alkalinity",
+   "size": null,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much alkalinity to add to hot tub",
+   "job": "alkalinity",
+   "size": null,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much alkalinity up to add to hot tub",
+   "job": "alkalinity",
+   "size": null,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much baking powder to raise alkalinity in hot tub",
+   "job": "alkalinity",
+   "size": null,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much baking soda to add to hot tub",
+   "job": "alkalinity",
+   "size": null,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much baking soda to raise alkalinity in hot tub",
+   "job": "alkalinity",
+   "size": null,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much baking soda to raise alkalinity in hot tub calculator",
+   "job": "alkalinity",
+   "size": null,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much baking soda to raise ph in hot tub",
+   "job": "alkalinity",
+   "size": null,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much baking soda for 200 gallon hot tub",
+   "job": "alkalinity",
+   "size": 200,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much baking soda for 250 gallon hot tub",
+   "job": "alkalinity",
+   "size": 250,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much baking soda for 300 gallon hot tub",
+   "job": "alkalinity",
+   "size": 300,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much baking soda for 350 gallon hot tub",
+   "job": "alkalinity",
+   "size": 350,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much baking soda to raise alkalinity in 350 gallon hot tub",
+   "job": "alkalinity",
+   "size": 350,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much alkalinity increaser for 400 gallon hot tub",
+   "job": "alkalinity",
+   "size": 400,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much baking soda for 400 gallon hot tub",
+   "job": "alkalinity",
+   "size": 400,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much baking soda for 500 gallon hot tub",
+   "job": "alkalinity",
+   "size": 500,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much baking soda to raise alkalinity in 500 gallon hot tub",
+   "job": "alkalinity",
+   "size": 500,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "calcium hardness increaser hot tub",
+   "job": "calcium",
+   "size": null,
+   "sources": [
+    "Bing autocomplete",
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much calcium hardness increaser to add to hot tub",
+   "job": "calcium",
+   "size": null,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much calcium to add to hot tub",
+   "job": "calcium",
+   "size": null,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much clorox calcium hardness increaser to add to hot tub",
+   "job": "calcium",
+   "size": null,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much calcium hardness to add to 300 gallon hot tub",
+   "job": "calcium",
+   "size": 300,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "chlorine shock dose calculator hot tub",
+   "job": "chlorine",
+   "size": null,
+   "sources": [
+    "Bing autocomplete"
+   ]
+  },
+  {
+   "q": "hot tub chlorine calculator",
+   "job": "chlorine",
+   "size": null,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much chlorine for a hot tub",
+   "job": "chlorine",
+   "size": null,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much chlorine granules for hot tub",
+   "job": "chlorine",
+   "size": null,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much chlorine granules to add to hot tub",
+   "job": "chlorine",
+   "size": null,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much chlorine granules to shock hot tub",
+   "job": "chlorine",
+   "size": null,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much dichlor for hot tub",
+   "job": "chlorine",
+   "size": null,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much dichlor to add to hot tub",
+   "job": "chlorine",
+   "size": null,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much dichlor to shock hot tub",
+   "job": "chlorine",
+   "size": null,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much shock for hot tub",
+   "job": "chlorine",
+   "size": null,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much shock to add to hot tub",
+   "job": "chlorine",
+   "size": null,
+   "sources": [
+    "Bing autocomplete",
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much chlorine for 200 gallon hot tub",
+   "job": "chlorine",
+   "size": 200,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much chlorine to add to 200 gallon hot tub",
+   "job": "chlorine",
+   "size": 200,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much chlorine for 250 gallon hot tub",
+   "job": "chlorine",
+   "size": 250,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much chlorine to shock a 250 gallon hot tub",
+   "job": "chlorine",
+   "size": 250,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much shock for 250 gallon hot tub",
+   "job": "chlorine",
+   "size": 250,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much chlorine for 300 gallon hot tub",
+   "job": "chlorine",
+   "size": 300,
+   "sources": [
+    "Bing autocomplete",
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much chlorine to add to 300 gallon hot tub",
+   "job": "chlorine",
+   "size": 300,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much chlorine to shock a 300 gallon hot tub",
+   "job": "chlorine",
+   "size": 300,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much shock for 300 gallon hot tub",
+   "job": "chlorine",
+   "size": 300,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much chlorine for 350 gallon hot tub",
+   "job": "chlorine",
+   "size": 350,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much chlorine for 400 gallon hot tub",
+   "job": "chlorine",
+   "size": 400,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much chlorine shock for 400 gallon hot tub",
+   "job": "chlorine",
+   "size": 400,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much chlorine to add to 400 gallon hot tub",
+   "job": "chlorine",
+   "size": 400,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much shock for 400 gallon hot tub",
+   "job": "chlorine",
+   "size": 400,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much chlorine for 450 gallon hot tub",
+   "job": "chlorine",
+   "size": 450,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much chlorine for 500 gallon hot tub",
+   "job": "chlorine",
+   "size": 500,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much chlorine to add to 500 gallon hot tub",
+   "job": "chlorine",
+   "size": 500,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much chlorine to shock 500 gallon hot tub",
+   "job": "chlorine",
+   "size": 500,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much chlorine for 700 gallon hot tub",
+   "job": "chlorine",
+   "size": 700,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much dry acid to add to hot tub",
+   "job": "ph-down",
+   "size": null,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much ph decreaser to add to hot tub",
+   "job": "ph-down",
+   "size": null,
+   "sources": [
+    "Bing autocomplete",
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much ph down for hot tub",
+   "job": "ph-down",
+   "size": null,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much ph down to add to a hot tub",
+   "job": "ph-down",
+   "size": null,
+   "sources": [
+    "Bing autocomplete"
+   ]
+  },
+  {
+   "q": "how much ph down to add to hot tub",
+   "job": "ph-down",
+   "size": null,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much ph down to put in hot tub",
+   "job": "ph-down",
+   "size": null,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much ph reducer to use in hot tub",
+   "job": "ph-down",
+   "size": null,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much ph down for 250 gallon hot tub",
+   "job": "ph-down",
+   "size": 250,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much ph down for 300 gallon hot tub",
+   "job": "ph-down",
+   "size": 300,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much ph down for 350 gallon hot tub",
+   "job": "ph-down",
+   "size": 350,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much ph down for 500 gallon hot tub",
+   "job": "ph-down",
+   "size": 500,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much ph increaser for hot tub",
+   "job": "ph-up",
+   "size": null,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much ph increaser to add to hot tub",
+   "job": "ph-up",
+   "size": null,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much ph up for hot tub",
+   "job": "ph-up",
+   "size": null,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much soda ash to raise ph in hot tub",
+   "job": "ph-up",
+   "size": null,
+   "sources": [
+    "Google autocomplete"
+   ]
+  },
+  {
+   "q": "how much ph up for 300 gallon hot tub",
+   "job": "ph-up",
+   "size": 300,
+   "sources": [
+    "Google autocomplete"
+   ]
+  }
+ ]
+}
