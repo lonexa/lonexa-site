@@ -18,6 +18,8 @@ index.html               Company page. Hand-written; edit directly.
 <app>/<topic>/index.html Marketing pages. HAND-WRITTEN; edit directly.
 thriftworth/value/       GENERATED — do not edit. Donation-value pages, from
                          data/thriftworth-values.json by scripts/thriftworth-values.mjs.
+tubkeeper/dose/          GENERATED — do not edit. Dose guides, from data/tubkeeper-dose.json
+                         by scripts/tubkeeper-dose.mjs, using the app's own chemistry.ts.
 <app>/privacy/index.html GENERATED — do not edit. Run `node build.mjs`.
 <app>/terms/index.html   GENERATED — do not edit.
 <app>/delete/index.html  GENERATED — do not edit. Only for apps that have accounts.
@@ -50,6 +52,19 @@ a row you cannot see on the linked page. After editing it:
 ```bash
 node scripts/thriftworth-values.mjs && node build.mjs
 ```
+
+**`tubkeeper/dose/`** is generated the same way, by `scripts/tubkeeper-dose.mjs`.
+Every dose on those pages is computed by `scripts/tubkeeper/chemistry.ts`, a
+byte-for-byte copy of the Tubkeeper app's `src/domain/chemistry.ts` (and
+`ranges.ts`); never edit the copies here. When the app's file changes, copy it
+over and run:
+
+```bash
+node scripts/tubkeeper-dose.mjs && node build.mjs && node --test scripts/tubkeeper-dose.test.mjs
+```
+
+The test fails if the copies drift from `../lonexa-tubkeeper` (origin/main), or
+if any number on any page differs from what the app's function returns.
 
 **Every claim on a marketing page has to match the app.** The numbers on the
 Steady Increment pages (exercise counts, import results, prices) are pinned in
