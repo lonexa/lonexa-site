@@ -16,6 +16,8 @@ It exists for two jobs:
 index.html               Company page. Hand-written; edit directly.
 <app>/index.html         Product page. HAND-WRITTEN; edit directly.
 <app>/<topic>/index.html Marketing pages. HAND-WRITTEN; edit directly.
+thriftworth/value/       GENERATED — do not edit. Donation-value pages, from
+                         data/thriftworth-values.json by scripts/thriftworth-values.mjs.
 <app>/privacy/index.html GENERATED — do not edit. Run `node build.mjs`.
 <app>/terms/index.html   GENERATED — do not edit.
 <app>/delete/index.html  GENERATED — do not edit. Only for apps that have accounts.
@@ -38,6 +40,16 @@ safely alongside the generated `steady-increment/privacy/index.html`. Do not
 extend `build.mjs` to generate them: it exists to strip maintainer notes out of
 legal markdown and asserts that none survived, which is a job marketing copy
 does not have.
+
+**The one exception is `thriftworth/value/`**: 80-odd item pages with the same
+layout, so they are generated from `data/thriftworth-values.json` by
+`scripts/thriftworth-values.mjs` (kept out of `build.mjs` on purpose). Every
+low/high figure in that data file is copied from the guide it cites; never add
+a row you cannot see on the linked page. After editing it:
+
+```bash
+node scripts/thriftworth-values.mjs && node build.mjs
+```
 
 **Every claim on a marketing page has to match the app.** The numbers on the
 Steady Increment pages (exercise counts, import results, prices) are pinned in
