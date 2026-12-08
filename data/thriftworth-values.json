@@ -1,0 +1,421 @@
+{
+  "checked": "2026-12-08",
+  "sources": {
+    "sa": {
+      "name": "The Salvation Army Donation Value Guide",
+      "short": "Salvation Army",
+      "url": "https://satruck.org/Home/DonationValueGuide",
+      "note": "National guide on satruck.org. Says: choose a value within this range that reflects your item's relative age and quality."
+    },
+    "gwaz": {
+      "name": "Goodwill of Central & Northern Arizona: Estimated Donation Values",
+      "short": "Goodwill Arizona",
+      "url": "https://www.goodwillaz.org/estimated-donation-values/",
+      "note": "What items typically sell for in its Arizona stores."
+    },
+    "gwnne": {
+      "name": "Goodwill Northern New England: Donation Value Guide",
+      "short": "Goodwill Northern New England",
+      "url": "https://goodwillnne.org/donate/donation-value-guide/",
+      "note": "Maine, New Hampshire and Vermont stores. Ranges run from good to like-new."
+    },
+    "gwcc": {
+      "name": "Goodwill Central Coast (California): Estimated Donation Values",
+      "short": "Goodwill Central Coast",
+      "url": "https://www.ccgoodwill.org/donate/tax-deductions/",
+      "note": "Average prices for items in good condition."
+    },
+    "gwwy": {
+      "name": "Goodwill of Wyoming: Valuation Guide for Goodwill Donors (PDF)",
+      "short": "Goodwill Wyoming",
+      "url": "http://goodwillwy.org/uploads/2/4/2/5/24259742/goodwill_valuationguide.pdf",
+      "note": "A list compiled by Goodwill Industries International, published by Goodwill of Wyoming. The PDF is dated 2012, so its figures are older than the others."
+    }
+  },
+  "groups": {
+    "clothing": "Clothing and shoes",
+    "furniture": "Furniture",
+    "household": "Household goods",
+    "appliances": "Appliances",
+    "electronics": "Electronics and computers",
+    "media": "Books, music and movies",
+    "toys": "Toys, baby gear and sports"
+  },
+  "items": [
+    { "slug": "jeans", "name": "Jeans", "noun": "a pair of donated jeans", "group": "clothing", "inApp": true,
+      "rows": [
+        ["gwaz", "Men's", "Levi's", 7, 32], ["gwaz", "Men's", "Non-Levi jeans", 6, 11],
+        ["gwaz", "Women's", "Levi's", 7, 32], ["gwaz", "Women's", "Non-Levi jeans", 7, 11],
+        ["gwwy", "Women's", "Jeans", 4, 21], ["gwwy", "Men's", "Jeans", 4, 21], ["gwwy", "Children's", "Jeans", 2, 10],
+        ["gwnne", "Children's", "Pants / Jeans", 2, 10],
+        ["sa", "Children's Clothing", "Jeans", 4, 12]
+      ],
+      "tip": "The Salvation Army guide lists jeans only under children's clothing; for adult jeans its closest rows are men's and women's slacks. Goodwill Arizona prices Levi's separately from other brands." },
+    { "slug": "mens-suit", "name": "Men's suit", "noun": "a donated men's suit", "group": "clothing", "inApp": true,
+      "rows": [
+        ["sa", "Men's Clothing", "Suit", 16, 62], ["gwaz", "Men's", "Suits", 25, 35], ["gwnne", "Men's", "2pc Suit", 5, 96],
+        ["gwcc", "Men's", "Suits", 15, 40], ["gwwy", "Men's", "Suits › Two-piece", 10, 30]
+      ] },
+    { "slug": "womens-suit", "name": "Women's suit", "noun": "a donated women's suit", "group": "clothing", "inApp": true,
+      "rows": [
+        ["sa", "Women's Clothing", "Suit", 6, 26], ["sa", "Women's Clothing", "Pants Suit", 7, 26], ["gwaz", "Women's", "Suits", 8, 25],
+        ["gwnne", "Women's", "2pc Suit", 10, 96], ["gwcc", "Women's", "Suits", 5, 15], ["gwwy", "Women's", "Suits › Two-piece", 5, 30]
+      ] },
+    { "slug": "tuxedo", "name": "Tuxedo", "noun": "a donated tuxedo", "group": "clothing", "inApp": true,
+      "rows": [["sa", "Men's Clothing", "Tuxedo", 10, 62]] },
+    { "slug": "winter-coat", "name": "Winter coat", "noun": "a donated winter coat", "group": "clothing", "inApp": true,
+      "rows": [
+        ["sa", "Men's Clothing", "Overcoat", 16, 62], ["sa", "Men's Clothing", "Raincoat", 5, 21], ["sa", "Women's Clothing", "Coat", 10, 41], ["sa", "Children's Clothing", "Coat", 5, 21],
+        ["gwaz", "Men's", "Coats & jackets", 11, 13], ["gwaz", "Women's", "Coats", 10, 14], ["gwaz", "Children's", "Coats, jackets", 5, 12],
+        ["gwnne", "Men's", "Overcoat", 3, 9],
+        ["gwcc", "Men's", "Outerwear", 7, 16], ["gwcc", "Women's", "Outerwear", 7, 35], ["gwcc", "Children's", "Outerwear", 3, 8],
+        ["gwwy", "Women's", "Coat", 7, 40], ["gwwy", "Men's", "Coat", 7, 40], ["gwwy", "Children's", "Coat", 3, 15]
+      ] },
+    { "slug": "jacket", "name": "Jacket or blazer", "noun": "a donated jacket or blazer", "group": "clothing", "inApp": true,
+      "rows": [
+        ["sa", "Men's Clothing", "Jacket", 8, 26], ["sa", "Women's Clothing", "Jacket", 4, 12], ["sa", "Children's Clothing", "Jacket", 3, 26],
+        ["gwaz", "Men's", "Sports jackets", 7, 12], ["gwnne", "Men's", "Jacket", 10, 45], ["gwcc", "Men's", "Jackets", 6, 20],
+        ["gwwy", "Women's", "Blazer", 6, 12], ["gwwy", "Men's", "Blazer", 6, 12], ["gwwy", "Children's", "Blazer", 2, 6],
+        ["gwwy", "Men's", "Sports coat", 6, 12]
+      ] },
+    { "slug": "fur-coat", "name": "Fur coat", "noun": "a donated fur coat", "group": "clothing", "inApp": true,
+      "rows": [["sa", "Women's Clothing", "Fur Coat", 26, 415], ["sa", "Women's Clothing", "Fur Hat", 7, 16]],
+      "tip": "A fur coat's guide range is wide. If one coat, or a group of similar items, is worth more than $5,000, the IRS asks for a qualified appraisal." },
+    { "slug": "kids-clothing", "name": "Kids' clothing", "noun": "donated children's clothing", "group": "clothing", "inApp": true,
+      "rows": [
+        ["sa", "Children's Clothing", "Shirt", 2, 6], ["sa", "Children's Clothing", "Pants", 3, 12], ["sa", "Children's Clothing", "Jeans", 4, 12],
+        ["sa", "Children's Clothing", "Dress", 4, 12], ["sa", "Children's Clothing", "Sweater", 3, 8], ["sa", "Children's Clothing", "Coat", 5, 21],
+        ["sa", "Children's Clothing", "Shoes", 3, 9], ["sa", "Children's Clothing", "Snowsuit", 4, 20],
+        ["gwaz", "Children's", "Shirts", 4, 6], ["gwaz", "Children's", "Pants", 4, 12], ["gwaz", "Children's", "Dresses", 4, 12],
+        ["gwnne", "Children's", "Shirt", 2, 10], ["gwnne", "Children's", "Pants / Jeans", 2, 10], ["gwnne", "Children's", "Dress", 2, 10],
+        ["gwcc", "Children's", "Shirts", 1, 5], ["gwcc", "Children's", "Pants", 1, 5], ["gwcc", "Children's", "Dresses", 1, 3],
+        ["gwwy", "Children's", "Shirts/blouses", 1, 6], ["gwwy", "Children's", "T-shirts", 0.5, 3], ["gwwy", "Children's", "Jeans", 2, 10]
+      ],
+      "tip": "Log children's clothing piece by piece, or as a counted bag (\"12 kids' shirts\") with one per-item value. A bag with no count is hard to back up later." },
+    { "slug": "mens-shirt", "name": "Men's shirt", "noun": "a donated men's shirt", "group": "clothing", "inApp": true,
+      "rows": [
+        ["sa", "Men's Clothing", "Shirt", 3, 12], ["gwaz", "Men's", "Dress shirts", 4, 9], ["gwaz", "Men's", "T-shirts", 3, 6],
+        ["gwnne", "Men's", "Shirt", 4, 9], ["gwcc", "Men's", "Shirts", 2, 6], ["gwwy", "Men's", "Shirts/blouses", 2, 8], ["gwwy", "Men's", "T-shirts", 1, 6]
+      ] },
+    { "slug": "womens-blouse", "name": "Women's blouse or top", "noun": "a donated women's blouse or top", "group": "clothing", "inApp": true,
+      "rows": [
+        ["sa", "Women's Clothing", "Blouse", 3, 12], ["gwaz", "Women's", "Blouses", 4, 11], ["gwnne", "Women's", "Blouse", 4, 9],
+        ["gwcc", "Women's", "Blouses", 2, 8], ["gwwy", "Women's", "Shirts/blouses", 2, 12], ["gwwy", "Women's", "T-shirts", 1, 6]
+      ] },
+    { "slug": "t-shirt", "name": "T-shirt", "noun": "a donated T-shirt", "group": "clothing", "inApp": false,
+      "rows": [
+        ["gwaz", "Men's", "T-shirts", 3, 6],
+        ["gwwy", "Women's", "T-shirts", 1, 6], ["gwwy", "Men's", "T-shirts", 1, 6], ["gwwy", "Children's", "T-shirts", 0.5, 3],
+        ["gwwy", "Women's", "Tanks", 1, 6], ["gwwy", "Men's", "Tanks", 1, 6]
+      ],
+      "tip": "The Salvation Army guide has no T-shirt row; its closest are men's shirt and men's undershirt." },
+    { "slug": "sweater", "name": "Sweater", "noun": "a donated sweater", "group": "clothing", "inApp": true,
+      "rows": [
+        ["sa", "Men's Clothing", "Sweater", 3, 12], ["sa", "Women's Clothing", "Sweater", 4, 16], ["sa", "Children's Clothing", "Sweater", 3, 8],
+        ["gwaz", "Men's", "Sweaters", 5, 9], ["gwaz", "Women's", "Sweaters", 5, 11], ["gwaz", "Children's", "Sweaters", 5, 11],
+        ["gwnne", "Women's", "Sweater", 4, 13], ["gwnne", "Men's", "Sweater", 4, 6], ["gwnne", "Children's", "Sweater", 2, 10],
+        ["gwcc", "Men's", "Sweaters", 2, 10], ["gwcc", "Children's", "Sweaters", 1, 5],
+        ["gwwy", "Women's", "Sweaters", 5, 15], ["gwwy", "Men's", "Sweaters", 5, 15], ["gwwy", "Children's", "Sweaters", 1, 6]
+      ] },
+    { "slug": "pants", "name": "Pants and slacks", "noun": "donated pants or slacks", "group": "clothing", "inApp": true,
+      "rows": [
+        ["sa", "Men's Clothing", "Slacks", 5, 12], ["sa", "Women's Clothing", "Slacks", 4, 12], ["sa", "Children's Clothing", "Pants", 3, 12], ["sa", "Children's Clothing", "Slacks", 2, 8],
+        ["gwaz", "Men's", "Slacks", 5, 11], ["gwaz", "Women's", "Slacks", 5, 11], ["gwaz", "Children's", "Pants", 4, 12],
+        ["gwnne", "Women's", "Pants", 4, 23], ["gwnne", "Men's", "Pants", 4, 23],
+        ["gwcc", "Women's", "Slacks", 2, 8], ["gwcc", "Children's", "Pants", 1, 5],
+        ["gwwy", "Women's", "Bottoms › Dress", 2, 10], ["gwwy", "Men's", "Bottoms › Dress", 2, 15], ["gwwy", "Women's", "Bottoms › Casual", 2, 10], ["gwwy", "Men's", "Bottoms › Casual", 2, 10]
+      ] },
+    { "slug": "dress", "name": "Dress", "noun": "a donated dress", "group": "clothing", "inApp": true,
+      "rows": [
+        ["sa", "Women's Clothing", "Dress", 4, 20], ["sa", "Children's Clothing", "Dress", 4, 12],
+        ["gwaz", "Women's", "Dresses", 6, 12], ["gwaz", "Children's", "Dresses", 4, 12],
+        ["gwnne", "Women's", "Dress", 6, 28], ["gwnne", "Children's", "Dress", 2, 10],
+        ["gwcc", "Women's", "Dresses", 3, 16], ["gwcc", "Children's", "Dresses", 1, 3]
+      ] },
+    { "slug": "evening-dress", "name": "Evening or prom dress", "noun": "a donated evening or prom dress", "group": "clothing", "inApp": true,
+      "rows": [["sa", "Women's Clothing", "Evening Dress", 10, 62], ["gwwy", "Women's", "Evening wear", 10, 30]] },
+    { "slug": "skirt", "name": "Skirt", "noun": "a donated skirt", "group": "clothing", "inApp": true,
+      "rows": [
+        ["sa", "Women's Clothing", "Skirt", 3, 8], ["sa", "Children's Clothing", "Skirt", 2, 6],
+        ["gwaz", "Women's", "Skirts", 4, 11], ["gwcc", "Women's", "Skirts", 2, 8]
+      ] },
+    { "slug": "shorts", "name": "Shorts", "noun": "donated shorts", "group": "clothing", "inApp": true,
+      "rows": [
+        ["sa", "Men's Clothing", "Shorts", 4, 10],
+        ["gwwy", "Women's", "Shorts", 1, 9], ["gwwy", "Men's", "Shorts", 1, 9], ["gwwy", "Children's", "Shorts", 0.5, 6]
+      ] },
+    { "slug": "pajamas-robes", "name": "Pajamas and robes", "noun": "donated pajamas or a robe", "group": "clothing", "inApp": true,
+      "rows": [
+        ["sa", "Men's Clothing", "Pajamas", 2, 8], ["sa", "Women's Clothing", "Nightgown", 4, 12], ["sa", "Women's Clothing", "Bathrobe", 3, 12],
+        ["gwaz", "Women's", "Robes & gowns", 5, 13],
+        ["gwwy", "Women's", "Pajama", 2, 10], ["gwwy", "Men's", "Pajama", 2, 10], ["gwwy", "Children's", "Pajama", 1, 6],
+        ["gwwy", "Women's", "Robe", 2, 10], ["gwwy", "Men's", "Robe", 2, 10], ["gwwy", "Children's", "Robe", 1, 6]
+      ] },
+    { "slug": "swimsuit", "name": "Swimsuit", "noun": "a donated swimsuit", "group": "clothing", "inApp": true,
+      "rows": [
+        ["sa", "Women's Clothing", "Bathing Suit", 4, 12], ["sa", "Men's Clothing", "Swim Trunks", 3, 8],
+        ["gwwy", "Women's", "Swimwear › One- and two-piece", 4, 12], ["gwwy", "Men's", "Swimwear › One- and two-piece", 4, 12], ["gwwy", "Children's", "Swimwear › One- and two-piece", 1, 6]
+      ] },
+    { "slug": "snowsuit", "name": "Kids' snowsuit", "noun": "a donated kids' snowsuit", "group": "clothing", "inApp": true,
+      "rows": [["sa", "Children's Clothing", "Snowsuit", 4, 20], ["gwnne", "Children's", "Snowsuit", 2, 10]] },
+    { "slug": "shoes", "name": "Shoes", "noun": "a donated pair of shoes", "group": "clothing", "inApp": true,
+      "rows": [
+        ["sa", "Men's Clothing", "Shoes", 4, 26], ["sa", "Women's Clothing", "Shoes", 2, 26], ["sa", "Children's Clothing", "Shoes", 3, 9],
+        ["gwaz", "Men's", "Shoes", 4, 11], ["gwaz", "Women's", "Shoes", 4, 11], ["gwaz", "Children's", "Shoes", 4, 11],
+        ["gwnne", "Women's", "Shoes", 3, 30], ["gwnne", "Men's", "Shoes", 3, 30], ["gwnne", "Children's", "Shoes", 3, 10],
+        ["gwcc", "Women's", "Shoes", 2, 10], ["gwcc", "Men's", "Shoes", 2, 10], ["gwcc", "Children's", "Shoes", 1, 6],
+        ["gwwy", "Women's", "Shoe/tennis", 4, 9], ["gwwy", "Men's", "Shoe/tennis", 4, 9], ["gwwy", "Children's", "Shoe/tennis", 2, 6]
+      ] },
+    { "slug": "boots", "name": "Boots", "noun": "a donated pair of boots", "group": "clothing", "inApp": true,
+      "rows": [
+        ["sa", "Women's Clothing", "Boots", 2, 5], ["sa", "Children's Clothing", "Boots", 3, 21], ["gwnne", "Children's", "Boots", 6, 10],
+        ["gwwy", "Women's", "Boots (ankle)", 6, 18], ["gwwy", "Men's", "Boots (ankle)", 6, 18], ["gwwy", "Children's", "Boots (ankle)", 2, 6]
+      ] },
+    { "slug": "handbag", "name": "Handbag or purse", "noun": "a donated handbag or purse", "group": "clothing", "inApp": true,
+      "rows": [
+        ["sa", "Women's Clothing", "Handbag", 2, 21], ["gwaz", "Women's", "Handbags", 2, 11], ["gwnne", "Women's", "Handbag", 2, 10],
+        ["gwcc", "Women's", "Handbags", 2, 4], ["gwwy", "Women's", "Handbags", 3, 9]
+      ] },
+    { "slug": "accessories", "name": "Hats, belts and accessories", "noun": "donated hats, belts or accessories", "group": "clothing", "inApp": true,
+      "rows": [
+        ["sa", "Women's Clothing", "Hat", 1, 8], ["gwnne", "Women's", "Hat", 1, 9],
+        ["gwaz", "Men's", "Accessories", 2, 6], ["gwaz", "Women's", "Accessories", 2, 6],
+        ["gwcc", "Women's", "Accessories", 2, 8], ["gwcc", "Men's", "Accessories", 7, 35],
+        ["gwwy", "Women's", "Belts › Leather", 5, 15], ["gwwy", "Men's", "Belts › Leather", 5, 15], ["gwwy", "Women's", "Belts › Cloth/plastic", 2, 6], ["gwwy", "Men's", "Belts › Cloth/plastic", 2, 6],
+        ["gwwy", "Women's", "Wallets", 2, 6], ["gwwy", "Men's", "Wallets", 2, 6]
+      ] },
+    { "slug": "underwear-socks", "name": "Underwear and socks", "noun": "donated underwear or socks", "group": "clothing", "inApp": true,
+      "rows": [
+        ["sa", "Men's Clothing", "Undershirt", 1, 3], ["sa", "Men's Clothing", "Undershorts", 1, 3], ["sa", "Women's Clothing", "Bra", 1, 3],
+        ["sa", "Women's Clothing", "Slip", 1, 6], ["sa", "Women's Clothing", "Socks", 0.5, 1], ["sa", "Children's Clothing", "Socks", 0.5, 2],
+        ["sa", "Children's Clothing", "Underwear", 1, 4], ["gwcc", "Women's", "Intimate apparel", 2, 10]
+      ],
+      "tip": "The Salvation Army notes that not every item is accepted at every location, and used underwear often isn't. Check with your local store first." },
+
+    { "slug": "sofa", "name": "Sofa or couch", "noun": "a donated sofa", "group": "furniture", "inApp": true,
+      "rows": [
+        ["sa", "Furniture", "Sofa", 36, 207], ["sa", "Furniture", "Sleeper Sofa (with mattress)", 88, 311],
+        ["gwaz", "Furniture", "Sofas", 30, 500], ["gwaz", "Furniture", "Loveseats", 30, 500],
+        ["gwnne", "Furniture", "Sofa", 40, 395], ["gwcc", "Furniture", "Sofas", 59, 125], ["gwwy", "Furniture", "Sofas", 30, 150]
+      ],
+      "tip": "Sofas are where a donation can pass $500 for a single item. Above $500, Form 8283 asks for more detail about the item, including how and when you got it." },
+    { "slug": "armchair-recliner", "name": "Armchair or recliner", "noun": "a donated armchair or recliner", "group": "furniture", "inApp": true,
+      "rows": [
+        ["sa", "Furniture", "Chair (upholstered)", 26, 104], ["gwnne", "Furniture", "Stuffed Chair", 10, 75],
+        ["gwcc", "Furniture", "Recliners", 20, 50], ["gwwy", "Furniture", "Chairs", 5, 15]
+      ] },
+    { "slug": "dresser", "name": "Dresser", "noun": "a donated dresser", "group": "furniture", "inApp": true,
+      "rows": [
+        ["sa", "Furniture", "Dresser w/Mirror", 21, 104], ["sa", "Furniture", "Chest", 26, 99],
+        ["gwaz", "Furniture", "Dresser with mirror", 20, 100], ["gwaz", "Furniture", "Chests", 20, 200],
+        ["gwnne", "Furniture", "Dresser", 20, 80], ["gwcc", "Furniture", "Dressers w/mirrors", 25, 60], ["gwwy", "Furniture", "Dressers", 20, 60]
+      ] },
+    { "slug": "bed", "name": "Bed frame", "noun": "a donated bed", "group": "furniture", "inApp": true,
+      "rows": [
+        ["sa", "Furniture", "Bed (full, queen, king)", 52, 176], ["sa", "Furniture", "Bed (single)", 36, 104],
+        ["sa", "Furniture", "Folding Bed", 21, 62], ["sa", "Furniture", "Hi Riser", 36, 78],
+        ["gwaz", "Furniture", "Headboard/foot", 30, 100]
+      ] },
+    { "slug": "mattress", "name": "Mattress", "noun": "a donated mattress", "group": "furniture", "inApp": true,
+      "rows": [["sa", "Furniture", "Mattress (double)", 13, 78], ["sa", "Furniture", "Mattress (single)", 16, 36]],
+      "tip": "The Salvation Army notes that not every item is accepted at every location, and mattresses are a common exception. Call before you haul one over." },
+    { "slug": "bedroom-set", "name": "Bedroom set", "noun": "a donated bedroom set", "group": "furniture", "inApp": true,
+      "rows": [["sa", "Furniture", "Bedroom Set (complete)", 259, 1037]],
+      "tip": "A complete bedroom set can pass $500 on its own, which brings in the extra Form 8283 details for that line." },
+    { "slug": "coffee-table", "name": "Coffee table", "noun": "a donated coffee table", "group": "furniture", "inApp": true,
+      "rows": [
+        ["sa", "Furniture", "Coffee Table", 16, 67], ["gwaz", "Furniture", "Coffee tables", 15, 30], ["gwnne", "Furniture", "Coffee Table", 15, 100],
+        ["gwcc", "Furniture", "Coffee tables", 10, 25], ["gwwy", "Furniture", "Coffee tables", 10, 12]
+      ] },
+    { "slug": "end-table", "name": "End table", "noun": "a donated end table", "group": "furniture", "inApp": true,
+      "rows": [
+        ["sa", "Furniture", "End Table", 10, 52], ["gwaz", "Furniture", "End tables", 15, 30], ["gwnne", "Furniture", "End Table", 10, 75],
+        ["gwcc", "Furniture", "End tables", 2, 20], ["gwwy", "Furniture", "End tables", 4, 20]
+      ] },
+    { "slug": "desk", "name": "Desk", "noun": "a donated desk", "group": "furniture", "inApp": true,
+      "rows": [
+        ["sa", "Furniture", "Desk", 26, 145], ["sa", "Furniture", "Secretary", 52, 145], ["gwaz", "Furniture", "Desks", 40, 100],
+        ["gwcc", "Furniture", "Desks", 20, 75], ["gwwy", "Furniture", "Desks", 30, 60]
+      ] },
+    { "slug": "kitchen-table", "name": "Kitchen table and chairs", "noun": "a donated kitchen table set", "group": "furniture", "inApp": true,
+      "rows": [
+        ["sa", "Furniture", "Kitchen Set", 36, 176], ["sa", "Furniture", "Kitchen Chair", 3, 10],
+        ["gwaz", "Furniture", "Dinette set", 25, 100], ["gwnne", "Furniture", "Kitchen Set", 35, 135],
+        ["gwcc", "Furniture", "Kitchen sets", 40, 100], ["gwwy", "Furniture", "Kitchen/dinette sets", 40, 100]
+      ] },
+    { "slug": "dining-room-set", "name": "Dining room set", "noun": "a donated dining room set", "group": "furniture", "inApp": true,
+      "rows": [["sa", "Furniture", "Dining Room Set (complete)", 156, 934]],
+      "tip": "A complete dining room set can pass $500 on its own, which brings in the extra Form 8283 details for that line." },
+    { "slug": "china-cabinet", "name": "China cabinet", "noun": "a donated china cabinet", "group": "furniture", "inApp": true,
+      "rows": [["sa", "Furniture", "China Cabinet", 89, 311], ["gwaz", "Furniture", "China cabinets", 50, 500], ["gwcc", "Furniture", "China cabinets", 40, 150]] },
+    { "slug": "wardrobe", "name": "Wardrobe or armoire", "noun": "a donated wardrobe", "group": "furniture", "inApp": true,
+      "rows": [
+        ["sa", "Furniture", "Wardrobe", 21, 104], ["sa", "Furniture", "Clothes Closet", 16, 52],
+        ["gwaz", "Furniture", "Wardrobes", 40, 300], ["gwcc", "Furniture", "Wardrobes", 15, 60]
+      ] },
+    { "slug": "trunk", "name": "Trunk or chest", "noun": "a donated trunk", "group": "furniture", "inApp": true,
+      "rows": [["sa", "Furniture", "Trunk", 5, 73], ["gwaz", "Furniture", "Trunks", 50, 200], ["gwcc", "Furniture", "Trunks", 15, 30]] },
+    { "slug": "kitchen-cabinet", "name": "Kitchen cabinet", "noun": "a donated kitchen cabinet", "group": "furniture", "inApp": true,
+      "rows": [["sa", "Furniture", "Kitchen Cabinet", 26, 78]] },
+    { "slug": "rug", "name": "Rug", "noun": "a donated rug", "group": "furniture", "inApp": true,
+      "rows": [["sa", "Furniture", "Rugs", 21, 93], ["sa", "Household Goods", "Throw Rug", 2, 12], ["gwnne", "Dry Goods", "Area Rug", 2, 16]] },
+
+    { "slug": "lamp", "name": "Lamp", "noun": "a donated lamp", "group": "household", "inApp": true,
+      "rows": [
+        ["sa", "Household Goods", "Lamp", 5, 78], ["sa", "Household Goods", "Floor Lamp", 6, 52], ["gwaz", "Appliances", "Floor/table lamps", 15, 50],
+        ["gwnne", "Furniture", "Lamp, Floor", 8, 34], ["gwnne", "Furniture", "Lamp, Table", 3, 20], ["gwcc", "Housewares", "Lamps", 5, 30], ["gwwy", "Electrical", "Lamps", 4, 12]
+      ] },
+    { "slug": "blankets-quilts", "name": "Blankets and quilts", "noun": "a donated blanket or quilt", "group": "household", "inApp": true,
+      "rows": [
+        ["sa", "Household Goods", "Bedspread/Quilt", 3, 25], ["sa", "Household Goods", "Blanket", 3, 16], ["gwnne", "Dry Goods", "Blanket", 3, 14],
+        ["gwwy", "Bedding", "Quilts/bed spreads", 8, 24], ["gwwy", "Bedding", "Blankets/afghans", 2, 15]
+      ] },
+    { "slug": "sheets-towels", "name": "Sheets, towels and pillows", "noun": "donated sheets, towels or pillows", "group": "household", "inApp": true,
+      "rows": [
+        ["sa", "Household Goods", "Sheets", 2, 8], ["sa", "Household Goods", "Towel", 0.5, 4], ["sa", "Household Goods", "Pillow", 2, 8],
+        ["gwnne", "Dry Goods", "Sheet", 2, 9], ["gwnne", "Dry Goods", "Pillow", 2, 5], ["gwwy", "Bedding", "Sheets/dust ruffles/mattress pads", 2, 6]
+      ] },
+    { "slug": "curtains", "name": "Curtains and drapes", "noun": "donated curtains or drapes", "group": "household", "inApp": true,
+      "rows": [
+        ["sa", "Household Goods", "Curtains", 2, 12], ["sa", "Household Goods", "Drapes", 7, 41],
+        ["gwnne", "Dry Goods", "Curtain", 2, 7], ["gwnne", "Dry Goods", "Drapes", 2, 5]
+      ] },
+    { "slug": "dishes", "name": "Dishes and glasses", "noun": "donated dishes and glasses", "group": "household", "inApp": true,
+      "rows": [
+        ["sa", "Household Goods", "Plate", 0.5, 3], ["sa", "Household Goods", "Glass/Cup", 0.5, 2],
+        ["gwaz", "Housewares", "Plates/platters", 1, 50], ["gwaz", "Housewares", "Mugs/glasses", 1, 2], ["gwcc", "Housewares", "Tabletops", 1, 10],
+        ["gwwy", "Kitchen items", "Plates", 0.5, 3], ["gwwy", "Kitchen items", "Glasses/mugs/cups", 0.5, 1.5]
+      ] },
+    { "slug": "pots-and-pans", "name": "Pots, pans and bakeware", "noun": "donated pots and pans", "group": "household", "inApp": true,
+      "rows": [
+        ["sa", "Household Goods", "Pot/Pan", 1, 3], ["sa", "Household Goods", "Bakeware", 1, 3], ["gwaz", "Housewares", "Pots & pans", 1, 35],
+        ["gwcc", "Housewares", "Cookware", 2, 10], ["gwwy", "Kitchen items", "Pots and pans", 1, 3], ["gwwy", "Kitchen items", "Baking pans", 1, 3]
+      ] },
+    { "slug": "kitchen-utensils", "name": "Kitchen utensils", "noun": "donated kitchen utensils", "group": "household", "inApp": true,
+      "rows": [["sa", "Household Goods", "Kitchen Utensils", 0.5, 2], ["gwwy", "Kitchen items", "Gadgets", 0.5, 1.5]] },
+    { "slug": "pictures-art", "name": "Pictures and framed art", "noun": "a donated picture or painting", "group": "household", "inApp": true,
+      "rows": [["sa", "Household Goods", "Picture/Painting", 5, 207], ["gwaz", "Housewares", "Framed pictures", 5, 50], ["gwcc", "Housewares", "Pictures", 2, 10]],
+      "tip": "Original art worth $20,000 or more has its own IRS rules; see Publication 561. Everyday framed prints are what these ranges describe." },
+    { "slug": "luggage", "name": "Luggage", "noun": "donated luggage", "group": "household", "inApp": true,
+      "rows": [["sa", "Miscellaneous", "Luggage", 5, 16], ["gwaz", "Housewares", "Luggage", 5, 30], ["gwcc", "Housewares", "Luggage", 5, 10], ["gwwy", "Hand-carried items", "Luggage", 5, 15]] },
+    { "slug": "umbrella", "name": "Umbrella", "noun": "a donated umbrella", "group": "household", "inApp": true,
+      "rows": [["sa", "Miscellaneous", "Umbrella", 2, 6], ["gwwy", "Hand-carried items", "Umbrellas", 2, 6]] },
+    { "slug": "fireplace-set", "name": "Fireplace tool set", "noun": "a donated fireplace set", "group": "household", "inApp": true,
+      "rows": [["sa", "Household Goods", "Fireplace Set", 21, 83]] },
+
+    { "slug": "small-appliances", "name": "Small kitchen appliances", "noun": "a donated small appliance", "group": "appliances", "inApp": true,
+      "rows": [
+        ["sa", "Appliances", "Microwave", 10, 50], ["sa", "Household Goods", "Coffeemaker", 4, 16], ["sa", "Household Goods", "Mixer/Blender", 5, 21],
+        ["sa", "Household Goods", "Griddle", 4, 12], ["sa", "Appliances", "Heater", 8, 23],
+        ["gwnne", "Appliances", "Coffee Maker", 5, 10], ["gwnne", "Appliances", "Iron", 3, 10],
+        ["gwwy", "Electrical", "Coffee makers", 4, 15], ["gwwy", "Electrical", "Griddles", 4, 12]
+      ],
+      "tip": "Small appliances should work. Goodwill Northern New England asks for them to be in working condition, and a broken one has little resale value." },
+    { "slug": "microwave", "name": "Microwave", "noun": "a donated microwave", "group": "appliances", "inApp": true,
+      "rows": [["sa", "Appliances", "Microwave", 10, 50]] },
+    { "slug": "coffee-maker", "name": "Coffee maker", "noun": "a donated coffee maker", "group": "appliances", "inApp": true,
+      "rows": [["sa", "Household Goods", "Coffeemaker", 4, 16], ["gwnne", "Appliances", "Coffee Maker", 5, 10], ["gwwy", "Electrical", "Coffee makers", 4, 15]] },
+    { "slug": "blender-mixer", "name": "Blender or mixer", "noun": "a donated blender or mixer", "group": "appliances", "inApp": true,
+      "rows": [["sa", "Household Goods", "Mixer/Blender", 5, 21]] },
+    { "slug": "vacuum-cleaner", "name": "Vacuum cleaner", "noun": "a donated vacuum cleaner", "group": "appliances", "inApp": true,
+      "rows": [
+        ["sa", "Miscellaneous", "Vacuum Cleaner", 16, 67], ["gwaz", "Appliances", "Vacuum cleaners", 10, 40],
+        ["gwnne", "Appliances", "Vacuum Cleaner", 5, 60], ["gwcc", "Housewares", "Vacuums", 15, 25]
+      ] },
+    { "slug": "space-heater", "name": "Space heater", "noun": "a donated space heater", "group": "appliances", "inApp": true,
+      "rows": [["sa", "Appliances", "Heater", 8, 23]] },
+    { "slug": "sewing-machine", "name": "Sewing machine", "noun": "a donated sewing machine", "group": "appliances", "inApp": true,
+      "rows": [["sa", "Miscellaneous", "Sewing Machine", 15, 88]] },
+    { "slug": "washer-dryer", "name": "Washer and dryer", "noun": "a donated washer or dryer", "group": "appliances", "inApp": true,
+      "rows": [["sa", "Appliances", "Washing Machine", 41, 156], ["sa", "Appliances", "Dryer", 47, 93]] },
+    { "slug": "refrigerator", "name": "Refrigerator", "noun": "a donated refrigerator", "group": "appliances", "inApp": true,
+      "rows": [["sa", "Appliances", "Refrigerator (Working)", 78, 259], ["sa", "Appliances", "Freezer", 25, 100]] },
+    { "slug": "stove", "name": "Stove", "noun": "a donated stove", "group": "appliances", "inApp": true,
+      "rows": [["sa", "Appliances", "Electric Stove", 78, 156], ["sa", "Appliances", "Gas Stove", 52, 130]] },
+    { "slug": "air-conditioner", "name": "Air conditioner", "noun": "a donated air conditioner", "group": "appliances", "inApp": true,
+      "rows": [["sa", "Appliances", "Air Conditioner", 21, 93]] },
+    { "slug": "lawn-mower", "name": "Lawn mower", "noun": "a donated lawn mower", "group": "appliances", "inApp": true,
+      "rows": [["sa", "Miscellaneous", "Mower", 26, 104], ["sa", "Miscellaneous", "Mower (riding)", 104, 311], ["sa", "Miscellaneous", "Edger", 5, 26]] },
+
+    { "slug": "tv", "name": "TV", "noun": "a donated TV", "group": "electronics", "inApp": true,
+      "rows": [["sa", "Appliances", "TV (Color Working)", 78, 233], ["gwaz", "Appliances", "Televisions", 60, 1200], ["gwcc", "Electronics", "Televisions", 20, 170]] },
+    { "slug": "computer", "name": "Computer or laptop", "noun": "a donated computer", "group": "electronics", "inApp": true,
+      "rows": [
+        ["sa", "Miscellaneous", "Computer System", 104, 415], ["gwnne", "Computer Equipment", "Desktop Computers", 20, 50], ["gwnne", "Computer Equipment", "Laptops", 25, 60],
+        ["gwcc", "Computers", "Systems", 100, 500], ["gwwy", "Computers", "Systems", 50, 250]
+      ],
+      "tip": "Wipe or remove the drive before you donate. Many Goodwills partner with Dell Reconnect for computers, and some ask for a paper form for state electronics reporting." },
+    { "slug": "computer-monitor", "name": "Computer monitor", "noun": "a donated computer monitor", "group": "electronics", "inApp": true,
+      "rows": [
+        ["sa", "Miscellaneous", "Computer Monitor", 5, 51], ["gwaz", "Computers", "Monitors", 30, 60], ["gwcc", "Computers", "Monitors", 10, 50], ["gwwy", "Computers", "Monitors", 5, 50]
+      ] },
+    { "slug": "printer", "name": "Printer", "noun": "a donated printer", "group": "electronics", "inApp": true,
+      "rows": [
+        ["sa", "Miscellaneous", "Computer Printer", 5, 155], ["gwaz", "Computers", "Printers", 45, 60],
+        ["gwnne", "Computer Equipment", "Printers", 1, 10], ["gwwy", "Computers", "Printers", 5, 150]
+      ] },
+    { "slug": "tablet", "name": "Tablet or e-reader", "noun": "a donated tablet or e-reader", "group": "electronics", "inApp": true,
+      "rows": [["sa", "Miscellaneous", "Tablet", 25, 150], ["sa", "Miscellaneous", "eReader", 10, 50]],
+      "tip": "Sign out of your accounts and factory-reset the device first." },
+    { "slug": "cell-phone", "name": "Cell phone", "noun": "a donated cell phone", "group": "electronics", "inApp": true,
+      "rows": [["sa", "Miscellaneous", "Cell Phone", 25, 100]],
+      "tip": "Sign out of your accounts, remove the SIM card and factory-reset the phone first." },
+    { "slug": "video-game-console", "name": "Video game console", "noun": "a donated game console", "group": "electronics", "inApp": false,
+      "rows": [["gwaz", "Computers", "Gaming Systems", 175, 500]],
+      "tip": "Only one of the guides here lists game consoles. Older consoles usually sell for far less than a current one, so the model and age matter more than the range." },
+    { "slug": "stereo", "name": "Stereo system", "noun": "a donated stereo", "group": "electronics", "inApp": true,
+      "rows": [["sa", "Miscellaneous", "Stereo", 16, 78], ["gwaz", "Appliances", "Stereo systems", 20, 200], ["gwcc", "Electronics", "Stereo systems", 25, 100]] },
+    { "slug": "radio", "name": "Radio", "noun": "a donated radio", "group": "electronics", "inApp": true,
+      "rows": [
+        ["sa", "Miscellaneous", "Radio", 8, 52], ["gwaz", "Appliances", "Radios", 8, 30], ["gwnne", "Appliances", "Radio", 1, 10],
+        ["gwcc", "Electronics", "Radios", 5, 20], ["gwwy", "Electrical", "Radios", 2, 15]
+      ] },
+    { "slug": "dvd-player", "name": "DVD player or VCR", "noun": "a donated DVD player or VCR", "group": "electronics", "inApp": true,
+      "rows": [["sa", "Miscellaneous", "DVD Player/VCR", 8, 16], ["gwwy", "Electrical", "VCRs/DVD players", 8, 15]] },
+
+    { "slug": "books", "name": "Books", "noun": "donated books", "group": "media", "inApp": true,
+      "rows": [
+        ["sa", "Miscellaneous", "Book (hardback)", 1, 3], ["sa", "Miscellaneous", "Book (paperback)", 1, 2], ["gwnne", "Dry Goods", "Books", 0.59, 2],
+        ["gwwy", "Books and multimedia", "Hardcover", 1, 3], ["gwwy", "Books and multimedia", "Paperback", 0.75, 2]
+      ],
+      "tip": "Count the books rather than logging \"a box\". Rare or collectible books are outside these ranges; Publication 561 covers how to value them." },
+    { "slug": "dvds", "name": "DVDs", "noun": "donated DVDs", "group": "media", "inApp": true,
+      "rows": [["sa", "Miscellaneous", "DVD", 2, 5], ["gwwy", "Books and multimedia", "DVDs", 2, 5]] },
+    { "slug": "cds-records", "name": "CDs and records", "noun": "donated CDs or records", "group": "media", "inApp": true,
+      "rows": [["sa", "Miscellaneous", "CD", 2, 5], ["gwwy", "Books and multimedia", "CDs", 2, 5], ["gwwy", "Books and multimedia", "Records", 1, 1]] },
+
+    { "slug": "toys", "name": "Toys and games", "noun": "donated toys and games", "group": "toys", "inApp": true,
+      "rows": [
+        ["sa", "Miscellaneous", "Board Game", 1, 3], ["sa", "Miscellaneous", "Stuffed Animal", 0.5, 1],
+        ["gwwy", "Toys, games, sports equipment", "Board games", 1, 1], ["gwwy", "Toys, games, sports equipment", "Puzzles", 0.5, 0.5],
+        ["gwwy", "Toys, games, sports equipment", "Stuffed animals", 0.5, 1]
+      ],
+      "tip": "The guides list only board games, puzzles and stuffed animals. For other toys, ThriftWorth lets you enter your own figure; the IRS standard is what a buyer would pay for it used." },
+    { "slug": "baby-gear", "name": "Crib, high chair and stroller", "noun": "donated baby furniture", "group": "toys", "inApp": true,
+      "rows": [
+        ["sa", "Furniture", "Crib (w/mattress)", 26, 104], ["sa", "Furniture", "High Chair", 10, 52],
+        ["sa", "Furniture", "Playpen", 4, 31], ["sa", "Miscellaneous", "Carriage", 5, 100]
+      ],
+      "tip": "The Salvation Army notes that not every item is accepted at every location. Cribs and other baby gear are often limited by safety rules, so call first." },
+    { "slug": "bicycle", "name": "Bicycle", "noun": "a donated bicycle", "group": "toys", "inApp": true,
+      "rows": [["sa", "Miscellaneous", "Bicycle", 5, 83], ["gwaz", "Sporting Goods", "Bicycles", 20, 70], ["gwcc", "Sporting Goods", "Bicycles", 12, 60]] },
+    { "slug": "golf-clubs", "name": "Golf clubs", "noun": "donated golf clubs", "group": "toys", "inApp": true,
+      "rows": [
+        ["sa", "Miscellaneous", "Golf Club (individual)", 2, 26], ["gwaz", "Sporting Goods", "Golf clubs", 2, 6],
+        ["gwcc", "Sporting Goods", "Golf clubs", 2, 10], ["gwwy", "Toys, games, sports equipment", "Golf clubs", 2, 25]
+      ],
+      "tip": "The Salvation Army figure is per club. A full set is logged as the number of clubs, not as one item." },
+    { "slug": "tennis-racket", "name": "Tennis racket", "noun": "a donated tennis racket", "group": "toys", "inApp": true,
+      "rows": [
+        ["sa", "Miscellaneous", "Tennis Racket", 2, 5], ["gwaz", "Sporting Goods", "Tennis rackets", 2, 10],
+        ["gwcc", "Sporting Goods", "Tennis rackets", 2, 10], ["gwwy", "Toys, games, sports equipment", "Tennis rackets", 3, 3]
+      ] },
+    { "slug": "skates", "name": "Ice skates and roller blades", "noun": "donated skates", "group": "toys", "inApp": true,
+      "rows": [
+        ["sa", "Miscellaneous", "Ice Skates", 3, 16], ["sa", "Miscellaneous", "Roller Blades", 3, 16], ["gwaz", "Sporting Goods", "Roller blades/skates", 5, 20],
+        ["gwcc", "Sporting Goods", "Skates", 3, 5], ["gwwy", "Toys, games, sports equipment", "Ice skates", 3, 15], ["gwwy", "Toys, games, sports equipment", "Roller blades", 4, 15]
+      ] },
+    { "slug": "fishing-rod", "name": "Fishing rod", "noun": "a donated fishing rod", "group": "toys", "inApp": false,
+      "rows": [["gwaz", "Sporting Goods", "Fishing rods", 1, 10], ["gwcc", "Sporting Goods", "Fishing rods", 3, 10]] }
+  ]
+}
