@@ -1,0 +1,291 @@
+{
+  "checked": "2026-12-08",
+  "endpoints": {
+    "Google": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q=…",
+    "Bing": "https://api.bing.com/qsonhs.aspx?type=cb&mkt=en-US&q=…"
+  },
+  "queries": [
+    {
+      "query": "craft fair profit calculator",
+      "source": "Google autocomplete",
+      "typed": "craft fair profit calculator",
+      "page": ""
+    },
+    {
+      "query": "craft show profit evaluator",
+      "source": "Google autocomplete",
+      "typed": "craft show profit",
+      "page": ""
+    },
+    {
+      "query": "craft fair cost",
+      "source": "Google autocomplete",
+      "typed": "craft fair expenses",
+      "page": ""
+    },
+    {
+      "query": "craft show cost",
+      "source": "Google autocomplete",
+      "typed": "craft show expenses",
+      "page": ""
+    },
+    {
+      "query": "are craft fairs worth it",
+      "source": "Google autocomplete",
+      "typed": "are craft fairs worth it",
+      "page": "is-a-craft-fair-worth-it"
+    },
+    {
+      "query": "are craft shows worth it",
+      "source": "Google autocomplete",
+      "typed": "craft fair worth it",
+      "page": "is-a-craft-fair-worth-it"
+    },
+    {
+      "query": "is selling at craft fairs worth it",
+      "source": "Google autocomplete",
+      "typed": "is a craft fair worth it",
+      "page": "is-a-craft-fair-worth-it"
+    },
+    {
+      "query": "are art fairs worth it",
+      "source": "Bing autocomplete",
+      "typed": "are craft fairs worth it",
+      "page": "is-a-craft-fair-worth-it"
+    },
+    {
+      "query": "is a flea market booth worth it",
+      "source": "Google autocomplete",
+      "typed": "is a flea market booth worth it",
+      "page": "is-a-craft-fair-worth-it"
+    },
+    {
+      "query": "can you make money at craft fairs",
+      "source": "Google autocomplete",
+      "typed": "are craft fairs worth it",
+      "page": "is-a-craft-fair-worth-it"
+    },
+    {
+      "query": "how much do i need to sell to break even",
+      "source": "Google autocomplete",
+      "typed": "how much do you need to sell to break even",
+      "page": "craft-fair-break-even"
+    },
+    {
+      "query": "break even sales formula in dollars",
+      "source": "Google autocomplete",
+      "typed": "break even sales formula",
+      "page": "craft-fair-break-even"
+    },
+    {
+      "query": "how to calculate break even sales",
+      "source": "Bing autocomplete",
+      "typed": "how much do you need to sell to break even",
+      "page": "craft-fair-break-even"
+    },
+    {
+      "query": "break even sales calculator",
+      "source": "Bing autocomplete",
+      "typed": "how much do you need to sell to break even",
+      "page": "craft-fair-break-even"
+    },
+    {
+      "query": "how much does a booth cost at a craft fair",
+      "source": "Google autocomplete",
+      "typed": "how much is a booth fee at a craft fair",
+      "page": "how-much-booth-fee-is-too-much"
+    },
+    {
+      "query": "craft fair booth fees",
+      "source": "Google autocomplete",
+      "typed": "craft fair booth fee",
+      "page": "how-much-booth-fee-is-too-much"
+    },
+    {
+      "query": "how much does it cost to rent a booth at a craft fair",
+      "source": "Google autocomplete",
+      "typed": "craft fair booth fee",
+      "page": "how-much-booth-fee-is-too-much"
+    },
+    {
+      "query": "craft fair stall prices",
+      "source": "Google autocomplete",
+      "typed": "craft fair booth fee",
+      "page": "how-much-booth-fee-is-too-much"
+    },
+    {
+      "query": "booth prices for craft fairs",
+      "source": "Bing autocomplete",
+      "typed": "craft show booth fee percentage",
+      "page": "how-much-booth-fee-is-too-much"
+    },
+    {
+      "query": "how much to charge vendors at events",
+      "source": "Bing autocomplete",
+      "typed": "how much money to make at a vendor event",
+      "page": "how-much-booth-fee-is-too-much"
+    },
+    {
+      "query": "average vendor fee for event",
+      "source": "Bing autocomplete",
+      "typed": "how much money to make at a vendor event",
+      "page": "how-much-booth-fee-is-too-much"
+    },
+    {
+      "query": "irs mileage rate 2026",
+      "source": "Bing + Google autocomplete",
+      "typed": "irs mileage rate 2026",
+      "page": "craft-fair-mileage"
+    },
+    {
+      "query": "irs mileage rate 2026 per mile",
+      "source": "Bing autocomplete",
+      "typed": "irs mileage rate 2026",
+      "page": "craft-fair-mileage"
+    },
+    {
+      "query": "irs mileage rate 2026 mid year increase",
+      "source": "Google autocomplete",
+      "typed": "irs mileage rate 2026",
+      "page": "craft-fair-mileage"
+    },
+    {
+      "query": "average hourly rate for crafters",
+      "source": "Bing autocomplete",
+      "typed": "craft fair profit per hour",
+      "page": "craft-fair-profit-per-hour"
+    },
+    {
+      "query": "average salary for selling crafts",
+      "source": "Bing autocomplete",
+      "typed": "how much do crafters make an hour",
+      "page": "craft-fair-profit-per-hour"
+    },
+    {
+      "query": "how much do artists make an hour",
+      "source": "Google autocomplete",
+      "typed": "how much do crafters make an hour",
+      "page": "craft-fair-profit-per-hour"
+    },
+    {
+      "query": "how much money can you make at a craft fair",
+      "source": "Google autocomplete",
+      "typed": "how much money can you make at a craft fair",
+      "page": "how-much-can-you-make-at-a-craft-fair"
+    },
+    {
+      "query": "how much do vendors make at craft fairs",
+      "source": "Google autocomplete",
+      "typed": "how much do vendors make at craft fairs",
+      "page": "how-much-can-you-make-at-a-craft-fair"
+    },
+    {
+      "query": "how much can you make at a craft fair",
+      "source": "Google autocomplete",
+      "typed": "craft fair profit calculator",
+      "page": "how-much-can-you-make-at-a-craft-fair"
+    },
+    {
+      "query": "how much money can you make at a craft show",
+      "source": "Google autocomplete",
+      "typed": "how much money can you make at a craft fair",
+      "page": "how-much-can-you-make-at-a-craft-fair"
+    },
+    {
+      "query": "how to make money at craft fairs",
+      "source": "Google autocomplete",
+      "typed": "craft fair profit calculator",
+      "page": "how-much-can-you-make-at-a-craft-fair"
+    },
+    {
+      "query": "how much inventory to bring to a craft fair",
+      "source": "Google autocomplete",
+      "typed": "how much inventory to bring to a craft show",
+      "page": "how-much-inventory-to-bring-to-a-craft-show"
+    },
+    {
+      "query": "how much inventory should i bring to a craft show",
+      "source": "Google autocomplete",
+      "typed": "how much inventory to bring to a craft show",
+      "page": "how-much-inventory-to-bring-to-a-craft-show"
+    },
+    {
+      "query": "how many items to bring to a craft show",
+      "source": "Google autocomplete",
+      "typed": "how many items to bring to a craft fair",
+      "page": "how-much-inventory-to-bring-to-a-craft-show"
+    },
+    {
+      "query": "how much stock do you need for a craft fair",
+      "source": "Google autocomplete",
+      "typed": "how much inventory for a craft fair",
+      "page": "how-much-inventory-to-bring-to-a-craft-show"
+    },
+    {
+      "query": "craft fair inventory tracker",
+      "source": "Bing + Google autocomplete",
+      "typed": "craft fair inventory app",
+      "page": "how-much-inventory-to-bring-to-a-craft-show"
+    },
+    {
+      "query": "craft show inventory tracker app",
+      "source": "Google autocomplete",
+      "typed": "craft fair inventory app",
+      "page": "how-much-inventory-to-bring-to-a-craft-show"
+    },
+    {
+      "query": "how to track sales at a craft show",
+      "source": "Google autocomplete",
+      "typed": "how to track sales at a craft fair",
+      "page": "how-to-track-sales-at-a-craft-fair"
+    },
+    {
+      "query": "how to keep track of sales at a craft show",
+      "source": "Bing + Google autocomplete",
+      "typed": "craft show sales record",
+      "page": "how-to-track-sales-at-a-craft-fair"
+    },
+    {
+      "query": "craft fair sales tracker",
+      "source": "Bing + Google autocomplete",
+      "typed": "craft fair inventory tracker",
+      "page": "how-to-track-sales-at-a-craft-fair"
+    },
+    {
+      "query": "craft show sales tracker",
+      "source": "Bing + Google autocomplete",
+      "typed": "craft fair inventory tracker",
+      "page": "how-to-track-sales-at-a-craft-fair"
+    },
+    {
+      "query": "craft fair sales log",
+      "source": "Google autocomplete",
+      "typed": "craft fair sales",
+      "page": "how-to-track-sales-at-a-craft-fair"
+    },
+    {
+      "query": "craft fair sales sheet",
+      "source": "Bing autocomplete",
+      "typed": "craft fair sales",
+      "page": "how-to-track-sales-at-a-craft-fair"
+    },
+    {
+      "query": "free craft fair sales tracker",
+      "source": "Bing autocomplete",
+      "typed": "craft fair sales",
+      "page": "how-to-track-sales-at-a-craft-fair"
+    },
+    {
+      "query": "vendor sales tracker",
+      "source": "Google autocomplete",
+      "typed": "vendor sales tracker",
+      "page": "how-to-track-sales-at-a-craft-fair"
+    },
+    {
+      "query": "how to take payments at craft fairs",
+      "source": "Bing autocomplete",
+      "typed": "craft fair cash or card",
+      "page": "how-to-track-sales-at-a-craft-fair"
+    }
+  ]
+}

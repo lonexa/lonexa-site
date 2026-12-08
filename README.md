@@ -20,6 +20,9 @@ thriftworth/value/       GENERATED — do not edit. Donation-value pages, from
                          data/thriftworth-values.json by scripts/thriftworth-values.mjs.
 tubkeeper/dose/          GENERATED — do not edit. Dose guides, from data/tubkeeper-dose.json
                          by scripts/tubkeeper-dose.mjs, using the app's own chemistry.ts.
+booth-log/guides/        GENERATED — do not edit. Money guides and the "was this show worth
+                         it?" calculator, by scripts/booth-log-guides.mjs, using the app's
+                         own money.ts / ledger.ts.
 <app>/privacy/index.html GENERATED — do not edit. Run `node build.mjs`.
 <app>/terms/index.html   GENERATED — do not edit.
 <app>/delete/index.html  GENERATED — do not edit. Only for apps that have accounts.
@@ -65,6 +68,19 @@ node scripts/tubkeeper-dose.mjs && node build.mjs && node --test scripts/tubkeep
 
 The test fails if the copies drift from `../lonexa-tubkeeper` (origin/main), or
 if any number on any page differs from what the app's function returns.
+
+**`booth-log/guides/`** is generated the same way, by `scripts/booth-log-guides.mjs`.
+Every figure is computed by `scripts/booth-log/{money,time,ledger,types}.ts`,
+byte-for-byte copies of Booth Log's `src/domain/` files; the calculator
+(`assets/booth-log/guides/show.js`) runs the same files with types stripped, and
+only adds the input conversions (miles × cents per mile, sales × materials %).
+The real search queries behind each page are in `data/booth-log-guides.json`.
+The pages quote no averages for craft fair sales: every show on them is a
+labelled example. When the app's files change, copy them over and run:
+
+```bash
+node scripts/booth-log-guides.mjs && node build.mjs && node --test scripts/booth-log-guides.test.mjs
+```
 
 **Every claim on a marketing page has to match the app.** The numbers on the
 Steady Increment pages (exercise counts, import results, prices) are pinned in
