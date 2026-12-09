@@ -116,6 +116,12 @@ const APPS = [
     name: 'Maker Cost',
     docs: ['privacy', 'terms'],
   },
+  {
+    // Local profile: no account and no server, so no /delete/.
+    slug: 'work-months',
+    name: 'Work Months',
+    docs: ['privacy', 'terms'],
+  },
 ];
 
 /** What each document is called, and where it comes from. */

@@ -105,6 +105,7 @@ that does not exist.
 | MicroMajors | `micromajors` | privacy, terms, delete | `../MicroMajors/docs/legal/` |
 | Trainee Hours | `trainee-hours` | privacy, terms | `../lonexa-trainee-hours/docs/legal/` |
 | Maker Cost | `maker-cost` | privacy, terms | `../lonexa-maker-cost/docs/legal/` |
+| Work Months | `work-months` | privacy, terms | `../lonexa-work-months/docs/legal/` |
 
 ## Sitemap, robots.txt and Play links
 
