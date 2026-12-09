@@ -32,8 +32,8 @@ The yearly amounts are copied from ssa.gov pages listed on the app's Rules &
 sources screen, with the date they were checked. SSA announces new amounts each
 year; we aim to add them by update before January, but you are responsible for
 confirming anything that matters against SSA's own pages or with a benefits
-counsellor. Free help is available from Work Incentives Planning and Assistance
-(WIPA) counsellors through Ticket to Work, 1-866-968-7842.
+counselor. Free help is available from Work Incentives Planning and Assistance
+(WIPA) counselors through Ticket to Work, 1-866-968-7842.
 
 ## Purchases
 
