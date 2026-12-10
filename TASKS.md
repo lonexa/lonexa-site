@@ -8,6 +8,7 @@ same commit as the work. Layout and which folders are generated: `README.md`.
 - [x] Cut Chaser is live on Google Play (store page 200 on 2026-12-10): Play link added on `overnight/cut-chaser-play-link`, see Ready
 - [x] Trainee Hours is live on Google Play (checked 2026-12-10: listing answers 200, free "Install" button, in-app purchases, no ads). `/trainee-hours/` both CTAs + JSON-LD `installUrl`, and the BACB page CTA, link to the store with the per-page install referrer (`overnight/bacb-live`)
 - [x] IndexNow: 138 URLs (lastmod since 2026-12-01) sent 2026-12-09, HTTP 200 (`e505868`, logged in `scripts/indexnow/submissions.jsonl`). Scripts `scripts/indexnow/make-payload.mjs` / `submit.mjs` and `scripts/search-console/report.mjs` merged into `overnight/bacb-live`
+- [x] IndexNow: 33 URLs sent 2026-12-10, HTTP 200 (Cut Chaser, Work Months and older privacy/terms pages; logged in `scripts/indexnow/submissions.jsonl`)
 - [x] Sitemap audit 2026-12-09: every indexable page listed, every `<lastmod>` matches the file's last commit, rebuild is byte-identical, robots.txt points at the sitemap. No generator fix needed
 - [x] `npm test` (build + 100 tests + `scripts/check-links.mjs`, 0 broken internal links) added 2026-12-10 on `overnight/bacb-live`
 - [x] Work Months privacy and terms on `main` (15be7bd, ddbc678); `/work-months/privacy/` answers 200
