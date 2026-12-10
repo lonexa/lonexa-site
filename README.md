@@ -148,6 +148,17 @@ the copies in `content/` as well as from the rendered pages, and then asserts
 that none survived. **Always run `node build.mjs` before committing** a newly
 copied document, so the notes stay in the app repository only.
 
+## Checks
+
+```bash
+npm test     # = node build.mjs && node --test scripts/*.test.mjs && node scripts/check-links.mjs
+```
+
+No dependencies (there is nothing to `npm install`). `scripts/check-links.mjs`
+checks every internal `href`/`src` in every page resolves to a file on disk, and
+every `#fragment` to an `id`; it does not fetch external links. It must report
+0 broken links before a branch is merged.
+
 ## Previewing locally
 
 Pages use root-relative paths (`/assets/site.css`), so `file://` will not work.
