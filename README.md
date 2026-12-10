@@ -16,6 +16,13 @@ It exists for two jobs:
 index.html               Company page. Hand-written; edit directly.
 <app>/index.html         Product page. HAND-WRITTEN; edit directly.
 <app>/<topic>/index.html Marketing pages. HAND-WRITTEN; edit directly.
+thriftworth/value/       GENERATED — do not edit. Donation-value pages, from
+                         data/thriftworth-values.json by scripts/thriftworth-values.mjs.
+tubkeeper/dose/          GENERATED — do not edit. Dose guides, from data/tubkeeper-dose.json
+                         by scripts/tubkeeper-dose.mjs, using the app's own chemistry.ts.
+booth-log/guides/        GENERATED — do not edit. Money guides and the "was this show worth
+                         it?" calculator, by scripts/booth-log-guides.mjs, using the app's
+                         own money.ts / ledger.ts.
 <app>/privacy/index.html GENERATED — do not edit. Run `node build.mjs`.
 <app>/terms/index.html   GENERATED — do not edit.
 <app>/delete/index.html  GENERATED — do not edit. Only for apps that have accounts.
@@ -38,6 +45,42 @@ safely alongside the generated `steady-increment/privacy/index.html`. Do not
 extend `build.mjs` to generate them: it exists to strip maintainer notes out of
 legal markdown and asserts that none survived, which is a job marketing copy
 does not have.
+
+**The one exception is `thriftworth/value/`**: 80-odd item pages with the same
+layout, so they are generated from `data/thriftworth-values.json` by
+`scripts/thriftworth-values.mjs` (kept out of `build.mjs` on purpose). Every
+low/high figure in that data file is copied from the guide it cites; never add
+a row you cannot see on the linked page. After editing it:
+
+```bash
+node scripts/thriftworth-values.mjs && node build.mjs
+```
+
+**`tubkeeper/dose/`** is generated the same way, by `scripts/tubkeeper-dose.mjs`.
+Every dose on those pages is computed by `scripts/tubkeeper/chemistry.ts`, a
+byte-for-byte copy of the Tubkeeper app's `src/domain/chemistry.ts` (and
+`ranges.ts`); never edit the copies here. When the app's file changes, copy it
+over and run:
+
+```bash
+node scripts/tubkeeper-dose.mjs && node build.mjs && node --test scripts/tubkeeper-dose.test.mjs
+```
+
+The test fails if the copies drift from `../lonexa-tubkeeper` (origin/main), or
+if any number on any page differs from what the app's function returns.
+
+**`booth-log/guides/`** is generated the same way, by `scripts/booth-log-guides.mjs`.
+Every figure is computed by `scripts/booth-log/{money,time,ledger,types}.ts`,
+byte-for-byte copies of Booth Log's `src/domain/` files; the calculator
+(`assets/booth-log/guides/show.js`) runs the same files with types stripped, and
+only adds the input conversions (miles × cents per mile, sales × materials %).
+The real search queries behind each page are in `data/booth-log-guides.json`.
+The pages quote no averages for craft fair sales: every show on them is a
+labelled example. When the app's files change, copy them over and run:
+
+```bash
+node scripts/booth-log-guides.mjs && node build.mjs && node --test scripts/booth-log-guides.test.mjs
+```
 
 **Every claim on a marketing page has to match the app.** The numbers on the
 Steady Increment pages (exercise counts, import results, prices) are pinned in
@@ -62,6 +105,7 @@ that does not exist.
 | MicroMajors | `micromajors` | privacy, terms, delete | `../MicroMajors/docs/legal/` |
 | Trainee Hours | `trainee-hours` | privacy, terms | `../lonexa-trainee-hours/docs/legal/` |
 | Maker Cost | `maker-cost` | privacy, terms | `../lonexa-maker-cost/docs/legal/` |
+| Work Months | `work-months` | privacy, terms | `../lonexa-work-months/docs/legal/` |
 
 ## Sitemap, robots.txt and Play links
 
