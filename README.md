@@ -23,6 +23,9 @@ tubkeeper/dose/          GENERATED — do not edit. Dose guides, from data/tubke
 booth-log/guides/        GENERATED — do not edit. Money guides and the "was this show worth
                          it?" calculator, by scripts/booth-log-guides.mjs, using the app's
                          own money.ts / ledger.ts.
+cut-chaser/times/        GENERATED — do not edit. USA Swimming motivational time tables and
+                         explainers, by scripts/cut-chaser-times.mjs, from Cut Chaser's own
+                         rules/standards-citations.csv and src/domain/ code.
 <app>/privacy/index.html GENERATED — do not edit. Run `node build.mjs`.
 <app>/terms/index.html   GENERATED — do not edit.
 <app>/delete/index.html  GENERATED — do not edit. Only for apps that have accounts.
@@ -80,6 +83,23 @@ labelled example. When the app's files change, copy them over and run:
 
 ```bash
 node scripts/booth-log-guides.mjs && node build.mjs && node --test scripts/booth-log-guides.test.mjs
+```
+
+**`cut-chaser/times/`** is generated the same way, by `scripts/cut-chaser-times.mjs`:
+a hub, ten age-group/gender table pages (SCY and LCM, every event) and eight
+explainers. No time is typed by hand: every cut comes from
+`data/cut-chaser/standards-citations.csv`, a byte-for-byte copy of Cut Chaser's
+`rules/standards-citations.csv` (USA Swimming's PDF dated 10/10/2025, with the PDF
+page of every row), and gaps, ages and "which cut does this make" use byte-for-byte
+copies of the app's `src/domain/{time,age,events,cuts}.ts` in `scripts/cut-chaser/`.
+Every number is wrapped in a span saying where it came from; the test re-derives
+each one from the app's CSV and fails on any difference or any unmarked time.
+The copy follows `../lonexa-cut-chaser/docs/STANDARDS-LICENSING.md` (USA Swimming
+named and linked, no logo, not-affiliated line, national motivational table only).
+The search queries behind each explainer are in `data/cut-chaser-times.json`.
+
+```bash
+node scripts/cut-chaser-times.mjs && node build.mjs && node --test scripts/cut-chaser-times.test.mjs
 ```
 
 **Every claim on a marketing page has to match the app.** The numbers on the

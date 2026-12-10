@@ -1,0 +1,198 @@
+{
+  "_note": "Real Google search volumes (US, monthly average, Google Ads data via DataForSEO search_volume and keywords_for_keywords, pulled 2026-12-10, total cost US$0.27). Every explainer page has at least one query with a volume behind it. Terms that returned no volume: 'usa swimming motivational times 2025-2028', '10 and under swim times', 'bb times 11-12 girls', 'how to get a bb time in swimming', '13-14 swim times', 'swimming age up date', 'usa swimming age determination' and others.",
+  "checked": "2026-12-10",
+  "queries": {
+    "times/": [
+      {
+        "q": "usa swimming motivational times",
+        "volume": 5400
+      },
+      {
+        "q": "usa swimming time standards",
+        "volume": 4400
+      },
+      {
+        "q": "motivational times swimming",
+        "volume": 2400
+      },
+      {
+        "q": "swim time standards",
+        "volume": 1600
+      },
+      {
+        "q": "usa swimming age group time standards",
+        "volume": 590
+      },
+      {
+        "q": "usa swim standards",
+        "volume": 390
+      },
+      {
+        "q": "usa motivational swim times",
+        "volume": 320
+      },
+      {
+        "q": "usa swimming motivational times 2025",
+        "volume": 210
+      },
+      {
+        "q": "usa swimming motivational times 2026",
+        "volume": 170
+      },
+      {
+        "q": "usa swimming motivational standards",
+        "volume": 90
+      },
+      {
+        "q": "age group swimming time standards",
+        "volume": 140
+      },
+      {
+        "q": "usa swimming cuts",
+        "volume": 140
+      },
+      {
+        "q": "swim cuts",
+        "volume": 110
+      }
+    ],
+    "tables": [
+      {
+        "q": "usa swim time standards short course",
+        "volume": 90
+      },
+      {
+        "q": "usa swimming motivational times short course",
+        "volume": 30
+      },
+      {
+        "q": "10 and under swimming time standards",
+        "volume": 30
+      },
+      {
+        "q": "usa swimming 11-12 time standards",
+        "volume": 20
+      },
+      {
+        "q": "usa swimming 10 and under time standards",
+        "volume": 10
+      },
+      {
+        "q": "long course time standards",
+        "volume": 50
+      },
+      {
+        "q": "short course yards time standards",
+        "volume": 10
+      },
+      {
+        "q": "11-12 swim times",
+        "volume": 10
+      },
+      {
+        "q": "usa swimming time standards short course yards",
+        "volume": 10
+      },
+      {
+        "q": "usa swimming age group time standards short course",
+        "volume": 10
+      }
+    ],
+    "what-is-a-b-time": [
+      {
+        "q": "b times swimming",
+        "volume": 210
+      },
+      {
+        "q": "b time swimming",
+        "volume": 210
+      },
+      {
+        "q": "b swim times",
+        "volume": 10
+      }
+    ],
+    "how-to-get-a-bb-time": [
+      {
+        "q": "bb swim times",
+        "volume": 260
+      },
+      {
+        "q": "bb times swimming",
+        "volume": 260
+      },
+      {
+        "q": "bb times",
+        "volume": 70
+      },
+      {
+        "q": "what is a bb time in swimming",
+        "volume": 40
+      },
+      {
+        "q": "what does bb mean in swimming",
+        "volume": 10
+      }
+    ],
+    "what-is-an-a-time": [
+      {
+        "q": "a times swimming",
+        "volume": 110
+      },
+      {
+        "q": "what is an a time in swimming",
+        "volume": 20
+      }
+    ],
+    "what-is-an-aa-time": [
+      {
+        "q": "aa swim times",
+        "volume": 40
+      }
+    ],
+    "what-is-an-aaa-time": [
+      {
+        "q": "aaa swim times",
+        "volume": 140
+      }
+    ],
+    "what-is-an-aaaa-time": [
+      {
+        "q": "aaaa swimming",
+        "volume": 170
+      },
+      {
+        "q": "aaaa swim times",
+        "volume": 90
+      },
+      {
+        "q": "what does aaaa mean in swimming",
+        "volume": 20
+      }
+    ],
+    "age-up-rules": [
+      {
+        "q": "usa swimming age up rules",
+        "volume": 10
+      }
+    ],
+    "scy-vs-lcm": [
+      {
+        "q": "what does scy mean in swimming",
+        "volume": 90
+      },
+      {
+        "q": "short course vs long course swimming",
+        "volume": 90
+      },
+      {
+        "q": "scy vs lcm",
+        "volume": 50
+      },
+      {
+        "q": "what does lcm mean in swimming",
+        "volume": 50
+      }
+    ]
+  }
+}
