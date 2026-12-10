@@ -163,3 +163,16 @@ Push to `main`. GitHub Pages redeploys automatically.
 
 Settings → Pages must have: source **Deploy from a branch**, branch **main**,
 folder **/ (root)**, custom domain **lonexa.ai**, and **Enforce HTTPS** on.
+
+## IndexNow and Search Console
+
+- `scripts/indexnow/make-payload.mjs [--since YYYY-MM-DD]` writes `payload.json`
+  from `sitemap.xml` (every URL with `<lastmod>` on or after the date).
+  `scripts/indexnow/submit.mjs` checks the key file and that every URL answers 200;
+  add `--send` to POST it to `https://api.indexnow.org/indexnow` (one line per send
+  goes in `submissions.jsonl`). IndexNow reaches Bing, Yandex, Seznam, Naver and
+  Yep; Google ignores it. The key file is `8a6295664b47724b69bb77d5a7422d28.txt`.
+- `scripts/search-console/report.mjs` is a read-only Search Console report
+  (impressions per page, index status per sitemap URL in the guide folders). It
+  needs `GSC_SERVICE_ACCOUNT_JSON` (in `.env.local`, never committed) for a
+  service account added to the `sc-domain:lonexa.ai` property.
