@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Hand-written marketing page. build.mjs never touches this file.
+     Search terms ("trial work period ssdi", "ssdi work limits 2027",
+     "sga 2027", "ssi earnings limit 2027", "ssi earnings calculator",
+     "working on disability", "ticket to work") from the app's approved Play
+     listing (../lonexa-work-months store/listing.md on origin/main, approved
+     by Justin and pushed to Play 2026-12-09) and the factory's
+     catalog/market/SC07.json. Copy and the 8 screenshots are the approved
+     listing's.
+     Every dollar amount must match ../lonexa-work-months/src/domain/rules.ts
+     AND ssa.gov. Re-read on 2026-12-10 from
+     https://www.ssa.gov/cola/factsheets/2027.html and the ssa.gov/oact/cola
+     pages: all equal. The free/Pro split and the $4.99 price are in
+     src/domain/pro.ts. The worked examples (Nov 2026 $1,290; Mar 2027 $460
+     + $420 other income -> $431.50 for May 2027) are the ones in the
+     screenshots.
+     The app is not on Google Play yet (in review since 2026-12-09; the store
+     page returned 404 on 2026-12-10). When it answers 200, add the Play link
+     to both CTAs here and on ssdi-2027-work-limits/ (with the utm referrer
+     README.md describes; build.mjs prints the exact href) and installUrl in
+     the JSON-LD, as on /tubkeeper/. -->
+<title>Work Months: SSDI trial work period and 2027 SGA tracker for every paycheck</title>
+<meta name="description" content="Android app for people working on SSDI or SSI. Type each paycheck and see if it is a trial work month, whether it is over the 2027 SGA limit, and roughly what your SSI check will be. Free; Pro is $4.99 once.">
+<link rel="canonical" href="https://lonexa.ai/work-months/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Work Months: SSDI and SSI work tracker">
+<meta property="og:description" content="Type each paycheck and see if it is a trial work month, whether it is over the 2027 SGA limit, and roughly what your SSI check will be. Free; Pro is $4.99 once.">
+<meta property="og:url" content="https://lonexa.ai/work-months/">
+<meta property="og:image" content="https://lonexa.ai/assets/work-months/1-trial-work-month.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Work Months",
+  "operatingSystem": "Android",
+  "applicationCategory": "FinanceApplication",
+  "url": "https://lonexa.ai/work-months/",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Lonexa LLC",
+    "url": "https://lonexa.ai"
+  },
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Download",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "name": "Work Months Pro (one-time in-app purchase)",
+      "price": "4.99",
+      "priceCurrency": "USD"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What counts as a trial work month in 2027?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Social Security says a month counts toward the SSDI trial work period if your gross earnings are over $1,270 in 2027 ($1,210 in 2026), or if you work more than 80 hours in self-employment. You have 9 trial work months inside any rolling 60 months (ssa.gov/oact/cola/twp.html and the Red Book). Work Months checks every month against its own year's amount."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the SSDI earnings limit (SGA) for 2027?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Substantial gainful activity (SGA) is $1,770 a month in 2027, or $2,950 a month if you are statutorily blind. In 2026 it was $1,690 and $2,830 (SSA 2027 COLA fact sheet). Work Months shows whether each month is over that line and what stage of the work rules you are in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Work Months estimate my SSI check?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It follows SSA's published steps: $20 of income is not counted, then the first $65 of wages and half of the rest are not counted, and what is left comes off the federal rate ($1,029 for an individual in 2027). It shows every step, and which later month's check the pay changes. It is an estimate for one person in their own household with no state supplement; SSA decides the real amount."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Work Months cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is free to download, and the answer is free: unlimited paychecks, the verdict for every month, the 60-month grid and the SSI estimate. Work Months Pro costs US$4.99 once and adds work-expense deductions (IRWE, blind work expenses, subsidies), more than one employer, a PDF chart for a benefits counselor, CSV export and a backup file. No subscription, no ads."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Work Months from Social Security?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is an independent app from Lonexa LLC. It is not from or approved by the Social Security Administration, it does not report your wages to SSA, and every verdict says \"Estimate, SSA decides.\" It is your own record to take to a benefits counselor or an SSA appointment."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
+    <nav>
+      <a href="/">Lonexa</a>
+      <a href="/work-months/ssdi-2027-work-limits/">2027 limits</a>
+      <a href="/work-months/privacy/">Privacy</a>
+    </nav>
+  </header>
+</div>
+
+<div class="shell">
+  <div class="hero">
+    <p class="eyebrow">Work Months &middot; Android &middot; working on SSDI or SSI</p>
+    <h1>Working on SSDI or SSI? See what each paycheck means.</h1>
+    <p class="lede">
+      Type in each paycheck and Work Months tells you, month by month, whether it&rsquo;s <strong>a trial work month</strong>, whether it&rsquo;s <strong>over the SGA earnings limit</strong>, and roughly what <strong>your SSI check</strong> will be. In 2027 a month with gross pay over $1,270 uses one of your nine trial work months, and the SGA limit is $1,770 a month ($2,950 if you are blind).
+    </p>
+    <p>
+      Free to download, and <strong>the answer is free</strong>: every month gets a verdict without paying anything. Pro costs US$4.99 once and never renews. No ads, no account, and your pay stays on your phone.
+    </p>
+    <p>
+      The Android app is coming soon to Google Play; the link goes here the day it&rsquo;s live.
+    </p>
+  </div>
+
+  <div class="shots" role="group" aria-label="Screenshots">
+    <img src="/assets/work-months/1-trial-work-month.png" width="1080" height="1920" loading="lazy" decoding="async" alt="November 2026: $1,290 earned against the $1,210 trial work amount makes trial work month 8 of 9, with an SSI estimate of $16.50 for January 2027.">
+    <img src="/assets/work-months/2-nine-of-nine.png" width="1080" height="1920" loading="lazy" decoding="async" alt="The 60-month grid: 9 of 9 trial work months used, the trial work period ended December 2026, and the extended period runs to December 2029.">
+    <img src="/assets/work-months/3-over-sga.png" width="1080" height="1920" loading="lazy" decoding="async" alt="February 2027: $1,860 earned, over the $1,770 SGA limit for the first time after the trial work period, so grace month 1 of 3 and the check is still due.">
+    <img src="/assets/work-months/4-ssi-estimate.png" width="1080" height="1920" loading="lazy" decoding="async" alt="March 2027 SSI estimate: wages $460, other income $420, minus $20, minus $65 then half, off the $1,029 federal rate, about $431.50 for May 2027.">
+    <img src="/assets/work-months/5-log-paycheck.png" width="1080" height="1920" loading="lazy" decoding="async" alt="Adding a paycheck: date paid, gross pay, a job or self-employed, employer, and whether the work was done in the month it was paid.">
+    <img src="/assets/work-months/6-work-expenses.png" width="1080" height="1920" loading="lazy" decoding="async" alt="Pro: $64 of work expenses lower the February 2027 earnings SSA counts for SGA from $1,860 to $1,796.">
+    <img src="/assets/work-months/7-irwe-subsidy.png" width="1080" height="1920" loading="lazy" decoding="async" alt="Pro: the work expenses screen, with IRWE, blind work expenses and subsidy, and a saved $64 paratransit pass for each month.">
+    <img src="/assets/work-months/8-counselor-chart.png" width="1080" height="1920" loading="lazy" decoding="async" alt="Pro: Report and backup, with a PDF chart of 60 months for a benefits counselor, CSV exports and a backup file.">
+  </div>
+
+  <hr class="increment-rule">
+</div>
+
+<div class="shell">
+  <section>
+    <p class="section-label">Trial work period</p>
+    <h2>Your nine trial work months, counted for you.</h2>
+    <p>
+      A month with gross pay over that year&rsquo;s trial work amount, or more than 80 hours of self-employment, uses one of your nine trial work months. Work Months shows:
+    </p>
+    <ul>
+      <li>Whether each month is a trial work month, and which number it is (&ldquo;8 of 9&rdquo;).</li>
+      <li>How many of the nine you&rsquo;ve used in the last 60 months, and which month drops out of the window next.</li>
+      <li>Your stage: trial work period, the 3 grace months, or the 36-month extended period of eligibility, with the dates each one ends.</li>
+    </ul>
+    <p>
+      If a letter from Social Security says a month did or didn&rsquo;t count, mark it. Your count then follows the letter.
+    </p>
+  </section>
+  <hr class="increment-rule">
+</div>
+<div class="shell">
+  <section>
+    <p class="section-label">SGA limit</p>
+    <h2>Over the 2027 SGA limit or not, and what happens next.</h2>
+    <p>
+      The 2027 substantial gainful activity limit is $1,770 a month, or $2,950 if you are blind. Each month is checked against its own year&rsquo;s amounts: a paycheck from March 2026 is still held to the 2026 limits when you enter it in 2027. SSDI counts pay in the month you earned it; SSI counts it in the month you were paid. Work Months keeps both straight.
+    </p>
+    <p>
+      <a href="/work-months/ssdi-2027-work-limits/">The 2026 and 2027 SSDI and SSI work limits, side by side, with the ssa.gov source for each number &rarr;</a>
+    </p>
+  </section>
+  <hr class="increment-rule">
+</div>
+<div class="shell">
+  <section>
+    <p class="section-label">SSI earnings</p>
+    <h2>An SSI estimate with every step shown.</h2>
+    <p>
+      SSI subtracts $20, then $65, then counts half of what&rsquo;s left. Work Months shows each step and the result, and which later month&rsquo;s check the pay changes. In March 2027, $460 of wages and $420 of other income works out to about $431.50 for May 2027.
+    </p>
+  </section>
+  <hr class="increment-rule">
+</div>
+<div class="shell">
+  <section>
+    <p class="section-label">Price</p>
+    <h2>The answer is free. Pro is one payment.</h2>
+    <p>
+      Free, with no limit on paychecks or months: the verdict for every month, the 60-month grid and the SSI estimate. <strong>One US$4.99 payment unlocks Work Months Pro</strong>, which takes disability work expenses (IRWE), blind work expenses and subsidies off before the checks, adds more than one employer, a printable chart of your 60 months for a benefits counselor or an SSA visit, CSV export and a backup file. It never renews.
+    </p>
+  </section>
+  <hr class="increment-rule">
+</div>
+
+<div class="shell">
+  <section id="faq">
+    <p class="section-label">Questions</p>
+    <h2>Working on disability: common questions</h2>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>What counts as a trial work month in 2027?</h3></div>
+      <p>Social Security says a month counts toward the SSDI trial work period if your gross earnings are over $1,270 in 2027 ($1,210 in 2026), or if you work more than 80 hours in self-employment. You have 9 trial work months inside any rolling 60 months (<a href="https://www.ssa.gov/oact/cola/twp.html">ssa.gov</a>). Work Months checks every month against its own year&rsquo;s amount.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>What is the SSDI earnings limit (SGA) for 2027?</h3></div>
+      <p>Substantial gainful activity (SGA) is $1,770 a month in 2027, or $2,950 a month if you are statutorily blind. In 2026 it was $1,690 and $2,830 (<a href="https://www.ssa.gov/cola/factsheets/2027.html">SSA 2027 COLA fact sheet</a>). Work Months shows whether each month is over that line and what stage of the work rules you are in.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>How does Work Months estimate my SSI check?</h3></div>
+      <p>It follows SSA&rsquo;s published steps: $20 of income is not counted, then the first $65 of wages and half of the rest are not counted, and what is left comes off the federal rate ($1,029 for an individual in 2027). It shows every step, and which later month&rsquo;s check the pay changes. It is an estimate for one person in their own household with no state supplement; SSA decides the real amount.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>How much does Work Months cost?</h3></div>
+      <p>It is free to download, and the answer is free: unlimited paychecks, the verdict for every month, the 60-month grid and the SSI estimate. Work Months Pro costs US$4.99 once and adds work-expense deductions (IRWE, blind work expenses, subsidies), more than one employer, a PDF chart for a benefits counselor, CSV export and a backup file. No subscription, no ads.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>Is Work Months from Social Security?</h3></div>
+      <p>No. It is an independent app from Lonexa LLC. It is not from or approved by the Social Security Administration, it does not report your wages to SSA, and every verdict says &ldquo;Estimate, SSA decides.&rdquo; It is your own record to take to a benefits counselor or an SSA appointment.</p>
+    </div>
+  </section>
+</div>
+
+<section class="contact">
+  <div class="shell">
+    <p class="section-label">Get it</p>
+    <h2>Work Months for Android</h2>
+    <p style="margin-top:1rem">
+      Free to download, US$4.99 once for Pro. Coming soon to Google Play.
+    </p>
+    <p>
+      There is no iPhone version yet, and we would rather say so than imply otherwise.
+      Work Months is not legal or benefits advice. It is an independent app, not from, endorsed by or connected to the Social Security Administration. For help with your own case, a free WIPA benefits counselor can be reached through Ticket to Work at 1-866-968-7842.
+      Questions: <a href="mailto:support@lonexa.ai">support@lonexa.ai</a>.
+    </p>
+    <div class="doclinks">
+      <a href="/work-months/ssdi-2027-work-limits/">2027 work limits</a>
+      <a href="/work-months/privacy/">Privacy Policy</a>
+      <a href="/work-months/terms/">Terms of Service</a>
+    </div>
+  </div>
+</section>
+
+<div class="shell">
+  <footer>
+    <span>&copy; 2026 Lonexa LLC. A Kentucky limited liability company.</span>
+    <span>
+      <a href="/work-months/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
+      <a href="/work-months/terms/">Terms</a>
+    </span>
+  </footer>
+</div>
+
+</body>
+</html>

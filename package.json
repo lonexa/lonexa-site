@@ -1,0 +1,11 @@
+{
+  "name": "lonexa-site",
+  "private": true,
+  "description": "lonexa.ai static site. No dependencies; Node 20+ only.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && node --test scripts/*.test.mjs && node scripts/check-links.mjs",
+    "check-links": "node scripts/check-links.mjs"
+  }
+}
