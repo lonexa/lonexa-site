@@ -20,6 +20,10 @@ thriftworth/value/       GENERATED — do not edit. Donation-value pages, from
                          data/thriftworth-values.json by scripts/thriftworth-values.mjs.
 tubkeeper/dose/          GENERATED — do not edit. Dose guides, from data/tubkeeper-dose.json
                          by scripts/tubkeeper-dose.mjs, using the app's own chemistry.ts.
+cut-chaser/times/        GENERATED — do not edit. USA Swimming B–AAAA tables by
+                         scripts/cut-chaser-times.mjs; kentucky/ (Kentucky Swimming
+                         state cuts) by scripts/cut-chaser-kentucky.mjs from
+                         data/cut-chaser/kentucky-2026-27.{csv,pdf.txt}.
 booth-log/guides/        GENERATED — do not edit. Money guides and the "was this show worth
                          it?" calculator, by scripts/booth-log-guides.mjs, using the app's
                          own money.ts / ledger.ts.

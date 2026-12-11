@@ -1,0 +1,46 @@
+{
+  "_note": "Source facts for cut-chaser/times/kentucky/. Every time on those pages comes from data/cut-chaser/kentucky-2026-27.csv, which is the text layer of the PDF below (kept verbatim in data/cut-chaser/kentucky-2026-27-pdf.txt). The queries are Google autocomplete suggestions seen on 2026-12-11 (US, English); no paid search-volume data was pulled for them.",
+  "checked": "2026-12-11",
+  "season": "2026–2027",
+  "source": {
+    "title": "2026-2027 SCY-SCM-LCM Championship Meet Qualifying Times",
+    "pdf": "https://www.kylsc.org/szkyslsc/UserFiles/Image/QuickUpload/26-27-time-standards-1-_021219.pdf",
+    "pdf_sha256": "a656f57146cd060e8b7bb8757eeee5b0f2418f13802b07ae243ce2ff3cd3d339",
+    "pdf_created": "2026-09-05",
+    "revised": "2026-08-13",
+    "revised_as_printed": "Revised 13Aug26 tjt",
+    "page": "https://www.kylsc.org/page/times--awards/time-standards",
+    "scy_period": ["2026-03-19", "2027-03-08"],
+    "lcm_period": ["2026-07-15", "2027-07-11"]
+  },
+  "formula": "https://www.kylsc.org/szkyslsc/UserFiles/File/Kentucky%20Swimming%20Formula%20for%20Determining%20Championship%20Time%20Standards(1).pdf",
+  "rules": "https://www.kylsc.org/szkyslsc/UserFiles/Image/QuickUpload/championship-meet-rules-2024_043196.pdf",
+  "division_one": {
+    "pdf": "https://www.kylsc.org/szkyslsc/UserFiles/Image/QuickUpload/2027-kylsc-division-one-championships---meet-book---final_014912.pdf",
+    "dates": "March 5–7, 2027",
+    "place": "Silverlake, Erlanger"
+  },
+  "lc_2026": {
+    "pdf": "https://www.kylsc.org/szkyslsc/UserFiles/Image/QuickUpload/2026-long-course-champs-final-6-26-26_084560.pdf",
+    "dates": "July 16–19, 2026"
+  },
+  "corrections": [
+    {
+      "row": "11-12,F,200 fly,lcm",
+      "pdf_text": "03.10.19L",
+      "read_as": "3:10.19",
+      "why": "The PDF prints a full stop where every other time has a colon. Read as 3 minutes 10.19 seconds."
+    }
+  ],
+  "queries": [
+    "kentucky swimming state cuts 2026",
+    "kentucky swimming state cuts",
+    "kentucky usa swimming state cuts",
+    "kentucky swimming time standards",
+    "ky swimming time standards",
+    "ky swimming state times",
+    "kentucky state swim times",
+    "ky state swimming qualifying times",
+    "kentucky state swimming qualifying times"
+  ]
+}
