@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Hand-written marketing page. build.mjs never touches this file.
+     Every number on it is cited to a bacb.com document. The numbers and the
+     three unsettled rules mirror ../lonexa-trainee-hours/src/domain/rules.ts
+     (sources checked 2026-12-07) and were re-read from the live PDFs on
+     2026-12-08 and again on 2026-12-10 (same file versions; every number and
+     page reference still matched, nothing changed):
+       Handbook  https://www.bacb.com/bcba-handbook  -> BCBAHandbook_261109-a.pdf, "Updated 11/2026"
+       2027 Req  https://www.bacb.com/bcba-2027-requirements -> 2027-BCBA-Requirements_260127-a.pdf, "Updated 02/2026"
+       Transition https://www.bacb.com/BCBA-2027-transition-resource -> BCBA-2027-Requirements-Transition-260130-a.pdf, "Updated 01/2026"
+       M-FVF 2022 (Version 08/2023), M-FVF 2027 (Version 06/2026)
+     Page numbers are the printed page numbers in each PDF's footer.
+     If rules.ts changes (e.g. the BACB settles one of the three TODO rules
+     in January 2027), change this page in the same session.
+     The app is on Google Play (since 2026-12-09); the CTA below links there
+     with this page's install referrer (see README.md, "Play links"). -->
+<title>2022 vs 2027 BACB fieldwork requirements, with sources | Trainee Hours</title>
+<meta name="description" content="The BCBA fieldwork rules before and after January 1, 2027: monthly hours, supervision percentage, contacts, observation and what happens at the month boundary. Every number cited to bacb.com.">
+<link rel="canonical" href="https://lonexa.ai/trainee-hours/bacb-2027-fieldwork-rules/">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="2022 vs 2027 BACB fieldwork requirements, with sources">
+<meta property="og:description" content="Monthly hours, supervision %, contacts, observation and the January 1, 2027 change, every number cited to bacb.com.">
+<meta property="og:url" content="https://lonexa.ai/trainee-hours/bacb-2027-fieldwork-rules/">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do the 2022 or the 2027 BACB fieldwork rules apply to me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on when you apply, not on when you accrued the hours. The BACB says all supervised fieldwork must meet the requirements in place when you submit your certification application, and that if you do not apply and meet the current requirements before January 1, 2027, you must meet the new ones (BACB, Guidance for Meeting the BCBA Requirements During the 2027 Transition, pp. 1-2)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a month get split at January 1, 2027?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The supervisory period is one calendar month (BCBA Handbook, p. 14), and January 1 is the first day of a month, so December 2026 and January 2027 are two separate months, each checked on its own. Which rule set a month is judged by depends on when you apply, so if you apply in 2027 your December 2026 month must meet the 2027 numbers too."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many supervisor contacts are required under the 2027 rules?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The BACB hasn't said yet. The 2027 requirement tables do not list a contact minimum and the 2027 monthly form has no contacts attestation, but the 2027 Requirements also say fieldwork must meet the Handbook's Supervised Fieldwork section, which states 4 contacts a month (6 for concentrated). Meeting 4 or 6 is the safe choice until the BACB clarifies."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
+    <nav>
+      <a href="/trainee-hours/">Trainee Hours</a>
+      <a href="/trainee-hours/privacy/">Privacy</a>
+    </nav>
+  </header>
+</div>
+
+<div class="shell doc">
+  <div class="doc-inner">
+    <a class="backlink" href="/trainee-hours/">&larr; Trainee Hours</a>
+    <h1>BCBA fieldwork: the 2022 rules vs the 2027 rules</h1>
+    <p class="updated">Every number below is checked against the BACB&rsquo;s own documents on bacb.com, last read 10&nbsp;December&nbsp;2026.</p>
+
+    <p class="lede">
+      New BCBA fieldwork requirements take effect on <strong>January 1, 2027</strong>
+      (<a href="https://www.bacb.com/BCBA-2027-transition-resource">BACB Transition Guidance, p.&nbsp;1</a>).
+      The monthly hour cap goes up, concentrated supervision goes down, and
+      observation is counted in minutes instead of visits. This page puts the
+      two rule sets side by side, links each number to the BACB page it comes
+      from, and is plain about the three rules the BACB hasn&rsquo;t settled
+      yet.
+    </p>
+    <p>
+      This page is a summary, not advice. The BACB decides what counts; if
+      anything here disagrees with bacb.com, bacb.com is right.
+    </p>
+
+    <h2>Which rules apply to you</h2>
+    <p>
+      It depends on <strong>when you apply</strong>, not on when you did the
+      hours. In the BACB&rsquo;s words: <em>&ldquo;All supervised fieldwork
+      must meet the requirements in place at the time you submit your
+      certification application&rdquo;</em>
+      (<a href="https://www.bacb.com/BCBA-2027-transition-resource">Transition Guidance, p.&nbsp;2</a>),
+      and <em>&ldquo;if you do not apply and meet the current requirements
+      before January 1, 2027, you must meet the new requirements that take
+      effect on that date&rdquo;</em>
+      (<a href="https://www.bacb.com/BCBA-2027-transition-resource">p.&nbsp;1</a>).
+    </p>
+    <p>
+      If you aren&rsquo;t sure which side of that date you&rsquo;ll apply on,
+      the BACB recommends meeting both sets of requirements, keeping separate
+      documentation for each, and completing both the 2022 and 2027 Monthly
+      Fieldwork Verification Forms (M-FVFs) every month
+      (<a href="https://www.bacb.com/BCBA-2027-transition-resource">Transition Guidance, pp.&nbsp;2&ndash;3</a>).
+    </p>
+
+    <h2>The numbers, side by side</h2>
+    <p>
+      A &ldquo;supervisory period&rdquo; is one calendar month
+      (<a href="https://www.bacb.com/bcba-handbook">BCBA Handbook, p.&nbsp;14</a>).
+      Every monthly rule below applies to each month, and to each supervisor&rsquo;s
+      M-FVF separately
+      (<a href="https://www.bacb.com/bcba-handbook">Handbook, p.&nbsp;16</a>).
+    </p>
+
+    <h3>Supervised fieldwork</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Rule</th><th>2022</th><th>2027</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Total hours to qualify</td>
+              <td>2,000 (<a href="https://www.bacb.com/bcba-handbook">Handbook p.&nbsp;14</a>)</td>
+              <td>2,000 (<a href="https://www.bacb.com/bcba-2027-requirements">2027 Req. p.&nbsp;2</a>)</td></tr>
+          <tr><td>Hours per month</td>
+              <td>20&ndash;130 (<a href="https://www.bacb.com/bcba-handbook">Handbook p.&nbsp;16</a>)</td>
+              <td><strong>20&ndash;160</strong> (<a href="https://www.bacb.com/bcba-2027-requirements">2027 Req. p.&nbsp;2</a>)</td></tr>
+          <tr><td>Supervised share of the month</td>
+              <td>5% (<a href="https://www.bacb.com/bcba-handbook">Handbook p.&nbsp;19</a>)</td>
+              <td>5% (<a href="https://www.bacb.com/bcba-2027-requirements">2027 Req. p.&nbsp;2</a>)</td></tr>
+          <tr><td>Supervisor contacts per month</td>
+              <td>At least 4 (<a href="https://www.bacb.com/bcba-handbook">Handbook p.&nbsp;20</a>)</td>
+              <td><strong>BACB hasn&rsquo;t said yet</strong> (<a href="#unsettled">see below</a>)</td></tr>
+          <tr><td>Observation with a client</td>
+              <td>1 observation a month (<a href="https://www.bacb.com/bcba-handbook">Handbook p.&nbsp;20</a>)</td>
+              <td><strong>60 minutes</strong> a month, cumulative (<a href="https://www.bacb.com/bcba-2027-requirements">2027 Req. p.&nbsp;2</a>)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Concentrated supervised fieldwork</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Rule</th><th>2022</th><th>2027</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Total hours to qualify</td>
+              <td>1,500 (<a href="https://www.bacb.com/bcba-handbook">Handbook p.&nbsp;14</a>)</td>
+              <td>1,500 (<a href="https://www.bacb.com/bcba-2027-requirements">2027 Req. p.&nbsp;2</a>)</td></tr>
+          <tr><td>Hours per month</td>
+              <td>20&ndash;130 (<a href="https://www.bacb.com/bcba-handbook">Handbook p.&nbsp;16</a>)</td>
+              <td><strong>20&ndash;160</strong> (<a href="https://www.bacb.com/bcba-2027-requirements">2027 Req. p.&nbsp;2</a>)</td></tr>
+          <tr><td>Supervised share of the month</td>
+              <td>10% (<a href="https://www.bacb.com/bcba-handbook">Handbook p.&nbsp;19</a>)</td>
+              <td><strong>7.5%</strong> (<a href="https://www.bacb.com/bcba-2027-requirements">2027 Req. p.&nbsp;2</a>)</td></tr>
+          <tr><td>Supervisor contacts per month</td>
+              <td>At least 6 (<a href="https://www.bacb.com/bcba-handbook">Handbook p.&nbsp;20</a>)</td>
+              <td><strong>BACB hasn&rsquo;t said yet</strong> (<a href="#unsettled">see below</a>)</td></tr>
+          <tr><td>Observation with a client</td>
+              <td>1 observation a month (<a href="https://www.bacb.com/bcba-handbook">Handbook p.&nbsp;14</a>)</td>
+              <td><strong>90 minutes</strong> a month, cumulative (<a href="https://www.bacb.com/bcba-2027-requirements">2027 Req. p.&nbsp;2</a>)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>The same under both</h3>
+    <ul>
+      <li>Group supervision may not exceed 50% of supervised hours in a month
+        (<a href="https://www.bacb.com/bcba-handbook">Handbook p.&nbsp;20</a>;
+        <a href="https://www.bacb.com/bcba-2027-requirements">2027 Req. p.&nbsp;2</a>).</li>
+      <li>At least 60% of all your fieldwork hours must be unrestricted
+        activities. This is checked across the total, not month by month
+        (<a href="https://www.bacb.com/bcba-handbook">Handbook p.&nbsp;17</a>;
+        <a href="https://www.bacb.com/bcba-2027-requirements">2027 Req. p.&nbsp;2</a>).</li>
+      <li>All qualifying hours must fall within five years, counted by calendar
+        month (<a href="https://www.bacb.com/bcba-handbook">Handbook p.&nbsp;16</a>;
+        <a href="https://www.bacb.com/BCBA-2027-transition-resource">Transition Guidance p.&nbsp;2</a>).</li>
+      <li>Each M-FVF must be signed by the last day of the following month, and
+        you and your supervisor keep the forms for at least 7 years
+        (<a href="https://www.bacb.com/bcba-handbook">Handbook p.&nbsp;22</a>;
+        <a href="https://www.bacb.com/wp-content/BACB-Monthly-Fieldwork-Verification-Form-Individual-2027">2027 M-FVF</a>).</li>
+    </ul>
+
+    <h2>What happens at January 1, 2027</h2>
+    <p>
+      <strong>No month is split.</strong> The rules are judged one calendar
+      month at a time
+      (<a href="https://www.bacb.com/bcba-handbook">Handbook p.&nbsp;14</a>),
+      and January 1 is the first day of a month. December 2026 is one
+      supervisory period and January 2027 is the next, each with its own
+      M-FVF and its own check.
+    </p>
+    <p>
+      Three things follow from that:
+    </p>
+    <ul>
+      <li><strong>The date doesn&rsquo;t pick the rules for a month; your application date does.</strong>
+        If you apply in 2027, your months from 2026 and earlier also have to
+        meet the 2027 numbers, including the 60 or 90 minutes of observation
+        (<a href="https://www.bacb.com/BCBA-2027-transition-resource">Transition Guidance, p.&nbsp;2</a>).
+        One observation a month under 2022 &ldquo;may or may not meet the 2027
+        standards&rdquo;, so the BACB says to record both the number of
+        observations and their length in minutes
+        (<a href="https://www.bacb.com/BCBA-2027-transition-resource">p.&nbsp;4</a>).</li>
+      <li><strong>Two half-months are not one month.</strong> 75 hours in late
+        December and 75 in early January are two 75-hour months. Neither one
+        goes over the 130-hour cap, even though together they come to 150.</li>
+      <li><strong>Some hours carry over and some don&rsquo;t.</strong>
+        Concentrated hours supervised at 10% under 2022 also meet the 2027
+        7.5% rule, but concentrated hours supervised at 7.5% can&rsquo;t count
+        as concentrated under 2022. And a 160-hour month under 2027 has to be
+        cut to 130 or fewer to be used under 2022
+        (<a href="https://www.bacb.com/BCBA-2027-transition-resource">Transition Guidance, p.&nbsp;3</a>).</li>
+    </ul>
+    <p>
+      For December 2026 the signing deadline falls in the new year: its
+      M-FVF must be signed by January 31, 2027
+      (<a href="https://www.bacb.com/bcba-handbook">Handbook p.&nbsp;22</a>).
+      If you haven&rsquo;t decided when you&rsquo;ll apply, fill in both the
+      2022 and 2027 versions for that month
+      (<a href="https://www.bacb.com/BCBA-2027-transition-resource">Transition Guidance, p.&nbsp;3</a>).
+    </p>
+
+    <h2 id="unsettled">Three rules the BACB hasn&rsquo;t settled yet</h2>
+    <p>
+      As of 10&nbsp;December&nbsp;2026, these three are not clear from the
+      BACB&rsquo;s published 2027 documents. Where the BACB hasn&rsquo;t said,
+      we say so rather than guess.
+    </p>
+
+    <h3>1. Supervisor contacts per month under 2027: BACB hasn&rsquo;t said yet</h3>
+    <p>
+      The 2027 requirement tables list no minimum number of supervisor
+      contacts
+      (<a href="https://www.bacb.com/bcba-2027-requirements">2027 Req. p.&nbsp;2</a>;
+      <a href="https://www.bacb.com/bcba-handbook">Handbook p.&nbsp;26</a>), and
+      the 2027 M-FVF drops the line in the
+      <a href="https://www.bacb.com/wp-content/BACB-Monthly-Fieldwork-Verification-Form-Individual-2022">2022 form</a>
+      where you attest that &ldquo;the required number of supervisory contacts
+      occurred&rdquo;
+      (<a href="https://www.bacb.com/wp-content/BACB-Monthly-Fieldwork-Verification-Form-Individual-2027">2027 M-FVF</a>).
+      But the 2027 Requirements also say your fieldwork must meet everything
+      in the Handbook&rsquo;s Supervised Fieldwork section
+      (<a href="https://www.bacb.com/bcba-2027-requirements">p.&nbsp;1</a>), and
+      that section still says 4 contacts a month, or 6 for concentrated
+      (<a href="https://www.bacb.com/bcba-handbook">Handbook p.&nbsp;20</a>).
+      <strong>The safe choice:</strong> keep meeting 4 or 6 contacts a month
+      until the BACB says otherwise.
+    </p>
+
+    <h3>2. What happens to a 2027 month that misses a rule: BACB hasn&rsquo;t said yet</h3>
+    <p>
+      Under 2022, the Handbook has a table for months that miss a rule. A
+      month with no observation, fewer than 20 hours or a late M-FVF counts
+      nothing. A month over 130 hours drops independent hours down to 130.
+      Too few contacts reduces the hours in proportion. Too low a supervision
+      percentage drops independent hours until the percentage is met.
+      Concentrated hours can&rsquo;t be adjusted at all
+      (<a href="https://www.bacb.com/bcba-handbook">Handbook p.&nbsp;23</a>).
+      That table still says 130 hours, and the BACB hasn&rsquo;t published a
+      version with the 2027 figures. <strong>The safe choice:</strong> treat
+      every 2027 month as needing to meet every rule as it stands.
+    </p>
+
+    <h3>3. Mixing supervised and concentrated hours under 2027: BACB hasn&rsquo;t said yet</h3>
+    <p>
+      Under 2022, if you mix the two types, you multiply your concentrated
+      hours by 1.33, add your supervised hours, and need a total of at least
+      2,000
+      (<a href="https://www.bacb.com/bcba-handbook">Handbook p.&nbsp;15</a>).
+      The 2027 documents say you may accrue hours under either type or both
+      (<a href="https://www.bacb.com/bcba-2027-requirements">2027 Req. p.&nbsp;1</a>),
+      but they don&rsquo;t restate the multiplier. Now that concentrated
+      supervision is 7.5% rather than 10%, that is worth confirming with the
+      BACB before you rely on it.
+    </p>
+    <p>
+      We&rsquo;ll re-read bacb.com when the BACB publishes its 2027 Handbook
+      and update this page.
+    </p>
+
+    <h2>Tracking both sets of rules</h2>
+    <p>
+      <a href="/trainee-hours/">Trainee Hours</a> is our Android fieldwork log,
+      free on Google Play (Pro is a one-time US$9.99; no subscription, no ads).
+      It checks every month against both the 2022 and the 2027 numbers side by
+      side, using the same sources as this page. It doesn&rsquo;t pick a rule
+      set from the calendar, because the BACB doesn&rsquo;t either. It shows your
+      2027 contact count but marks the rule &ldquo;not checked&rdquo; instead of
+      passing or failing you on a number the BACB hasn&rsquo;t published. It
+      counts a 2027 month that misses any rule as zero hours rather than guess
+      at an adjustment. It tracks one fieldwork type at a time, so it doesn&rsquo;t show a mixed 1.33 total under either rule set.
+    </p>
+
+    <p style="margin-top:2.5rem">
+      <a class="cta" href="https://play.google.com/store/apps/details?id=ai.lonexa.traineehours&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3Dtrainee-hours-bacb-2027-fieldwork-rules">Get Trainee Hours free on Google Play &rarr;</a>
+    </p>
+    <p>
+      <a href="/trainee-hours/">More about Trainee Hours</a>
+    </p>
+
+    <h2>Sources</h2>
+    <p>All official BACB documents, read on 10&nbsp;December&nbsp;2026:</p>
+    <ul>
+      <li><a href="https://www.bacb.com/bcba-handbook">BCBA Handbook</a> (Updated 11/2026). The 2022 fieldwork rules are on pp.&nbsp;14&ndash;23 and the 2027 summary on pp.&nbsp;25&ndash;26.</li>
+      <li><a href="https://www.bacb.com/bcba-2027-requirements">2027 BCBA Requirements</a> (Updated 02/2026)</li>
+      <li><a href="https://www.bacb.com/BCBA-2027-transition-resource">Guidance for Meeting the BCBA Requirements During the 2027 Transition</a> (Updated 01/2026)</li>
+      <li><a href="https://www.bacb.com/wp-content/BACB-Monthly-Fieldwork-Verification-Form-Individual-2022">2022 Monthly Fieldwork Verification Form, Individual Supervisor</a> (Version 08/2023)</li>
+      <li><a href="https://www.bacb.com/wp-content/BACB-Monthly-Fieldwork-Verification-Form-Individual-2027">2027 Monthly Fieldwork Verification Form, Individual Supervisor</a> (Version 06/2026)</li>
+    </ul>
+  </div>
+</div>
+
+<div class="shell">
+  <footer>
+    <span>&copy; 2026 Lonexa LLC. Not affiliated with, endorsed by or sponsored by the Behavior Analyst Certification Board.</span>
+    <span>
+      <a href="/trainee-hours/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
+      <a href="/trainee-hours/terms/">Terms</a>
+    </span>
+  </footer>
+</div>
+
+</body>
+</html>
