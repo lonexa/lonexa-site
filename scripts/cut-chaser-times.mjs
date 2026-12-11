@@ -394,6 +394,9 @@ ${ladder.join('\n')}
 ${tableGrid()}
     <p>Which table applies is decided by the swimmer&rsquo;s age on the <strong>first day of the meet</strong> (<a href="/${BASE}age-up-rules/">age-up rules</a>), and by the pool: a time swum in yards is only compared with yards cuts (<a href="/${BASE}scy-vs-lcm/">SCY vs LCM</a>).</p>
 
+    <h2>State championship cuts</h2>
+    <p>Each LSC (the local USA Swimming region) sets its own qualifying times for its state championship, separate from B to AAAA. So far this site has one: <a href="/${BASE}kentucky/">Kentucky Swimming&rsquo;s 2026&ndash;2027 state cuts</a>, every event for 10 &amp; under, 11&ndash;12, 13&ndash;14 and Senior, with where each sits against the national ladder.</p>
+
     <h2>Common questions, one page each</h2>
     <ul>
       <li><a href="/${BASE}what-is-a-b-time/">What is a B time in swimming?</a></li>
@@ -416,7 +419,7 @@ ${sources({ pages: `pages ${coursePages('scy')} (short course yards) and ${cours
     },
     {
       q: 'Are these the times for my LSC championship or Junior Olympics?',
-      a: 'No. Championship and invitational meets publish their own qualifying times in their meet announcement. This site lists only USA Swimming&rsquo;s national motivational times.',
+      a: `No. Championship and invitational meets publish their own qualifying times in their meet announcement. These pages list USA Swimming&rsquo;s national motivational times; for Kentucky&rsquo;s state championship, see <a href="/${BASE}kentucky/">Kentucky swimming state cuts</a>.`,
     },
     {
       q: 'Where do these numbers come from?',
