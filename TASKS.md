@@ -20,7 +20,7 @@ same commit as the work. Layout and which folders are generated: `README.md`.
 
 ## Ready
 - [x] **BACB 2022 vs 2027 page + Trainee Hours Play link** — done 2026-12-11: `overnight/bacb-live` merged into `main` via `overnight/bacb-live-merge` (normal merge, `npm test`: 160 tests pass, 3752 internal links, 0 broken). Brings `/trainee-hours/bacb-2027-fieldwork-rules/`, the Play link on `/trainee-hours/` (both CTAs + JSON-LD `installUrl`, proposals #378/#407), the sitemap entry and the IndexNow/Search Console scripts. Live check after deploy: see `~/.local/share/everything/overnight/reports/bacb-live-merge.md`
-- [ ] After that merge: send the 2-URL IndexNow payload (`/trainee-hours/` and `/trainee-hours/bacb-2027-fieldwork-rules/`) with `node scripts/indexnow/submit.mjs --send` (approved for new page sets; `submit.mjs` refuses unless every URL answers 200). Sending right after the 2026-12-11 deploy
+- [x] IndexNow for `/trainee-hours/` and `/trainee-hours/bacb-2027-fieldwork-rules/`: sent 2026-12-11 07:13 UTC, HTTP 200 (logged in `scripts/indexnow/submissions.jsonl`). Payload built with the new `make-payload.mjs --only <url,...>`; live check on 2026-12-11: both pages 200, `/trainee-hours/` has 3 Play links (2 CTAs + JSON-LD `installUrl`)
 
 - [x] **Work Months pages: ready on `overnight/work-months-pages-2`** (2026-12-10) — done: merged into `main` (`46c4e93`); `/work-months/` and `/work-months/ssdi-2027-work-limits/` answer 200 (checked 2026-12-11). `/work-months/` (approved Play listing copy + 8 screenshots) and `/work-months/ssdi-2027-work-limits/` (2026 vs 2027 SGA, blind SGA, trial work month, SSI exclusions, student exclusion; every number linked to ssa.gov, read 2026-12-10, all equal to `../lonexa-work-months/src/domain/rules.ts`). Both say "coming soon to Google Play" (store page 404 on 2026-12-10). Needs Justin's approval; the limits change Jan 1, 2027, so merge before then. Adds `package.json` + `scripts/check-links.mjs` byte-identical to `overnight/bacb-live`
 
@@ -32,6 +32,7 @@ same commit as the work. Layout and which folders are generated: `README.md`.
 ## Open
 - [ ] Rabbitry Calendar legal pages (`/rabbitry-calendar/privacy/`) still 404, fine while that app is on WAIT
 - [ ] Play links for Maker Cost and Work Months (both Work Months pages) once their store pages answer (both still 404 on 2026-12-10 evening, and again on 2026-12-11 morning). Same referrer pattern; `node build.mjs` prints the exact `href`
-- [ ] After each new page set: `node scripts/indexnow/make-payload.mjs --since <date>`, then submit with approval
+- [ ] After each new page set: `node scripts/indexnow/make-payload.mjs --since <date>` (or `--only <url,...>` for exact pages), then submit with approval
+- [ ] Merge `overnight/masthead-nav-wrap-390` (2026-12-11): the nav on /booth-log/, /cut-chaser/, /steady-increment/, /trainee-hours/ and /tubkeeper/ ran 17-67px off a 390px phone screen; the branch wraps it (all 172 pages checked at 390px, 0 overflow). `npm test` passes
 - [ ] Search Console for lonexa.ai: no service-account access yet (verified by DNS, but no key here). `scripts/search-console/report.mjs` reports index status and impressions for the guide folders once a key with access is in `.env.local`
 - [ ] January 2027: re-read bacb.com for the 2027 Handbook; if it settles any of the three open rules, update `../lonexa-trainee-hours/src/domain/rules.ts` and the BACB page together
