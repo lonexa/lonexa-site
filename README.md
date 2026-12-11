@@ -168,6 +168,17 @@ the copies in `content/` as well as from the rendered pages, and then asserts
 that none survived. **Always run `node build.mjs` before committing** a newly
 copied document, so the notes stay in the app repository only.
 
+## Checks
+
+```bash
+npm test     # = node build.mjs && node --test scripts/*.test.mjs && node scripts/check-links.mjs
+```
+
+No dependencies (there is nothing to `npm install`). `scripts/check-links.mjs`
+checks every internal `href`/`src` in every page resolves to a file on disk, and
+every `#fragment` to an `id`; it does not fetch external links. It must report
+0 broken links before a branch is merged.
+
 ## Previewing locally
 
 Pages use root-relative paths (`/assets/site.css`), so `file://` will not work.
@@ -183,3 +194,16 @@ Push to `main`. GitHub Pages redeploys automatically.
 
 Settings → Pages must have: source **Deploy from a branch**, branch **main**,
 folder **/ (root)**, custom domain **lonexa.ai**, and **Enforce HTTPS** on.
+
+## IndexNow and Search Console
+
+- `scripts/indexnow/make-payload.mjs [--since YYYY-MM-DD]` writes `payload.json`
+  from `sitemap.xml` (every URL with `<lastmod>` on or after the date).
+  `scripts/indexnow/submit.mjs` checks the key file and that every URL answers 200;
+  add `--send` to POST it to `https://api.indexnow.org/indexnow` (one line per send
+  goes in `submissions.jsonl`). IndexNow reaches Bing, Yandex, Seznam, Naver and
+  Yep; Google ignores it. The key file is `8a6295664b47724b69bb77d5a7422d28.txt`.
+- `scripts/search-console/report.mjs` is a read-only Search Console report
+  (impressions per page, index status per sitemap URL in the guide folders). It
+  needs `GSC_SERVICE_ACCOUNT_JSON` (in `.env.local`, never committed) for a
+  service account added to the `sc-domain:lonexa.ai` property.
