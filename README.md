@@ -130,6 +130,7 @@ that does not exist.
 | Trainee Hours | `trainee-hours` | privacy, terms | `../lonexa-trainee-hours/docs/legal/` |
 | Maker Cost | `maker-cost` | privacy, terms | `../lonexa-maker-cost/docs/legal/` |
 | Work Months | `work-months` | privacy, terms | `../lonexa-work-months/docs/legal/` |
+| Rabbitry Calendar | `rabbitry-calendar` | privacy, terms | `../lonexa-rabbitry-calendar/docs/legal/` |
 
 ## Sitemap, robots.txt and Play links
 
