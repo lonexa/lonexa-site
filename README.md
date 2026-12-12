@@ -106,6 +106,14 @@ The search queries behind each explainer are in `data/cut-chaser-times.json`.
 node scripts/cut-chaser-times.mjs && node build.mjs && node --test scripts/cut-chaser-times.test.mjs
 ```
 
+**`maker-cost/etsy-fees-2027/`** is hand-written, but every amount on it is
+checked by `scripts/maker-cost-etsy-fees.test.mjs`: the Etsy rates against
+`data/maker-cost-etsy-fees.json` (read on Etsy's own fee pages, dated), and every
+worked example against `scripts/maker-cost/{fees,money}.ts`, byte-for-byte copies
+of Maker Cost's `src/domain/` files. Numbers the test checks carry `data-rate` or
+`data-calc`. When Etsy changes a fee, update the JSON, the page and the app's
+`fees.ts` together, copy `fees.ts` over, and run `npm test`.
+
 **Every claim on a marketing page has to match the app.** The numbers on the
 Steady Increment pages (exercise counts, import results, prices) are pinned in
 the app repo by `mobile/src/features/programs/__tests__/listing.test.ts` and

@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Hand-written marketing page. build.mjs never touches this file.
+     Search terms: "etsy fees 2027", "how much does etsy take", "etsy fees
+     calculator" / "etsy fee calculator", "etsy offsite ads fee", "etsy
+     listing fee", "etsy transaction fee", "does etsy charge fees on shipping"
+     (the Maker Cost page's terms, ../lonexa-maker-cost store/listing.md).
+     Every rate is from Etsy's own pages, read in a browser on 2026-12-12 and
+     recorded with quotes in data/maker-cost-etsy-fees.json:
+       https://www.etsy.com/legal/fees          (last updated Oct 5, 2026)
+       https://www.etsy.com/legal/etsy-payments (last updated Nov 24, 2026)
+       https://help.etsy.com/hc/en-us/articles/115014483627
+       https://help.etsy.com/hc/en-us/articles/360035902374
+     Every worked-example amount is computed by Maker Cost's own fee code
+     (scripts/maker-cost/fees.ts, a byte-for-byte copy of the app's
+     src/domain/fees.ts) and checked by scripts/maker-cost-etsy-fees.test.mjs.
+     Each number the test checks carries data-calc or data-rate.
+     The app is in Google Play review (store page 404 on 2026-12-12): when it
+     is live, add a Play CTA with utm_campaign=maker-cost-etsy-fees-2027
+     (README.md, "Play links"). -->
+<title>Etsy fees 2027: every fee in plain words, with 3 worked examples | Maker Cost</title>
+<meta name="description" content="What Etsy takes from a US sale: $0.20 listing fee, 6.5% transaction fee, 3% + $0.25 payment processing, and 15% (or 12%) Offsite Ads, capped at $100. Three worked examples and what you keep. Checked on Etsy's own fee pages.">
+<link rel="canonical" href="https://lonexa.ai/maker-cost/etsy-fees-2027/">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Etsy fees 2027, explained with real numbers">
+<meta property="og:description" content="Listing, transaction, payment processing and Offsite Ads fees in plain words, with a $12 sticker, a $35 candle and a $90 custom print worked through.">
+<meta property="og:url" content="https://lonexa.ai/maker-cost/etsy-fees-2027/">
+<meta property="og:image" content="https://lonexa.ai/assets/maker-cost/5-etsy-net-profit.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does Etsy take from a sale?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a seller with a US bank account, Etsy takes a $0.20 listing fee, a 6.5% transaction fee on the item price plus shipping and gift wrap, and a 3% + $0.25 payment processing fee on the whole order including tax. On a $35 candle with $6.50 shipping that is $4.40 of a $41.50 order. If the sale came from an Offsite Ad, add 15% (12% for shops past $10,000 a year), capped at $100 an order."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are Etsy's fees for 2027?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "As of 12 December 2026, Etsy's fee policy (last updated 5 October 2026) and Etsy Payments policy (last updated 24 November 2026) list the same core fees: $0.20 per listing, a 6.5% transaction fee, 3% + $0.25 payment processing for US sellers, and an Offsite Ads fee of 15% or 12%. Etsy had not published different rates for 2027 when we checked. Check etsy.com/legal/fees before relying on them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there an Etsy fees calculator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can work it out by hand: $0.20, plus 6.5% of the price and shipping, plus 3% of the order and $0.25, plus 15% of the order if an Offsite Ad sold it. Maker Cost, our Android app, does this sum for each product with Pro, takes off your shipping label and the cost to make the item, and shows what you keep and the lowest price that breaks even."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the Etsy Offsite Ads fee?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Etsy advertises listings on other sites such as social networks and search engines. If a buyer clicks one of those ads and orders from your shop within 30 days, you pay 15% of that order, or 12% if your shop has made $10,000 or more in sales over the prior 365 days. The fee is never more than $100 per order. Shops under $10,000 can opt out; at $10,000 or more it is required."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Etsy charge fees on shipping?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The 6.5% transaction fee applies to the price plus the amount you charge for shipping and gift wrap, and payment processing is charged on the total order including shipping and tax. Offsite Ads fees also include shipping. For US sellers, the transaction and Offsite Ads fees are not charged on sales tax."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I pay the Etsy listing fee if the item doesn't sell?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The $0.20 listing fee is charged when you publish the listing, whether or not it sells, and a listing lasts four months. Auto-renew charges another $0.20 when it renews, and a multi-quantity listing is renewed for $0.20 each time one sells. A private listing is only charged when the buyer purchases it."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
+    <nav>
+      <a href="/maker-cost/">Maker Cost</a>
+      <a href="#faq">Questions</a>
+    </nav>
+  </header>
+</div>
+
+<div class="shell doc">
+  <div class="doc-inner">
+    <a class="backlink" href="/maker-cost/">&larr; Maker Cost</a>
+    <h1>Etsy fees for 2027, explained with real numbers</h1>
+    <p class="updated">Every rate below is from Etsy&rsquo;s own fee pages, checked on 12&nbsp;December&nbsp;2026.</p>
+
+    <p class="lede">
+      On a sale to a US shop, Etsy takes <strong data-rate="listing">$0.20</strong> to list the item,
+      <strong data-rate="transaction">6.5%</strong> of the price and shipping, and
+      <strong data-rate="processing">3% + $0.25</strong> to process the payment.
+      If an Etsy ad on another site brought the buyer in, it also takes
+      <strong data-rate="offsite">15%</strong> (12% for bigger shops), never more than
+      <strong data-rate="offsiteCap">$100</strong> an order.
+      On a $35 candle with $6.50 shipping, that comes to
+      <strong class="num" data-calc="candle.fees">$4.40</strong> of the
+      <span class="num" data-calc="candle.order">$41.50</span> the buyer pays.
+    </p>
+    <p>
+      Rates here are for sellers whose bank account is in the United States.
+      Payment processing is different in other countries, and Etsy can change
+      any fee. <strong>Check Etsy&rsquo;s own fee page before you set a price:
+      <a href="https://www.etsy.com/legal/fees">etsy.com/legal/fees</a></strong>
+      (we checked it on 12&nbsp;December&nbsp;2026; it said &ldquo;Last updated
+      on Oct 5, 2026&rdquo;). As of that date, Etsy had not published different
+      rates for 2027.
+    </p>
+
+    <h2>Each fee in plain words</h2>
+
+    <h3>Listing fee: $0.20</h3>
+    <p>
+      You pay <span data-rate="listing">$0.20</span> for each item you list,
+      charged when the listing goes up, <strong>whether or not it sells</strong>.
+      A listing lasts four months. If auto-renew is on, Etsy charges another
+      $0.20 when it renews. If you list several of the same item, Etsy renews the
+      listing for $0.20 each time one sells, so every sale carries one $0.20 fee.
+      Editing a listing is free. A private listing for one buyer is charged only
+      when that buyer buys it
+      (<a href="https://www.etsy.com/legal/fees">Etsy Fees &amp; Payments Policy</a>;
+      <a href="https://help.etsy.com/hc/en-us/articles/115014483627">Etsy Help, fees and taxes</a>).
+    </p>
+
+    <h3>Transaction fee: 6.5%</h3>
+    <p>
+      When an item sells, Etsy charges <span data-rate="transaction">6.5%</span>
+      of the price you display <strong>plus what you charge for shipping and gift
+      wrap</strong>. A personalization charge counts as part of the price. For
+      sellers in the US, the transaction fee is not charged on sales tax
+      (<a href="https://www.etsy.com/legal/fees">Fees &amp; Payments Policy, Transaction Fees</a>).
+    </p>
+
+    <h3>Payment processing: 3% + $0.25</h3>
+    <p>
+      Every order paid through Etsy Payments has a processing fee. For a
+      bank account in the United States it is
+      <span data-rate="processing">3% + $0.25</span> per order, on the
+      <strong>whole order, including shipping and sales tax</strong>
+      (<a href="https://www.etsy.com/legal/etsy-payments">Etsy Payments Policy, section 9</a>,
+      last updated Nov 24, 2026). It is charged on top of the transaction fee.
+      Because it includes tax, a buyer&rsquo;s sales tax costs you 3% of the tax
+      too: on $2.00 of tax, that is 6&cent;. The examples below leave tax out.
+    </p>
+
+    <h3>Offsite Ads: 15% or 12%, at most $100</h3>
+    <p>
+      Etsy buys ads for listings on other sites, such as social networks and
+      search engines. If a buyer clicks one that includes your listing and
+      orders from your shop <strong>within 30 days</strong>, you pay a share of
+      that order. It is <span data-rate="offsite">15%</span> if your shop sold
+      under $10,000 in the prior 365 days, and <span data-rate="offsite12">12%</span>
+      once it reaches $10,000 (and 12% for the life of the shop after that). It
+      is figured on the price plus shipping and gift wrap, and one order never
+      costs more than <span data-rate="offsiteCap">$100</span>. Shops under
+      $10,000 can opt out; at $10,000 it is required. If the buyer&rsquo;s last
+      click was an Etsy Ad instead, only the Etsy Ads fee applies
+      (<a href="https://www.etsy.com/legal/fees">Fees &amp; Payments Policy, Offsite Ads Fees</a>).
+    </p>
+
+    <h3>Currency conversion: 2.5%</h3>
+    <p>
+      If you list in a different currency from your payment account (for
+      example, a US seller listing in euros), Etsy charges a
+      <span data-rate="conversion">2.5%</span> conversion fee on the sale. Listing
+      in your own account&rsquo;s currency avoids it; buyers still see prices in
+      their own currency
+      (<a href="https://www.etsy.com/legal/fees">Fees &amp; Payments Policy, Currency Conversion</a>;
+      <a href="https://www.etsy.com/legal/etsy-payments">Etsy Payments Policy, 9C</a>).
+    </p>
+
+    <h3>Fees only some sellers pay</h3>
+    <ul>
+      <li><strong>Set-up fee:</strong> a one-time, non-refundable fee to open a shop. Etsy says the cost varies by location and is shown during shop set-up.</li>
+      <li><strong>Etsy Ads:</strong> ads inside Etsy, on a daily budget you choose.</li>
+      <li><strong>Etsy Plus:</strong> an optional $10 a month subscription, which comes with 15 listing credits and $5 of Etsy Ads credit each month.</li>
+      <li><strong>Pattern:</strong> Etsy&rsquo;s own-website tool, $15 a month after a 30-day free trial.</li>
+      <li><strong>Shipping labels</strong> bought on Etsy cost what the carrier, weight and size add up to.</li>
+      <li><strong>Regulatory operating fee:</strong> charged to sellers in certain countries; Etsy lists which ones.</li>
+      <li><strong>In-person sales with Square:</strong> no 6.5% transaction fee and no Etsy processing fee, but Square&rsquo;s own fees apply, and an unsynced item costs $0.20.</li>
+    </ul>
+    <p class="small">Source for all of these: <a href="https://www.etsy.com/legal/fees">Etsy Fees &amp; Payments Policy</a> and <a href="https://help.etsy.com/hc/en-us/articles/115014483627">Etsy Help, &ldquo;What are the Fees and Taxes for Selling on Etsy?&rdquo;</a></p>
+
+    <h2>Three worked examples</h2>
+    <p>
+      These are made-up sales, worked with the rates above by the same fee
+      code that runs inside Maker Cost. Each fee is rounded to the cent on its
+      own. Sales tax is left out.
+    </p>
+
+    <h3 id="sticker">1. A $12 sticker, free shipping</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Fee</th><th>How</th><th>Amount</th></tr></thead>
+        <tbody>
+          <tr><td>Listing</td><td>flat</td><td class="num" data-calc="sticker.listing">$0.20</td></tr>
+          <tr><td>Transaction</td><td>6.5% of $12.00</td><td class="num" data-calc="sticker.transaction">$0.78</td></tr>
+          <tr><td>Payment processing</td><td>3% of $12.00 + $0.25</td><td class="num" data-calc="sticker.processing">$0.61</td></tr>
+          <tr><td><strong>Etsy takes</strong></td><td></td><td class="num"><strong data-calc="sticker.fees">$1.59</strong></td></tr>
+          <tr><td><strong>You keep</strong></td><td>before postage and materials</td><td class="num"><strong data-calc="sticker.net">$10.41</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The flat parts ($0.20 and $0.25) weigh most on cheap items: here Etsy
+      takes <span class="num" data-calc="sticker.pct">13.3%</span> of the order.
+    </p>
+
+    <h3 id="candle">2. A $35 candle with $6.50 shipping</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Fee</th><th>How</th><th>Amount</th></tr></thead>
+        <tbody>
+          <tr><td>Listing</td><td>flat</td><td class="num" data-calc="candle.listing">$0.20</td></tr>
+          <tr><td>Transaction</td><td>6.5% of $41.50</td><td class="num" data-calc="candle.transaction">$2.70</td></tr>
+          <tr><td>Payment processing</td><td>3% of $41.50 + $0.25</td><td class="num" data-calc="candle.processing">$1.50</td></tr>
+          <tr><td><strong>Etsy takes</strong></td><td></td><td class="num"><strong data-calc="candle.fees">$4.40</strong></td></tr>
+          <tr><td><strong>You keep</strong></td><td>before the label, box and wax</td><td class="num"><strong data-calc="candle.net">$37.10</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Both percentage fees are charged on the <span class="num" data-calc="candle.order">$41.50</span>
+      the buyer pays, not just the $35 price, so charging $6.50 for shipping
+      costs you about 62&cent; in fees on the shipping alone. The postage you
+      pay for the label comes out of the $37.10.
+    </p>
+
+    <h3 id="print">3. A $90 custom print sold through an Offsite Ad</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Fee</th><th>How</th><th>Amount</th></tr></thead>
+        <tbody>
+          <tr><td>Listing</td><td>flat</td><td class="num" data-calc="print.listing">$0.20</td></tr>
+          <tr><td>Transaction</td><td>6.5% of $90.00</td><td class="num" data-calc="print.transaction">$5.85</td></tr>
+          <tr><td>Payment processing</td><td>3% of $90.00 + $0.25</td><td class="num" data-calc="print.processing">$2.95</td></tr>
+          <tr><td>Offsite Ads</td><td>15% of $90.00 (shop under $10,000 a year)</td><td class="num" data-calc="print.offsite">$13.50</td></tr>
+          <tr><td><strong>Etsy takes</strong></td><td></td><td class="num"><strong data-calc="print.fees">$22.50</strong></td></tr>
+          <tr><td><strong>You keep</strong></td><td>before materials and postage</td><td class="num"><strong data-calc="print.net">$67.50</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The ad more than doubles what Etsy takes: <span class="num" data-calc="print.pct">25.0%</span>
+      of the order, against <span class="num" data-calc="printNoAd.pct">10.0%</span>
+      for the same print sold without one. A shop past $10,000 a year pays 12%
+      instead, <span class="num" data-calc="print12.offsite">$10.80</span>, and keeps
+      <span class="num" data-calc="print12.net">$70.20</span>. The $100 cap only
+      matters on big orders: at 15% it starts above $666.67.
+    </p>
+
+    <h2 id="keep">What you actually keep</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Sale</th><th>Buyer pays</th><th>Etsy takes</th><th>You keep</th><th>Share kept</th></tr></thead>
+        <tbody>
+          <tr><td>$12 sticker</td><td class="num" data-calc="sticker.order">$12.00</td><td class="num" data-calc="sticker.fees">$1.59</td><td class="num" data-calc="sticker.net">$10.41</td><td class="num" data-calc="sticker.kept">86.8%</td></tr>
+          <tr><td>$35 candle + $6.50 shipping</td><td class="num" data-calc="candle.order">$41.50</td><td class="num" data-calc="candle.fees">$4.40</td><td class="num" data-calc="candle.net">$37.10</td><td class="num" data-calc="candle.kept">89.4%</td></tr>
+          <tr><td>$90 print, no ad</td><td class="num" data-calc="printNoAd.order">$90.00</td><td class="num" data-calc="printNoAd.fees">$9.00</td><td class="num" data-calc="printNoAd.net">$81.00</td><td class="num" data-calc="printNoAd.kept">90.0%</td></tr>
+          <tr><td>$90 print, Offsite Ad (15%)</td><td class="num" data-calc="print.order">$90.00</td><td class="num" data-calc="print.fees">$22.50</td><td class="num" data-calc="print.net">$67.50</td><td class="num" data-calc="print.kept">75.0%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      &ldquo;You keep&rdquo; is after Etsy&rsquo;s fees only. Your materials, your
+      time, packaging and the shipping label still come out of it, and so does
+      income tax.
+    </p>
+
+    <h2>Working it out for your own products</h2>
+    <p>
+      <a href="/maker-cost/">Maker Cost</a> is our Android craft pricing
+      calculator. The free version turns what you paid for each pack of
+      materials into a cost per item and a price at your markup. Pro (US$6.99
+      once, no subscription, no ads) adds the sums on this page for each
+      product: pick Etsy, enter the shipping you charge and what the label
+      costs, and it lists each fee, what you keep after fees, shipping and the
+      cost to make it, and the lowest price that still breaks even. Offsite Ads
+      is a switch. Every rate is shown with the date it was checked and can be
+      edited if Etsy changes it.
+    </p>
+    <p style="margin-top:2rem">
+      <a class="cta" href="/maker-cost/">See Maker Cost &rarr;</a>
+    </p>
+    <p>
+      The app is on its way to Google Play; the link goes here the day it&rsquo;s live.
+    </p>
+
+    <section id="faq">
+      <h2>Questions</h2>
+      <h3>How much does Etsy take from a sale?</h3>
+      <p>For a seller with a US bank account, Etsy takes a $0.20 listing fee, a 6.5% transaction fee on the item price plus shipping and gift wrap, and a 3% + $0.25 payment processing fee on the whole order including tax. On a $35 candle with $6.50 shipping that is $4.40 of a $41.50 order. If the sale came from an Offsite Ad, add 15% (12% for shops past $10,000 a year), capped at $100 an order.</p>
+      <h3>What are Etsy&rsquo;s fees for 2027?</h3>
+      <p>As of 12 December 2026, Etsy&rsquo;s fee policy (last updated 5 October 2026) and Etsy Payments policy (last updated 24 November 2026) list the same core fees: $0.20 per listing, a 6.5% transaction fee, 3% + $0.25 payment processing for US sellers, and an Offsite Ads fee of 15% or 12%. Etsy had not published different rates for 2027 when we checked. Check etsy.com/legal/fees before relying on them.</p>
+      <h3>Is there an Etsy fees calculator?</h3>
+      <p>You can work it out by hand: $0.20, plus 6.5% of the price and shipping, plus 3% of the order and $0.25, plus 15% of the order if an Offsite Ad sold it. Maker Cost, our Android app, does this sum for each product with Pro, takes off your shipping label and the cost to make the item, and shows what you keep and the lowest price that breaks even.</p>
+      <h3>What is the Etsy Offsite Ads fee?</h3>
+      <p>Etsy advertises listings on other sites such as social networks and search engines. If a buyer clicks one of those ads and orders from your shop within 30 days, you pay 15% of that order, or 12% if your shop has made $10,000 or more in sales over the prior 365 days. The fee is never more than $100 per order. Shops under $10,000 can opt out; at $10,000 or more it is required.</p>
+      <h3>Does Etsy charge fees on shipping?</h3>
+      <p>Yes. The 6.5% transaction fee applies to the price plus the amount you charge for shipping and gift wrap, and payment processing is charged on the total order including shipping and tax. Offsite Ads fees also include shipping. For US sellers, the transaction and Offsite Ads fees are not charged on sales tax.</p>
+      <h3>Do I pay the Etsy listing fee if the item doesn&rsquo;t sell?</h3>
+      <p>Yes. The $0.20 listing fee is charged when you publish the listing, whether or not it sells, and a listing lasts four months. Auto-renew charges another $0.20 when it renews, and a multi-quantity listing is renewed for $0.20 each time one sells. A private listing is only charged when the buyer purchases it.</p>
+    </section>
+
+    <h2>Sources</h2>
+    <p>All on Etsy&rsquo;s own site, read in a browser on 12&nbsp;December&nbsp;2026:</p>
+    <ul>
+      <li><a href="https://www.etsy.com/legal/fees">Fees &amp; Payments Policy</a> (&ldquo;Last updated on Oct 5, 2026&rdquo;): listing, transaction, Offsite Ads, Etsy Plus, Pattern, set-up, in-person and currency conversion fees</li>
+      <li><a href="https://www.etsy.com/legal/etsy-payments">Etsy Payments Policy</a> (&ldquo;Last updated on Nov 24, 2026&rdquo;), section 9: the payment processing fee by country (United States: 3% + 0.25 USD) and the 2.5% currency conversion fee</li>
+      <li>Etsy Help Center: <a href="https://help.etsy.com/hc/en-us/articles/115014483627">What are the Fees and Taxes for Selling on Etsy?</a> and <a href="https://help.etsy.com/hc/en-us/articles/360035902374">Etsy Fee Basics</a></li>
+    </ul>
+    <p>
+      If Etsy changes a fee, we update this page and the rates in Maker Cost.
+    </p>
+  </div>
+</div>
+
+<div class="shell">
+  <footer>
+    <span>&copy; 2026 Lonexa LLC. Maker Cost is not affiliated with, endorsed by or connected to Etsy, Inc.</span>
+    <span>
+      <a href="/maker-cost/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
+      <a href="/maker-cost/terms/">Terms</a>
+    </span>
+  </footer>
+</div>
+
+</body>
+</html>
