@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sign up for classes · Juniper Art Studio (sample)</title>
+<meta name="description" content="Sample class sign-up page for a made-up Lexington art studio.">
+<style>:root { --brand: #2f6f5e; --accent: #e8a33d; --ink: #1f2522; --muted: #5b6460; --line: #dfe4e1; --bg: #fbfaf7; --card: #fff; --err: #b3261e; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 18px; }
+.sample-bar { background: #fff4d6; color: #5c4400; font-size: 13px; text-align: center; padding: 6px 12px; border-bottom: 1px solid #f0dca0; }
+.hero { background: var(--brand); color: #fff; padding: 28px 0 30px; background-image: radial-gradient(circle at 92% 20%, rgba(255,255,255,.12) 0 70px, transparent 71px), radial-gradient(circle at 80% 90%, rgba(232,163,61,.35) 0 46px, transparent 47px); }
+.eyebrow { margin: 0; text-transform: uppercase; letter-spacing: .08em; font-size: 13px; opacity: .85; }
+.hero h1 { margin: 4px 0 2px; font-size: clamp(28px, 6vw, 40px); line-height: 1.1; }
+.tagline { margin: 0 0 10px; font-size: 17px; opacity: .92; }
+.intro { margin: 0; max-width: 640px; opacity: .95; }
+.list-head { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 22px 0 10px; flex-wrap: wrap; }
+.list-head h2 { margin: 0; }
+.age-filter { font-size: 14px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+select, input, textarea { font: inherit; color: inherit; border: 1px solid #c9d1cd; border-radius: 10px; padding: 10px 12px; background: #fff; width: 100%; min-height: 44px; }
+.age-filter select { width: auto; min-width: 140px; }
+input:focus, select:focus, textarea:focus, button:focus-visible { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transparent); outline-offset: 1px; border-color: var(--brand); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+.card h3 { margin: 0; font-size: 19px; }
+.meta { margin: 0; color: var(--muted); font-size: 14px; }
+.meta b { color: var(--ink); font-weight: 600; }
+.blurb { margin: 4px 0 6px; font-size: 15px; }
+.card-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.price { font-weight: 700; font-size: 18px; }
+.price small { font-weight: 400; color: var(--muted); font-size: 13px; display: block; }
+.badge { align-self: flex-start; display: inline-block; font-size: 13px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #e7f2ee; color: var(--brand); }
+.badge.low { background: #fff1dc; color: #8a5300; }
+.badge.full { background: #f1f1f1; color: #555; }
+.badge.closed { background: #f1f1f1; color: #777; }
+button { font: inherit; cursor: pointer; border-radius: 10px; min-height: 44px; padding: 10px 16px; border: 0; }
+.primary { background: var(--brand); color: #fff; font-weight: 600; }
+.primary:hover { filter: brightness(1.08); }
+.primary[disabled] { opacity: .6; cursor: wait; }
+.secondary { background: #fff; color: var(--brand); border: 1px solid var(--brand); font-weight: 600; }
+.card .primary.wait { background: #fff; color: var(--ink); border: 1px solid #9aa5a0; }
+.link { background: none; color: var(--brand); text-decoration: underline; padding: 6px 0; min-height: 0; }
+.back { background: none; color: var(--brand); padding: 0; min-height: 36px; font-weight: 600; }
+.panel { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin: 22px 0; max-width: 720px; }
+.panel h2 { margin: 6px 0 8px; }
+.chosen { background: #f3f7f5; border-radius: 12px; padding: 12px 14px; font-size: 15px; margin-bottom: 8px; }
+.chosen b { font-size: 17px; }
+.chosen .wl { color: #8a5300; font-weight: 600; }
+fieldset { border: 0; padding: 0; margin: 16px 0 0; }
+legend { font-weight: 700; font-size: 17px; margin-bottom: 6px; }
+label { display: block; font-size: 14px; color: var(--muted); margin: 10px 0 0; }
+label > input, label > select, label > textarea { margin-top: 4px; color: var(--ink); }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+.opt { color: #8b938f; }
+.inline { display: inline-flex; align-items: center; gap: 8px; margin: 6px 18px 0 0; color: var(--ink); font-size: 16px; }
+.inline input { width: 22px; height: 22px; min-height: 0; margin: 0; accent-color: var(--brand); }
+.group-label { display: block; font-size: 14px; color: var(--muted); margin-top: 10px; }
+.waiver { background: #fafaf8; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 14px; font-size: 14px; }
+.waiver p { margin: 0 0 8px; }
+.small { font-size: 13px; color: var(--muted); }
+.note { background: #fff6e5; border-radius: 8px; padding: 8px 10px; font-size: 14px; margin: 8px 0 0; color: #6b4a00; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.err { color: var(--err); font-size: 13px; margin-top: 3px; display: block; }
+.invalid input, input.invalid, .invalid { border-color: var(--err); }
+.form-error { color: var(--err); font-weight: 600; }
+#submit { width: 100%; margin-top: 16px; font-size: 17px; }
+.done-head { display: flex; align-items: center; gap: 12px; }
+.tick { width: 44px; height: 44px; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; font-size: 24px; flex: none; }
+.done-head.wl .tick { background: var(--accent); }
+.done-actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0 4px; }
+.behind { margin-top: 18px; border-top: 1px dashed var(--line); padding-top: 10px; }
+.behind summary { cursor: pointer; font-weight: 600; color: var(--muted); }
+.behind h3 { font-size: 15px; margin: 14px 0 6px; }
+pre { white-space: pre-wrap; background: #f6f7f6; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin: 0; }
+.sheet-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+#sheet { border-collapse: collapse; font-size: 12px; white-space: nowrap; }
+#sheet th, #sheet td { border: 1px solid #e3e3e3; padding: 4px 8px; text-align: left; }
+#sheet th { background: #eef3f0; }
+.empty { color: var(--muted); }
+.foot { padding: 24px 18px 40px; color: var(--muted); font-size: 14px; }
+@media (max-width: 560px) {
+  .row { grid-template-columns: 1fr; }
+  .panel { padding: 14px; margin: 14px -4px; border-radius: 14px; }
+  .list-head { align-items: stretch; }
+  .age-filter, .age-filter select { width: 100%; }
+}
+</style>
+</head>
+<body>
+<div class="sample-bar" role="note">Sample page for a made-up studio. Nothing you type here is sent anywhere.</div>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow" id="season"></p>
+    <h1 id="studio-name"></h1>
+    <p class="tagline" id="tagline"></p>
+    <p class="intro" id="intro"></p>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <section aria-labelledby="classes-h">
+    <div class="list-head">
+      <h2 id="classes-h">Classes</h2>
+      <label class="age-filter">Child's age
+        <select id="age">
+          <option value="">Any age</option>
+        </select>
+      </label>
+    </div>
+    <div id="classes" class="cards"></div>
+    <p class="empty" id="empty" hidden>No classes for that age this season. Try "Any age", or call us and we'll suggest one.</p>
+  </section>
+
+  <section id="signup" class="panel" hidden aria-labelledby="signup-h" tabindex="-1">
+    <button type="button" class="back" id="back">← All classes</button>
+    <h2 id="signup-h">Sign up</h2>
+    <div class="chosen" id="chosen"></div>
+    <form id="form" novalidate>
+      <fieldset>
+        <legend>Your child</legend>
+        <div class="row">
+          <label>First name<input name="childFirst" autocomplete="off" required></label>
+          <label>Last name<input name="childLast" autocomplete="off" required></label>
+        </div>
+        <label>Birth date<input name="birth" type="date" required></label>
+        <p class="note" id="age-note" hidden></p>
+        <label>Allergies, medical or learning notes <span class="opt">(optional)</span><textarea name="notes" rows="2" placeholder="For example: peanut allergy, wears glasses, needs a quiet spot"></textarea></label>
+      </fieldset>
+      <fieldset>
+        <legend>You</legend>
+        <label>Your full name<input name="parentName" autocomplete="name" required></label>
+        <div class="row">
+          <label>Email<input name="email" type="email" autocomplete="email" inputmode="email" required></label>
+          <label>Mobile phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+        </div>
+        <div class="row">
+          <label>Emergency contact (not you)<input name="emergencyName" autocomplete="off" required></label>
+          <label>Their phone<input name="emergencyPhone" type="tel" inputmode="tel" autocomplete="off" required></label>
+        </div>
+        <label>Anyone else allowed to pick up? <span class="opt">(optional)</span><input name="pickup" autocomplete="off" placeholder="Name and relationship"></label>
+      </fieldset>
+      <fieldset>
+        <legend>A few last things</legend>
+        <div class="radio-group" role="radiogroup" aria-labelledby="photo-l">
+          <span id="photo-l" class="group-label">May we share photos of your child's artwork with their face in it?</span>
+          <label class="inline"><input type="radio" name="photo" value="Yes"> Yes</label>
+          <label class="inline"><input type="radio" name="photo" value="No"> No</label>
+        </div>
+        <label id="pay-wrap">How would you like to pay?<select name="payment" id="payment"></select></label>
+        <div class="waiver">
+          <p id="waiver-text"></p>
+          <p class="small" id="refund"></p>
+          <label class="inline check"><input type="checkbox" name="waiver" value="yes"> I agree</label>
+          <label>Type your full name to sign<input name="signature" autocomplete="off" required></label>
+        </div>
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      </fieldset>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <button type="submit" class="primary" id="submit">Sign up</button>
+    </form>
+  </section>
+
+  <section id="done" class="panel" hidden tabindex="-1" aria-live="polite">
+    <div class="done-head">
+      <div class="tick" aria-hidden="true">✓</div>
+      <h2 id="done-h"></h2>
+    </div>
+    <p id="done-text"></p>
+    <div class="done-actions">
+      <button type="button" class="primary" id="another">Sign up another child</button>
+      <button type="button" class="secondary" id="to-list">Back to classes</button>
+    </div>
+    <details class="behind" id="behind" open>
+      <summary>Behind the scenes (the studio sees this, not parents)</summary>
+      <h3>Email to the parent</h3>
+      <pre id="mail-parent"></pre>
+      <h3>Email to the studio</h3>
+      <pre id="mail-studio"></pre>
+      <h3>New row in the studio's Google Sheet</h3>
+      <div class="sheet-wrap"><table id="sheet"></table></div>
+      <button type="button" class="link" id="reset">Reset the sample spots</button>
+    </details>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <p id="contact"></p>
+  <p class="small">Sample built by Lonexa LLC, Lexington, KY. Juniper Art Studio is made up.</p>
+</footer>
+<script>window.SETTINGS = {"studio":{"name":"Juniper Art Studio","tagline":"Kids' art classes in Lexington, KY","address":"123 Sample Street, Lexington, KY 40502","phone":"(859) 555-0142","email":"hello@example.com","brandColor":"#2f6f5e","accentColor":"#e8a33d","season":"Winter/Spring 2027 classes","intro":"Pick a class, fill in one short form, and you're done. You'll get a confirmation email right away. If a class is full, you can join the waitlist and we'll email you when a spot opens.","payment":"Pay at your first class (cash or check), or ask for a card payment link.","paymentOptions":["Cash or check at the first class","Email me a card payment link","Venmo"],"waiver":"I give permission for my child to take part in art classes at Juniper Art Studio. I understand art materials can stain clothes, and that the studio will call me, then my emergency contact, if my child is hurt or unwell. In an emergency I authorize the staff to get medical care for my child.","refundPolicy":"Full refund until 7 days before the first class. After that, studio credit only.","demo":true},"endpoint":"","classes":[{"id":"tiny-artists","name":"Tiny Artists","ages":"3–5 with a grown-up","ageMin":3,"ageMax":5,"day":"Saturday","time":"9:30–10:15 AM","start":"2027-01-16","weeks":6,"price":90,"capacity":8,"taken":5,"blurb":"Squish, smear and stamp. Big-paper painting, collage and play dough for little hands, with a grown-up alongside."},{"id":"draw-paint","name":"Draw & Paint Basics","ages":"6–8","ageMin":6,"ageMax":8,"day":"Tuesday","time":"4:30–5:30 PM","start":"2027-01-12","weeks":8,"price":160,"capacity":10,"taken":10,"blurb":"Line, shape and color: drawing from life, watercolor and tempera, with a finished piece to take home every week."},{"id":"clay-lab","name":"Clay Lab","ages":"7–11","ageMin":7,"ageMax":11,"day":"Thursday","time":"4:30–5:45 PM","start":"2027-01-14","weeks":6,"price":150,"fee":"plus a $15 firing fee","capacity":8,"taken":6,"blurb":"Pinch pots, coil vases and a clay creature, fired and glazed. Pieces come home two weeks after the last class."},{"id":"comics","name":"Comics & Cartooning","ages":"9–13","ageMin":9,"ageMax":13,"day":"Wednesday","time":"5:00–6:15 PM","start":"2027-01-13","weeks":8,"price":170,"capacity":10,"taken":3,"blurb":"Characters, panels and lettering. Every student finishes and prints their own mini comic."},{"id":"homeschool","name":"Homeschool Art Morning","ages":"6–12","ageMin":6,"ageMax":12,"day":"Friday","time":"10:00–11:30 AM","start":"2027-01-15","weeks":8,"price":180,"capacity":12,"taken":4,"blurb":"A different artist and medium each week, from Matisse cut-outs to printmaking. Siblings welcome in the same class."},{"id":"teen-studio","name":"Teen Studio: Portfolio","ages":"13–17","ageMin":13,"ageMax":17,"day":"Monday","time":"6:00–7:30 PM","start":"2027-01-11","weeks":8,"price":190,"capacity":8,"taken":7,"blurb":"Figure drawing, still life and a self-directed project, with feedback for school and summer-program portfolios."},{"id":"mlk-camp","name":"No-School Day Art Camp","ages":"6–11","ageMin":6,"ageMax":11,"day":"Monday, Jan 18 (MLK Day)","time":"9:00 AM–3:00 PM","start":"2027-01-18","weeks":1,"oneDay":true,"price":65,"capacity":16,"taken":9,"blurb":"A full day of painting, clay and a group mural while school is out. Bring a lunch; we provide snacks."}]};</script>
+<script>// Pure helpers shared by the page (browser) and the tests (Node). No DOM in here.
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) module.exports = factory();
+  else root.SignupLogic = factory();
+})(typeof self !== "undefined" ? self : this, function () {
+  const DAY_MS = 86400000;
+
+  function spotsLeft(cls) {
+    return Math.max(0, (Number(cls.capacity) || 0) - (Number(cls.taken) || 0));
+  }
+
+  /** "3 spots left", "1 spot left", "Full: join the waitlist", "Closed". */
+  function availability(cls) {
+    if (cls.open === false) return { state: "closed", label: "Sign-ups closed" };
+    const left = spotsLeft(cls);
+    if (left === 0) return { state: "full", label: "Full: join the waitlist" };
+    if (left <= 2) return { state: "low", label: left === 1 ? "1 spot left" : left + " spots left" };
+    return { state: "open", label: left + " spots left" };
+  }
+
+  function parseDate(iso) {
+    const [y, m, d] = String(iso).split("-").map(Number);
+    return new Date(Date.UTC(y, m - 1, d));
+  }
+
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function shortDate(iso) {
+    const d = parseDate(iso);
+    return MONTHS[d.getUTCMonth()] + " " + d.getUTCDate();
+  }
+
+  /** "Jan 12 – Mar 2 (8 weeks)" or "Jan 18 (one day)". */
+  function dateRange(cls) {
+    if (cls.oneDay || Number(cls.weeks) === 1) return shortDate(cls.start) + " (one day)";
+    const end = new Date(parseDate(cls.start).getTime() + (Number(cls.weeks) - 1) * 7 * DAY_MS);
+    const endIso = end.toISOString().slice(0, 10);
+    return shortDate(cls.start) + " – " + shortDate(endIso) + " (" + cls.weeks + " weeks)";
+  }
+
+  /** Whole years old on a given ISO date. */
+  function ageOn(birthIso, onIso) {
+    const b = parseDate(birthIso), o = parseDate(onIso);
+    let age = o.getUTCFullYear() - b.getUTCFullYear();
+    if (o.getUTCMonth() < b.getUTCMonth() || (o.getUTCMonth() === b.getUTCMonth() && o.getUTCDate() < b.getUTCDate())) age--;
+    return age;
+  }
+
+  /** A gentle note (not a block) when the child's age on the first class is outside the class range. */
+  function ageNote(cls, birthIso) {
+    if (!birthIso || cls.ageMin == null) return "";
+    const age = ageOn(birthIso, cls.start);
+    if (isNaN(age)) return "";
+    if (age < cls.ageMin || age > cls.ageMax) {
+      return "Your child will be " + age + " on the first day. This class is for ages " + cls.ages + ". You can still send the form, and the studio will check with you.";
+    }
+    return "";
+  }
+
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function digits(s) { return String(s || "").replace(/\D/g, ""); }
+
+  /** Returns { field: message } for every problem; empty object means OK. */
+  function validate(f) {
+    const e = {};
+    const req = { childFirst: "Child's first name", childLast: "Child's last name", birth: "Birth date", parentName: "Your name", email: "Email", phone: "Mobile phone", emergencyName: "Emergency contact", emergencyPhone: "Emergency contact phone", signature: "Your typed name" };
+    for (const k of Object.keys(req)) if (!String(f[k] || "").trim()) e[k] = req[k] + " is required";
+    if (f.email && !EMAIL_RE.test(String(f.email).trim())) e.email = "That email doesn't look right";
+    if (f.phone && digits(f.phone).length < 10) e.phone = "Please include the area code";
+    if (f.emergencyPhone && digits(f.emergencyPhone).length < 10) e.emergencyPhone = "Please include the area code";
+    if (f.emergencyPhone && f.phone && digits(f.emergencyPhone) === digits(f.phone)) e.emergencyPhone = "Please give someone other than you, in case we can't reach you";
+    if (f.birth && !/^\d{4}-\d{2}-\d{2}$/.test(f.birth)) e.birth = "Please pick a date";
+    if (!f.photo) e.photo = "Please choose yes or no";
+    if (!f.waiver) e.waiver = "Please tick the box to agree";
+    if (f.signature && f.parentName && norm(f.signature) !== norm(f.parentName)) e.signature = "Please type your name exactly as above";
+    return e;
+  }
+  function norm(s) { return String(s).trim().toLowerCase().replace(/\s+/g, " "); }
+
+  /** Decide the result of a sign-up against the current count. */
+  function decide(cls, waitlistAhead) {
+    if (cls.open === false) return { status: "Closed" };
+    if (spotsLeft(cls) > 0) return { status: "Registered" };
+    return { status: "Waitlist", position: (Number(waitlistAhead) || 0) + 1 };
+  }
+
+  function money(n) { return "$" + Number(n).toLocaleString("en-US"); }
+
+  function parentEmail(studio, cls, f, result) {
+    const who = f.childFirst + " " + f.childLast;
+    const head = result.status === "Registered"
+      ? who + " is registered for " + cls.name + "."
+      : who + " is #" + result.position + " on the waitlist for " + cls.name + ". We'll email you the moment a spot opens.";
+    return {
+      subject: (result.status === "Registered" ? "You're registered: " : "Waitlist: ") + cls.name + " at " + studio.name,
+      body: [
+        "Hi " + f.parentName.split(" ")[0] + ",",
+        "",
+        head,
+        "",
+        "When: " + cls.day + ", " + cls.time + ", " + dateRange(cls),
+        "Where: " + studio.address,
+        "Cost: " + money(cls.price) + (cls.fee ? " " + cls.fee : "") + (result.status === "Registered" ? " (" + (f.payment || studio.payment) + ")" : " (nothing is due unless a spot opens)"),
+        "",
+        "Questions? Just reply to this email or call " + studio.phone + ".",
+        "",
+        studio.name
+      ].join("\n")
+    };
+  }
+
+  function studioEmail(studio, cls, f, result) {
+    return {
+      subject: "New sign-up: " + f.childFirst + " " + f.childLast + ", " + cls.name + (result.status === "Waitlist" ? " (waitlist #" + result.position + ")" : ""),
+      body: [
+        "Class: " + cls.name + " (" + cls.day + " " + cls.time + ")",
+        "Status: " + (result.status === "Waitlist" ? "Waitlist #" + result.position : "Registered"),
+        "Child: " + f.childFirst + " " + f.childLast + ", born " + f.birth,
+        "Parent: " + f.parentName + ", " + f.email + ", " + f.phone,
+        "Emergency: " + f.emergencyName + ", " + f.emergencyPhone,
+        "Allergies/notes: " + (f.notes || "none"),
+        "Pickup also allowed: " + (f.pickup || "not given"),
+        "Photos OK: " + f.photo,
+        "Payment: " + (f.payment || "not chosen"),
+        "Waiver: agreed, signed \"" + f.signature + "\"",
+        "",
+        "It's also a new row in your Sign-ups spreadsheet."
+      ].join("\n")
+    };
+  }
+
+  /** Column order for the spreadsheet (and the demo's preview row). */
+  const COLUMNS = ["Submitted", "Status", "Class", "Child first", "Child last", "Birth date", "Parent", "Email", "Phone", "Emergency contact", "Emergency phone", "Allergies/notes", "Pickup also allowed", "Photos OK", "Payment", "Signed as"];
+  function sheetRow(cls, f, result, when) {
+    return [when, result.status === "Waitlist" ? "Waitlist #" + result.position : result.status, cls.name, f.childFirst, f.childLast, f.birth, f.parentName, f.email, f.phone, f.emergencyName, f.emergencyPhone, f.notes || "", f.pickup || "", f.photo, f.payment || "", f.signature];
+  }
+
+  return { spotsLeft, availability, dateRange, shortDate, ageOn, ageNote, validate, decide, money, parentEmail, studioEmail, COLUMNS, sheetRow };
+});
+</script>
+<script>// Class sign-up page. Demo mode (no endpoint): sign-ups are kept in this browser only.
+// Live mode (settings.endpoint = the studio's Apps Script web app URL): classes and spots come from
+// the studio's Google Sheet, and each sign-up is saved there and emailed by the script.
+(function () {
+  const S = window.SETTINGS, L = window.SignupLogic;
+  const studio = S.studio;
+  const live = !!S.endpoint;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const DEMO_KEY = "signup-demo-v1";
+
+  let classes = S.classes.map((c) => Object.assign({}, c));
+  let current = null;
+  let lastParent = null;
+  let keepParentNext = false; // set by "Sign up another child"
+
+  // ---- demo-mode storage (this browser only) ----
+  function demoState() { try { return JSON.parse(localStorage.getItem(DEMO_KEY)) || { extra: {}, waitlist: {} }; } catch (e) { return { extra: {}, waitlist: {} }; } }
+  function saveDemo(st) { try { localStorage.setItem(DEMO_KEY, JSON.stringify(st)); } catch (e) { /* private mode: fine */ } }
+  function applyDemo() {
+    const st = demoState();
+    classes = S.classes.map((c) => Object.assign({}, c, { taken: (c.taken || 0) + (st.extra[c.id] || 0) }));
+  }
+
+  // ---- page text ----
+  document.documentElement.style.setProperty("--brand", studio.brandColor || "#2f6f5e");
+  document.documentElement.style.setProperty("--accent", studio.accentColor || "#e8a33d");
+  $("season").textContent = studio.season;
+  $("studio-name").textContent = studio.name;
+  $("tagline").textContent = studio.tagline;
+  $("intro").textContent = studio.intro;
+  $("waiver-text").textContent = studio.waiver;
+  $("refund").textContent = studio.refundPolicy;
+  $("contact").innerHTML = esc(studio.name) + " · " + esc(studio.address) + " · <a href=\"tel:" + esc(studio.phone.replace(/\D/g, "")) + "\">" + esc(studio.phone) + "</a> · <a href=\"mailto:" + esc(studio.email) + "\">" + esc(studio.email) + "</a>";
+  if (!studio.demo) { document.querySelector(".sample-bar").remove(); document.querySelector(".foot .small").remove(); }
+  const pay = $("payment");
+  (studio.paymentOptions || []).forEach((p) => pay.insertAdjacentHTML("beforeend", "<option>" + esc(p) + "</option>"));
+  if (!(studio.paymentOptions || []).length) $("pay-wrap").remove();
+  for (let a = 3; a <= 17; a++) $("age").insertAdjacentHTML("beforeend", "<option value=\"" + a + "\">" + a + "</option>");
+
+  // ---- class list ----
+  function render() {
+    const age = Number($("age").value) || null;
+    const shown = classes.filter((c) => !age || (age >= c.ageMin && age <= c.ageMax));
+    $("empty").hidden = shown.length > 0;
+    $("classes").innerHTML = shown.map((c) => {
+      const av = L.availability(c);
+      const btn = av.state === "closed" ? "" : "<button type=\"button\" class=\"primary" + (av.state === "full" ? " wait" : "") + "\" data-id=\"" + esc(c.id) + "\">" + (av.state === "full" ? "Join waitlist" : "Sign up") + "</button>";
+      return "<article class=\"card\" id=\"c-" + esc(c.id) + "\">" +
+        "<span class=\"badge " + av.state + "\">" + esc(av.label) + "</span>" +
+        "<h3>" + esc(c.name) + "</h3>" +
+        "<p class=\"meta\"><b>Ages " + esc(c.ages) + "</b> · " + esc(c.day) + " " + esc(c.time) + "</p>" +
+        "<p class=\"meta\">" + esc(L.dateRange(c)) + "</p>" +
+        "<p class=\"blurb\">" + esc(c.blurb) + "</p>" +
+        "<div class=\"card-foot\"><span class=\"price\">" + L.money(c.price) + (c.fee ? "<small>" + esc(c.fee) + "</small>" : "") + "</span>" + btn + "</div>" +
+        "</article>";
+    }).join("");
+  }
+  $("age").addEventListener("change", render);
+  $("classes").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-id]");
+    if (b) openForm(b.dataset.id);
+  });
+
+  // ---- form ----
+  const form = $("form");
+  function show(id) {
+    for (const s of ["signup", "done"]) $(s).hidden = s !== id;
+    document.querySelector("#main > section").hidden = !!id;
+    const el = id ? $(id) : $("classes-h");
+    window.scrollTo({ top: 0 });
+    if (id) el.focus({ preventScroll: true });
+  }
+  function openForm(id, keepParent) {
+    current = classes.find((c) => c.id === id);
+    const av = L.availability(current);
+    $("signup-h").textContent = av.state === "full" ? "Join the waitlist" : "Sign up";
+    $("chosen").innerHTML = "<b>" + esc(current.name) + "</b><br>" + esc(current.day) + ", " + esc(current.time) + " · " + esc(L.dateRange(current)) + "<br>Ages " + esc(current.ages) + " · " + L.money(current.price) + (current.fee ? " " + esc(current.fee) : "") +
+      (av.state === "full" ? "<br><span class=\"wl\">This class is full. Send the form to join the waitlist: nothing is due unless a spot opens.</span>" : "");
+    form.reset();
+    clearErrors();
+    if ((keepParent || keepParentNext) && lastParent) for (const k of Object.keys(lastParent)) if (form.elements[k]) form.elements[k].value = lastParent[k];
+    keepParentNext = false;
+    $("age-note").hidden = true;
+    $("submit").textContent = av.state === "full" ? "Join the waitlist" : "Sign up";
+    show("signup");
+  }
+  $("back").addEventListener("click", () => show(null));
+  $("to-list").addEventListener("click", () => { keepParentNext = false; render(); show(null); });
+  $("another").addEventListener("click", () => { keepParentNext = true; render(); show(null); document.getElementById("classes-h").scrollIntoView(); });
+  form.elements.birth.addEventListener("change", () => {
+    const n = L.ageNote(current, form.elements.birth.value);
+    $("age-note").textContent = n; $("age-note").hidden = !n;
+  });
+
+  function values() {
+    const f = {};
+    for (const el of form.elements) {
+      if (!el.name) continue;
+      if (el.type === "radio") { if (el.checked) f[el.name] = el.value; }
+      else if (el.type === "checkbox") f[el.name] = el.checked;
+      else f[el.name] = el.value.trim();
+    }
+    return f;
+  }
+  function clearErrors() {
+    form.querySelectorAll(".err").forEach((e) => e.remove());
+    form.querySelectorAll(".invalid").forEach((e) => e.classList.remove("invalid"));
+    $("form-error").hidden = true;
+  }
+  function showErrors(errs) {
+    let first = null;
+    for (const [k, msg] of Object.entries(errs)) {
+      const el = form.elements[k];
+      const node = el && (el.length && !el.tagName ? el[0] : el);
+      if (!node) continue;
+      const host = node.type === "radio" ? node.closest(".radio-group") : node.type === "checkbox" ? node.closest("label") : node;
+      host.classList.add("invalid");
+      host.insertAdjacentHTML("afterend", "<span class=\"err\">" + esc(msg) + "</span>");
+      if (!first) first = node;
+    }
+    $("form-error").textContent = "Please fix the " + (Object.keys(errs).length === 1 ? "item" : Object.keys(errs).length + " items") + " marked in red.";
+    $("form-error").hidden = false;
+    if (first) first.focus();
+  }
+
+  // Clear a field's red message as soon as it's edited.
+  function clearField(e) {
+    const el = e.target;
+    if (!el.name) return;
+    const host = el.type === "radio" ? el.closest(".radio-group") : el.type === "checkbox" ? el.closest("label") : el;
+    if (host && host.classList.contains("invalid")) {
+      host.classList.remove("invalid");
+      const next = host.nextElementSibling;
+      if (next && next.classList.contains("err")) next.remove();
+    }
+    if (!form.querySelector(".err")) $("form-error").hidden = true;
+  }
+  form.addEventListener("input", clearField);
+  form.addEventListener("change", clearField);
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    clearErrors();
+    const f = values();
+    if (f.website) return; // bot
+    const errs = L.validate(f);
+    if (Object.keys(errs).length) return showErrors(errs);
+    const btn = $("submit");
+    btn.disabled = true; btn.textContent = "Sending…";
+    try {
+      const result = live ? await sendLive(f) : sendDemo(f);
+      lastParent = { parentName: f.parentName, email: f.email, phone: f.phone, emergencyName: f.emergencyName, emergencyPhone: f.emergencyPhone, pickup: f.pickup };
+      done(f, result);
+    } catch (err) {
+      $("form-error").textContent = "Sorry, that didn't go through (" + err.message + "). Please try again, or call " + studio.phone + ".";
+      $("form-error").hidden = false;
+    } finally {
+      btn.disabled = false; btn.textContent = "Sign up";
+    }
+  });
+
+  function sendDemo(f) {
+    const st = demoState();
+    const result = L.decide(current, (st.waitlist[current.id] || 0));
+    if (result.status === "Registered") st.extra[current.id] = (st.extra[current.id] || 0) + 1;
+    else st.waitlist[current.id] = (st.waitlist[current.id] || 0) + 1;
+    saveDemo(st); applyDemo();
+    return result;
+  }
+
+  async function sendLive(f) {
+    // text/plain keeps this a "simple" request, so Apps Script needs no CORS preflight.
+    const r = await fetch(S.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ classId: current.id, form: f }) });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || "not saved");
+    const c = classes.find((x) => x.id === current.id);
+    if (c && typeof j.taken === "number") c.taken = j.taken;
+    return { status: j.status, position: j.position };
+  }
+
+  function done(f, result) {
+    const wl = result.status === "Waitlist";
+    $("done").querySelector(".done-head").classList.toggle("wl", wl);
+    $("done-h").textContent = wl ? "You're #" + result.position + " on the waitlist" : "You're signed up!";
+    $("done-text").textContent = wl
+      ? f.childFirst + " is on the waitlist for " + current.name + ". We sent a confirmation to " + f.email + " and will email you the moment a spot opens."
+      : f.childFirst + " is registered for " + current.name + ", " + current.day + " " + current.time + ", starting " + L.shortDate(current.start) + ". A confirmation email is on its way to " + f.email + ".";
+    const behind = $("behind");
+    if (live) behind.remove();
+    else {
+      const pm = L.parentEmail(studio, current, f, result), sm = L.studioEmail(studio, current, f, result);
+      $("mail-parent").textContent = "To: " + f.email + "\nSubject: " + pm.subject + "\n\n" + pm.body;
+      $("mail-studio").textContent = "To: " + studio.email + "\nSubject: " + sm.subject + "\n\n" + sm.body;
+      const when = new Date().toLocaleString("en-US", { month: "numeric", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
+      $("sheet").innerHTML = "<tr>" + L.COLUMNS.map((c) => "<th>" + esc(c) + "</th>").join("") + "</tr><tr>" + L.sheetRow(current, f, result, when).map((v) => "<td>" + esc(v) + "</td>").join("") + "</tr>";
+    }
+    show("done");
+  }
+
+  $("reset").addEventListener("click", () => { saveDemo({ extra: {}, waitlist: {} }); applyDemo(); render(); show(null); });
+
+  // ---- start ----
+  async function start() {
+    if (live) {
+      try {
+        const r = await fetch(S.endpoint);
+        const j = await r.json();
+        if (j.ok && Array.isArray(j.classes) && j.classes.length) classes = j.classes;
+      } catch (e) { /* fall back to the classes in settings */ }
+    } else applyDemo();
+    render();
+    const m = location.hash.match(/^#signup=(.+)$/);
+    if (m && classes.some((c) => c.id === m[1])) openForm(m[1]);
+  }
+  start();
+})();
+</script>
+</body>
+</html>

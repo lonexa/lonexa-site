@@ -1,0 +1,97 @@
+/**
+ * Money, in any currency.
+ *
+ * Every amount is stored as an integer count of hundredths of the seller's
+ * currency ("cents" below, whatever the currency is). Intermediate results such
+ * as a unit cost of 0.4166… cents per sticker stay fractional on purpose and are
+ * rounded once, at the end, so twelve parts at a fraction of a cent each do not
+ * pick up twelve rounding errors.
+ *
+ * Pure: no React, no React Native. Tested with node --test.
+ */
+
+/** A short list for the picker. Any ISO 4217 code typed in Settings also works. */
+export const COMMON_CURRENCIES = ['USD', 'CAD', 'GBP', 'EUR', 'AUD', 'NZD'] as const;
+
+/** Round half away from zero to a whole cent. */
+export function roundCents(cents: number): number {
+  if (!Number.isFinite(cents)) return 0;
+  return Math.sign(cents) * Math.round(Math.abs(cents));
+}
+
+/** True for a plausible ISO 4217 code: three letters. */
+export function isCurrencyCode(code: string): boolean {
+  return /^[A-Z]{3}$/.test(code);
+}
+
+/**
+ * "$12.50", "£3.20", "CA$4.00". Falls back to "XYZ 12.50" if this runtime's
+ * Intl does not know the code, so a typo in Settings never crashes a screen.
+ */
+export function formatMoney(cents: number, currency = 'USD'): string {
+  const amount = roundCents(cents) / 100;
+  try {
+    return new Intl.NumberFormat(undefined, {
+      style: 'currency',
+      currency,
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    }).format(amount);
+  } catch {
+    return `${currency} ${amount.toFixed(2)}`;
+  }
+}
+
+/** Unit costs are often fractions of a cent: show up to 4 decimals of the currency, trimmed. */
+export function formatUnitCost(cents: number, currency = 'USD'): string {
+  const amount = cents / 100;
+  if (Math.abs(cents) >= 100 || Number.isInteger(cents)) return formatMoney(cents, currency);
+  try {
+    return new Intl.NumberFormat(undefined, {
+      style: 'currency',
+      currency,
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 4,
+    }).format(amount);
+  } catch {
+    return `${currency} ${amount.toFixed(4).replace(/0+$/, '').replace(/\.$/, '')}`;
+  }
+}
+
+/**
+ * "12.50", "12,50", "$12.50", " 12 " -> 1250. Empty -> null. Anything that is
+ * not a non-negative number -> NaN, so the form can say so.
+ */
+export function parseMoney(input: string): number | null {
+  // Drop spaces and currency symbols; any letter left over means it is not a number.
+  const s = input.trim().replace(/[^\p{L}\d.,-]/gu, '');
+  if (s === '') return null;
+  if (/\p{L}/u.test(s)) return Number.NaN;
+  const n = parseDecimal(s);
+  if (n === null || n < 0) return Number.NaN;
+  return roundCents(n * 100);
+}
+
+/** "2.5", "2,5", "1,000.5" -> number. Empty -> null. Garbage -> null. */
+export function parseDecimal(input: string): number | null {
+  let s = input.trim();
+  if (s === '') return null;
+  // "1,000.50" -> thousands comma; "2,5" -> decimal comma.
+  if (s.includes('.') && s.includes(',')) s = s.replace(/,/g, '');
+  else s = s.replace(',', '.');
+  if (!/^-?\d*\.?\d+$|^-?\d+\.$/.test(s)) return null;
+  const n = Number(s);
+  return Number.isFinite(n) ? n : null;
+}
+
+/** Cents back to the plain text a field shows when editing: 1250 -> "12.50". */
+export function centsToInput(cents: number | null | undefined): string {
+  if (cents === null || cents === undefined) return '';
+  return (cents / 100).toFixed(2);
+}
+
+/** A quantity for display: 0.5 -> "0.5", 2 -> "2", 0.16666 -> "0.167". */
+export function formatQty(q: number): string {
+  if (Number.isInteger(q)) return String(q);
+  return String(Math.round(q * 1000) / 1000);
+}

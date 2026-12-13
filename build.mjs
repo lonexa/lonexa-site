@@ -122,6 +122,12 @@ const APPS = [
     name: 'Work Months',
     docs: ['privacy', 'terms'],
   },
+  {
+    // Local profile: no account and no server, so no /delete/.
+    slug: 'rabbitry-calendar',
+    name: 'Rabbitry Calendar',
+    docs: ['privacy', 'terms'],
+  },
 ];
 
 /** What each document is called, and where it comes from. */
@@ -473,7 +479,8 @@ ${urls
 writeFileSync(ROOT + 'sitemap.xml', sitemap);
 console.log(`sitemap.xml          ${urls.length} URLs`);
 
-writeFileSync(ROOT + 'robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
+// /demos/ holds sample pages for client pitches (each also noindex); keep crawlers out.
+writeFileSync(ROOT + 'robots.txt', `User-agent: *\nAllow: /\nDisallow: /demos/\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 console.log('robots.txt');
 
 if (failed) process.exit(1);

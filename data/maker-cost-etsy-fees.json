@@ -1,0 +1,35 @@
+{
+  "checked": "2026-12-12",
+  "how": "Read in headless Google Chrome (Playwright) on hive; plain HTTP fetches of etsy.com answer 403.",
+  "sources": {
+    "fees": { "url": "https://www.etsy.com/legal/fees", "lastUpdated": "Oct 5, 2026" },
+    "payments": { "url": "https://www.etsy.com/legal/etsy-payments", "lastUpdated": "Nov 24, 2026" },
+    "helpFeesTaxes": { "url": "https://help.etsy.com/hc/en-us/articles/115014483627" },
+    "helpFeeBasics": { "url": "https://help.etsy.com/hc/en-us/articles/360035902374" }
+  },
+  "us": {
+    "listingCents": 20,
+    "transactionPct": 6.5,
+    "processingPct": 3,
+    "processingFixedCents": 25,
+    "offsiteAdsPct": 15,
+    "offsiteAdsPctOver10k": 12,
+    "offsiteAdsCapCents": 10000,
+    "currencyConversionPct": 2.5
+  },
+  "quotes": {
+    "listingCents": "You will be charged a listing fee of $0.20 USD for each item that you list for sale on Etsy.com or Etsy's mobile apps. (legal/fees)",
+    "transactionPct": "you will be charged a transaction fee of 6.5% of the price you display for each listing plus the amount you charge for shipping and gift wrapping. (legal/fees)",
+    "processing": "United States: 3% + 0.25 USD (legal/etsy-payments, 9B)",
+    "offsiteAdsPct": "The standard fee you will pay is 15% on Attributed Orders, unless the 12% fee applies as described below. (legal/fees)",
+    "offsiteAdsCapCents": "the total Offsite Ads fee you'll pay on a single Attributed Order will not exceed $100 USD. (legal/fees)",
+    "currencyConversionPct": "you will be charged a 2.5% currency conversion fee on the sale amount to send funds to your payment account. (legal/fees)"
+  },
+  "examples": {
+    "sticker": { "priceCents": 1200, "shippingChargedCents": 0, "offsiteAd": false },
+    "candle": { "priceCents": 3500, "shippingChargedCents": 650, "offsiteAd": false },
+    "print": { "priceCents": 9000, "shippingChargedCents": 0, "offsiteAd": true },
+    "printNoAd": { "priceCents": 9000, "shippingChargedCents": 0, "offsiteAd": false },
+    "print12": { "priceCents": 9000, "shippingChargedCents": 0, "offsiteAd": true, "offsitePct": 12 }
+  }
+}
