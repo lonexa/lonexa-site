@@ -522,3 +522,18 @@ a { transition: color 120ms ease; }
   .doc-inner .table-wrap table.cuts { font-size: 0.6875rem; }
   .doc-inner .table-wrap table.cuts th, .doc-inner .table-wrap table.cuts td { padding-left: 0.1rem; padding-right: 0.1rem; }
 }
+
+/* ---------- not-a-government-app disclaimer and source lists ---------- */
+
+.gov-disclaimer {
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--brass);
+  padding: 0.85rem 1rem;
+  margin: 0 0 2rem;
+  max-width: var(--measure);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.doc .gov-disclaimer { margin-top: 1.25rem; }
+.gov-disclaimer a { white-space: nowrap; }
+.source-list li { overflow-wrap: anywhere; }
