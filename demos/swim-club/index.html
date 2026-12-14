@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Bramble Creek Swim Club · Member passes (demo)</title>
+  <meta name="description" content="Demo pool app for a made-up neighborhood swim club: photo passes, offline gate check-in, guest passes and renewals.">
+  <meta name="theme-color" content="#0f6e8c">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="icons/icon.svg" alt="" width="32" height="32"><div><strong>Bramble Creek</strong><span>Swim Club · 2027</span></div></div>
+    <button id="sync" class="pill" type="button" title="Sync status"><span class="dot"></span><span id="sync-text">…</span></button>
+  </header>
+  <div class="demo-note">Demo with a made-up pool. Names and families are fictional.</div>
+
+  <main id="view" tabindex="-1"></main>
+
+  <nav class="tabs" aria-label="Sections">
+    <a href="#gate" data-tab="gate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V9l8-6 8 6v12h-5v-7H9v7z"/></svg>Gate</a>
+    <a href="#members" data-tab="members"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9.5" r="2.5"/><path d="M2 20c0-4 3-6.5 7-6.5s7 2.5 7 6.5zM15 20c0-2-.6-3.6-1.6-4.8 3.6-.6 8.6.8 8.6 4.8z"/></svg>Members</a>
+    <a href="#guests" data-tab="guests"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4z"/></svg>Guests</a>
+    <a href="#renew" data-tab="renew"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6zM14 3v5h5M9 13h8M9 17h6"/></svg>Renew</a>
+  </nav>
+
+  <dialog id="sheet"></dialog>
+  <input id="photo-input" type="file" accept="image/*" capture="environment" hidden>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

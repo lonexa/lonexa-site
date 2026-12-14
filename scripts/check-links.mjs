@@ -9,6 +9,9 @@ import { join, dirname, relative, resolve, sep } from 'node:path';
 
 const root = resolve(dirname(new URL(import.meta.url).pathname), '..');
 const SKIP = new Set(['.git', 'node_modules', 'content', 'data', 'scripts']);
+// Single-page apps that route on location.hash (#gate, #members, ...): their
+// fragments are views drawn by JavaScript, not element ids, so skip that check.
+const HASH_ROUTED = new Set(['demos/swim-club/index.html']);
 
 function* htmlFiles(dir) {
   for (const name of readdirSync(dir)) {
@@ -46,7 +49,7 @@ for (const file of htmlFiles(root)) {
     const path = pathAndQuery.split('?')[0];
     const dest = path ? target(file, decodeURI(path)) : file;
     if (!existsSync(dest)) broken.push(`${relative(root, file)}: ${raw} (no ${relative(root, dest)})`);
-    else if (frag && dest.endsWith('.html') && !ids(dest).has(frag))
+    else if (frag && dest.endsWith('.html') && !HASH_ROUTED.has(relative(root, dest).split(sep).join('/')) && !ids(dest).has(frag))
       broken.push(`${relative(root, file)}: ${raw} (no id="${frag}" in ${relative(root, dest)})`);
   }
 }
