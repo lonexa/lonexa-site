@@ -1,0 +1,273 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thank-you image maker · Falcons Boosters</title><meta name="robots" content="noindex"><style>:root { --p: #0f3d2e; --a: #f2b632; --ink: #14211c; --paper: #fbf8f0; --muted: #5d6b65; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Liberation Sans", Arial, sans-serif; color: var(--ink); background: var(--paper); }
+a { color: var(--p); }
+.demo { background: #fff3cd; color: #5c4400; font-size: 14px; text-align: center; padding: 8px 12px; border-bottom: 1px solid #f0d98a; }
+header.hero { background: var(--p); color: #fff; padding: 48px 20px 56px; text-align: center; position: relative; overflow: hidden; }
+header.hero::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(115deg, transparent 0 90px, rgba(242,182,50,.10) 90px 130px); pointer-events: none; }
+.hero .kicker { color: var(--a); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: 14px; margin: 0; }
+.hero h1 { font-size: clamp(30px, 6vw, 52px); line-height: 1.1; margin: 10px auto 12px; max-width: 900px; }
+.hero p.lead { max-width: 640px; margin: 0 auto 26px; font-size: 19px; opacity: .92; }
+.btn { display: inline-block; background: var(--a); color: var(--ink); font-weight: 800; padding: 14px 26px; border-radius: 999px; text-decoration: none; margin: 6px; position: relative; z-index: 1; }
+.btn.ghost { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.7); }
+main { max-width: 1100px; margin: 0 auto; padding: 0 18px 40px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: -30px 0 34px; position: relative; z-index: 2; }
+.stat { background: #fff; border-radius: 14px; padding: 16px; text-align: center; box-shadow: 0 4px 18px rgba(0,0,0,.08); }
+.stat b { display: block; font-size: 30px; color: var(--p); }
+.stat span { color: var(--muted); font-size: 15px; }
+h2 { font-size: 30px; margin: 40px 0 6px; color: var(--p); }
+h2 + p.sub { margin: 0 0 18px; color: var(--muted); }
+#tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.tier { background: #fff; border-radius: 16px; padding: 18px 18px 10px; border-top: 6px solid var(--p); box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+.tier-stadium { border-top-color: var(--a); }
+.tier h3 { margin: 0; font-size: 19px; }
+.tier .price { font-size: 32px; font-weight: 800; margin: 2px 0 4px; color: var(--p); }
+.tier .spots { display: inline-block; background: #e8f3ee; color: var(--p); font-size: 13px; font-weight: 700; padding: 2px 10px; border-radius: 999px; margin: 0 0 6px; }
+.tier .spots.full { background: #fde2e1; color: #9b1c1c; }
+.tier ul { padding-left: 18px; margin: 8px 0; font-size: 15px; }
+.tier li { margin: 4px 0; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; counter-reset: s; }
+.step { background: #fff; border-radius: 14px; padding: 18px 18px 14px 64px; position: relative; }
+.step::before { counter-increment: s; content: counter(s); position: absolute; left: 16px; top: 16px; width: 34px; height: 34px; border-radius: 50%; background: var(--p); color: #fff; font-weight: 800; display: grid; place-items: center; }
+.step h3 { margin: 0 0 4px; font-size: 18px; }
+.step p { margin: 0; font-size: 15px; color: var(--muted); }
+.wall-group { margin: 18px 0 26px; }
+.wall-group h3 { font-size: 15px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid #e6e0d0; padding-bottom: 6px; }
+.logos { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.wall-stadium .logos { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.wall-gold .logos { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.logos .item { background: #fff; border-radius: 12px; padding: 12px; display: grid; place-items: center; aspect-ratio: 5 / 2; box-shadow: 0 1px 6px rgba(0,0,0,.06); text-decoration: none; color: var(--ink); }
+.logos .item img { max-width: 100%; max-height: 100%; }
+.logos .item .name { font-weight: 700; text-align: center; }
+.names { display: flex; flex-wrap: wrap; gap: 8px 10px; }
+.names .item { background: #fff; padding: 6px 14px; border-radius: 999px; font-size: 15px; }
+.cta { background: var(--p); color: #fff; border-radius: 18px; padding: 26px; text-align: center; margin-top: 30px; }
+.cta h2 { color: #fff; margin-top: 0; }
+footer { text-align: center; color: var(--muted); font-size: 14px; padding: 24px 18px 40px; }
+.muted { color: var(--muted); }
+@media (max-width: 520px) { body { font-size: 16px; } .hero p.lead { font-size: 17px; } h2 { font-size: 25px; } .stat b { font-size: 25px; } }
+
+.tool { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: 22px; margin-top: 22px; }
+.panel { background: #fff; border-radius: 14px; padding: 18px; }
+label { display: block; font-weight: 700; margin: 12px 0 4px; font-size: 15px; }
+select, input, textarea { width: 100%; font: inherit; padding: 9px; border: 1px solid #cfc8b6; border-radius: 8px; background: #fff; }
+textarea { height: 150px; font-size: 14px; }
+button { font: inherit; font-weight: 800; background: var(--p); color: #fff; border: 0; border-radius: 999px; padding: 11px 20px; margin: 14px 8px 0 0; cursor: pointer; }
+canvas { width: 100%; max-width: 540px; height: auto; border-radius: 14px; box-shadow: 0 4px 18px rgba(0,0,0,.12); }
+@media (max-width: 760px) { .tool { grid-template-columns: 1fr; } }
+body.bare { background: #000; } body.bare > *:not(main) { display: none; } body.bare main { padding: 0; max-width: none; }
+body.bare .panel, body.bare h1, body.bare p { display: none; } body.bare .tool { display: block; margin: 0; }
+body.bare canvas { max-width: none; width: 100vw; border-radius: 0; box-shadow: none; display: block; }
+</style></head><body><div class="demo">Sample page for a <b>made-up</b> booster club. Elkhorn Ridge High School and every business here are invented. Made by Lonexa LLC, Lexington.</div>
+<main><h1>Thank-you image maker</h1><p class="muted">Pick a sponsor, download the image, and post it with the caption. Square fits Facebook and Instagram posts; Story fits Instagram and Facebook stories.</p>
+<div class="tool"><div class="panel">
+<label for="who">Sponsor</label><select id="who"></select>
+<div id="customBox" hidden><label for="name">Name</label><input id="name" placeholder="Business or family name">
+<label for="tier">Level</label><select id="tier"></select><label for="logo">Logo file (optional)</label><input id="logo" type="file" accept="image/*"></div>
+<label for="fmt">Size</label><select id="fmt"><option value="square">Square post (1080×1080)</option><option value="story">Story (1080×1920)</option></select>
+<button id="download">Download PNG</button>
+<label for="caption">Caption</label><textarea id="caption"></textarea><button id="copy">Copy caption</button>
+</div><div><canvas id="card" width="1080" height="1080"></canvas></div></div></main>
+<script>window.DATA={"club":{"name":"Elkhorn Ridge Falcons Athletic Boosters","short":"Falcons Boosters","school":"Elkhorn Ridge High School","mascot":"Falcons","city":"Lexington, KY","season":"2027-28","email":"sponsors@elkhornridgeboosters.example","phone":"(859) 555-0142","mail":"Elkhorn Ridge Falcons Athletic Boosters, PO Box 0000, Lexington, KY 40500","payTo":"Elkhorn Ridge Falcons Athletic Boosters","payOnline":"https://www.zeffy.com/ (the club's free Zeffy page goes here)","taxNote":"The boosters are a 501(c)(3) nonprofit; sponsorships may be tax-deductible. Ask your tax advisor.","colors":{"primary":"#0f3d2e","accent":"#f2b632","ink":"#14211c","paper":"#fbf8f0"},"contactName":"Dana Whitfield, Sponsorship Chair","deadlineFall":"August 1, 2027","deadlineSpring":"January 15, 2028","formUrl":"https://forms.gle/REPLACE-WITH-THE-CLUB-FORM","pageUrl":"https://lonexa.ai/demos/booster-sponsors/"},"tiers":[{"id":"stadium","name":"Stadium Partner","price":2000,"limit":2,"perks":["4×8 ft banner at the stadium and the gym","PA thank-you at every home game","Full-page ad in the football and basketball programs","Top-row logo on the sponsor page, linked to your site","Two thank-you posts (August and January)","Four all-sports season passes"]},{"id":"gold","name":"Gold","price":1000,"perks":["3×6 ft banner at the stadium","PA thank-you at five home games","Half-page program ad","Logo on the sponsor page, linked to your site","Thank-you post","Two season passes"]},{"id":"silver","name":"Silver","price":500,"perks":["Quarter-page program ad","Logo on the sponsor page, linked to your site","Thank-you post","Two season passes"]},{"id":"bronze","name":"Bronze","price":250,"perks":["Business-card program ad","Logo on the sponsor page","Thank-you post"]},{"id":"friend","name":"Falcon Friend","price":100,"perks":["Your name or family name on the sponsor page and in the program"]}],"sponsors":[{"name":"Ridgeview Community Credit Union","tier":"stadium","website":"https://example.com/ridgeview","logo":"ridgeview","paid":true},{"name":"Copperleaf Family Dental","tier":"gold","website":"https://example.com/copperleaf","logo":"copperleaf","paid":true},{"name":"Two Rivers Pizza Co.","tier":"gold","website":"https://example.com/tworivers","logo":"tworivers","paid":true},{"name":"Northpoint Tire & Auto","tier":"silver","website":"https://example.com/northpoint","logo":"northpoint","paid":true},{"name":"Bluestem Realty Group","tier":"silver","website":"https://example.com/bluestem","logo":"bluestem","paid":true},{"name":"Harper Orthodontics","tier":"silver","website":"","logo":"harper","paid":true},{"name":"Maple & Main Coffee","tier":"bronze","website":"https://example.com/maplemain","logo":"maplemain","paid":true},{"name":"Falcon Feed & Seed","tier":"bronze","website":"","logo":"feedseed","paid":true},{"name":"Summit Physical Therapy","tier":"bronze","website":"","logo":"summit","paid":false},{"name":"The Okafor Family","tier":"friend","paid":true},{"name":"Coach Bill & Linda Tran","tier":"friend","paid":true},{"name":"The Hendersons","tier":"friend","paid":true},{"name":"Class of 1998","tier":"friend","paid":true}],"logos":{"ridgeview":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMTYwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjE2MCI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMTYwIiByeD0iMTQiIGZpbGw9IiNmZmZmZmYiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzggODApIj48cGF0aCBkPSJNLTUyIDM0IEwtMTggLTMwIEw0IDYgTDIwIC0xNiBMNTIgMzQgWiIgZmlsbD0iIzE3M2Y3MyIvPjxjaXJjbGUgY3g9IjI2IiBjeT0iLTMwIiByPSIxMCIgZmlsbD0iI2U5YTIzYiIvPjwvZz4KPHRleHQgeD0iMTUwIiB5PSI3NiIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsIHNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjM0IiBmaWxsPSIjMTczZjczIj5SaWRnZXZpZXc8L3RleHQ+Cjx0ZXh0IHg9IjE1MSIgeT0iMTEyIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOSIgbGV0dGVyLXNwYWNpbmc9IjMiIGZpbGw9IiMxNzNmNzMiIG9wYWNpdHk9Ii44Ij5DUkVESVQgVU5JT048L3RleHQ+Cjwvc3ZnPg==","copperleaf":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMTYwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjE2MCI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMTYwIiByeD0iMTQiIGZpbGw9IiNmZmZmZmYiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzggODApIj48cGF0aCBkPSJNMCAtNDQgQzM0IC0zMCA0MCAxMCAwIDQ0IEMtNDAgMTAgLTM0IC0zMCAwIC00NCBaIiBmaWxsPSIjYzg3NTMzIi8+PHBhdGggZD0iTTAgLTM2IEwwIDQwIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNCIvPjwvZz4KPHRleHQgeD0iMTUwIiB5PSI3NiIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsIHNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjM0IiBmaWxsPSIjOGE0YjIyIj5Db3BwZXJsZWFmPC90ZXh0Pgo8dGV4dCB4PSIxNTEiIHk9IjExMiIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTkiIGxldHRlci1zcGFjaW5nPSIzIiBmaWxsPSIjOGE0YjIyIiBvcGFjaXR5PSIuOCI+RkFNSUxZIERFTlRBTDwvdGV4dD4KPC9zdmc+","tworivers":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMTYwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjE2MCI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMTYwIiByeD0iMTQiIGZpbGw9IiNmZmY4ZWYiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzggODApIj48cGF0aCBkPSJNMCAwIEwtNDQgLTIyIEE1MCA1MCAwIDAgMSA0NCAtMjIgWiIgZmlsbD0iI2YyYjYzMiIvPjxjaXJjbGUgY3g9Ii0xNCIgY3k9Ii0yNiIgcj0iNiIgZmlsbD0iI2IzMjYxZSIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iLTMwIiByPSI2IiBmaWxsPSIjYjMyNjFlIi8+PHBhdGggZD0iTS01MCAxOCBxMTIgLTEwIDI1IDAgdDI1IDAgdDI1IDAgdDI1IDAiIHN0cm9rZT0iIzJhNmZiMCIgc3Ryb2tlLXdpZHRoPSI2IiBmaWxsPSJub25lIi8+PHBhdGggZD0iTS01MCAzNCBxMTIgLTEwIDI1IDAgdDI1IDAgdDI1IDAgdDI1IDAiIHN0cm9rZT0iIzJhNmZiMCIgc3Ryb2tlLXdpZHRoPSI2IiBmaWxsPSJub25lIi8+PC9nPgo8dGV4dCB4PSIxNTAiIHk9Ijc2IiBmb250LWZhbWlseT0iQXJpYWwgQmxhY2ssIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iOTAwIiBmb250LXNpemU9IjM0IiBmaWxsPSIjYjMyNjFlIj5Ud28gUml2ZXJzPC90ZXh0Pgo8dGV4dCB4PSIxNTEiIHk9IjExMiIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTkiIGxldHRlci1zcGFjaW5nPSIzIiBmaWxsPSIjYjMyNjFlIiBvcGFjaXR5PSIuOCI+UElaWkEgQ08uPC90ZXh0Pgo8L3N2Zz4=","northpoint":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMTYwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjE2MCI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMTYwIiByeD0iMTQiIGZpbGw9IiNmZmZmZmYiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzggODApIj48Y2lyY2xlIHI9IjQ0IiBmaWxsPSIjMjIyIi8+PGNpcmNsZSByPSIyNCIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgcj0iMTAiIGZpbGw9IiNkMzJmMmYiLz48L2c+Cjx0ZXh0IHg9IjE1MCIgeT0iNzYiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iODAwIiBmb250LXNpemU9IjM0IiBmaWxsPSIjMjIyIj5Ob3J0aHBvaW50PC90ZXh0Pgo8dGV4dCB4PSIxNTEiIHk9IjExMiIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTkiIGxldHRlci1zcGFjaW5nPSIzIiBmaWxsPSIjMjIyIiBvcGFjaXR5PSIuOCI+VElSRSAmYW1wOyBBVVRPPC90ZXh0Pgo8L3N2Zz4=","bluestem":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMTYwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjE2MCI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMTYwIiByeD0iMTQiIGZpbGw9IiNmZmZmZmYiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzggODApIj48cGF0aCBkPSJNLTQwIDQwIEwtNDAgLTYgTDAgLTQwIEw0MCAtNiBMNDAgNDAgWiIgZmlsbD0iIzJiNWQ4YSIvPjxyZWN0IHg9Ii0xMCIgeT0iMTAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIzMCIgZmlsbD0iI2ZmZiIvPjwvZz4KPHRleHQgeD0iMTUwIiB5PSI3NiIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsIHNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjM0IiBmaWxsPSIjMmI1ZDhhIj5CbHVlc3RlbTwvdGV4dD4KPHRleHQgeD0iMTUxIiB5PSIxMTIiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE5IiBsZXR0ZXItc3BhY2luZz0iMyIgZmlsbD0iIzJiNWQ4YSIgb3BhY2l0eT0iLjgiPlJFQUxUWSBHUk9VUDwvdGV4dD4KPC9zdmc+","harper":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMTYwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjE2MCI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMTYwIiByeD0iMTQiIGZpbGw9IiNmZmZmZmYiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzggODApIj48Y2lyY2xlIHI9IjQ0IiBmaWxsPSIjZWRlNmY3Ii8+PHBhdGggZD0iTS0yNiAtNiBRMCAzMCAyNiAtNiIgc3Ryb2tlPSIjNWIzZjhjIiBzdHJva2Utd2lkdGg9IjgiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9Ii0xNiIgY3k9Ii0xOCIgcj0iNSIgZmlsbD0iIzViM2Y4YyIvPjxjaXJjbGUgY3g9IjE2IiBjeT0iLTE4IiByPSI1IiBmaWxsPSIjNWIzZjhjIi8+PC9nPgo8dGV4dCB4PSIxNTAiIHk9Ijc2IiBmb250LWZhbWlseT0iVHJlYnVjaGV0IE1TLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIzNCIgZmlsbD0iIzViM2Y4YyI+SGFycGVyPC90ZXh0Pgo8dGV4dCB4PSIxNTEiIHk9IjExMiIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTkiIGxldHRlci1zcGFjaW5nPSIzIiBmaWxsPSIjNWIzZjhjIiBvcGFjaXR5PSIuOCI+T1JUSE9ET05USUNTPC90ZXh0Pgo8L3N2Zz4=","maplemain":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMTYwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjE2MCI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMTYwIiByeD0iMTQiIGZpbGw9IiNmNmVmZTYiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzggODApIj48cGF0aCBkPSJNLTI4IC0xNiBoNTAgdjI2IGEyNSAyNSAwIDAgMSAtNTAgMCBaIiBmaWxsPSIjNGEyYzFhIi8+PHBhdGggZD0iTTIyIC04IGg4IGExMCAxMCAwIDAgMSAwIDIwIGgtOCIgc3Ryb2tlPSIjNGEyYzFhIiBzdHJva2Utd2lkdGg9IjYiIGZpbGw9Im5vbmUiLz48cGF0aCBkPSJNLTEyIC00MCBxOCAxMCAwIDE4IE00IC00MCBxOCAxMCAwIDE4IiBzdHJva2U9IiNiODczMzMiIHN0cm9rZS13aWR0aD0iNCIgZmlsbD0ibm9uZSIvPjwvZz4KPHRleHQgeD0iMTUwIiB5PSI3NiIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsIHNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjM0IiBmaWxsPSIjNGEyYzFhIj5NYXBsZSAmYW1wOyBNYWluPC90ZXh0Pgo8dGV4dCB4PSIxNTEiIHk9IjExMiIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTkiIGxldHRlci1zcGFjaW5nPSIzIiBmaWxsPSIjNGEyYzFhIiBvcGFjaXR5PSIuOCI+Q09GRkVFPC90ZXh0Pgo8L3N2Zz4=","feedseed":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMTYwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjE2MCI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMTYwIiByeD0iMTQiIGZpbGw9IiNmZmZmZmYiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzggODApIj48cGF0aCBkPSJNMCA0NCBMMCAtMTAiIHN0cm9rZT0iIzMzNjkxZSIgc3Ryb2tlLXdpZHRoPSI2Ii8+PGVsbGlwc2UgY3g9Ii0xNiIgY3k9Ii0xNCIgcng9IjEwIiByeT0iMjAiIGZpbGw9IiM3Y2IzNDIiIHRyYW5zZm9ybT0icm90YXRlKC0yNSAtMTYgLTE0KSIvPjxlbGxpcHNlIGN4PSIxNiIgY3k9Ii0xNCIgcng9IjEwIiByeT0iMjAiIGZpbGw9IiM3Y2IzNDIiIHRyYW5zZm9ybT0icm90YXRlKDI1IDE2IC0xNCkiLz48ZWxsaXBzZSBjeD0iMCIgY3k9Ii0zNCIgcng9IjkiIHJ5PSIxNiIgZmlsbD0iIzljY2M2NSIvPjwvZz4KPHRleHQgeD0iMTUwIiB5PSI3NiIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsIHNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjM0IiBmaWxsPSIjMzM2OTFlIj5GYWxjb248L3RleHQ+Cjx0ZXh0IHg9IjE1MSIgeT0iMTEyIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOSIgbGV0dGVyLXNwYWNpbmc9IjMiIGZpbGw9IiMzMzY5MWUiIG9wYWNpdHk9Ii44Ij5GRUVEICZhbXA7IFNFRUQ8L3RleHQ+Cjwvc3ZnPg==","summit":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMTYwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjE2MCI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMTYwIiByeD0iMTQiIGZpbGw9IiNmZmZmZmYiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzggODApIj48cGF0aCBkPSJNLTQ2IDM2IEwtMTAgLTM0IEwxMCA0IEwyMiAtMTQgTDQ2IDM2IFoiIGZpbGw9IiMwMDg5N2IiLz48L2c+Cjx0ZXh0IHg9IjE1MCIgeT0iNzYiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjM0IiBmaWxsPSIjMDA2OTVjIj5TdW1taXQ8L3RleHQ+Cjx0ZXh0IHg9IjE1MSIgeT0iMTEyIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOSIgbGV0dGVyLXNwYWNpbmc9IjMiIGZpbGw9IiMwMDY5NWMiIG9wYWNpdHk9Ii44Ij5QSFlTSUNBTCBUSEVSQVBZPC90ZXh0Pgo8L3N2Zz4="},"demo":true,"liveUrl":""};// Shared rules for the sponsor page, the thank-you image maker and the Apps Script (inlined into all three by tools/build.mjs).
+// Plain ES5-style functions so the same text runs in browsers, Node tests and Google Apps Script.
+
+function money(n) {
+  return "$" + Number(n).toLocaleString("en-US", { maximumFractionDigits: 0 });
+}
+
+function tierChoiceLabel(tier) {
+  return tier.name + " (" + money(tier.price) + ")";
+}
+
+// Accepts a tier id ("gold"), a name ("Gold") or a form choice label ("Gold ($1,000)").
+function findTier(tiers, value) {
+  var v = String(value || "").trim().toLowerCase();
+  if (!v) return null;
+  for (var i = 0; i < tiers.length; i++) {
+    var t = tiers[i];
+    if (t.id === v || t.name.toLowerCase() === v || tierChoiceLabel(t).toLowerCase() === v) return t;
+  }
+  for (var j = 0; j < tiers.length; j++) if (v.indexOf(tiers[j].name.toLowerCase()) === 0) return tiers[j];
+  return null;
+}
+
+function slugify(s) {
+  return String(s || "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "sponsor";
+}
+
+// Only paid sponsors with a known tier go on the wall, grouped in tier order, A–Z inside a tier.
+function wallGroups(sponsors, tiers) {
+  var groups = tiers.map(function (t) { return { tier: t, sponsors: [] }; });
+  (sponsors || []).forEach(function (s) {
+    if (!s || !s.paid || !String(s.name || "").trim()) return;
+    var t = findTier(tiers, s.tier);
+    if (!t) return;
+    for (var i = 0; i < groups.length; i++) if (groups[i].tier.id === t.id) groups[i].sponsors.push(s);
+  });
+  groups.forEach(function (g) {
+    g.sponsors.sort(function (a, b) { return a.name.localeCompare(b.name); });
+  });
+  return groups.filter(function (g) { return g.sponsors.length; });
+}
+
+// Spots left for tiers with a limit (counts every signed-up sponsor, paid or not, so a spot isn't sold twice).
+function spotsLeft(tier, sponsors, tiers) {
+  if (!tier.limit) return null;
+  var taken = (sponsors || []).filter(function (s) { var t = findTier(tiers, s.tier); return t && t.id === tier.id; }).length;
+  return Math.max(0, tier.limit - taken);
+}
+
+function safeUrl(u) {
+  var s = String(u || "").trim();
+  if (!s) return "";
+  if (!/^https?:\/\//i.test(s)) s = "https://" + s;
+  return /^https?:\/\/[^\s"'<>]+\.[^\s"'<>]+$/i.test(s) ? s : "";
+}
+
+// Caption Justin's demo (and the club) posts next to the thank-you image.
+function thankYouCaption(sponsor, tier, club) {
+  var who = sponsor.name;
+  var line = tier && tier.price >= 1000
+    ? "A huge thank-you to " + who + ", our " + tier.name + " sponsor for " + club.season + "!"
+    : "Thank you to " + who + (tier ? " for being a " + tier.name + " sponsor" : " for sponsoring") + " this " + club.season + " season!";
+  var url = safeUrl(sponsor.website);
+  return line + " Your support helps " + club.school + " student-athletes with uniforms, travel and equipment." +
+    (url ? " Check them out: " + url : "") + " #" + club.mascot.replace(/\s+/g, "") + "Pride";
+}
+
+// Turn one Google Sheet row (header -> value) from the form into a sponsor object.
+function rowToSponsor(row, tiers) {
+  function pick(prefix) {
+    for (var k in row) if (k.toLowerCase().indexOf(prefix) === 0) return row[k];
+    return "";
+  }
+  var paid = String(pick("paid")).toLowerCase();
+  var approved = String(pick("show on page")).toLowerCase();
+  var t = findTier(tiers, pick("sponsorship level"));
+  return {
+    name: String(pick("business or family name")).trim(),
+    tier: t ? t.id : "",
+    website: safeUrl(pick("website")),
+    logoUrl: String(pick("logo url") || "").trim(),
+    paid: (paid === "true" || paid === "yes" || paid === "paid") && (approved === "" || approved === "true" || approved === "yes")
+  };
+}
+
+
+</script><script>// Thank-you image maker: draws a square (1080×1080) or story (1080×1920) PNG for any sponsor, in the browser.
+// ?s=<slug>&f=square|story&bare=1 shows just the image (used by tools/render.mjs to save the samples).
+(function () {
+  var D = window.DATA, C = D.club, COL = C.colors;
+  var q = new URLSearchParams(location.search);
+  var canvas = document.getElementById("card"), ctx = canvas.getContext("2d");
+  var sel = document.getElementById("who"), fmt = document.getElementById("fmt");
+  var nameIn = document.getElementById("name"), tierIn = document.getElementById("tier"), fileIn = document.getElementById("logo");
+  var caption = document.getElementById("caption");
+  var customLogo = null;
+  var HEAD = "'Arial Black', 'Liberation Sans', Arial, sans-serif", BODY = "'Liberation Sans', Arial, Helvetica, sans-serif";
+
+  D.sponsors.filter(function (s) { return s.paid; }).forEach(function (s) {
+    var o = document.createElement("option"); o.value = slugify(s.name); o.textContent = s.name; sel.appendChild(o);
+  });
+  var custom = document.createElement("option"); custom.value = "__custom"; custom.textContent = "Someone else (type a name)…"; sel.appendChild(custom);
+  D.tiers.forEach(function (t) { var o = document.createElement("option"); o.value = t.id; o.textContent = t.name; tierIn.appendChild(o); });
+
+  function current() {
+    if (sel.value === "__custom") return { name: nameIn.value.trim() || "Your Business", tier: tierIn.value, img: customLogo };
+    var s = D.sponsors.filter(function (x) { return slugify(x.name) === sel.value; })[0] || D.sponsors[0];
+    return { name: s.name, tier: s.tier, website: s.website, logo: s.logo };
+  }
+
+  function loadImg(src) {
+    return new Promise(function (res) {
+      if (!src) return res(null);
+      var i = new Image(); i.onload = function () { res(i); }; i.onerror = function () { res(null); }; i.src = src;
+    });
+  }
+
+  function wrap(text, maxW, font) {
+    ctx.font = font;
+    var words = text.split(/\s+/), lines = [], line = "";
+    words.forEach(function (w) {
+      var t = line ? line + " " + w : w;
+      if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t;
+    });
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+
+  async function draw() {
+    var s = current(), tier = findTier(D.tiers, s.tier);
+    var W = 1080, H = fmt.value === "story" ? 1920 : 1080;
+    canvas.width = W; canvas.height = H;
+    var top = H === 1920 ? 360 : 70;
+
+    ctx.fillStyle = COL.primary; ctx.fillRect(0, 0, W, H);
+    // diagonal accent stripes
+    ctx.save(); ctx.globalAlpha = 0.12; ctx.fillStyle = COL.accent;
+    for (var x = -H; x < W; x += 140) { ctx.beginPath(); ctx.moveTo(x, H); ctx.lineTo(x + 60, H); ctx.lineTo(x + 60 + H, 0); ctx.lineTo(x + H, 0); ctx.fill(); }
+    ctx.restore();
+
+    ctx.textAlign = "center"; ctx.fillStyle = COL.accent;
+    ctx.font = "bold 40px " + BODY; ctx.fillText(C.school.toUpperCase() + " " + C.mascot.toUpperCase(), W / 2, top + 40);
+    ctx.fillStyle = "#fff"; ctx.font = "900 150px " + HEAD; ctx.fillText("THANK YOU", W / 2, top + 200);
+
+    // white card with logo or name
+    var cy = top + 260, ch = H === 1920 ? 640 : 470;
+    ctx.fillStyle = "#fff"; roundRect(90, cy, W - 180, ch, 36); ctx.fill();
+    var img = s.img || await loadImg(s.logo ? D.logos[s.logo] : "");
+    if (img && tier && tier.id !== "friend") {
+      var maxW = W - 300, maxH = ch - 200, r = Math.min(maxW / img.width, maxH / img.height);
+      var iw = img.width * r, ih = img.height * r;
+      ctx.drawImage(img, (W - iw) / 2, cy + 40 + (maxH - ih) / 2, iw, ih);
+      ctx.fillStyle = COL.ink; ctx.font = "bold 44px " + BODY;
+      ctx.fillText(s.name, W / 2, cy + ch - 70, W - 260);
+    } else {
+      ctx.fillStyle = COL.primary;
+      var lines = wrap(s.name, W - 300, "bold 86px " + HEAD);
+      var lh = 100, y0 = cy + ch / 2 - (lines.length - 1) * lh / 2 + 30;
+      lines.forEach(function (l, i) { ctx.fillText(l, W / 2, y0 + i * lh); });
+    }
+
+    // tier ribbon
+    if (tier) {
+      var label = (tier.name + " sponsor").toUpperCase();
+      ctx.font = "bold 40px " + BODY; var lw = ctx.measureText(label).width + 80;
+      ctx.fillStyle = COL.accent; roundRect((W - lw) / 2, cy + ch - 30, lw, 70, 35); ctx.fill();
+      ctx.fillStyle = COL.ink; ctx.fillText(label, W / 2, cy + ch + 18);
+    }
+
+    ctx.fillStyle = "#fff"; ctx.font = "40px " + BODY;
+    var msg = wrap("for supporting our student-athletes in " + C.season, W - 200, "40px " + BODY);
+    msg.forEach(function (l, i) { ctx.fillText(l, W / 2, cy + ch + 110 + i * 52); });
+    ctx.globalAlpha = 0.75; ctx.font = "30px " + BODY; ctx.fillText(C.name, W / 2, H - 50); ctx.globalAlpha = 1;
+
+    if (caption) caption.value = thankYouCaption({ name: s.name, website: s.website || "" }, tier, C);
+    document.body.setAttribute("data-ready", "1");
+  }
+
+  sel.onchange = function () { document.getElementById("customBox").hidden = sel.value !== "__custom"; draw(); };
+  fmt.onchange = nameIn.oninput = tierIn.onchange = draw;
+  fileIn.onchange = function () {
+    var f = fileIn.files[0]; if (!f) return;
+    var rd = new FileReader(); rd.onload = function () { loadImg(rd.result).then(function (i) { customLogo = i; draw(); }); }; rd.readAsDataURL(f);
+  };
+  document.getElementById("download").onclick = function () {
+    var a = document.createElement("a");
+    a.download = "thank-you-" + slugify(current().name) + "-" + fmt.value + ".png";
+    a.href = canvas.toDataURL("image/png"); a.click();
+  };
+  document.getElementById("copy").onclick = function () { caption.select(); navigator.clipboard && navigator.clipboard.writeText(caption.value); };
+
+  if (q.get("s")) sel.value = q.get("s");
+  if (q.get("f")) fmt.value = q.get("f");
+  if (q.get("bare")) document.body.className = "bare";
+  draw();
+})();
+</script></body></html>
