@@ -1,0 +1,397 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Lonexa LLC//Booth Log craft fair deadlines//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Kentucky craft fair deadlines 2027
+X-WR-CALDESC:Vendor application deadlines and opening dates for 30 Kentucky
+ -area craft fairs. From https://lonexa.ai/booth-log/craft-fairs/kentucky/
+BEGIN:VEVENT
+UID:st-james-court-opens-2027@lonexa.ai
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Applications open: St. James Court Art Show (expected)
+DESCRIPTION:St. James Court Art Show\, Louisville\, KY. 2027 dates: Oct 1
+ –3\, 2027 (expected). Booth fee: $625–$830 (St. James Court section) +
+  $40 application.\nExpected from the 2026 pattern: check the organizer’s
+  page before relying on it.\nChecked 2026-12-14. List: https://lonexa.ai/b
+ ooth-log/craft-fairs/kentucky/#st-james-court
+URL:https://www.stjamescourtartshow.com/exhibitor-information/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:woodland-art-fair-opens-2027@lonexa.ai
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Applications open: Woodland Art Fair (expected)
+DESCRIPTION:Woodland Art Fair\, Lexington\, KY. 2027 dates: Aug 21–22\, 2
+ 027 (expected). Booth fee: $410 single\, $730 double (+6% tax).\nExpected 
+ from the 2026 pattern: check the organizer’s page before relying on it.\
+ nChecked 2026-12-14. List: https://lonexa.ai/booth-log/craft-fairs/kentuck
+ y/#woodland-art-fair
+URL:https://www.woodlandartfair.org/booths.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crafty-supermarket-spring-opens-2027@lonexa.ai
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Applications open: Crafty Supermarket (spring)
+DESCRIPTION:Crafty Supermarket (spring)\, Cincinnati\, OH. 2027 dates: May 
+ 8\, 2027. Booth fee: $175 + $15 application.\nPosted by the organizer.\nCh
+ ecked 2026-12-14. List: https://lonexa.ai/booth-log/craft-fairs/kentucky/#
+ crafty-supermarket-spring
+URL:https://craftysupermarket.com/how-to-apply/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gypsymoon-spring-deadline-2027@lonexa.ai
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:Application deadline: GypsyMoon Marketplace (spring)
+DESCRIPTION:GypsyMoon Marketplace (spring)\, Bowling Green\, KY. 2027 dates
+ : Apr 23–24\, 2027. Booth fee: $350 + tax ($371).\nPosted by the organiz
+ er.\nChecked 2026-12-14. List: https://lonexa.ai/booth-log/craft-fairs/ken
+ tucky/#gypsymoon-spring
+URL:https://form.jotform.com/263155159375059
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:summerfair-deadline-2027@lonexa.ai
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:Application deadline: Summerfair
+DESCRIPTION:Summerfair\, Cincinnati\, OH. 2027 dates: Jun 4–6\, 2027. Boo
+ th fee: $525 single\, $1\,050 double + $35 jury fee.\nPosted by the organi
+ zer.\nChecked 2026-12-14. List: https://lonexa.ai/booth-log/craft-fairs/ke
+ ntucky/#summerfair
+URL:https://www.summerfair.org/exhibit
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tennessee-craft-spring-deadline-2027@lonexa.ai
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:Application deadline: Tennessee Craft Fair (spring)
+DESCRIPTION:Tennessee Craft Fair (spring)\, Nashville\, TN. 2027 dates: May
+  7–9\, 2027. Booth fee: Not in the call summary\; $35 application.\nPost
+ ed by the organizer.\nChecked 2026-12-14. List: https://lonexa.ai/booth-lo
+ g/craft-fairs/kentucky/#tennessee-craft-spring
+URL:https://tennesseecraft.org/fairs/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crafty-supermarket-spring-deadline-2027@lonexa.ai
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Application deadline: Crafty Supermarket (spring)
+DESCRIPTION:Crafty Supermarket (spring)\, Cincinnati\, OH. 2027 dates: May 
+ 8\, 2027. Booth fee: $175 + $15 application.\nPosted by the organizer.\nCh
+ ecked 2026-12-14. List: https://lonexa.ai/booth-log/craft-fairs/kentucky/#
+ crafty-supermarket-spring
+URL:https://craftysupermarket.com/how-to-apply/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:shelbyville-spring-deadline-2027@lonexa.ai
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Application deadline: Shelbyville Spring Art & Craft Festival (expe
+ cted)
+DESCRIPTION:Shelbyville Spring Art & Craft Festival\, Shelbyville\, KY. 202
+ 7 dates: Mar 6\, 2027 (expected). Booth fee: $100.\nExpected from the 2026
+  pattern: check the organizer’s page before relying on it.\nChecked 2026
+ -12-14. List: https://lonexa.ai/booth-log/craft-fairs/kentucky/#shelbyvill
+ e-spring
+URL:https://www.eventeny.com/events/vendor/?id=39164
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mayfest-deadline-2027@lonexa.ai
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270319
+DTEND;VALUE=DATE:20270320
+SUMMARY:Application deadline: Mayfest Arts Fair (expected)
+DESCRIPTION:Mayfest Arts Fair\, Lexington\, KY. 2027 dates: May 2027 (expec
+ ted). Booth fee: $250 per 12×12 space + 6% tax.\nExpected from the 2026 p
+ attern: check the organizer’s page before relying on it.\nChecked 2026-1
+ 2-14. List: https://lonexa.ai/booth-log/craft-fairs/kentucky/#mayfest
+URL:https://form.jotform.com/260356314316148
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:woodland-art-fair-deadline-2027@lonexa.ai
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:Application deadline: Woodland Art Fair (expected)
+DESCRIPTION:Woodland Art Fair\, Lexington\, KY. 2027 dates: Aug 21–22\, 2
+ 027 (expected). Booth fee: $410 single\, $730 double (+6% tax).\nExpected 
+ from the 2026 pattern: check the organizer’s page before relying on it.\
+ nChecked 2026-12-14. List: https://lonexa.ai/booth-log/craft-fairs/kentuck
+ y/#woodland-art-fair
+URL:https://www.woodlandartfair.org/booths.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:south-elkhorn-fall-festival-opens-2027@lonexa.ai
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270402
+SUMMARY:Applications open: South Elkhorn Christian Church Fall Festival
+DESCRIPTION:South Elkhorn Christian Church Fall Festival\, Lexington\, KY. 
+ 2027 dates: Oct 9\, 2027 (expected). Booth fee: $125 + tax (12×12).\nPost
+ ed by the organizer.\nChecked 2026-12-14. List: https://lonexa.ai/booth-lo
+ g/craft-fairs/kentucky/#south-elkhorn-fall-festival
+URL:https://www.southelkhorncc.org/community-programs-events/fall-festival/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bluegrass-creative-society-deadline-2027@lonexa.ai
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:Application deadline: Bluegrass Creative Society Art & Craft Show (
+ expected)
+DESCRIPTION:Bluegrass Creative Society Art & Craft Show\, Louisville\, KY. 
+ 2027 dates: Apr 24\, 2027 (expected). Booth fee: $75–$100.\nExpected fro
+ m the 2026 pattern: check the organizer’s page before relying on it.\nCh
+ ecked 2026-12-14. List: https://lonexa.ai/booth-log/craft-fairs/kentucky/#
+ bluegrass-creative-society
+URL:https://www.eventeny.com/events/vendor/?id=41492
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:hyde-park-square-deadline-2027@lonexa.ai
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270423
+DTEND;VALUE=DATE:20270424
+SUMMARY:Application deadline: Hyde Park Square Art Show (expected)
+DESCRIPTION:Hyde Park Square Art Show\, Cincinnati\, OH. 2027 dates: Oct 3\
+ , 2027 (expected). Booth fee: $150 + $35 application.\nExpected from the 2
+ 026 pattern: check the organizer’s page before relying on it.\nChecked 2
+ 026-12-14. List: https://lonexa.ai/booth-log/craft-fairs/kentucky/#hyde-pa
+ rk-square
+URL:https://www.hydeparksquare.org/event/hyde-park-square-art-show
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:shaker-village-deadline-2027@lonexa.ai
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Application deadline: Shaker Village Craft Fair (expected)
+DESCRIPTION:Shaker Village Craft Fair\, Harrodsburg\, KY. 2027 dates: Early
+  Aug 2027 (expected). Booth fee: $250 (12×12) + $15 entry fee.\nExpected 
+ from the 2026 pattern: check the organizer’s page before relying on it.\
+ nChecked 2026-12-14. List: https://lonexa.ai/booth-log/craft-fairs/kentuck
+ y/#shaker-village
+URL:https://shakervillageky.org/wp-content/uploads/2026/01/2026-Craft-Fair-
+ Vendor-Application.pdf
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:st-james-court-deadline-2027@lonexa.ai
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:Application deadline: St. James Court Art Show (expected)
+DESCRIPTION:St. James Court Art Show\, Louisville\, KY. 2027 dates: Oct 1
+ –3\, 2027 (expected). Booth fee: $625–$830 (St. James Court section) +
+  $40 application.\nExpected from the 2026 pattern: check the organizer’s
+  page before relying on it.\nChecked 2026-12-14. List: https://lonexa.ai/b
+ ooth-log/craft-fairs/kentucky/#st-james-court
+URL:https://www.stjamescourtartshow.com/exhibitor-information/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gypsymoon-christmas-deadline-2027@lonexa.ai
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270503
+DTEND;VALUE=DATE:20270504
+SUMMARY:Application deadline: GypsyMoon Marketplace (Christmas)
+DESCRIPTION:GypsyMoon Marketplace (Christmas)\, Bowling Green\, KY. 2027 da
+ tes: Nov 4–6\, 2027. Booth fee: $400 + tax ($424).\nPosted by the organi
+ zer.\nChecked 2026-12-14. List: https://lonexa.ai/booth-log/craft-fairs/ke
+ ntucky/#gypsymoon-christmas
+URL:https://form.jotform.com/263205811613146
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:south-elkhorn-fall-festival-deadline-2027@lonexa.ai
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270622
+DTEND;VALUE=DATE:20270623
+SUMMARY:Application deadline: South Elkhorn Christian Church Fall Festival 
+ (expected)
+DESCRIPTION:South Elkhorn Christian Church Fall Festival\, Lexington\, KY. 
+ 2027 dates: Oct 9\, 2027 (expected). Booth fee: $125 + tax (12×12).\nExpe
+ cted from the 2026 pattern: check the organizer’s page before relying on
+  it.\nChecked 2026-12-14. List: https://lonexa.ai/booth-log/craft-fairs/ke
+ ntucky/#south-elkhorn-fall-festival
+URL:https://www.southelkhorncc.org/community-programs-events/fall-festival/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:madison-chautauqua-deadline-2027@lonexa.ai
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Application deadline: Madison Chautauqua Festival of Art (expected)
+DESCRIPTION:Madison Chautauqua Festival of Art\, Madison\, IN. 2027 dates: 
+ Sep 25–26\, 2027 (expected). Booth fee: $375 (10×15)\, $450 (10×20) + 
+ $25 jury fee.\nExpected from the 2026 pattern: check the organizer’s pag
+ e before relying on it.\nChecked 2026-12-14. List: https://lonexa.ai/booth
+ -log/craft-fairs/kentucky/#madison-chautauqua
+URL:https://www.madisonchautauqua.com/artists
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kgac-fall-art-market-deadline-2027@lonexa.ai
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:Application deadline: Kentucky Guild of Artists & Craftsmen Fall Ar
+ t Market (expected)
+DESCRIPTION:Kentucky Guild of Artists & Craftsmen Fall Art Market\, Berea\,
+  KY. 2027 dates: Oct 16–17\, 2027 (expected). Booth fee: $125–$250 + $
+ 25 application.\nExpected from the 2026 pattern: check the organizer’s p
+ age before relying on it.\nChecked 2026-12-14. List: https://lonexa.ai/boo
+ th-log/craft-fairs/kentucky/#kgac-fall-art-market
+URL:https://www.kentuckyguild.org/fall-art-market
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crafty-supermarket-holiday-opens-2027@lonexa.ai
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270715
+DTEND;VALUE=DATE:20270716
+SUMMARY:Applications open: Crafty Supermarket (holiday) (expected)
+DESCRIPTION:Crafty Supermarket (holiday)\, Cincinnati\, OH. 2027 dates: Nov
+  27\, 2027 (expected). Booth fee: $175 + $15 application.\nExpected from t
+ he 2026 pattern: check the organizer’s page before relying on it.\nCheck
+ ed 2026-12-14. List: https://lonexa.ai/booth-log/craft-fairs/kentucky/#cra
+ fty-supermarket-holiday
+URL:https://craftysupermarket.com/how-to-apply/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:midway-fall-festival-deadline-2027@lonexa.ai
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270723
+DTEND;VALUE=DATE:20270724
+SUMMARY:Application deadline: Midway Fall Festival (expected)
+DESCRIPTION:Midway Fall Festival\, Midway\, KY. 2027 dates: Sep 18–19\, 2
+ 027 (expected). Booth fee: $265–$1\,165.\nExpected from the 2026 pattern
+ : check the organizer’s page before relying on it.\nChecked 2026-12-14. 
+ List: https://lonexa.ai/booth-log/craft-fairs/kentucky/#midway-fall-festiv
+ al
+URL:https://www.eventeny.com/events/vendor/?id=41242
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:harvest-homecoming-deadline-2027@lonexa.ai
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270801
+DTEND;VALUE=DATE:20270802
+SUMMARY:Application deadline: Harvest Homecoming (expected)
+DESCRIPTION:Harvest Homecoming\, New Albany\, IN. 2027 dates: Oct 8–10\, 
+ 2027 (booths). Booth fee: Shown in the application.\nExpected from the 202
+ 6 pattern: check the organizer’s page before relying on it.\nChecked 202
+ 6-12-14. List: https://lonexa.ai/booth-log/craft-fairs/kentucky/#harvest-h
+ omecoming
+URL:https://harvesthomecoming.com/booths/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:highland-fest-deadline-2027@lonexa.ai
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270821
+DTEND;VALUE=DATE:20270822
+SUMMARY:Application deadline: Highland Fest (expected)
+DESCRIPTION:Highland Fest\, Louisville\, KY. 2027 dates: Late Aug 2027 (exp
+ ected). Booth fee: $100–$250.\nExpected from the 2026 pattern: check the
+  organizer’s page before relying on it.\nChecked 2026-12-14. List: https
+ ://lonexa.ai/booth-log/craft-fairs/kentucky/#highland-fest
+URL:https://www.eventeny.com/events/vendor/?id=49699
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crafty-supermarket-holiday-deadline-2027@lonexa.ai
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270901
+DTEND;VALUE=DATE:20270902
+SUMMARY:Application deadline: Crafty Supermarket (holiday) (expected)
+DESCRIPTION:Crafty Supermarket (holiday)\, Cincinnati\, OH. 2027 dates: Nov
+  27\, 2027 (expected). Booth fee: $175 + $15 application.\nExpected from t
+ he 2026 pattern: check the organizer’s page before relying on it.\nCheck
+ ed 2026-12-14. List: https://lonexa.ai/booth-log/craft-fairs/kentucky/#cra
+ fty-supermarket-holiday
+URL:https://craftysupermarket.com/how-to-apply/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:shelbyville-fall-deadline-2027@lonexa.ai
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270904
+DTEND;VALUE=DATE:20270905
+SUMMARY:Application deadline: Shelbyville Fall Art & Craft Festival (expect
+ ed)
+DESCRIPTION:Shelbyville Fall Art & Craft Festival\, Shelbyville\, KY. 2027 
+ dates: Sep 4–5\, 2027 (expected). Booth fee: $115–$135.\nExpected from
+  the 2026 pattern: check the organizer’s page before relying on it.\nChe
+ cked 2026-12-14. List: https://lonexa.ai/booth-log/craft-fairs/kentucky/#s
+ helbyville-fall
+URL:https://www.eventeny.com/events/vendor/?id=45861
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:porter-flea-holiday-opens-2027@lonexa.ai
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270907
+DTEND;VALUE=DATE:20270908
+SUMMARY:Applications open: Porter Flea Holiday Market (expected)
+DESCRIPTION:Porter Flea Holiday Market\, Nashville\, TN. 2027 dates: Dec 10
+ –11\, 2027 (expected). Booth fee: $335–$550 + $25 application.\nExpect
+ ed from the 2026 pattern: check the organizer’s page before relying on i
+ t.\nChecked 2026-12-14. List: https://lonexa.ai/booth-log/craft-fairs/kent
+ ucky/#porter-flea-holiday
+URL:https://www.porterflea.com/for-vendors
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:nunnlea-craft-fair-deadline-2027@lonexa.ai
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270923
+DTEND;VALUE=DATE:20270924
+SUMMARY:Application deadline: Nunnlea Craft Fair (expected)
+DESCRIPTION:Nunnlea Craft Fair\, Louisville\, KY. 2027 dates: Sep 25–26\,
+  2027 (expected). Booth fee: $100–$150.\nExpected from the 2026 pattern:
+  check the organizer’s page before relying on it.\nChecked 2026-12-14. L
+ ist: https://lonexa.ai/booth-log/craft-fairs/kentucky/#nunnlea-craft-fair
+URL:https://www.eventeny.com/events/vendor/?id=45864
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:porter-flea-holiday-deadline-2027@lonexa.ai
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20271010
+DTEND;VALUE=DATE:20271011
+SUMMARY:Application deadline: Porter Flea Holiday Market (expected)
+DESCRIPTION:Porter Flea Holiday Market\, Nashville\, TN. 2027 dates: Dec 10
+ –11\, 2027 (expected). Booth fee: $335–$550 + $25 application.\nExpect
+ ed from the 2026 pattern: check the organizer’s page before relying on i
+ t.\nChecked 2026-12-14. List: https://lonexa.ai/booth-log/craft-fairs/kent
+ ucky/#porter-flea-holiday
+URL:https://www.porterflea.com/for-vendors
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
