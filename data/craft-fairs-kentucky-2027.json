@@ -1,0 +1,1116 @@
+{
+  "checked": "2026-12-14",
+  "about": "Kentucky craft fairs and art shows for 2027, plus about 10 within roughly two hours of Louisville, Lexington or Bowling Green in Ohio, Indiana and Tennessee. Every row was read on the organizer's own page (or the organizer's own application form) on the 'checked' date. 'expected' means the organizer had not posted 2027 details yet, so the figure is the 2026 one carried forward and the note says what it is based on. Generated into booth-log/craft-fairs/kentucky/ by scripts/booth-log-craft-fairs.mjs.",
+  "kinds": {
+    "dates": {
+      "confirmed": "2027 dates posted by the organizer",
+      "expected": "2027 dates not posted yet; estimated from the organizer's usual weekend, see note"
+    },
+    "deadline": {
+      "confirmed": "2027 deadline posted by the organizer",
+      "expected": "2027 deadline not posted yet; the 2026 deadline carried forward, see note",
+      "rolling": "reviewed as applications arrive until full",
+      "none": "the organizer says there is no deadline",
+      "closed": "the 2027 application has already closed",
+      "not-posted": "no deadline on the organizer's page yet"
+    }
+  },
+  "search": {
+    "checked": "2026-12-14",
+    "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q=…",
+    "chosen": "craft fairs in Kentucky 2027",
+    "why": "Google autocomplete offers nothing yet for any 2027 Kentucky query (too early), but its first suggestion for 'craft fairs in kentucky' is 'craft fairs in kentucky 2026', and 'kentucky craft shows 2026 schedule' and 'craft fairs near me 2027 schedule' also come up. So the title uses 'craft fairs in Kentucky 2027' and the description adds 'craft shows', 'schedule' and 'vendor application'. lonexaAppMachine's Booth Log market queries (catalog/market/GA84.json) are Play Store app searches such as 'craft fair tracker'; none are about where to sell, so they did not change the choice.",
+    "queries": [
+      {
+        "typed": "craft fairs kentucky 2027",
+        "suggestions": []
+      },
+      {
+        "typed": "kentucky craft show vendor application",
+        "suggestions": []
+      },
+      {
+        "typed": "craft fairs near me 2027",
+        "suggestions": [
+          "craft fairs near me 2027",
+          "craft fairs near me 2027 schedule",
+          "spring craft fairs 2027 near me",
+          "craft fairs near me this weekend"
+        ]
+      },
+      {
+        "typed": "craft fairs in kentucky",
+        "suggestions": [
+          "craft fairs in kentucky 2026",
+          "craft fairs in kentucky this weekend",
+          "craft fairs in kentucky",
+          "craft fairs in kentucky 2025",
+          "craft shows in kentucky",
+          "craft shows in kentucky this weekend",
+          "craft shows in kentucky 2025",
+          "craft fair in bardstown kentucky",
+          "craft shows in northern kentucky",
+          "craft shows in northern kentucky this weekend"
+        ]
+      },
+      {
+        "typed": "kentucky craft show",
+        "suggestions": [
+          "kentucky craft show",
+          "kentucky craft shows 2026 schedule",
+          "kentucky craft shows 2025 schedule",
+          "kentucky craft shows 2026",
+          "northern kentucky craft shows",
+          "northern kentucky craft shows 2025",
+          "bardstown kentucky craft show",
+          "kentucky christmas craft show",
+          "kentucky crafted art show",
+          "kentucky horse park craft show"
+        ]
+      },
+      {
+        "typed": "craft show vendor application",
+        "suggestions": [
+          "craft show vendor application",
+          "craft show vendor application near me",
+          "craft show vendor application template"
+        ]
+      },
+      {
+        "typed": "kentucky craft fairs 2026",
+        "suggestions": [
+          "kentucky craft fairs 2026",
+          "kentucky craft fairs 2026 schedule"
+        ]
+      }
+    ]
+  },
+  "not_included": [
+    {
+      "name": "Kentucky Highland Folk Festival",
+      "why": "No event by this name found on 2026-12-14 (searched organizer, tourism and arts council sites). The nearest matches were the Highland Fest street festival in Louisville (included) and the Jenny Wiley Festival in Prestonsburg (no vendor page found)."
+    },
+    {
+      "name": "Bardstown Arts & Crafts Festival",
+      "why": "Bardstown Main Street's own application page could not be found; only aggregator listings with 2021 fees."
+    },
+    {
+      "name": "Lexington Art League Holiday Market",
+      "why": "No vendor application on the Art League's site on 2026-12-14."
+    },
+    {
+      "name": "Josephine's Winter Market (Frankfort)",
+      "why": "The organizer's page lists the 2026 date (Nov 21) but no vendor application or fees."
+    },
+    {
+      "name": "Bowling Green Christmas Bazaar, Hartland Craft Fair, Church of the Savior and Providence craft fairs, Oleika Festival of Trees",
+      "why": "Seen in LexFun's 2026 events data or aggregator listings, but no public vendor application on an organizer page."
+    },
+    {
+      "name": "Frankfort Fall Festival",
+      "why": "Search results under this name are for Frankfort, Illinois, not Kentucky."
+    }
+  ],
+  "lexfun": {
+    "checked": "2026-12-14",
+    "how": "Read-only REST query of LexFun4Kids' public events table (anon key, no writes): 2026 events whose title or description mentions craft, artisan, maker, makers market, bazaar, holiday market, art fair or art show. 757 rows, 382 distinct titles, mostly library craft classes.",
+    "led_to": [
+      "Woodland Art Fair",
+      "Kentucky Guild of Artists and Craftsmen Fall Art Market",
+      "South Elkhorn Christian Church Fall Festival",
+      "Mayfest Arts Fair"
+    ]
+  },
+  "fairs": [
+    {
+      "id": "kentucky-crafted-market",
+      "name": "Kentucky Crafted Market",
+      "organizer": "Kentucky Arts Council",
+      "city": "Lexington",
+      "state": "KY",
+      "dates": {
+        "kind": "confirmed",
+        "start": "2027-03-01",
+        "end": null,
+        "text": "March 2027"
+      },
+      "booth_fee": "Not on the program page",
+      "opens": {
+        "kind": "confirmed",
+        "date": null,
+        "text": "Closed"
+      },
+      "deadline": {
+        "kind": "closed",
+        "date": "2026-08-16",
+        "text": "Closed Aug 16, 2026"
+      },
+      "juried": "yes",
+      "attendance": null,
+      "url": "https://artscouncil.ky.gov/program/kentucky-crafted-program/",
+      "sources": [
+        "https://artscouncil.ky.gov/program/kentucky-crafted-program/",
+        "https://artscouncil.ky.gov/category/events/kentucky-crafted-market/"
+      ],
+      "note": "Only for artists juried into the state's Kentucky Crafted program. The program's timeline lists the next Market as March 2027; the application for it closed Aug 16, 2026. The 2026 Market was Mar 6-8 at Alltech Arena, Kentucky Horse Park, with 120+ artists.",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "gypsymoon-spring",
+      "name": "GypsyMoon Marketplace (spring)",
+      "organizer": "GypsyMoon Marketplace",
+      "city": "Bowling Green",
+      "state": "KY",
+      "dates": {
+        "kind": "confirmed",
+        "start": "2027-04-23",
+        "end": "2027-04-24",
+        "text": "Apr 23–24, 2027"
+      },
+      "booth_fee": "$350 + tax ($371)",
+      "opens": {
+        "kind": "confirmed",
+        "date": null,
+        "text": "Open now"
+      },
+      "deadline": {
+        "kind": "confirmed",
+        "date": "2027-01-20",
+        "text": "Jan 20, 2027"
+      },
+      "juried": "yes",
+      "attendance": null,
+      "url": "https://form.jotform.com/263155159375059",
+      "sources": [
+        "https://form.jotform.com/263155159375059",
+        "https://form.jotform.com/263204731179153"
+      ],
+      "note": "Curated market at Highland Stables: handmade, vintage and boutique goods. Every applicant, new or returning, is reviewed; notifications by Feb 10, 2027. Indoor and outdoor spaces are both $350 + tax.",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "lower-town-arts-music",
+      "name": "Lower Town Arts & Music Festival",
+      "organizer": "Yeiser Art Center with the Paducah CVB",
+      "city": "Paducah",
+      "state": "KY",
+      "dates": {
+        "kind": "confirmed",
+        "start": "2027-05-07",
+        "end": "2027-05-08",
+        "text": "May 7–8, 2027"
+      },
+      "booth_fee": "Not posted yet",
+      "opens": {
+        "kind": "not-posted",
+        "date": null,
+        "text": "Not posted yet"
+      },
+      "deadline": {
+        "kind": "not-posted",
+        "date": null,
+        "text": "Not posted yet"
+      },
+      "juried": "not stated",
+      "attendance": null,
+      "url": "https://www.paducah.travel/events/annual-festivals-and-events/lower-town-arts-music-festival/",
+      "sources": [
+        "https://www.paducah.travel/events/annual-festivals-and-events/lower-town-arts-music-festival/"
+      ],
+      "note": "2027 dates are posted; the artist application is not yet. The Yeiser's old festival page answered 404 on 2026-12-14.",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "mayfest",
+      "name": "Mayfest Arts Fair",
+      "organizer": "Downtown Lexington Partnership",
+      "city": "Lexington",
+      "state": "KY",
+      "dates": {
+        "kind": "expected",
+        "start": "2027-05-08",
+        "end": null,
+        "text": "May 2027 (expected)"
+      },
+      "booth_fee": "$250 per 12×12 space + 6% tax",
+      "opens": {
+        "kind": "not-posted",
+        "date": null,
+        "text": "Not posted yet"
+      },
+      "deadline": {
+        "kind": "expected",
+        "date": "2027-03-19",
+        "text": "Mar 19, 2027 (expected)"
+      },
+      "juried": "yes",
+      "attendance": null,
+      "url": "https://form.jotform.com/260356314316148",
+      "sources": [
+        "https://form.jotform.com/260356314316148"
+      ],
+      "note": "Based on the organizer's 2026 application form: 3 photos to a selection jury, $250 per 12×12 booth, applications closed Friday, Mar 20, 2026. The form does not give the fair's dates; we estimate the matching Friday in 2027.",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "berea-craft-festival",
+      "name": "Berea Craft Festival",
+      "organizer": "Berea Tourism",
+      "city": "Berea",
+      "state": "KY",
+      "dates": {
+        "kind": "confirmed",
+        "start": "2027-07-09",
+        "end": "2027-07-11",
+        "text": "Jul 9–11, 2027"
+      },
+      "booth_fee": "$300 (12×12) + $25 jury fee",
+      "opens": {
+        "kind": "expected",
+        "date": null,
+        "text": "January 2027 (expected)"
+      },
+      "deadline": {
+        "kind": "rolling",
+        "date": null,
+        "text": "Rolling, Jan–May (2025 terms)"
+      },
+      "juried": "yes",
+      "attendance": null,
+      "url": "https://visitberea.com/berea-craft-festival/",
+      "sources": [
+        "https://visitberea.com/berea-craft-festival/",
+        "https://visitberea.com/wp-content/uploads/2025/01/2025-Vendor-Application.pdf"
+      ],
+      "note": "2027 dates are on Berea Tourism's page. Fees and process are from the 2025 application (the latest posted): juried every two weeks January to May in the order received, a category closes when full; $300 for a 12×12 space with a $150 deposit. Outdoor show at Indian Fort Theater, 100+ artists.",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "shaker-village",
+      "name": "Shaker Village Craft Fair",
+      "organizer": "Shaker Village of Pleasant Hill",
+      "city": "Harrodsburg",
+      "state": "KY",
+      "dates": {
+        "kind": "expected",
+        "start": "2027-08-01",
+        "end": null,
+        "text": "Early Aug 2027 (expected)"
+      },
+      "booth_fee": "$250 (12×12) + $15 entry fee",
+      "opens": {
+        "kind": "expected",
+        "date": null,
+        "text": "January 2027 (expected)"
+      },
+      "deadline": {
+        "kind": "expected",
+        "date": "2027-04-30",
+        "text": "Apr 30, 2027 (expected)"
+      },
+      "juried": "yes",
+      "attendance": null,
+      "url": "https://shakervillageky.org/wp-content/uploads/2026/01/2026-Craft-Fair-Vendor-Application.pdf",
+      "sources": [
+        "https://shakervillageky.org/wp-content/uploads/2026/01/2026-Craft-Fair-Vendor-Application.pdf"
+      ],
+      "note": "Based on the 2026 application (posted January 2026): fair Aug 1–2, 2026, entries postmarked by Apr 30, 2026, jury of up to four items, $250 per 12×12 space.",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "woodland-art-fair",
+      "name": "Woodland Art Fair",
+      "organizer": "Lexington Art League and Lexington Parks & Recreation",
+      "city": "Lexington",
+      "state": "KY",
+      "dates": {
+        "kind": "expected",
+        "start": "2027-08-21",
+        "end": "2027-08-22",
+        "text": "Aug 21–22, 2027 (expected)"
+      },
+      "booth_fee": "$410 single, $730 double (+6% tax)",
+      "opens": {
+        "kind": "expected",
+        "date": "2027-01-01",
+        "text": "Jan 1, 2027 (expected)"
+      },
+      "deadline": {
+        "kind": "expected",
+        "date": "2027-03-31",
+        "text": "Mar 31, 2027 (expected)"
+      },
+      "juried": "yes",
+      "attendance": "70,000+ (average, per the fair)",
+      "url": "https://www.woodlandartfair.org/booths.html",
+      "sources": [
+        "https://www.woodlandartfair.org/",
+        "https://www.woodlandartfair.org/booths.html",
+        "https://www.woodlandartfair.org/apply.html"
+      ],
+      "note": "2026 pattern: applications opened Jan 1 and closed Mar 31, 2026; the fair was Aug 15–16, the third weekend of August, so we expect Aug 21–22 in 2027. Booth fee is paid only after acceptance; two applications per artist at most; no consumables or AI-generated work.",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "midway-fall-festival",
+      "name": "Midway Fall Festival",
+      "organizer": "Midway Business Association and the City of Midway",
+      "city": "Midway",
+      "state": "KY",
+      "dates": {
+        "kind": "expected",
+        "start": "2027-09-18",
+        "end": "2027-09-19",
+        "text": "Sep 18–19, 2027 (expected)"
+      },
+      "booth_fee": "$265–$1,165",
+      "opens": {
+        "kind": "not-posted",
+        "date": null,
+        "text": "Not posted yet"
+      },
+      "deadline": {
+        "kind": "expected",
+        "date": "2027-07-23",
+        "text": "Jul 23, 2027 (expected)"
+      },
+      "juried": "not stated",
+      "attendance": null,
+      "url": "https://www.eventeny.com/events/vendor/?id=41242",
+      "sources": [
+        "https://www.eventeny.com/events/vendor/?id=41242"
+      ],
+      "note": "Based on the organizer's 2026 artist application (52nd festival, Sep 19–20, 2026, deadline Jul 23, 2026). The fee range covers every space size on that form.",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "shelbyville-spring",
+      "name": "Shelbyville Spring Art & Craft Festival",
+      "organizer": "ArtSpark Productions",
+      "city": "Shelbyville",
+      "state": "KY",
+      "dates": {
+        "kind": "expected",
+        "start": "2027-03-06",
+        "end": null,
+        "text": "Mar 6, 2027 (expected)"
+      },
+      "booth_fee": "$100",
+      "opens": {
+        "kind": "not-posted",
+        "date": null,
+        "text": "Not posted yet"
+      },
+      "deadline": {
+        "kind": "expected",
+        "date": "2027-03-01",
+        "text": "Mar 1, 2027 (expected)"
+      },
+      "juried": "not stated",
+      "attendance": null,
+      "url": "https://www.eventeny.com/events/vendor/?id=39164",
+      "sources": [
+        "https://www.eventeny.com/events/vendor/?id=39164"
+      ],
+      "note": "Based on the 2026 (5th annual) show: Saturday Mar 7, 2026 in Floral Hall, deadline Mar 1, 2026. Handmade only.",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "bluegrass-creative-society",
+      "name": "Bluegrass Creative Society Art & Craft Show",
+      "organizer": "ArtSpark Productions",
+      "city": "Louisville",
+      "state": "KY",
+      "dates": {
+        "kind": "expected",
+        "start": "2027-04-24",
+        "end": null,
+        "text": "Apr 24, 2027 (expected)"
+      },
+      "booth_fee": "$75–$100",
+      "opens": {
+        "kind": "not-posted",
+        "date": null,
+        "text": "Not posted yet"
+      },
+      "deadline": {
+        "kind": "expected",
+        "date": "2027-04-15",
+        "text": "Apr 15, 2027 (expected)"
+      },
+      "juried": "not stated",
+      "attendance": null,
+      "url": "https://www.eventeny.com/events/vendor/?id=41492",
+      "sources": [
+        "https://www.eventeny.com/events/vendor/?id=41492"
+      ],
+      "note": "Based on the 2026 show: Saturday Apr 25, 2026, deadline Apr 15, 2026. One medium per booth; handmade only.",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "highland-fest",
+      "name": "Highland Fest",
+      "organizer": "Highland Street Festival",
+      "city": "Louisville",
+      "state": "KY",
+      "dates": {
+        "kind": "expected",
+        "start": "2027-08-21",
+        "end": null,
+        "text": "Late Aug 2027 (expected)"
+      },
+      "booth_fee": "$100–$250",
+      "opens": {
+        "kind": "not-posted",
+        "date": null,
+        "text": "Not posted yet"
+      },
+      "deadline": {
+        "kind": "expected",
+        "date": "2027-08-21",
+        "text": "Until the festival (expected)"
+      },
+      "juried": "not stated",
+      "attendance": null,
+      "url": "https://www.eventeny.com/events/vendor/?id=49699",
+      "sources": [
+        "https://www.eventeny.com/events/vendor/?id=49699"
+      ],
+      "note": "Based on the 2026 craft vendor application: one-day street festival Aug 22, 2026 in the 900 block of Baxter Avenue; $125 single, $250 double, $100 non-profit. The 2026 form stayed open until the festival.",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "shelbyville-fall",
+      "name": "Shelbyville Fall Art & Craft Festival",
+      "organizer": "ArtSpark Productions",
+      "city": "Shelbyville",
+      "state": "KY",
+      "dates": {
+        "kind": "expected",
+        "start": "2027-09-04",
+        "end": "2027-09-05",
+        "text": "Sep 4–5, 2027 (expected)"
+      },
+      "booth_fee": "$115–$135",
+      "opens": {
+        "kind": "not-posted",
+        "date": null,
+        "text": "Not posted yet"
+      },
+      "deadline": {
+        "kind": "expected",
+        "date": "2027-09-04",
+        "text": "Until the show (expected)"
+      },
+      "juried": "not stated",
+      "attendance": null,
+      "url": "https://www.eventeny.com/events/vendor/?id=45861",
+      "sources": [
+        "https://www.eventeny.com/events/vendor/?id=45861"
+      ],
+      "note": "Based on the 2026 (6th annual) festival on Labor Day weekend, Sep 5–6, 2026; the form stayed open until the first morning. Benefits Shelby County animal shelters. Handmade only.",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "nunnlea-craft-fair",
+      "name": "Nunnlea Craft Fair",
+      "organizer": "ArtSpark Productions",
+      "city": "Louisville",
+      "state": "KY",
+      "dates": {
+        "kind": "expected",
+        "start": "2027-09-25",
+        "end": "2027-09-26",
+        "text": "Sep 25–26, 2027 (expected)"
+      },
+      "booth_fee": "$100–$150",
+      "opens": {
+        "kind": "not-posted",
+        "date": null,
+        "text": "Not posted yet"
+      },
+      "deadline": {
+        "kind": "expected",
+        "date": "2027-09-23",
+        "text": "Late Sep 2027 (expected)"
+      },
+      "juried": "yes",
+      "attendance": null,
+      "url": "https://www.eventeny.com/events/vendor/?id=45864",
+      "sources": [
+        "https://www.eventeny.com/events/vendor/?id=45864"
+      ],
+      "note": "Based on the 2026 fair (Sep 26–27, 2026, deadline Sep 24). Juried with close-up photos and one booth photo; no application fee.",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "st-james-court",
+      "name": "St. James Court Art Show",
+      "organizer": "St. James Court Art Show (six neighborhood sections)",
+      "city": "Louisville",
+      "state": "KY",
+      "dates": {
+        "kind": "expected",
+        "start": "2027-10-01",
+        "end": "2027-10-03",
+        "text": "Oct 1–3, 2027 (expected)"
+      },
+      "booth_fee": "$625–$830 (St. James Court section) + $40 application",
+      "opens": {
+        "kind": "expected",
+        "date": "2027-01-01",
+        "text": "Jan 1, 2027 (expected)"
+      },
+      "deadline": {
+        "kind": "expected",
+        "date": "2027-05-01",
+        "text": "May 1, 2027 (expected)"
+      },
+      "juried": "yes",
+      "attendance": "250,000 (annual, per the show)",
+      "url": "https://www.stjamescourtartshow.com/exhibitor-information/",
+      "sources": [
+        "https://www.stjamescourtartshow.com/",
+        "https://www.stjamescourtartshow.com/exhibitor-information/",
+        "https://www.stjamescourtartshow.com/st-james-court/"
+      ],
+      "note": "Held on the first full weekend of October, which in 2027 is Oct 1–3. 2026 pattern: applications opened Jan 1 and closed May 1 for most sections (1300 Association Jun 1; Belgravia open until full). Each of the six sections juries and charges separately; application fees $35–$40. Booth fee shown is the St. James Court section (10×10 $625, XL $830, double $1,150).",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "kgac-fall-art-market",
+      "name": "Kentucky Guild of Artists & Craftsmen Fall Art Market",
+      "organizer": "Kentucky Guild of Artists & Craftsmen",
+      "city": "Berea",
+      "state": "KY",
+      "dates": {
+        "kind": "expected",
+        "start": "2027-10-16",
+        "end": "2027-10-17",
+        "text": "Oct 16–17, 2027 (expected)"
+      },
+      "booth_fee": "$125–$250 + $25 application",
+      "opens": {
+        "kind": "not-posted",
+        "date": null,
+        "text": "Not posted yet"
+      },
+      "deadline": {
+        "kind": "expected",
+        "date": "2027-07-01",
+        "text": "Jul 1, 2027 for guests (expected)"
+      },
+      "juried": "yes",
+      "attendance": null,
+      "url": "https://www.kentuckyguild.org/fall-art-market",
+      "sources": [
+        "https://www.kentuckyguild.org/fall-art-market",
+        "https://www.kentuckyguild.org/_files/ugd/b1fd61_61a9b0e0f9e542858657c975914a8f3e.pdf"
+      ],
+      "note": "2026 market: Oct 17–18 at the Kentucky Artisan Center. Deadlines were Jul 1 for guest artists, Aug 1 for emerging artists and author-illustrators, Sep 30 for members. Booths: guest 10×10 $250, member $150, emerging 10×5 $125 (tax included).",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "south-elkhorn-fall-festival",
+      "name": "South Elkhorn Christian Church Fall Festival",
+      "organizer": "South Elkhorn Christian Church",
+      "city": "Lexington",
+      "state": "KY",
+      "dates": {
+        "kind": "expected",
+        "start": "2027-10-09",
+        "end": null,
+        "text": "Oct 9, 2027 (expected)"
+      },
+      "booth_fee": "$125 + tax (12×12)",
+      "opens": {
+        "kind": "confirmed",
+        "date": "2027-04-01",
+        "text": "April 2027"
+      },
+      "deadline": {
+        "kind": "expected",
+        "date": "2027-06-22",
+        "text": "Jun 22, 2027 (expected)"
+      },
+      "juried": "screened",
+      "attendance": null,
+      "url": "https://www.southelkhorncc.org/community-programs-events/fall-festival/",
+      "sources": [
+        "https://www.southelkhorncc.org/community-programs-events/fall-festival/",
+        "https://www.southelkhorncc.org/wp-content/uploads/2026/03/2026-Fall-Festival-Rules.pdf"
+      ],
+      "note": "The church says 2027 applications open in April 2027. 2026: Saturday Oct 10, 150+ outdoor booths, deadline Jun 22 at noon, and craft spaces filled. New crafters send photos; no MLM or direct sales.",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "court-day",
+      "name": "October Court Day",
+      "organizer": "City of Mt. Sterling",
+      "city": "Mt. Sterling",
+      "state": "KY",
+      "dates": {
+        "kind": "confirmed",
+        "start": "2027-10-15",
+        "end": "2027-10-17",
+        "text": "Oct 15–17, 2027"
+      },
+      "booth_fee": "$25 city vendor permit + space rent (set by each property owner)",
+      "opens": {
+        "kind": "not-posted",
+        "date": null,
+        "text": "Not posted yet"
+      },
+      "deadline": {
+        "kind": "not-posted",
+        "date": null,
+        "text": "Not posted yet"
+      },
+      "juried": "no",
+      "attendance": null,
+      "url": "https://mtsterling.ky.gov/court-day/",
+      "sources": [
+        "https://mtsterling.ky.gov/court-day/",
+        "https://mtsterlingtourism.com/court-days/"
+      ],
+      "note": "Street market held since 1794. Spaces are rented from the city or from private property owners downtown; the city says 2026 vendors will be contacted about 2027 first. Not a handmade-only show.",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "frankfort-crafted",
+      "name": "Frankfort Crafted Market",
+      "organizer": "Frankfort Crafted",
+      "city": "Frankfort",
+      "state": "KY",
+      "dates": {
+        "kind": "expected",
+        "start": "2027-07-17",
+        "end": "2027-10-16",
+        "text": "3rd Saturdays, Jul–Oct 2027 (expected)"
+      },
+      "booth_fee": "$20 a month",
+      "opens": {
+        "kind": "rolling",
+        "date": null,
+        "text": "Any time"
+      },
+      "deadline": {
+        "kind": "rolling",
+        "date": null,
+        "text": "Rolling"
+      },
+      "juried": "not stated",
+      "attendance": null,
+      "url": "https://sites.google.com/view/frankfortcrafted/vendor-info",
+      "sources": [
+        "https://sites.google.com/view/frankfortcrafted/vendor-info"
+      ],
+      "note": "Monthly handmade-only market (no MLM or direct sales), 10×10 spaces, for makers from the Frankfort area. The vendor page gives the schedule but not a year, so the 2027 dates assume the same pattern.",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "gypsymoon-christmas",
+      "name": "GypsyMoon Marketplace (Christmas)",
+      "organizer": "GypsyMoon Marketplace",
+      "city": "Bowling Green",
+      "state": "KY",
+      "dates": {
+        "kind": "confirmed",
+        "start": "2027-11-04",
+        "end": "2027-11-06",
+        "text": "Nov 4–6, 2027"
+      },
+      "booth_fee": "$400 + tax ($424)",
+      "opens": {
+        "kind": "confirmed",
+        "date": null,
+        "text": "Open now"
+      },
+      "deadline": {
+        "kind": "confirmed",
+        "date": "2027-05-03",
+        "text": "May 3, 2027"
+      },
+      "juried": "yes",
+      "attendance": null,
+      "url": "https://form.jotform.com/263205811613146",
+      "sources": [
+        "https://form.jotform.com/263205811613146",
+        "https://form.jotform.com/263205760621148"
+      ],
+      "note": "Christmas edition at Highland Stables with an opening-night preview. Every applicant is reviewed; notifications by May 24, 2027. A $200 refund if you cancel in writing by Oct 4, 2027.",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "appalachian-holiday-fair",
+      "name": "Appalachian Holiday Arts & Crafts Fair",
+      "organizer": "Kentucky Folk Art Center (Morehead State University)",
+      "city": "Morehead",
+      "state": "KY",
+      "dates": {
+        "kind": "expected",
+        "start": "2027-11-20",
+        "end": null,
+        "text": "Nov 2027 (expected)"
+      },
+      "booth_fee": "Not posted",
+      "opens": {
+        "kind": "not-posted",
+        "date": null,
+        "text": "Not posted yet"
+      },
+      "deadline": {
+        "kind": "not-posted",
+        "date": null,
+        "text": "Not posted yet"
+      },
+      "juried": "yes",
+      "attendance": null,
+      "url": "https://www.moreheadstate.edu/news/2025/11/39th-annual-appalachian-holiday-arts-crafts-fair-is-nov-22",
+      "sources": [
+        "https://www.moreheadstate.edu/news/2025/11/39th-annual-appalachian-holiday-arts-crafts-fair-is-nov-22"
+      ],
+      "note": "The newest organizer page is for the 2025 fair: Saturday Nov 22, 2025, 50+ juried artisans from Kentucky, Ohio and West Virginia. We found no 2026 or 2027 vendor details; ask the Kentucky Folk Art Center.",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "summerfair",
+      "name": "Summerfair",
+      "organizer": "Summerfair Cincinnati",
+      "city": "Cincinnati",
+      "state": "OH",
+      "drive": "about 1½ hours from Lexington",
+      "dates": {
+        "kind": "confirmed",
+        "start": "2027-06-04",
+        "end": "2027-06-06",
+        "text": "Jun 4–6, 2027"
+      },
+      "booth_fee": "$525 single, $1,050 double + $35 jury fee",
+      "opens": {
+        "kind": "confirmed",
+        "date": "2026-12-01",
+        "text": "Dec 1, 2026"
+      },
+      "deadline": {
+        "kind": "confirmed",
+        "date": "2027-02-06",
+        "text": "Feb 6, 2027"
+      },
+      "juried": "yes",
+      "attendance": null,
+      "url": "https://www.summerfair.org/exhibit",
+      "sources": [
+        "https://www.summerfair.org/",
+        "https://www.summerfair.org/exhibit"
+      ],
+      "note": "At Coney Island. Notifications Mar 5, 2027; confirmations due Mar 26. Optional rented canopy $275/$570. Applications through ZAPP.",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "tennessee-craft-spring",
+      "name": "Tennessee Craft Fair (spring)",
+      "organizer": "Tennessee Craft",
+      "city": "Nashville",
+      "state": "TN",
+      "drive": "about 1 hour from Bowling Green",
+      "dates": {
+        "kind": "confirmed",
+        "start": "2027-05-07",
+        "end": "2027-05-09",
+        "text": "May 7–9, 2027"
+      },
+      "booth_fee": "Not in the call summary; $35 application",
+      "opens": {
+        "kind": "confirmed",
+        "date": null,
+        "text": "Open now"
+      },
+      "deadline": {
+        "kind": "confirmed",
+        "date": "2027-02-15",
+        "text": "Feb 15, 2027"
+      },
+      "juried": "yes",
+      "attendance": "45,000+ (typical, per the organizer)",
+      "url": "https://tennesseecraft.org/fairs/",
+      "sources": [
+        "https://tennesseecraft.org/fairs/",
+        "https://app.entrythingy.com/calls/external/tennessee-craft-fair-spring-2027-56th-annual-tn-contiguous-states/"
+      ],
+      "note": "56th spring fair, Centennial Park, for artists from Tennessee and bordering states (Kentucky included). Tennessee Craft's 2027 call (hosted on ZAPP, read as copied on EntryThingy) gives the dates, deadline and $35 fee; its own fairs page had not posted 2027 details on 2026-12-14.",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "crafty-supermarket-spring",
+      "name": "Crafty Supermarket (spring)",
+      "organizer": "Crafty Supermarket",
+      "city": "Cincinnati",
+      "state": "OH",
+      "drive": "about 1½ hours from Lexington",
+      "dates": {
+        "kind": "confirmed",
+        "start": "2027-05-08",
+        "end": null,
+        "text": "May 8, 2027"
+      },
+      "booth_fee": "$175 + $15 application",
+      "opens": {
+        "kind": "confirmed",
+        "date": "2027-01-15",
+        "text": "Jan 15, 2027"
+      },
+      "deadline": {
+        "kind": "confirmed",
+        "date": "2027-03-01",
+        "text": "Mar 1, 2027"
+      },
+      "juried": "yes",
+      "attendance": null,
+      "url": "https://craftysupermarket.com/how-to-apply/",
+      "sources": [
+        "https://craftysupermarket.com/how-to-apply/"
+      ],
+      "note": "Indie craft show at Music Hall Ballroom, Over-the-Rhine. Notifications by Mar 15, 2027.",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "madison-chautauqua",
+      "name": "Madison Chautauqua Festival of Art",
+      "organizer": "Madison Chautauqua",
+      "city": "Madison",
+      "state": "IN",
+      "drive": "about 1 hour from Louisville",
+      "dates": {
+        "kind": "expected",
+        "start": "2027-09-25",
+        "end": "2027-09-26",
+        "text": "Sep 25–26, 2027 (expected)"
+      },
+      "booth_fee": "$375 (10×15), $450 (10×20) + $25 jury fee",
+      "opens": {
+        "kind": "expected",
+        "date": null,
+        "text": "Early 2027 (expected)"
+      },
+      "deadline": {
+        "kind": "expected",
+        "date": "2027-06-30",
+        "text": "Jun 30, 2027; early jury Mar 1 (expected)"
+      },
+      "juried": "yes",
+      "attendance": null,
+      "url": "https://www.madisonchautauqua.com/artists",
+      "sources": [
+        "https://www.madisonchautauqua.com/",
+        "https://www.madisonchautauqua.com/artists"
+      ],
+      "note": "Held the last weekend of September (2026: Sep 26–27), about 175 exhibitors. 2026 had an early jury for applications in by Mar 1 and a final ZAPP deadline of Jun 30.",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "fourth-street-festival",
+      "name": "4th Street Festival of the Arts & Crafts",
+      "organizer": "4th Street Festival",
+      "city": "Bloomington",
+      "state": "IN",
+      "drive": "about 2 hours from Louisville",
+      "dates": {
+        "kind": "expected",
+        "start": "2027-09-04",
+        "end": "2027-09-05",
+        "text": "Sep 4–5, 2027 (expected)"
+      },
+      "booth_fee": "Not on the artist page",
+      "opens": {
+        "kind": "not-posted",
+        "date": null,
+        "text": "Not posted yet"
+      },
+      "deadline": {
+        "kind": "not-posted",
+        "date": null,
+        "text": "Not posted yet"
+      },
+      "juried": "yes",
+      "attendance": null,
+      "url": "https://www.4thstreet.org/artistinfo",
+      "sources": [
+        "https://www.4thstreet.org/",
+        "https://www.4thstreet.org/artistinfo"
+      ],
+      "note": "Labor Day weekend show (2026: Sep 5–6), juried through ZAPP, with day-of-show standards checks. Fees and the 2027 deadline were not on the artist page on 2026-12-14.",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "harvest-homecoming",
+      "name": "Harvest Homecoming",
+      "organizer": "Harvest Homecoming",
+      "city": "New Albany",
+      "state": "IN",
+      "drive": "across the river from Louisville",
+      "dates": {
+        "kind": "confirmed",
+        "start": "2027-10-08",
+        "end": "2027-10-10",
+        "text": "Oct 8–10, 2027 (booths)"
+      },
+      "booth_fee": "Shown in the application",
+      "opens": {
+        "kind": "confirmed",
+        "date": null,
+        "text": "Spring 2027"
+      },
+      "deadline": {
+        "kind": "expected",
+        "date": "2027-08-01",
+        "text": "Aug 1, 2027 (expected)"
+      },
+      "juried": "screened",
+      "attendance": null,
+      "url": "https://harvesthomecoming.com/booths/",
+      "sources": [
+        "https://harvesthomecoming.com/",
+        "https://harvesthomecoming.com/booths/"
+      ],
+      "note": "Booth days Oct 7–10, 2027 (setup Oct 7), parade Oct 2. The festival says 2027 booth applications open in spring 2027; the 2026 ones closed Aug 1. New rent rates since 2026 are shown inside the application; a booth committee accepts vendors and invoices after.",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "ohio-sauerkraut-festival",
+      "name": "Ohio Sauerkraut Festival",
+      "organizer": "Ohio Sauerkraut Festival (Waynesville)",
+      "city": "Waynesville",
+      "state": "OH",
+      "drive": "about 2 hours from Lexington",
+      "dates": {
+        "kind": "expected",
+        "start": "2027-10-09",
+        "end": "2027-10-10",
+        "text": "Oct 9–10, 2027 (expected)"
+      },
+      "booth_fee": "Not on the vendor page; $25 jury fee",
+      "opens": {
+        "kind": "rolling",
+        "date": null,
+        "text": "Any time"
+      },
+      "deadline": {
+        "kind": "none",
+        "date": null,
+        "text": "No deadline"
+      },
+      "juried": "yes",
+      "attendance": "350,000 (estimate, per the festival)",
+      "url": "https://sauerkrautfestival.waynesvilleohio.com/vendors/",
+      "sources": [
+        "https://sauerkrautfestival.waynesvilleohio.com/",
+        "https://sauerkrautfestival.waynesvilleohio.com/vendors/"
+      ],
+      "note": "Second weekend of October (2026: Oct 10–11). 400+ handmade craft booths; double juried (photos, then a booth check at the festival). The 2026 form said there is no application deadline.",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "hyde-park-square",
+      "name": "Hyde Park Square Art Show",
+      "organizer": "Hyde Park Square Business Association",
+      "city": "Cincinnati",
+      "state": "OH",
+      "drive": "about 1½ hours from Lexington",
+      "dates": {
+        "kind": "expected",
+        "start": "2027-10-03",
+        "end": null,
+        "text": "Oct 3, 2027 (expected)"
+      },
+      "booth_fee": "$150 + $35 application",
+      "opens": {
+        "kind": "not-posted",
+        "date": null,
+        "text": "Not posted yet"
+      },
+      "deadline": {
+        "kind": "expected",
+        "date": "2027-04-23",
+        "text": "Late Apr 2027 (expected)"
+      },
+      "juried": "yes",
+      "attendance": "20,000+ (per the organizer)",
+      "url": "https://www.hydeparksquare.org/event/hyde-park-square-art-show",
+      "sources": [
+        "https://www.hydeparksquare.org/event/hyde-park-square-art-show",
+        "https://app.entrythingy.com/calls/external/60th-annual-hyde-park-square-art-show/"
+      ],
+      "note": "One-day show on the first Sunday of October (2026: Oct 4), 200+ juried artists. 2026 call (the organizer's ZAPP call as copied on EntryThingy): deadline Apr 23, $35 application, $150 booth for an 11-foot space, no electricity.",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "crafty-supermarket-holiday",
+      "name": "Crafty Supermarket (holiday)",
+      "organizer": "Crafty Supermarket",
+      "city": "Cincinnati",
+      "state": "OH",
+      "drive": "about 1½ hours from Lexington",
+      "dates": {
+        "kind": "expected",
+        "start": "2027-11-27",
+        "end": null,
+        "text": "Nov 27, 2027 (expected)"
+      },
+      "booth_fee": "$175 + $15 application",
+      "opens": {
+        "kind": "expected",
+        "date": "2027-07-15",
+        "text": "Jul 15, 2027 (expected)"
+      },
+      "deadline": {
+        "kind": "expected",
+        "date": "2027-09-01",
+        "text": "Sep 1, 2027 (expected)"
+      },
+      "juried": "yes",
+      "attendance": null,
+      "url": "https://craftysupermarket.com/how-to-apply/",
+      "sources": [
+        "https://craftysupermarket.com/how-to-apply/"
+      ],
+      "note": "The 2026 holiday show was the Saturday after Thanksgiving (Nov 28) with applications Jul 15–Sep 1, 2026.",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "porter-flea-holiday",
+      "name": "Porter Flea Holiday Market",
+      "organizer": "Porter Flea",
+      "city": "Nashville",
+      "state": "TN",
+      "drive": "about 1 hour from Bowling Green",
+      "dates": {
+        "kind": "expected",
+        "start": "2027-12-10",
+        "end": "2027-12-11",
+        "text": "Dec 10–11, 2027 (expected)"
+      },
+      "booth_fee": "$335–$550 + $25 application",
+      "opens": {
+        "kind": "expected",
+        "date": "2027-09-07",
+        "text": "Sep 7, 2027 (expected)"
+      },
+      "deadline": {
+        "kind": "expected",
+        "date": "2027-10-10",
+        "text": "Oct 10, 2027 (expected)"
+      },
+      "juried": "yes",
+      "attendance": null,
+      "url": "https://www.porterflea.com/for-vendors",
+      "sources": [
+        "https://www.porterflea.com/",
+        "https://www.porterflea.com/for-vendors",
+        "https://www.porterflea.com/apply-1"
+      ],
+      "note": "Indoors at the Nashville Fairgrounds (2026: Dec 11–12). 2026 applications ran Sep 8–Oct 11. Booth prices are the 2026 list (8×8 standard $335 up to 8×12 premium wall $550).",
+      "checked": "2026-12-14"
+    }
+  ]
+}

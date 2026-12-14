@@ -328,6 +328,11 @@ ${calculator(s)}
 ${guides}
     </ul>
 
+    <h2>Where to sell</h2>
+    <ul>
+      <li><a href="/booth-log/craft-fairs/kentucky/">Craft fairs in Kentucky 2027</a>: dates, booth fees and vendor application deadlines for 30 shows, with a deadlines calendar</li>
+    </ul>
+
     <h2>Sources</h2>
     <ul>
       <li>The arithmetic: Booth Log&rsquo;s own code (settle-up, net per hour and break-even), copied unchanged.</li>
