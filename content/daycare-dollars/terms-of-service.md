@@ -1,7 +1,9 @@
 # Terms of Service — Daycare Dollars
 
 **Daycare Dollars**
-Last updated: 2026-12-12
+Last updated: 2026-12-15
+
+**Disclaimer:** Daycare Dollars is not a government app. It has no affiliation with the IRS, the U.S. Treasury or any government agency, or with any FSA administrator or employer. It files nothing for you, and its credit figures are estimates, not tax advice.
 
 ## The agreement
 
@@ -49,6 +51,18 @@ a claim that was denied.
 ## Changes
 
 We may update these terms. The date at the top shows when they last changed.
+
+## Sources
+
+Every federal rule and figure in Daycare Dollars comes from these official pages, the same list as the app's sources and its Google Play description:
+
+- FSA limit of $7,500 from 2026 ($3,750 married filing separately), up from $5,000; how it is taxed; W-2 box 10: [www.irs.gov/publications/p15b](https://www.irs.gov/publications/p15b)
+- Credit of up to 50% from 2026, the $3,000 and $6,000 caps, care that counts: [www.irs.gov/newsroom/working-families-tax-cuts](https://www.irs.gov/newsroom/working-families-tax-cuts)
+- The 2025 law: FSA limit (sec. 70404), credit income steps (sec. 70405): [www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm](https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm)
+- Under 13, day vs overnight camp, school tuition, FSA money lowering the credit caps, earned income and joint return rules: [www.irs.gov/publications/p503](https://www.irs.gov/publications/p503)
+- Form 2441: provider name, address and taxpayer ID; Part III: [www.irs.gov/instructions/i2441](https://www.irs.gov/instructions/i2441)
+- Grace period of 2½ months at most: [www.irs.gov/irb/2005-23_IRB#NOT-2005-42](https://www.irs.gov/irb/2005-23_IRB#NOT-2005-42)
+- FSA pays only for care already provided, with no up-front election: [www.govinfo.gov/content/pkg/FR-2007-08-06/html/E7-14827.htm](https://www.govinfo.gov/content/pkg/FR-2007-08-06/html/E7-14827.htm)
 
 ## Contact
 

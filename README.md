@@ -63,6 +63,22 @@ a row you cannot see on the linked page. After editing it:
 node scripts/thriftworth-values.mjs && node build.mjs
 ```
 
+**Work Months pages** (`work-months/`, its 2027 limits page and its privacy and
+terms) must show the app's `DISCLAIMER` word for word near the top and link
+every URL in its `SOURCE_LIST` (Google Play's Misleading Claims rejection of
+2026-12-13). Both come from `scripts/work-months/rules.ts`, a byte-for-byte copy
+of lonexa-work-months `src/domain/rules.ts`; `scripts/work-months-sources.test.mjs`
+fails if a page drops a source or the disclaimer, or if the copy drifts from the
+app. When the app's list changes, copy the file over and update the pages.
+
+The same test covers the other pages that cite official rules (2026-12-15):
+`thriftworth/` (from `scripts/thriftworth/sources.ts`, the ThriftWorth 1.1.1
+copy on its `release/1.1.0-production` branch), `daycare-dollars/terms/` (from
+`scripts/daycare-dollars/rules.ts`) and `trainee-hours/` plus its 2027 rules
+page (BACB not-affiliated line from that app's `store/listing.md`, sources from
+`scripts/trainee-hours/rules.ts`). The drift checks read each app repository's
+committed file with `git show`, so the checked-out branch there doesn't matter.
+
 **`tubkeeper/dose/`** is generated the same way, by `scripts/tubkeeper-dose.mjs`.
 Every dose on those pages is computed by `scripts/tubkeeper/chemistry.ts`, a
 byte-for-byte copy of the Tubkeeper app's `src/domain/chemistry.ts` (and
