@@ -1,7 +1,9 @@
 # Terms of Service — Daycare Dollars
 
 **Daycare Dollars**
-Last updated: 2026-12-12
+Last updated: 2026-12-14
+
+**Disclaimer:** Daycare Dollars is not a government app. It has no affiliation with the IRS, the U.S. Treasury or any government agency, or with any FSA administrator or employer. It files nothing for you, and its credit figures are estimates, not tax advice.
 
 ## The agreement
 

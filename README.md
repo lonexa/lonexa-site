@@ -63,6 +63,14 @@ a row you cannot see on the linked page. After editing it:
 node scripts/thriftworth-values.mjs && node build.mjs
 ```
 
+**Work Months pages** (`work-months/`, its 2027 limits page and its privacy and
+terms) must show the app's `DISCLAIMER` word for word near the top and link
+every URL in its `SOURCE_LIST` (Google Play's Misleading Claims rejection of
+2026-12-13). Both come from `scripts/work-months/rules.ts`, a byte-for-byte copy
+of lonexa-work-months `src/domain/rules.ts`; `scripts/work-months-sources.test.mjs`
+fails if a page drops a source or the disclaimer, or if the copy drifts from the
+app. When the app's list changes, copy the file over and update the pages.
+
 **`tubkeeper/dose/`** is generated the same way, by `scripts/tubkeeper-dose.mjs`.
 Every dose on those pages is computed by `scripts/tubkeeper/chemistry.ts`, a
 byte-for-byte copy of the Tubkeeper app's `src/domain/chemistry.ts` (and
