@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Hand-written marketing page. build.mjs never touches this file.
+     Search terms: what parents type into Google ("dependent care fsa limit
+     2027", "dependent care fsa 2027", "what counts as dependent care",
+     "is summer camp dependent care", "dependent care fsa receipts",
+     "dependent care fsa claim", "form 2441", "child care tax credit") and the
+     Play queries the factory probed for this app (../lonexaAppMachine
+     catalog/market/SC12.json, 2026-12-14: "dependent care fsa", "child care
+     tax credit", "daycare receipts", "summer camp tax credit", "fsa claim
+     tracker", "dcfsa", "daycare expense tracker", "fsa tracker", "form 2441",
+     "childcare receipts tracker").
+     Every rule and dollar figure comes from scripts/daycare-dollars/rules.ts,
+     a byte-for-byte copy of ../lonexa-daycare-dollars/src/domain/rules.ts
+     (RULES_CHECKED 2026-12-14). The 2027 FSA limit is FSA_LIMIT_CENTS because
+     the app applies it to every tax year from FSA_LIMIT_FIRST_YEAR (2026) on.
+     The disclaimer is the app's DISCLAIMER word for word, and the Sources list
+     is the app's SOURCE_LIST, worded exactly as on /daycare-dollars/terms/
+     (branch overnight/gov-disclaimer-land) and the Play listing.
+     scripts/daycare-dollars-page.test.mjs checks all of that, and fails on any
+     dollar figure that isn't in rules.ts (or the $5.99 Pro price).
+     Price: free download, Pro is one $5.99 payment (store/listing.md,
+     SKU daycare_dollars_lifetime). Never describe it as a subscription.
+     The app is not on Google Play yet (1.0.1 in review; the store page
+     answered 404 on 2026-12-15). When it answers 200, add the Play link to
+     both CTAs with this page's install referrer (README.md, "Play links";
+     build.mjs prints the exact href), add installUrl to the JSON-LD, and
+     remove "Coming soon to Google Play". -->
+<title>Dependent care FSA tracker: 2027 limit, what counts, daycare receipts | Daycare Dollars</title>
+<meta name="description" content="The dependent care FSA limit for 2027 is $7,500 ($3,750 married filing separately). What care counts, what a claim needs, and an Android app that tracks daycare receipts and claims. Free; Pro is $5.99 once.">
+<link rel="canonical" href="https://lonexa.ai/daycare-dollars/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Daycare Dollars: dependent care FSA tracker">
+<meta property="og:description" content="Track daycare and day camp payments, receipts and FSA claims, and see what your FSA can pay back today. The 2027 limit is $7,500. Free; Pro is $5.99 once.">
+<meta property="og:url" content="https://lonexa.ai/daycare-dollars/">
+<meta property="og:image" content="https://lonexa.ai/assets/daycare-dollars/1-can-come-back-now.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Daycare Dollars",
+  "operatingSystem": "Android",
+  "applicationCategory": "FinanceApplication",
+  "url": "https://lonexa.ai/daycare-dollars/",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Lonexa LLC",
+    "url": "https://lonexa.ai"
+  },
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Download",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "name": "Daycare Dollars Pro (one-time in-app purchase)",
+      "price": "5.99",
+      "priceCurrency": "USD"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the dependent care FSA limit for 2027?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "$7,500 a year for a household, or $3,750 each if you are married and file separately. The 2025 tax law (Public Law 119-21, sec. 70404) raised it from $5,000 starting in 2026, and the same $7,500 applies in 2027 (IRS Publication 15-B). A married couple shares one limit, even if both of you have an FSA at work."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What counts as dependent care?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Care for a child under 13 so that you (and your spouse) can work or look for work. Daycare, preschool, before- and after-school care and day camps count. Overnight camps, kindergarten and school tuition, summer school and tutoring do not, and neither does a sitter for a night out. Care after the 13th birthday does not count (IRS Publication 503)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why won't my dependent care FSA pay back my whole claim?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Unlike a health FSA, a dependent care FSA doesn't have to make your whole election available up front. It pays only for care that has already happened, and your plan can cap what comes back at what has come out of your paychecks so far. The rest is paid as later paychecks come in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use the dependent care FSA and the child care credit together?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not for the same dollar. The credit counts up to $3,000 of care for one child or $6,000 for two or more, and every dollar that came out of a dependent care FSA lowers that cap by a dollar. With one child, $3,000 in the FSA leaves nothing for the credit; with two, $6,000 or more does. From 2026 the credit is up to 50% of the expenses, stepping down with income to 35% and then 20%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Daycare Dollars from the IRS or my FSA administrator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Daycare Dollars is not a government app. It has no affiliation with the IRS, the U.S. Treasury or any government agency, or with any FSA administrator or employer. It files nothing for you, and its credit figures are estimates, not tax advice. You file claims with your administrator, then mark them in the app."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Daycare Dollars cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is free to download, and the free version keeps the whole ledger for one child and one provider. Daycare Dollars Pro is one US$5.99 payment, not a subscription: claim packet PDFs, the Form 2441 provider sheet, CSV export, more children and providers, and deadline reminders. No ads and no account."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
+    <nav>
+      <a href="/">Lonexa</a>
+      <a href="#fsa-limit-2027">2027 limit</a>
+      <a href="/daycare-dollars/privacy/">Privacy</a>
+    </nav>
+  </header>
+</div>
+
+<div class="shell">
+  <div class="hero">
+    <aside class="gov-disclaimer" role="note" aria-label="Disclaimer">
+      <strong>Disclaimer:</strong> Daycare Dollars is not a government app. It has no affiliation with the IRS, the U.S. Treasury or any government agency, or with any FSA administrator or employer. It files nothing for you, and its credit figures are estimates, not tax advice. <a href="#sources">Sources&nbsp;&darr;</a>
+    </aside>
+    <p class="eyebrow">Daycare Dollars &middot; Android &middot; dependent care FSA</p>
+    <h1>Your dependent care FSA, tracked: daycare receipts, claims and deadlines.</h1>
+    <p class="lede">
+      Daycare Dollars keeps the ledger your FSA administrator&rsquo;s app doesn&rsquo;t: what you&rsquo;ve paid for <strong>daycare, after-school care and summer day camp</strong>, what has been paid back, <strong>what can come back today</strong>, and what you&rsquo;d lose if you don&rsquo;t claim it before the deadline. The dependent care FSA limit for 2027 is <strong>$7,500</strong> ($3,750 if married filing separately).
+    </p>
+    <p>
+      Free to download. <strong>Pro is one US$5.99 payment</strong>, not a subscription. No account, no login, no ads, and nothing leaves your phone: not your payments, provider tax IDs or receipt photos.
+    </p>
+    <p>
+      The Android app is coming soon to Google Play; the link goes here the day it&rsquo;s live.
+    </p>
+  </div>
+
+  <div class="shots" role="group" aria-label="Screenshots">
+    <img src="/assets/daycare-dollars/1-can-come-back-now.png" width="1080" height="1920" loading="lazy" decoding="async" alt="Balance screen: what the FSA can pay back right now, one bar splitting the election into paid back, can come back now, waiting on paychecks, care not yet happened and not yet spent, with the last day of care and the claim deadline.">
+    <img src="/assets/daycare-dollars/2-unclaimed.png" width="1080" height="1920" loading="lazy" decoding="async" alt="To do list: a payment for care that already happened and isn't claimed yet, counted down to the claim deadline, with an I filed these button, and payments that have no receipt.">
+    <img src="/assets/daycare-dollars/3-payments.png" width="1080" height="1920" loading="lazy" decoding="async" alt="Payments by month for an after-school club and a summer day camp, each marked care ahead, not claimed, claimed or paid back.">
+    <img src="/assets/daycare-dollars/4-receipts.png" width="1080" height="1920" loading="lazy" decoding="async" alt="One payment: claim status, a receipt photo, and the amount and dates of care.">
+    <img src="/assets/daycare-dollars/5-providers.png" width="1080" height="1920" loading="lazy" decoding="async" alt="Providers: each care provider's name, address and tax ID, what Form 2441 asks for.">
+    <img src="/assets/daycare-dollars/6-credit.png" width="1080" height="1920" loading="lazy" decoding="async" alt="The FSA and the child care credit: filing status, W-2 box 10, household income, and how much of the credit's cap is left after the FSA.">
+    <img src="/assets/daycare-dollars/7-claim-packet.png" width="1080" height="1920" loading="lazy" decoding="async" alt="Pro: a claim packet PDF for any period, with receipt photos attached, plus a CSV of every payment and the provider sheet for taxes.">
+    <img src="/assets/daycare-dollars/8-reminders.png" width="1080" height="1920" loading="lazy" decoding="async" alt="Pro: deadline reminders a month and a week before the last day of care, and 30 days, 7 days and a day before claims are due.">
+  </div>
+
+  <hr class="increment-rule">
+</div>
+
+<div class="shell">
+  <section id="fsa-limit-2027">
+    <p class="section-label">2027 limit</p>
+    <h2>The dependent care FSA limit for 2027 is $7,500.</h2>
+    <p>
+      The 2025 tax law raised the dependent care FSA limit from $5,000 to <strong>$7,500 a year</strong>, starting in 2026, and 2027 uses the same figure. If you are married and file separately, each of you gets <strong>$3,750</strong>. A married couple shares one limit, which is why each spouse filing separately gets half, even if both of you have an FSA at work.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Tax year</th><th>Household limit</th><th>Married filing separately</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Before 2026</td><td>$5,000</td><td>$2,500</td></tr>
+          <tr><td>2026</td><td>$7,500</td><td>$3,750</td></tr>
+          <tr><td>2027</td><td>$7,500</td><td>$3,750</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Money over the limit is taxed as wages. Your W-2 shows the year&rsquo;s FSA total in box 10. Daycare Dollars checks each plan year against its own year&rsquo;s limit.
+    </p>
+  </section>
+  <hr class="increment-rule">
+</div>
+
+<div class="shell">
+  <section id="what-counts">
+    <p class="section-label">What counts</p>
+    <h2>What counts as dependent care, and what doesn&rsquo;t.</h2>
+    <p>
+      Care counts when it lets you (and your spouse) work or look for work, for a child <strong>under 13</strong> when the care happens, or a dependent who can&rsquo;t care for themselves. Care after the 13th birthday doesn&rsquo;t count.
+    </p>
+    <ul>
+      <li><strong>Counts:</strong> daycare, preschool, before- and after-school care, and day camps, summer day camp included.</li>
+      <li><strong>Doesn&rsquo;t count:</strong> overnight camps, kindergarten and school tuition, summer school and tutoring, and a sitter for a night out.</li>
+    </ul>
+    <p>
+      Daycare Dollars flags care that doesn&rsquo;t count (an overnight camp, school tuition, care after the 13th birthday) so it doesn&rsquo;t end up in a claim. Your plan can be stricter than federal rules, so type in its own dates.
+    </p>
+  </section>
+  <hr class="increment-rule">
+</div>
+
+<div class="shell">
+  <section id="receipts-claims">
+    <p class="section-label">Receipts and claims</p>
+    <h2>Why your claim only pays part, and what a receipt needs.</h2>
+    <p>
+      A dependent care FSA pays only for care that has already happened. Unlike a health FSA, it doesn&rsquo;t have to hand over your whole election on day one, so a plan can pay back only what has come out of your paychecks so far. The rest comes back as later paychecks come in. Daycare Dollars shows both numbers: <strong>what can come back now</strong> and what is still waiting on paychecks.
+    </p>
+    <ul>
+      <li><strong>Receipts:</strong> administrators look for the provider, the child, the type of care, the dates of care and the cost. Attach a photo to each payment, and the app lists any payment that has no receipt yet.</li>
+      <li><strong>Recurring claim forms:</strong> if your provider signed one, mark it, and that provider&rsquo;s payments stop asking for receipts.</li>
+      <li><strong>Deadlines:</strong> your plan may give a grace period of up to 2&frac12; months after the plan year to keep paying for care from last year&rsquo;s money. The claim deadline is separate and set by your plan. Unclaimed money is counted down to it.</li>
+      <li><strong>After you file:</strong> you file with your administrator, then tap &ldquo;I filed these&rdquo;, and mark it paid back when the money arrives.</li>
+    </ul>
+  </section>
+  <hr class="increment-rule">
+</div>
+
+<div class="shell">
+  <section id="child-care-credit">
+    <p class="section-label">FSA and the credit</p>
+    <h2>The $7,500 FSA and the child care credit don&rsquo;t stack.</h2>
+    <p>
+      The child and dependent care credit counts up to <strong>$3,000</strong> of care for one child, or <strong>$6,000</strong> for two or more. Every dollar that came out of a dependent care FSA lowers that cap by a dollar. With one child, $3,000 in the FSA leaves nothing for the credit; with two or more, $6,000 or more does.
+    </p>
+    <p>
+      From 2026 the credit is 50% of the expenses, down 1 point per $2,000 of income over $15,000 (not below 35%), then down 1 point per $2,000 over $75,000 ($4,000 over $150,000 on a joint return), not below 20%. Most two-earner families land at 35% (joint income over $43,000 up to $150,000) or between 35% and 20% above that. Daycare Dollars works out where your family lands, as an estimate.
+    </p>
+  </section>
+  <hr class="increment-rule">
+</div>
+
+<div class="shell">
+  <section id="form-2441">
+    <p class="section-label">Form 2441</p>
+    <h2>Provider tax IDs, ready for Form 2441.</h2>
+    <p>
+      Form 2441 asks for each care provider&rsquo;s name, address, taxpayer ID and the amount you paid, and your FSA total from W-2 box 10. Ask each provider for their EIN (or SSN for an individual) when you start, not in April. Daycare Dollars keeps each provider&rsquo;s details and totals what you paid them by year.
+    </p>
+  </section>
+  <hr class="increment-rule">
+</div>
+
+<div class="shell">
+  <section id="price">
+    <p class="section-label">Price</p>
+    <h2>The whole ledger is free. Pro is one payment.</h2>
+    <p>
+      <strong>Free:</strong> the whole ledger for one child and one provider. Your plan year (election, paycheck amount, last day of care, grace period, claim deadline), every payment with dates of care and a receipt photo, what can come back now, what&rsquo;s unclaimed before the deadline, care that doesn&rsquo;t count, and each provider&rsquo;s details for Form 2441.
+    </p>
+    <p>
+      <strong>Pro, one US$5.99 payment:</strong> a claim packet PDF for any period with the receipt photos attached, the Form 2441 provider sheet as a PDF, a CSV of every payment, more than one child and as many providers as you need (each summer camp is a new one), and reminders before the last day of care and before claims are due. It is not a subscription and never renews.
+    </p>
+  </section>
+  <hr class="increment-rule">
+</div>
+
+<div class="shell">
+  <section id="sources">
+    <p class="section-label">Sources</p>
+    <h2>Sources</h2>
+    <p>Every federal rule and figure in Daycare Dollars comes from these official pages, the same list as the app's sources and its Google Play description:</p>
+    <ul class="source-list">
+      <li>FSA limit of $7,500 from 2026 ($3,750 married filing separately), up from $5,000; how it is taxed; W-2 box 10: <a href="https://www.irs.gov/publications/p15b">www.irs.gov/publications/p15b</a></li>
+      <li>Credit of up to 50% from 2026, the $3,000 and $6,000 caps, care that counts: <a href="https://www.irs.gov/newsroom/working-families-tax-cuts">www.irs.gov/newsroom/working-families-tax-cuts</a></li>
+      <li>The 2025 law: FSA limit (sec. 70404), credit income steps (sec. 70405): <a href="https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm">www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm</a></li>
+      <li>Under 13, day vs overnight camp, school tuition, FSA money lowering the credit caps, earned income and joint return rules: <a href="https://www.irs.gov/publications/p503">www.irs.gov/publications/p503</a></li>
+      <li>Form 2441: provider name, address and taxpayer ID; Part III: <a href="https://www.irs.gov/instructions/i2441">www.irs.gov/instructions/i2441</a></li>
+      <li>Grace period of 2½ months at most: <a href="https://www.irs.gov/irb/2005-23_IRB#NOT-2005-42">www.irs.gov/irb/2005-23_IRB#NOT-2005-42</a></li>
+      <li>FSA pays only for care already provided, with no up-front election: <a href="https://www.govinfo.gov/content/pkg/FR-2007-08-06/html/E7-14827.htm">www.govinfo.gov/content/pkg/FR-2007-08-06/html/E7-14827.htm</a></li>
+    </ul>
+  </section>
+  <hr class="increment-rule">
+</div>
+
+<div class="shell">
+  <section id="faq">
+    <p class="section-label">Questions</p>
+    <h2>Dependent care FSA: common questions</h2>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>What is the dependent care FSA limit for 2027?</h3></div>
+      <p>$7,500 a year for a household, or $3,750 each if you are married and file separately. The 2025 tax law (<a href="https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm">Public Law 119-21</a>, sec. 70404) raised it from $5,000 starting in 2026, and the same $7,500 applies in 2027 (<a href="https://www.irs.gov/publications/p15b">IRS Publication 15-B</a>). A married couple shares one limit, even if both of you have an FSA at work.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>What counts as dependent care?</h3></div>
+      <p>Care for a child under 13 so that you (and your spouse) can work or look for work. Daycare, preschool, before- and after-school care and day camps count. Overnight camps, kindergarten and school tuition, summer school and tutoring do not, and neither does a sitter for a night out. Care after the 13th birthday does not count (<a href="https://www.irs.gov/publications/p503">IRS Publication 503</a>).</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>Why won&rsquo;t my dependent care FSA pay back my whole claim?</h3></div>
+      <p>Unlike a health FSA, a dependent care FSA doesn&rsquo;t have to make your whole election available up front. It pays only for care that has already happened, and your plan can cap what comes back at what has come out of your paychecks so far. The rest is paid as later paychecks come in.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>Can I use the dependent care FSA and the child care credit together?</h3></div>
+      <p>Not for the same dollar. The credit counts up to $3,000 of care for one child or $6,000 for two or more, and every dollar that came out of a dependent care FSA lowers that cap by a dollar. With one child, $3,000 in the FSA leaves nothing for the credit; with two, $6,000 or more does. From 2026 the credit is up to 50% of the expenses, stepping down with income to 35% and then 20%.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>Is Daycare Dollars from the IRS or my FSA administrator?</h3></div>
+      <p>No. Daycare Dollars is not a government app. It has no affiliation with the IRS, the U.S. Treasury or any government agency, or with any FSA administrator or employer. It files nothing for you, and its credit figures are estimates, not tax advice. You file claims with your administrator, then mark them in the app.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>How much does Daycare Dollars cost?</h3></div>
+      <p>It is free to download, and the free version keeps the whole ledger for one child and one provider. Daycare Dollars Pro is one US$5.99 payment, not a subscription: claim packet PDFs, the Form 2441 provider sheet, CSV export, more children and providers, and deadline reminders. No ads and no account.</p>
+    </div>
+  </section>
+</div>
+
+<section class="contact">
+  <div class="shell">
+    <p class="section-label">Get it</p>
+    <h2>Daycare Dollars for Android</h2>
+    <p style="margin-top:1rem">
+      Free to download, US$5.99 once for Pro. Coming soon to Google Play.
+    </p>
+    <p>
+      There is no iPhone version yet, and we would rather say so than imply otherwise.
+      Daycare Dollars doesn&rsquo;t connect to your FSA account or file claims, and it is not tax advice. It is an independent app from Lonexa LLC, not from, endorsed by or connected to the IRS, any FSA administrator or any employer.
+      Questions: <a href="mailto:support@lonexa.ai">support@lonexa.ai</a>.
+    </p>
+    <p>
+      <a href="/daycare-dollars/privacy/">Privacy Policy</a> &nbsp;&middot;&nbsp;
+      <a href="/daycare-dollars/terms/">Terms of Service</a>
+    </p>
+  </div>
+</section>
+
+<div class="shell">
+  <footer>
+    <span>&copy; 2026 Lonexa LLC. A Kentucky limited liability company.</span>
+    <span>
+      <a href="/daycare-dollars/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
+      <a href="/daycare-dollars/terms/">Terms</a>
+    </span>
+  </footer>
+</div>
+
+</body>
+</html>
