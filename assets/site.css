@@ -233,6 +233,15 @@ section > p { max-width: var(--measure); color: var(--muted); }
 .contact p a { color: var(--brass); text-decoration: none; border-bottom: 1px solid rgba(197,154,90,0.45); }
 .contact p a:hover { border-bottom-color: var(--brass); }
 
+/*
+ * The Privacy / Terms row (.doclinks) inside this slab got `.doclinks a`'s
+ * graphite ink: 1.05:1 on --deep, invisible. Give it the same brass link as
+ * the paragraph links above (4.74:1, WCAG AA). scripts/contact-links.test.mjs
+ * fails if any link in a .contact slab drops below 4.5:1 again.
+ */
+.contact .doclinks a { color: var(--brass); border-bottom-color: rgba(197,154,90,0.45); }
+.contact .doclinks a:hover { color: var(--brass); border-bottom-color: var(--brass); }
+
 /* The one link on a page that exists to be clicked. */
 .cta {
   display: inline-block;
