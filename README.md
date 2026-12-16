@@ -142,6 +142,15 @@ of Maker Cost's `src/domain/` files. Numbers the test checks carry `data-rate` o
 `data-calc`. When Etsy changes a fee, update the JSON, the page and the app's
 `fees.ts` together, copy `fees.ts` over, and run `npm test`.
 
+**`daycare-dollars/`** (the app page) is hand-written, but every rule and dollar
+figure on it comes from `scripts/daycare-dollars/rules.ts`, a byte-for-byte copy
+of lonexa-daycare-dollars `src/domain/rules.ts`. `scripts/daycare-dollars-page.test.mjs`
+fails if the copy drifts from the app's origin/main, if the page drops the app's
+`DISCLAIMER` (word for word, before the h1) or any `SOURCE_LIST` line, if any
+dollar figure or percentage isn't one rules.ts applies (or the $5.99 Pro price),
+if Pro is called a subscription, or if "Coming soon to Google Play" and a store
+link disagree. When the app's rules change, copy the file over and fix the page.
+
 **Every claim on a marketing page has to match the app.** The numbers on the
 Steady Increment pages (exercise counts, import results, prices) are pinned in
 the app repo by `mobile/src/features/programs/__tests__/listing.test.ts` and
