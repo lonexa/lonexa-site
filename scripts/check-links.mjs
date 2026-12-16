@@ -9,9 +9,9 @@ import { join, dirname, relative, resolve, sep } from 'node:path';
 
 const root = resolve(dirname(new URL(import.meta.url).pathname), '..');
 const SKIP = new Set(['.git', 'node_modules', 'content', 'data', 'scripts']);
-// Single-page apps that route on location.hash (#curb, #room=...): their
+// Single-page apps that route on location.hash (#curb, #gate, ...): their
 // fragments are views drawn by JavaScript, not element ids, so skip that check.
-const HASH_ROUTED = new Set(['demos/carline/index.html']);
+const HASH_ROUTED = new Set(['demos/carline/index.html', 'demos/swim-club/index.html']);
 
 function* htmlFiles(dir) {
   for (const name of readdirSync(dir)) {
