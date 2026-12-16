@@ -1,6 +1,6 @@
 # Privacy Policy — Steady Increment
 
-**Last updated: 27 August 2026**
+**Last updated: 16 December 2026**
 
 Steady Increment is published by **Lonexa LLC** (Kentucky, United States).
 
@@ -69,28 +69,37 @@ contains the error, the stack trace, and the app and device version.
   happened during a sync does not carry what was being synced.
 - Your workouts, bodyweight, measurements and photos are never included.
 
-### Usage counts — off unless you turn them on
+### Usage counts — on unless you turn them off
 
-You can choose to share **which screens you open**, under *Usage* in Settings.
-It is **off by default** and nothing is recorded until you switch it on.
+The app counts **which screens you open and which first-run steps you reach**.
+This is **on by default**. The welcome screen says so, and you can turn it off
+under *Usage* in Settings, which stops it at once.
 
-What is recorded is a **count per screen per day** — for example, "coach: 3
-times on 29 August". That is the whole of it. Specifically:
+What is recorded is a **count per item per day**, for example "coach: 3 times
+on 29 August". A few items are about the first screen rather than a screen
+being opened: whether the app was put away while the welcome screen was
+showing, and roughly how long it was showing, in broad ranges such as "15 to 30
+seconds". That is the whole of it. Specifically:
 
 - **Never what you logged.** No exercise names, no weights, no notes, no gym
-  names. The list of screens that can be counted is fixed in the app's source
+  names. The list of items that can be counted is fixed in the app's source
   and cannot include anything you typed.
 - **Never *when*.** A count for a day is not a timestamp, so it cannot show what
   time you train or when you pick up your phone.
-- **No third-party analytics, ever.** There is no analytics SDK in this app. The
-  counts travel over the same sync that carries your training data, to the same
-  place, and are read with a single query.
+- **Not tied to you.** The counts are sent with a random number the app makes
+  up when it is installed. It identifies the installation and nothing else: it
+  is not your account, not your device's hardware ID and not an advertising ID,
+  and a reinstall makes a new one. If you have an account, the counts also sync
+  with the rest of your data.
+- **No third-party analytics, ever.** There is no analytics SDK in this app.
+  The counts go to our own server, the same place sync uses, and are read with
+  a single query.
 
-Settings shows you exactly what has been recorded on your device before any of
-it is uploaded, and **Forget what has been recorded** deletes it.
+Settings shows you exactly what has been recorded on your device, and **Forget
+what has been recorded** deletes it from the device.
 
-We use this to answer one question — which features are worth building on — and
-nothing else.
+We use this to find out where the app is failing people, for example where new
+users stop, and which features are worth building on, and nothing else.
 
 ### Advertising
 
@@ -116,7 +125,7 @@ app.
 
 **These sync:** workouts, sets, cardio sessions, plans, gyms, equipment,
 exercise preferences, readiness check-ins, body metrics, goals, settings — and
-the usage counts described above, but only if you switched them on.
+the usage counts described above, unless you turned them off.
 
 **These never sync, by design:**
 
