@@ -134,12 +134,6 @@ const APPS = [
     name: 'Daycare Dollars',
     docs: ['privacy', 'terms'],
   },
-  {
-    // Local profile: no account and no server, so no /delete/.
-    slug: 'tallyvend',
-    name: 'Tallyvend',
-    docs: ['privacy', 'terms'],
-  },
 ];
 
 /** What each document is called, and where it comes from. */
