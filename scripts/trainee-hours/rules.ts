@@ -1,0 +1,161 @@
+/**
+ * The BACB's BCBA fieldwork rules, as data. One row per rule set and fieldwork
+ * type. Nothing else in the app may hold a threshold.
+ *
+ * Every value carries the URL it was read from, checked 2026-12-07. A value
+ * that could not be confirmed on an official bacb.com page is `null` with a
+ * TODO, and `null` is never used in a pass/fail check: an unconfirmed rule is
+ * shown as "not checked", never as a failure and never as a pass.
+ *
+ * Sources (all official BACB documents):
+ *  - HANDBOOK   https://www.bacb.com/bcba-handbook
+ *               (resolves to BCBAHandbook_261109-a.pdf, "Updated 11/2026"; pp. 14-23 are the 2022 fieldwork rules)
+ *  - REQ_2027   https://www.bacb.com/bcba-2027-requirements
+ *               (resolves to 2027-BCBA-Requirements_260127-a.pdf, "Updated 02/2026", p. 2)
+ *  - TRANSITION https://www.bacb.com/BCBA-2027-transition-resource
+ *               (resolves to BCBA-2027-Requirements-Transition-260130-a.pdf, "Updated 01/2026", p. 3)
+ *  - MFVF_2022  https://www.bacb.com/wp-content/BACB-Monthly-Fieldwork-Verification-Form-Individual-2022 (Version 08/2023)
+ *  - MFVF_2027  https://www.bacb.com/wp-content/BACB-Monthly-Fieldwork-Verification-Form-Individual-2027 (Version 06/2026)
+ *
+ * The BACB, not this app, decides whether hours count. The app states the rule
+ * and its source; it never says "you are compliant".
+ */
+
+export const SOURCES = {
+  handbook: 'https://www.bacb.com/bcba-handbook',
+  req2027: 'https://www.bacb.com/bcba-2027-requirements',
+  transition: 'https://www.bacb.com/BCBA-2027-transition-resource',
+  mfvf2022: 'https://www.bacb.com/wp-content/BACB-Monthly-Fieldwork-Verification-Form-Individual-2022',
+  mfvf2027: 'https://www.bacb.com/wp-content/BACB-Monthly-Fieldwork-Verification-Form-Individual-2027',
+} as const;
+
+export const RULES_CHECKED_ON = '2026-12-07';
+
+export type RuleSetId = '2022' | '2027';
+export type FieldworkType = 'supervised' | 'concentrated';
+
+export interface FieldworkRules {
+  ruleSet: RuleSetId;
+  type: FieldworkType;
+  /** Total fieldwork hours needed to qualify. */
+  totalHours: number;
+  /** Minimum fieldwork minutes in a calendar month (the supervisory period). */
+  monthMinMinutes: number;
+  /** Maximum fieldwork minutes in a calendar month. */
+  monthMaxMinutes: number;
+  /** Minimum supervised share of the month's hours, in tenths of a percent (50 = 5.0%). */
+  supervisionPermille: number;
+  /** Minimum supervisor-trainee contacts per month, or null if not confirmed. */
+  minContacts: number | null;
+  /** Minimum observations of the trainee with a client per month (count), or null if the rule set does not use a count. */
+  minObservations: number | null;
+  /** Minimum cumulative observation minutes per month, or null if the rule set does not use minutes. */
+  minObservationMinutes: number | null;
+  /** Group supervision may not exceed this share of supervised time, per mille (500 = 50%). */
+  groupMaxPermille: number;
+  /** Unrestricted activities: at least this share of TOTAL hours, per mille. Not a monthly rule. */
+  unrestrictedMinPermille: number;
+  /** All qualifying hours inside this many years, counted by calendar month. */
+  windowYears: number;
+  /** Plain-words name of the monthly form for this rule set. */
+  formName: string;
+}
+
+export const RULES: Record<RuleSetId, Record<FieldworkType, FieldworkRules>> = {
+  '2022': {
+    supervised: {
+      ruleSet: '2022',
+      type: 'supervised',
+      totalHours: 2000, // HANDBOOK p.14 "Fieldwork hours required to qualify 2,000"; TRANSITION p.3
+      monthMinMinutes: 20 * 60, // HANDBOOK p.16 "no fewer than 20 and no more than 130 hours of fieldwork per calendar month"
+      monthMaxMinutes: 130 * 60, // HANDBOOK p.16 (same sentence); TRANSITION p.3 "20–130 hours per month"
+      supervisionPermille: 50, // HANDBOOK p.19 "5% (Supervised Fieldwork) ... of their hours supervised ... each calendar month"
+      minContacts: 4, // HANDBOOK p.20 "at least four supervisor-trainee contacts each supervisory period for supervised fieldwork"
+      minObservations: 1, // HANDBOOK p.20 "At least one supervisor must observe the trainee working with a client ... during each supervisory period"
+      minObservationMinutes: null, // 2022 counts observations, not minutes (TRANSITION p.4 "shift from contact-focused to duration-focused")
+      groupMaxPermille: 500, // HANDBOOK p.20 "Group supervision hours may not exceed half of the total supervised hours in each supervisory period"
+      unrestrictedMinPermille: 600, // HANDBOOK p.17 "at least 60% ... unrestricted ... must be satisfied across the total accumulated fieldwork hours"
+      windowYears: 5, // HANDBOOK p.16 "within five continuous years ... calculated by calendar month"
+      formName: '2022 Monthly Fieldwork Verification Form', // MFVF_2022
+    },
+    concentrated: {
+      ruleSet: '2022',
+      type: 'concentrated',
+      totalHours: 1500, // HANDBOOK p.14 "1,500"; TRANSITION p.3
+      monthMinMinutes: 20 * 60, // HANDBOOK p.16
+      monthMaxMinutes: 130 * 60, // HANDBOOK p.16; TRANSITION p.3 "20–130 hours per month"
+      supervisionPermille: 100, // HANDBOOK p.19 "10% (Concentrated Supervised Fieldwork)"
+      minContacts: 6, // HANDBOOK p.20 "six contacts per supervisory period for concentrated supervised fieldwork"
+      minObservations: 1, // HANDBOOK p.14 table "Observations with client per supervisory period: 1 observation" (both types)
+      minObservationMinutes: null, // count-based in 2022 (TRANSITION p.4)
+      groupMaxPermille: 500, // HANDBOOK p.20
+      unrestrictedMinPermille: 600, // HANDBOOK p.17
+      windowYears: 5, // HANDBOOK p.16
+      formName: '2022 Monthly Fieldwork Verification Form', // MFVF_2022
+    },
+  },
+  '2027': {
+    supervised: {
+      ruleSet: '2027',
+      type: 'supervised',
+      totalHours: 2000, // REQ_2027 p.2 "Fieldwork hours required to qualify 2,000"; TRANSITION p.3
+      monthMinMinutes: 20 * 60, // REQ_2027 p.2 "Minimum of 20 hours—maximum of 160 hours"
+      monthMaxMinutes: 160 * 60, // REQ_2027 p.2; TRANSITION p.3 "20–160 hours per month"
+      supervisionPermille: 50, // REQ_2027 p.2 "Supervision hours per supervisory period 5% of hours"
+      // TODO(unconfirmed): neither REQ_2027 nor TRANSITION lists a minimum number of
+      // supervisor-trainee contacts for 2027, and the 2027 M-FVF dropped the
+      // "required number of supervisory contacts" attestation the 2022 form has.
+      // REQ_2027 also says the Handbook's fieldwork section still applies, which
+      // today states 4/6 contacts. Until the BACB says which, contacts are counted
+      // and shown but NOT checked under 2027.
+      minContacts: null,
+      minObservations: null, // 2027 is duration-based (TRANSITION p.4)
+      minObservationMinutes: 60, // REQ_2027 p.2 "Observations of trainee with client per supervisory period 60 min (cumulative)"
+      groupMaxPermille: 500, // REQ_2027 p.2 "At least 50% of supervised hours must be individual (i.e., group supervision may not exceed 50%)"
+      unrestrictedMinPermille: 600, // REQ_2027 p.2 "At least 60% of total supervised fieldwork hours must be spent engaged in unrestricted activities"
+      windowYears: 5, // TRANSITION p.2 "Ensuring that all qualifying hours are accrued within five years"
+      formName: '2027 Monthly Fieldwork Verification Form', // MFVF_2027
+    },
+    concentrated: {
+      ruleSet: '2027',
+      type: 'concentrated',
+      totalHours: 1500, // REQ_2027 p.2 "1,500"
+      monthMinMinutes: 20 * 60, // REQ_2027 p.2
+      monthMaxMinutes: 160 * 60, // REQ_2027 p.2
+      supervisionPermille: 75, // REQ_2027 p.2 "7.5% of hours"; TRANSITION p.3 "Supervision: 7.5%"
+      minContacts: null, // TODO(unconfirmed): see the supervised 2027 row
+      minObservations: null, // duration-based (TRANSITION p.4)
+      minObservationMinutes: 90, // REQ_2027 p.2 "90 min (cumulative)"; TRANSITION p.3 "90 minutes per month"
+      groupMaxPermille: 500, // REQ_2027 p.2
+      unrestrictedMinPermille: 600, // REQ_2027 p.2
+      windowYears: 5, // TRANSITION p.2
+      formName: '2027 Monthly Fieldwork Verification Form', // MFVF_2027
+    },
+  },
+};
+
+/**
+ * Hours from a month that misses a 2022 rule are adjusted, not always lost.
+ * HANDBOOK p.23 "Adjusting and Documenting Fieldwork Hours When Monthly
+ * Requirements Are Not Met": no observation, under 20 h, or a late M-FVF ->
+ * no hours; over 130 h -> drop independent hours to 130; too few contacts ->
+ * prorate by contacts met; group over individual -> drop group hours; low
+ * supervision % -> drop independent hours until the % is met. "Concentrated
+ * hours may not be prorated or adjusted."
+ *
+ * TODO(unconfirmed): the BACB has not published the equivalent table with
+ * 2027 figures (the Handbook's table still says 130 h). Under 2027 this app
+ * counts a month that misses any rule as 0 hours rather than guess.
+ */
+export const ADJUSTMENTS_CONFIRMED: Record<RuleSetId, boolean> = { '2022': true, '2027': false };
+
+/**
+ * Mixed fieldwork types: concentrated hours x 1.33, plus supervised hours,
+ * must reach 2,000. HANDBOOK p.15 "Combining Fieldwork Types to Determine
+ * Total Hours". TODO(unconfirmed for 2027): the 2027 documents do not restate
+ * the multiplier, so mixed totals are only computed under 2022.
+ */
+export const CONCENTRATED_MULTIPLIER_2022 = 1.33;
+
+/** The date the 2027 requirements take effect. TRANSITION p.1. */
+export const RULES_2027_EFFECTIVE = '2027-01-01';

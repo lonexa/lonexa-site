@@ -1,7 +1,9 @@
 # Terms of Service — Work Months
 
 **Work Months**
-Last updated: 2026-12-09
+Last updated: 2026-12-14
+
+**Disclaimer:** Work Months is not a government app. It is not affiliated with, endorsed by or acting for the Social Security Administration (SSA) or any government agency, and it sends nothing to SSA. Every result is an estimate; SSA makes the decision.
 
 ## The agreement
 
@@ -57,6 +59,28 @@ strength of what the app showed, including an overpayment.
 ## Changes
 
 We may update these terms. The date at the top shows when they last changed.
+
+## Sources
+
+Every government source Work Months uses for its rules and amounts, the same list as the app's Rules & sources screen:
+
+- 2027 amounts: [www.ssa.gov/cola/factsheets/2027.html](https://www.ssa.gov/cola/factsheets/2027.html)
+- 2026 amounts: [www.ssa.gov/cola/factsheets/2026.html](https://www.ssa.gov/cola/factsheets/2026.html)
+- 2025 amounts: [www.ssa.gov/cola/factsheets/2025.html](https://www.ssa.gov/cola/factsheets/2025.html)
+- 2024 amounts: [www.ssa.gov/cola/factsheets/2024.html](https://www.ssa.gov/cola/factsheets/2024.html)
+- 2022 and 2023 amounts: [www.ssa.gov/cola/factsheets/2023.html](https://www.ssa.gov/cola/factsheets/2023.html)
+- Trial work amount for each year; 9 months in a rolling 60: [www.ssa.gov/oact/cola/twp.html](https://www.ssa.gov/oact/cola/twp.html)
+- SGA limit for each year, blind and not blind: [www.ssa.gov/oact/cola/sga.html](https://www.ssa.gov/oact/cola/sga.html)
+- SSI federal payment amount for each year: [www.ssa.gov/oact/cola/SSIamts.html](https://www.ssa.gov/oact/cola/SSIamts.html)
+- Trial work period and the 80-hour self-employment rule: [www.ssa.gov/redbook/eng/twp.htm](https://www.ssa.gov/redbook/eng/twp.htm)
+- Extended period of eligibility (36 months) and the grace period: [www.ssa.gov/redbook/eng/epe.htm](https://www.ssa.gov/redbook/eng/epe.htm)
+- SSI $20 and $65 exclusions, then half of the rest: [www.ssa.gov/redbook/eng/earned-income-exclusion.htm](https://www.ssa.gov/redbook/eng/earned-income-exclusion.htm)
+- SSI check figured from income two months earlier: [secure.ssa.gov/poms.nsf/lnx/0502005001](https://secure.ssa.gov/poms.nsf/lnx/0502005001)
+- SSDI earnings counted by when the work was done: [secure.ssa.gov/poms.nsf/lnx/0410505005](https://secure.ssa.gov/poms.nsf/lnx/0410505005)
+- Student earned income exclusion: [www.ssa.gov/redbook/eng/student-earned-income-exclusion.htm](https://www.ssa.gov/redbook/eng/student-earned-income-exclusion.htm)
+- Impairment-related work expenses (IRWE): [www.ssa.gov/redbook/eng/irwe.htm](https://www.ssa.gov/redbook/eng/irwe.htm)
+- Blind work expenses: [www.ssa.gov/redbook/eng/blindrules.htm](https://www.ssa.gov/redbook/eng/blindrules.htm)
+- Subsidies and special conditions: [www.ssa.gov/redbook/eng/subsidy-special-condition.htm](https://www.ssa.gov/redbook/eng/subsidy-special-condition.htm)
 
 ## Contact
 
