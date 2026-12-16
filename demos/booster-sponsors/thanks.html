@@ -111,11 +111,23 @@ function wallGroups(sponsors, tiers) {
   return groups.filter(function (g) { return g.sponsors.length; });
 }
 
+// Sign-ups per limited tier, paid or not: { stadium: 2 }. Counts only, so it's safe to publish.
+function takenCounts(sponsors, tiers) {
+  var taken = {};
+  tiers.forEach(function (t) { if (t.limit) taken[t.id] = 0; });
+  (sponsors || []).forEach(function (s) {
+    var t = findTier(tiers, s.tier);
+    if (t && t.limit) taken[t.id]++;
+  });
+  return taken;
+}
+
 // Spots left for tiers with a limit (counts every signed-up sponsor, paid or not, so a spot isn't sold twice).
-function spotsLeft(tier, sponsors, tiers) {
+// Pass "taken" (from takenCounts) when the sponsor list holds paid sponsors only, as the live data does.
+function spotsLeft(tier, sponsors, tiers, taken) {
   if (!tier.limit) return null;
-  var taken = (sponsors || []).filter(function (s) { var t = findTier(tiers, s.tier); return t && t.id === tier.id; }).length;
-  return Math.max(0, tier.limit - taken);
+  var n = taken && typeof taken[tier.id] === "number" ? taken[tier.id] : takenCounts(sponsors, tiers)[tier.id];
+  return Math.max(0, tier.limit - n);
 }
 
 function safeUrl(u) {

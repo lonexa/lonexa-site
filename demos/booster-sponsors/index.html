@@ -107,11 +107,23 @@ function wallGroups(sponsors, tiers) {
   return groups.filter(function (g) { return g.sponsors.length; });
 }
 
+// Sign-ups per limited tier, paid or not: { stadium: 2 }. Counts only, so it's safe to publish.
+function takenCounts(sponsors, tiers) {
+  var taken = {};
+  tiers.forEach(function (t) { if (t.limit) taken[t.id] = 0; });
+  (sponsors || []).forEach(function (s) {
+    var t = findTier(tiers, s.tier);
+    if (t && t.limit) taken[t.id]++;
+  });
+  return taken;
+}
+
 // Spots left for tiers with a limit (counts every signed-up sponsor, paid or not, so a spot isn't sold twice).
-function spotsLeft(tier, sponsors, tiers) {
+// Pass "taken" (from takenCounts) when the sponsor list holds paid sponsors only, as the live data does.
+function spotsLeft(tier, sponsors, tiers, taken) {
   if (!tier.limit) return null;
-  var taken = (sponsors || []).filter(function (s) { var t = findTier(tiers, s.tier); return t && t.id === tier.id; }).length;
-  return Math.max(0, tier.limit - taken);
+  var n = taken && typeof taken[tier.id] === "number" ? taken[tier.id] : takenCounts(sponsors, tiers)[tier.id];
+  return Math.max(0, tier.limit - n);
 }
 
 function safeUrl(u) {
@@ -166,11 +178,11 @@ function rowToSponsor(row, tiers) {
     return n;
   }
 
-  function renderTiers(sponsors) {
+  function renderTiers(sponsors, taken) {
     var box = document.getElementById("tiers");
     box.innerHTML = "";
     D.tiers.forEach(function (t) {
-      var left = spotsLeft(t, sponsors, D.tiers);
+      var left = spotsLeft(t, sponsors, D.tiers, taken);
       var card = el("article", { class: "tier tier-" + t.id }, [
         el("h3", { text: t.name }),
         el("p", { class: "price", text: money(t.price) }),
@@ -206,12 +218,12 @@ function rowToSponsor(row, tiers) {
     });
   }
 
-  function render(sponsors) { renderTiers(sponsors); renderWall(sponsors); }
+  function render(sponsors, taken) { renderTiers(sponsors, taken); renderWall(sponsors); }
 
   render(D.sponsors);
   if (D.liveUrl) {
     fetch(D.liveUrl).then(function (r) { return r.json(); }).then(function (j) {
-      if (j && Array.isArray(j.sponsors)) render(j.sponsors);
+      if (j && Array.isArray(j.sponsors)) render(j.sponsors, j.taken);
     }).catch(function () { /* keep the built-in list */ });
   }
 
