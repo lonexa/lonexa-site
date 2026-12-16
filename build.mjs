@@ -399,6 +399,71 @@ for (const redirect of REDIRECTS) {
 }
 
 /**
+ * /legal/: the company-level "Privacy & terms" page the homepage footer links to.
+ *
+ * The footer used to link "Privacy" and "Terms" to Steady Increment's documents,
+ * from when it was the only app. Lonexa LLC publishes several apps and each has
+ * its own documents, so the company footer points here instead: one row per
+ * app, generated from APPS so a new app shows up the next time the build runs.
+ * The top-level /privacy/ and /terms/ stubs stay as they are for old installed
+ * builds (see REDIRECTS).
+ */
+{
+  const LABEL = { privacy: 'Privacy Policy', terms: 'Terms of Service', delete: 'Delete your account' };
+  const rows = [...APPS]
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .map((app) => `      <li><strong>${esc(app.name)}</strong><br>${app.docs.map((key) => `<a href="/${app.slug}/${DOCS[key].dir}/">${LABEL[key]}</a>`).join(' &nbsp;&middot;&nbsp; ')}</li>`)
+    .join('\n');
+  const html = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy &amp; terms · Lonexa LLC</title>
+<meta name="description" content="Privacy policies and terms of service for every app published by Lonexa LLC.">
+<link rel="canonical" href="https://lonexa.ai/legal/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
+  </header>
+</div>
+
+<div class="shell doc">
+  <div class="doc-inner">
+    <a class="backlink" href="/">&larr; Lonexa</a>
+    <h1>Privacy &amp; terms</h1>
+    <p>Each Lonexa app has its own privacy policy and terms of service, because each one handles different data. Pick the app you use.</p>
+    <ul>
+${rows}
+    </ul>
+    <p>Questions about any of them: <a href="mailto:support@lonexa.ai">support@lonexa.ai</a>.</p>
+  </div>
+</div>
+
+<div class="shell">
+  <footer>
+    <span>&copy; 2026 Lonexa LLC. A Kentucky limited liability company.</span>
+    <span><a href="/">lonexa.ai</a></span>
+  </footer>
+</div>
+
+</body>
+</html>
+`;
+  mkdirSync(new URL('legal/', import.meta.url), { recursive: true });
+  writeFileSync(new URL('legal/index.html', import.meta.url), html);
+  console.log(`built legal/index.html      ${APPS.length} apps`);
+}
+
+/**
  * sitemap.xml and robots.txt, written from whatever pages are on disk.
  *
  * These are derived from the files rather than listed by hand, so a new
