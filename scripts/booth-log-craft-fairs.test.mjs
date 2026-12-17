@@ -134,6 +134,15 @@ describe('page', () => {
     assert.ok(html.includes('utm_campaign%3Dbooth-log-craft-fairs-kentucky"'));
   });
 
+  it('has the Maker Cost pricing block, and /maker-cost/ links back', () => {
+    assert.ok(html.includes('<h2 id="pricing">Pricing your items before the fair?</h2>'));
+    assert.ok(html.includes('href="/maker-cost/"'));
+    assert.ok(html.includes('US$6.99'));
+    assert.ok(html.includes('href="https://play.google.com/store/apps/details?id=ai.lonexa.makercost&amp;utm_source=lonexa.ai&amp;utm_medium=web&amp;utm_campaign=craft-fairs-kentucky&amp;referrer='));
+    const mc = readFileSync(new URL('maker-cost/index.html', ROOT), 'utf8');
+    assert.ok(mc.includes(`href="/${DIR}"`));
+  });
+
   it('is linked from the guides index and listed in the sitemap', () => {
     const hub = readFileSync(new URL('booth-log/guides/index.html', ROOT), 'utf8');
     assert.ok(hub.includes(`href="/${DIR}"`));
