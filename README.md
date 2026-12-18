@@ -14,5 +14,9 @@ npm test        # builds, runs the tests and checks every internal link
 Every Google Play link carries an install referrer naming the page it is on. The
 build fails on a link without one and prints the exact `href` to use.
 
+An app marked `play: 'not live'` in `build.mjs` has no Play button and no homepage
+card, and a new app's page is kept out of search. Change it to `play: 'live'` and
+run `npm test`: the buttons, card, indexing and sitemap entry appear together.
+
 This repository is public and everything in it is served on the website, so it
 holds only the site, its data and its checks.

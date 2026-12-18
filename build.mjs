@@ -19,6 +19,8 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
+import { SWITCHED, applyToHome, applyToPage, checkState, playReferrer } from './scripts/play-switch.mjs';
+
 /**
  * Each document is emitted as `<dir>/index.html` so it serves at a clean
  * `/privacy/` rather than `/privacy.html`. These URLs are hardcoded into the
@@ -58,6 +60,10 @@ import { fileURLToPath } from 'node:url';
  * deletion process that does not exist, which is worse than not having the
  * page. So it is listed per app, by someone who knows whether that app has
  * accounts.
+ *
+ * **`play` is the Google Play switch.** Set it to 'live' once the app's store
+ * page is public, then run the build: its Play buttons, homepage card, search
+ * indexing and sitemap entry all appear together. See scripts/play-switch.mjs.
  */
 const APPS = [
   {
@@ -119,12 +125,14 @@ const APPS = [
   {
     // Local profile: no account and no server, so no /delete/.
     slug: 'work-months',
+    play: 'not live',
     name: 'Work Months',
     docs: ['privacy', 'terms'],
   },
   {
     // Local profile: no account and no server, so no /delete/.
     slug: 'rabbitry-calendar',
+    play: 'not live',
     name: 'Rabbitry Calendar',
     docs: ['privacy', 'terms'],
   },
@@ -137,6 +145,7 @@ const APPS = [
   {
     // Local profile: no account and no server, so no /delete/.
     slug: 'tallyvend',
+    play: 'not live',
     name: 'Tallyvend',
     docs: ['privacy', 'terms'],
   },
@@ -464,6 +473,28 @@ ${rows}
 }
 
 /**
+ * The Google Play switch: fill the play:* regions on each switched app's pages
+ * and the homepage's app cards. Before the sitemap, which reads the result.
+ */
+{
+  const rewrite = (file, change) => {
+    const url = new URL(file, import.meta.url);
+    const before = readFileSync(url, 'utf8');
+    const after = change(before);
+    if (after !== before) writeFileSync(url, after);
+  };
+  for (const app of APPS) {
+    checkState(app);
+    if (app.play === undefined) continue;
+    for (const dir of SWITCHED[app.slug].pages) {
+      rewrite(`${dir}index.html`, (html) => applyToPage(html, app, dir));
+    }
+    console.log(`play ${app.slug.padEnd(20)} ${app.play}`);
+  }
+  rewrite('index.html', (html) => applyToHome(html, APPS));
+}
+
+/**
  * sitemap.xml and robots.txt, written from whatever pages are on disk.
  *
  * These are derived from the files rather than listed by hand, so a new
@@ -523,8 +554,6 @@ function lastmod(file) {
  * it fails instead, and prints the exact href to paste in.
  */
 const PLAY_HREF = /href="(https:\/\/play\.google\.com\/store\/apps\/details\?id=[^"]*)"/g;
-const playReferrer = (dir) =>
-  `&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3D${dir.replace(/\/$/, '').split('/').join('-') || 'home'}`;
 
 const urls = [];
 for (const file of findPages().sort()) {
