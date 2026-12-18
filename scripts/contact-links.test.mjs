@@ -20,9 +20,8 @@
  * - both the normal and the :hover state are checked.
  *
  * Only links drawn straight on the slab are held to 4.5:1 against it. A link
- * with its own fill (the brass .cta button) is a button, not a slab link; it is
- * reported by audit() with ownFill: true but not judged here. (Graphite on
- * brass is 4.4996:1, a hair under AA.)
+ * with its own fill (the brass .cta button) is a button, not a slab link; its
+ * text is held to 4.6:1 against its own fill in the .cta tests at the end.
  *
  * Selector features this small matcher does not understand (+, ~, :has(),
  * :last-child, :target ...) make the test throw if such a rule could colour a
@@ -412,6 +411,18 @@ describe('links in the dark "Get it" slab', () => {
     const bad = audit(old).filter((r) => r.ratio < AA && /privacy/i.test(r.text));
     assert.ok(bad.length >= 8, `the old style should fail on 8+ pages, failed on ${bad.length}`);
     assert.ok(bad.every((r) => r.ratio < 1.1), bad.map(fmt).join('\n'));
+  });
+
+  it('the .cta button text is at least 4.6:1 on its fill, normal and hover', () => {
+    const ctas = rows.filter((r) => r.ownFill);
+    assert.ok(ctas.length >= 16, `only ${ctas.length} .cta checks`);
+    assert.deepEqual(ctas.filter((r) => r.ratio < 4.6).map(fmt), [], '.cta text below 4.6:1');
+  });
+
+  it('would have caught the old .cta fill (--brass, 4.4972:1)', () => {
+    const old = CSS.replace('background: var(--brass-fill)', 'background: var(--brass)');
+    assert.notEqual(old, CSS, 'could not re-create the old .cta fill');
+    assert.ok(audit(old).some((r) => r.ownFill && r.state === 'normal' && r.ratio < AA));
   });
 
   it('contrast maths matches WCAG reference values', () => {

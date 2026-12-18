@@ -11,6 +11,7 @@
   --faint:   #8C959E;
   --rule:    #C7CDD3;
   --brass:   #A8762A;  /* the app's light-mode accent */
+  --brass-fill: #A9782D;  /* brass behind graphite text (.cta): 4.60:1; --brass is 4.4972:1, under WCAG AA */
   --deep:    #0E1215;  /* the app's dark background */
   --deep-2:  #1C2328;
 
@@ -251,7 +252,7 @@ section > p { max-width: var(--measure); color: var(--muted); }
   letter-spacing: -0.01em;
   padding: 0.75rem 1.5rem;
   border-radius: 2px;
-  background: var(--brass);
+  background: var(--brass-fill);
   color: #14181B !important;
   border: 0 !important;
   text-decoration: none;
