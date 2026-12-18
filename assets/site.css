@@ -412,6 +412,28 @@ footer a:hover { color: var(--brass); }
   background: var(--deep);
 }
 
+/*
+ * The demo video on a product page: a 9:16 recording of the real app, muted,
+ * looping, captions burned in. width/height on the element plus aspect-ratio
+ * here reserve the box before anything loads, so nothing shifts.
+ */
+.app-demo { margin: 0 0 2rem; }
+.app-demo video {
+  display: block;
+  width: min(100%, 20rem);
+  height: auto;
+  aspect-ratio: 9 / 16;
+  border-radius: 14px;
+  border: 1px solid var(--rule);
+  background: var(--deep);
+}
+.app-demo figcaption {
+  margin-top: 0.6rem;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
 .updated {
   font-family: var(--mono);
   font-size: 0.8125rem;
