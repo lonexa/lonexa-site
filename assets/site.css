@@ -185,6 +185,9 @@ section > p { max-width: var(--measure); color: var(--muted); }
   margin: 0;
 }
 
+.product h3 a { color: var(--ink); text-decoration: none; }
+.product h3 a:hover, .product h3 a:focus-visible { color: var(--brass); text-decoration: underline; text-underline-offset: 0.15em; }
+
 .status {
   font-family: var(--mono);
   font-size: 0.6875rem;
