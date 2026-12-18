@@ -140,6 +140,13 @@ const APPS = [
     name: 'Tallyvend',
     docs: ['privacy', 'terms'],
   },
+  {
+    // Local profile: no account and no server, so no /delete/. /sources/ is the
+    // full list of official pages its Play description links to.
+    slug: 'repair-count',
+    name: 'Repair Count',
+    docs: ['privacy', 'terms', 'sources'],
+  },
 ];
 
 /** What each document is called, and where it comes from. */
@@ -147,6 +154,7 @@ const DOCS = {
   privacy: { md: 'privacy-policy.md', dir: 'privacy', slug: 'Privacy Policy' },
   terms: { md: 'terms-of-service.md', dir: 'terms', slug: 'Terms of Service' },
   delete: { md: 'account-deletion.md', dir: 'delete', slug: 'Delete your account' },
+  sources: { md: 'sources.md', dir: 'sources', slug: 'Official sources' },
 };
 
 const PAGES = APPS.flatMap((app) =>
@@ -277,7 +285,7 @@ function shell({ title, body, slug, dir, app }) {
   const nav = app.docs
     .map((key) => {
       const label =
-        key === 'privacy' ? 'Privacy' : key === 'terms' ? 'Terms' : 'Delete account';
+        key === 'privacy' ? 'Privacy' : key === 'terms' ? 'Terms' : key === 'sources' ? 'Sources' : 'Delete account';
       return `      <a href="/${app.slug}/${DOCS[key].dir}/">${label}</a>`;
     })
     .join('\n');
@@ -409,7 +417,7 @@ for (const redirect of REDIRECTS) {
  * builds (see REDIRECTS).
  */
 {
-  const LABEL = { privacy: 'Privacy Policy', terms: 'Terms of Service', delete: 'Delete your account' };
+  const LABEL = { privacy: 'Privacy Policy', terms: 'Terms of Service', delete: 'Delete your account', sources: 'Official sources' };
   const rows = [...APPS]
     .sort((a, b) => a.name.localeCompare(b.name))
     .map((app) => `      <li><strong>${esc(app.name)}</strong><br>${app.docs.map((key) => `<a href="/${app.slug}/${DOCS[key].dir}/">${LABEL[key]}</a>`).join(' &nbsp;&middot;&nbsp; ')}</li>`)
