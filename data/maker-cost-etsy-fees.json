@@ -1,6 +1,6 @@
 {
   "checked": "2026-12-12",
-  "how": "Read in headless Google Chrome (Playwright) on hive; plain HTTP fetches of etsy.com answer 403.",
+  "how": "Read in headless Google Chrome (Playwright); plain HTTP fetches of etsy.com answer 403.",
   "sources": {
     "fees": { "url": "https://www.etsy.com/legal/fees", "lastUpdated": "Oct 5, 2026" },
     "payments": { "url": "https://www.etsy.com/legal/etsy-payments", "lastUpdated": "Nov 24, 2026" },

@@ -22,7 +22,7 @@
  * Only links drawn straight on the slab are held to 4.5:1 against it. A link
  * with its own fill (the brass .cta button) is a button, not a slab link; it is
  * reported by audit() with ownFill: true but not judged here. (Graphite on
- * brass is 4.4996:1, a hair under AA; noted in TASKS.md as its own fix.)
+ * brass is 4.4996:1, a hair under AA.)
  *
  * Selector features this small matcher does not understand (+, ~, :has(),
  * :last-child, :target ...) make the test throw if such a rule could colour a

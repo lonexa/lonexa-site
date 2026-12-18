@@ -2,3 +2,7 @@ node_modules/
 .DS_Store
 *.log
 .env*
+# Everything committed here is public. Working notes and reports stay out.
+/TASKS.md
+/docs/
+/scripts/search-console/report-*.json

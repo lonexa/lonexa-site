@@ -9,8 +9,8 @@
  *
  *   node scripts/thriftworth-values.mjs && node build.mjs
  *
- * Why a separate script and not build.mjs: README.md asks that build.mjs stay
- * the legal-page builder. These pages are marketing pages, but 80-odd copies of
+ * Why a separate script and not build.mjs: build.mjs stays the
+ * legal-page builder. These pages are marketing pages, but 80-odd copies of
  * the same layout is a template job, not a hand-writing job, so they get their
  * own generator. Like build.mjs it only creates and overwrites files; it never
  * deletes. If you drop an item from the data file, delete its folder by hand.

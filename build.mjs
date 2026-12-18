@@ -556,7 +556,7 @@ ${urls
 writeFileSync(ROOT + 'sitemap.xml', sitemap);
 console.log(`sitemap.xml          ${urls.length} URLs`);
 
-// /demos/ holds sample pages for client pitches (each also noindex); keep crawlers out.
+// /demos/ holds sample pages (each also noindex); keep crawlers out.
 writeFileSync(ROOT + 'robots.txt', `User-agent: *\nAllow: /\nDisallow: /demos/\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 console.log('robots.txt');
 

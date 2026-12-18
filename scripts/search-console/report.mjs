@@ -6,11 +6,11 @@
  *
  *   GSC_SERVICE_ACCOUNT_JSON=... node scripts/search-console/report.mjs [--since 2026-12-01]
  *
- * GSC_SERVICE_ACCOUNT_JSON is the service-account JSON key (raw or base64), the
- * same format Lexkids uses (LexFun4KidsClone/lib/seo/search-console.ts). The
+ * GSC_SERVICE_ACCOUNT_JSON is the service-account JSON key (raw or base64). The
  * service account must be added as a user on the lonexa.ai property first.
  * Keep the key in .env.local or the environment; never commit it.
- * Writes scripts/search-console/report-<date>.json and prints a summary.
+ * Writes scripts/search-console/report-<date>.json (gitignored: this repository is
+ * public) and prints a summary.
  */
 import { createSign } from 'node:crypto';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';

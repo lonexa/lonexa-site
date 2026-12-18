@@ -1,5 +1,5 @@
 {
-  "_note": "Real Google search volumes (US, monthly average, Google Ads data via DataForSEO search_volume and keywords_for_keywords, pulled 2026-12-10, total cost US$0.27). Every explainer page has at least one query with a volume behind it. Terms that returned no volume: 'usa swimming motivational times 2025-2028', '10 and under swim times', 'bb times 11-12 girls', 'how to get a bb time in swimming', '13-14 swim times', 'swimming age up date', 'usa swimming age determination' and others.",
+  "_note": "Real Google search volumes (US, monthly average, Google Ads data via DataForSEO search_volume and keywords_for_keywords, pulled 2026-12-10). Every explainer page has at least one query with a volume behind it. Terms that returned no volume: 'usa swimming motivational times 2025-2028', '10 and under swim times', 'bb times 11-12 girls', 'how to get a bb time in swimming', '13-14 swim times', 'swimming age up date', 'usa swimming age determination' and others.",
   "checked": "2026-12-10",
   "queries": {
     "times/": [

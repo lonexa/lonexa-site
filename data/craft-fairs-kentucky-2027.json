@@ -19,7 +19,7 @@
     "checked": "2026-12-14",
     "endpoint": "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q=…",
     "chosen": "craft fairs in Kentucky 2027",
-    "why": "Google autocomplete offers nothing yet for any 2027 Kentucky query (too early), but its first suggestion for 'craft fairs in kentucky' is 'craft fairs in kentucky 2026', and 'kentucky craft shows 2026 schedule' and 'craft fairs near me 2027 schedule' also come up. So the title uses 'craft fairs in Kentucky 2027' and the description adds 'craft shows', 'schedule' and 'vendor application'. lonexaAppMachine's Booth Log market queries (catalog/market/GA84.json) are Play Store app searches such as 'craft fair tracker'; none are about where to sell, so they did not change the choice.",
+    "why": "Google autocomplete offers nothing yet for any 2027 Kentucky query (too early), but its first suggestion for 'craft fairs in kentucky' is 'craft fairs in kentucky 2026', and 'kentucky craft shows 2026 schedule' and 'craft fairs near me 2027 schedule' also come up. So the title uses 'craft fairs in Kentucky 2027' and the description adds 'craft shows', 'schedule' and 'vendor application'.",
     "queries": [
       {
         "typed": "craft fairs kentucky 2027",
