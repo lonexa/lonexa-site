@@ -43,7 +43,7 @@
     },
     {
       "@type": "Question",
-      "name": "Does Booth Log show break-even during the show?",
+      "name": "Does Craft Vendor Sales Tracker show break-even during the show?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes, and it is free. While you sell, it shows how many more of your best-margin item would cover the booth fee, travel and the materials already sold, and switches to \"Costs covered\" once you are there."
@@ -67,7 +67,7 @@
   <header class="masthead">
     <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
     <nav>
-      <a href="/booth-log/">Booth Log</a>
+      <a href="/booth-log/">Craft Vendor Sales Tracker</a>
       <a href="/booth-log/guides/">Guides</a>
       <a href="/booth-log/privacy/">Privacy</a>
     </nav>
@@ -76,7 +76,7 @@
 
 <div class="shell doc">
   <div class="doc-inner">
-    <a class="backlink" href="/booth-log/guides/">&larr; All Booth Log guides</a>
+    <a class="backlink" href="/booth-log/guides/">&larr; All craft fair guides</a>
     <h1>How much do you need to sell at a craft fair to break even?</h1>
 
 
@@ -91,7 +91,7 @@
       <li>Break-even sales: <span class="num" data-calc="worthIt" data-args="{&quot;boothFeeCents&quot;:15000,&quot;miles&quot;:40,&quot;centsPerMile&quot;:76,&quot;otherTravelCents&quot;:0,&quot;materialsPct&quot;:30,&quot;minutes&quot;:480,&quot;salesCents&quot;:0,&quot;avgPriceCents&quot;:2500}" data-field="fixedCostsCents" data-fmt="cents">$180.40</span> &divide; <span class="num" data-calc="worthIt" data-args="{&quot;boothFeeCents&quot;:15000,&quot;miles&quot;:40,&quot;centsPerMile&quot;:76,&quot;otherTravelCents&quot;:0,&quot;materialsPct&quot;:30,&quot;minutes&quot;:480,&quot;salesCents&quot;:0,&quot;avgPriceCents&quot;:2500}" data-field="marginPerDollarCents" data-fmt="count">70</span>&cent;, rounded up to the next dollar = <strong><span class="num" data-calc="worthIt" data-args="{&quot;boothFeeCents&quot;:15000,&quot;miles&quot;:40,&quot;centsPerMile&quot;:76,&quot;otherTravelCents&quot;:0,&quot;materialsPct&quot;:30,&quot;minutes&quot;:480,&quot;salesCents&quot;:0,&quot;avgPriceCents&quot;:2500}" data-field="breakEvenSalesCents" data-fmt="cents">$258.00</span></strong>.</li>
       <li>In items: at $25.00 an item, each sale keeps $25.00 less 30% materials = <span class="num" data-calc="worthIt" data-args="{&quot;boothFeeCents&quot;:15000,&quot;miles&quot;:40,&quot;centsPerMile&quot;:76,&quot;otherTravelCents&quot;:0,&quot;materialsPct&quot;:30,&quot;minutes&quot;:480,&quot;salesCents&quot;:0,&quot;avgPriceCents&quot;:2500}" data-field="itemMarginCents" data-fmt="cents">$17.50</span>, so <span class="num" data-calc="worthIt" data-args="{&quot;boothFeeCents&quot;:15000,&quot;miles&quot;:40,&quot;centsPerMile&quot;:76,&quot;otherTravelCents&quot;:0,&quot;materialsPct&quot;:30,&quot;minutes&quot;:480,&quot;salesCents&quot;:0,&quot;avgPriceCents&quot;:2500}" data-field="fixedCostsCents" data-fmt="cents">$180.40</span> takes <strong><span class="num" data-calc="worthIt" data-args="{&quot;boothFeeCents&quot;:15000,&quot;miles&quot;:40,&quot;centsPerMile&quot;:76,&quot;otherTravelCents&quot;:0,&quot;materialsPct&quot;:30,&quot;minutes&quot;:480,&quot;salesCents&quot;:0,&quot;avgPriceCents&quot;:2500}" data-field="breakEvenItems" data-fmt="count">11</span></strong> sales (rounded up, since half an item does not sell).</li>
     </ol>
-    <p>That rounding up is Booth Log&rsquo;s own rule: its break-even count always rounds up, because you cannot sell part of an item, and rounding down would leave you short.</p>
+    <p>That rounding up is Craft Vendor Sales Tracker&rsquo;s own rule: its break-even count always rounds up, because you cannot sell part of an item, and rounding down would leave you short.</p>
 
     <h2>Break-even sales by booth fee</h2>
     <p>With 40 miles of driving at 76&cent; a mile (<span class="num" data-calc="worthIt" data-args="{&quot;boothFeeCents&quot;:0,&quot;miles&quot;:40,&quot;centsPerMile&quot;:76,&quot;otherTravelCents&quot;:0,&quot;materialsPct&quot;:30,&quot;minutes&quot;:480,&quot;salesCents&quot;:0,&quot;avgPriceCents&quot;:0}" data-field="travelCents" data-fmt="cents">$30.40</span>), and nothing else. Each column is a different materials share:</p>
@@ -110,7 +110,7 @@
     <p class="small">Booth fees in the table are round numbers to show the arithmetic, not typical prices.</p>
 
     <h2 id="calculator">Was this show worth it? Calculator</h2>
-    <p>Starts with the worked example and no sales yet. Type your sales to see how far past break-even you got. Change any box. It runs Booth Log&rsquo;s own settle-up code in your browser; nothing you type is sent anywhere or saved. Hours can be typed as 7.5 or 7:30.</p>
+    <p>Starts with the worked example and no sales yet. Type your sales to see how far past break-even you got. Change any box. It runs Craft Vendor Sales Tracker&rsquo;s own settle-up code in your browser; nothing you type is sent anywhere or saved. Hours can be typed as 7.5 or 7:30.</p>
     <form class="calc" id="calc" data-preset="{&quot;salesCents&quot;:&quot;0&quot;,&quot;boothFeeCents&quot;:&quot;150&quot;,&quot;miles&quot;:&quot;40&quot;,&quot;centsPerMile&quot;:&quot;76&quot;,&quot;otherTravelCents&quot;:&quot;0&quot;,&quot;materialsPct&quot;:&quot;30&quot;,&quot;minutes&quot;:&quot;8&quot;,&quot;avgPriceCents&quot;:&quot;25&quot;}">
       <noscript><p>The calculator needs JavaScript. The worked examples on this page work without it.</p></noscript>
     </form>
@@ -133,14 +133,14 @@
     <p>Add the booth fee and travel, then divide by what each dollar of sales keeps after materials. With a $150.00 booth, 40 miles of driving and materials at 30% of the price, that is <span class="num" data-calc="worthIt" data-args="{&quot;boothFeeCents&quot;:15000,&quot;miles&quot;:40,&quot;centsPerMile&quot;:76,&quot;otherTravelCents&quot;:0,&quot;materialsPct&quot;:30,&quot;minutes&quot;:480,&quot;salesCents&quot;:0,&quot;avgPriceCents&quot;:2500}" data-field="breakEvenSalesCents" data-fmt="cents">$258.00</span> in sales, or <span class="num" data-calc="worthIt" data-args="{&quot;boothFeeCents&quot;:15000,&quot;miles&quot;:40,&quot;centsPerMile&quot;:76,&quot;otherTravelCents&quot;:0,&quot;materialsPct&quot;:30,&quot;minutes&quot;:480,&quot;salesCents&quot;:0,&quot;avgPriceCents&quot;:2500}" data-field="breakEvenItems" data-fmt="count">11</span> items at $25.00.</p>
     <h3>What is the break-even sales formula in dollars?</h3>
     <p>Break-even sales = fixed costs ÷ (1 − materials share). For a craft show the fixed costs are the booth fee and travel, and the materials share is what your items cost to make as a share of their price.</p>
-    <h3>Does Booth Log show break-even during the show?</h3>
+    <h3>Does Craft Vendor Sales Tracker show break-even during the show?</h3>
     <p>Yes, and it is free. While you sell, it shows how many more of your best-margin item would cover the booth fee, travel and the materials already sold, and switches to "Costs covered" once you are there.</p>
     <h3>Why does break-even ignore my hours?</h3>
     <p>Break-even is the point where the show stops costing you money. Paying yourself for your time comes on top: the per-hour figure is how you judge that part.</p>
 
     <h2>Let the app keep the numbers at the table</h2>
     <p>
-      <a href="/booth-log/">Booth Log</a> is our Android sales tracker for craft show and market vendors. Add your
+      <a href="/booth-log/">Craft Vendor Sales Tracker</a> is our Android app for craft show and market vendors. Add your
       products once with a price and what each costs to make, tap each sale (cash, card or other), and when you pack
       up, type the booth fee, travel and hours. It shows the net and the net per hour line by line, using the same
       code as this page. On the selling screen it also counts how many more of your best item would cover the day.
@@ -148,11 +148,11 @@
     <p>
       Free to download, with no account, no ads and no signal needed; your records stay on your phone. Free covers
       selling, the pack list and count-back, every show&rsquo;s full result with its net per hour, and a CSV of
-      everything. <strong>Booth Log Pro is a one-time US$12.99 purchase</strong>, not a subscription, that ranks
+      everything. <strong>Pro is a one-time US$12.99 purchase</strong>, not a subscription, that ranks
       every show by what it paid per hour, adds up the season, and makes a season CSV and PDF for your accountant.
     </p>
     <p style="margin-top:1.5rem">
-      <a class="cta" href="https://play.google.com/store/apps/details?id=ai.lonexa.boothlog&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3Dbooth-log-guides-craft-fair-break-even">Get Booth Log on Google Play &rarr;</a>
+      <a class="cta" href="https://play.google.com/store/apps/details?id=ai.lonexa.boothlog&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3Dbooth-log-guides-craft-fair-break-even">Get Craft Vendor Sales Tracker on Google Play &rarr;</a>
     </p>
   </div>
 </div>

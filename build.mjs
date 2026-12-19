@@ -61,6 +61,10 @@ import { SWITCHED, applyToHome, applyToPage, checkState, playReferrer } from './
  * page. So it is listed per app, by someone who knows whether that app has
  * accounts.
  *
+ * **`storeName` is the app's Google Play title**, set only when that title no
+ * longer contains `name` (what the installed app calls itself). The homepage card
+ * and the app's page lead with it; scripts/store-names.test.mjs checks they do.
+ *
  * **`play` is the Google Play switch.** Set it to 'live' once the app's store
  * page is public, then run the build: its Play buttons, homepage card, search
  * indexing and sitemap entry all appear together. See scripts/play-switch.mjs.
@@ -76,6 +80,7 @@ const APPS = [
     // anywhere but the phone, so no /delete/ page.
     slug: 'booth-log',
     name: 'Booth Log',
+    storeName: 'Craft Vendor Sales Tracker',
     docs: ['privacy', 'terms'],
   },
   {
@@ -120,6 +125,7 @@ const APPS = [
     // Local profile: no account and no server, so no /delete/.
     slug: 'maker-cost',
     name: 'Maker Cost',
+    storeName: 'Craft Cost Pricing Calculator',
     docs: ['privacy', 'terms'],
   },
   {
@@ -440,8 +446,8 @@ for (const redirect of REDIRECTS) {
 {
   const LABEL = { privacy: 'Privacy Policy', terms: 'Terms of Service', delete: 'Delete your account', sources: 'Official sources' };
   const rows = [...APPS]
-    .sort((a, b) => a.name.localeCompare(b.name))
-    .map((app) => `      <li><strong>${esc(app.name)}</strong><br>${app.docs.map((key) => `<a href="/${app.slug}/${DOCS[key].dir}/">${LABEL[key]}</a>`).join(' &nbsp;&middot;&nbsp; ')}</li>`)
+    .sort((a, b) => (a.storeName ?? a.name).localeCompare(b.storeName ?? b.name))
+    .map((app) => `      <li><strong>${esc(app.storeName ?? app.name)}</strong>${app.storeName ? ` (${esc(app.name)} on your phone)` : ''}<br>${app.docs.map((key) => `<a href="/${app.slug}/${DOCS[key].dir}/">${LABEL[key]}</a>`).join(' &nbsp;&middot;&nbsp; ')}</li>`)
     .join('\n');
   const html = `<!doctype html>
 <html lang="en">

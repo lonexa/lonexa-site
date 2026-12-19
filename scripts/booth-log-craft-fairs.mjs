@@ -236,7 +236,7 @@ ${faqJsonLd()}
   <header class="masthead">
     <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
     <nav>
-      <a href="/booth-log/">Booth Log</a>
+      <a href="/booth-log/">Craft Vendor Sales Tracker</a>
       <a href="/booth-log/guides/">Guides</a>
       <a href="/booth-log/privacy/">Privacy</a>
     </nav>
@@ -245,7 +245,7 @@ ${faqJsonLd()}
 
 <div class="shell doc">
   <div class="doc-inner fairs-page">
-    <a class="backlink" href="/booth-log/guides/">&larr; All Booth Log guides</a>
+    <a class="backlink" href="/booth-log/guides/">&larr; All craft fair guides</a>
     <h1>Craft fairs in Kentucky 2027: dates, booth fees and vendor deadlines</h1>
 
     <p class="lede">${DATA.fairs.length} shows for vendors: ${ky} in Kentucky and ${near} within about two hours in Ohio, Indiana and Tennessee. We read every row on the organizer&rsquo;s own page on ${longDate(today)}. ${confirmed} have posted 2027 dates; for the rest, the row says <span class="exp">expected</span> and uses the 2026 pattern.</p>
@@ -285,7 +285,7 @@ ${fairs.map(row).join('\n')}
     <p>Two guides do the rest of the sum: <a href="/booth-log/guides/craft-fair-break-even/">craft fair break-even</a> adds travel and gives the sales you need, and <a href="/booth-log/guides/how-much-booth-fee-is-too-much/">how much booth fee is too much</a> works backwards from the sales you expect to the most you can pay. Attendance figures are the organizer&rsquo;s and are not sales.</p>
 
     <h2 id="pricing">Pricing your items before the fair?</h2>
-    <p><a href="/maker-cost/">Maker Cost</a> is our Android craft pricing calculator: it works out what one finished piece costs you from what you paid for each pack of materials plus your time, and suggests a price at your markup. It is free to install, and a one-time US$6.99 Pro purchase shows what you keep after fees, with US Etsy and Square fee rates built in and &ldquo;My own fees&rdquo; for any other marketplace. <a href="${MAKER_COST_PLAY}">Get Maker Cost on Google Play</a>.</p>
+    <p><a href="/maker-cost/">Craft Cost Pricing Calculator</a> is our Android app for pricing handmade items: it works out what one finished piece costs you from what you paid for each pack of materials plus your time, and suggests a price at your markup. It is free to install, and a one-time US$6.99 Pro purchase shows what you keep after fees, with US Etsy and Square fee rates built in and &ldquo;My own fees&rdquo; for any other marketplace. <a href="${MAKER_COST_PLAY}">Get Craft Cost Pricing Calculator on Google Play</a>.</p>
 
     <h2>How this list was made</h2>
     <ul>
@@ -304,7 +304,7 @@ ${faq.map(({ q, a }) => `    <h3>${typo(q)}</h3>\n    <p>${typo(a)}</p>`).join('
 
     <h2>Keep score at every show</h2>
     <p>
-      <a href="/booth-log/">Booth Log</a> is our Android sales tracker for craft show and market vendors. Add your
+      <a href="/booth-log/">Craft Vendor Sales Tracker</a> is our Android app for craft show and market vendors. Add your
       products once with a price and what each costs to make, tap each sale (cash, card or other), and when you pack
       up, type the booth fee, travel and hours. It shows the net and the net per hour line by line, so by the end of
       the season you know which of these fairs was worth its booth fee.
@@ -312,11 +312,11 @@ ${faq.map(({ q, a }) => `    <h3>${typo(q)}</h3>\n    <p>${typo(a)}</p>`).join('
     <p>
       Free to download, with no account, no ads and no signal needed; your records stay on your phone. Free covers
       selling, the pack list and count-back, every show&rsquo;s full result with its net per hour, and a CSV of
-      everything. <strong>Booth Log Pro is a one-time US$12.99 purchase</strong>, not a subscription, that ranks
+      everything. <strong>Pro is a one-time US$12.99 purchase</strong>, not a subscription, that ranks
       every show by what it paid per hour, adds up the season, and makes a season CSV and PDF for your accountant.
     </p>
     <p style="margin-top:1.5rem">
-      <a class="cta" href="${playHref(DIR)}">Get Booth Log on Google Play &rarr;</a>
+      <a class="cta" href="${playHref(DIR)}">Get Craft Vendor Sales Tracker on Google Play &rarr;</a>
     </p>
   </div>
 </div>

@@ -137,7 +137,7 @@ function calculator(preset, lead = '') {
   }
   return `
     <h2 id="calculator">Was this show worth it? Calculator</h2>
-    <p>${lead}Change any box. It runs Booth Log&rsquo;s own settle-up code in your browser; nothing you type is sent anywhere or saved. Hours can be typed as 7.5 or 7:30.</p>
+    <p>${lead}Change any box. It runs Craft Vendor Sales Tracker&rsquo;s own settle-up code in your browser; nothing you type is sent anywhere or saved. Hours can be typed as 7.5 or 7:30.</p>
     <form class="calc" id="calc" data-preset="${esc(JSON.stringify(p))}">
       <noscript><p>The calculator needs JavaScript. The worked examples on this page work without it.</p></noscript>
     </form>
@@ -148,7 +148,7 @@ function boothLogSection(dir) {
   return `
     <h2>Let the app keep the numbers at the table</h2>
     <p>
-      <a href="/booth-log/">Booth Log</a> is our Android sales tracker for craft show and market vendors. Add your
+      <a href="/booth-log/">Craft Vendor Sales Tracker</a> is our Android app for craft show and market vendors. Add your
       products once with a price and what each costs to make, tap each sale (cash, card or other), and when you pack
       up, type the booth fee, travel and hours. It shows the net and the net per hour line by line, using the same
       code as this page. On the selling screen it also counts how many more of your best item would cover the day.
@@ -156,11 +156,11 @@ function boothLogSection(dir) {
     <p>
       Free to download, with no account, no ads and no signal needed; your records stay on your phone. Free covers
       selling, the pack list and count-back, every show&rsquo;s full result with its net per hour, and a CSV of
-      everything. <strong>Booth Log Pro is a one-time US$12.99 purchase</strong>, not a subscription, that ranks
+      everything. <strong>Pro is a one-time US$12.99 purchase</strong>, not a subscription, that ranks
       every show by what it paid per hour, adds up the season, and makes a season CSV and PDF for your accountant.
     </p>
     <p style="margin-top:1.5rem">
-      <a class="cta" href="${playHref(dir)}">Get Booth Log on Google Play &rarr;</a>
+      <a class="cta" href="${playHref(dir)}">Get Craft Vendor Sales Tracker on Google Play &rarr;</a>
     </p>`;
 }
 
@@ -226,7 +226,7 @@ ${faqJsonLd(faq)}
   <header class="masthead">
     <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
     <nav>
-      <a href="/booth-log/">Booth Log</a>
+      <a href="/booth-log/">Craft Vendor Sales Tracker</a>
       <a href="/booth-log/guides/">Guides</a>
       <a href="/booth-log/privacy/">Privacy</a>
     </nav>
@@ -235,7 +235,7 @@ ${faqJsonLd(faq)}
 
 <div class="shell doc">
   <div class="doc-inner">
-    <a class="backlink" href="${isHub ? '/booth-log/' : '/booth-log/guides/'}">&larr; ${isHub ? 'Booth Log' : 'All Booth Log guides'}</a>
+    <a class="backlink" href="${isHub ? '/booth-log/' : '/booth-log/guides/'}">&larr; ${isHub ? 'Craft Vendor Sales Tracker' : 'All craft fair guides'}</a>
     <h1>${h1}</h1>
 ${body}
 ${related(dir)}
@@ -303,7 +303,7 @@ function hub() {
     },
     {
       q: 'What should I put for materials?',
-      a: 'What the items you sold cost you to make, as a share of their price. If a $20 item takes $6 of supplies, that is 30%. Booth Log works this out per item from the cost you enter for each product, frozen at the moment it sells.',
+      a: 'What the items you sold cost you to make, as a share of their price. If a $20 item takes $6 of supplies, that is 30%. Craft Vendor Sales Tracker works this out per item from the cost you enter for each product, frozen at the moment it sells.',
     },
     {
       q: 'Does the calculator save or send what I type?',
@@ -318,7 +318,7 @@ function hub() {
 ${calculator(s)}
 
     <h2>How the answer is worked out</h2>
-    <p>These are the five sums Booth Log does when you settle up a show. With the calculator&rsquo;s starting example (a one-day show, ${money(s.salesCents)} in sales):</p>
+    <p>These are the five sums Craft Vendor Sales Tracker does when you settle up a show. With the calculator&rsquo;s starting example (a one-day show, ${money(s.salesCents)} in sales):</p>
     ${working(s)}
     <p>The app does it the same way, except materials come from each item&rsquo;s own cost, frozen when it sold, and travel is one dollar figure you type in. Booth fee, travel and materials are all real costs, so a show can take in plenty and still lose money: the net can be negative, and the app shows it as a loss.</p>
     ${EXAMPLE_NOTE}
@@ -335,7 +335,7 @@ ${guides}
 
     <h2>Sources</h2>
     <ul>
-      <li>The arithmetic: Booth Log&rsquo;s own code (settle-up, net per hour and break-even), copied unchanged.</li>
+      <li>The arithmetic: Craft Vendor Sales Tracker&rsquo;s own code (settle-up, net per hour and break-even), copied unchanged.</li>
       <li>Mileage rate: <a href="${IRS_RATE.url}">IRS standard mileage rates</a>, ${IRS_RATE.earlierCents}&cent; a mile from ${IRS_RATE.earlierFrom} and ${IRS_RATE.cents}&cent; from ${IRS_RATE.from}.</li>
     </ul>`;
   return {
@@ -377,20 +377,20 @@ function worthPage() {
     },
     {
       q: 'What hourly figure makes a show worth it?',
-      a: 'That one is yours to pick: what you would accept for a day of your time. Booth Log does not judge it for you; it gives you the per-hour figure for each show so you can compare shows with each other and with your own number.',
+      a: 'That one is yours to pick: what you would accept for a day of your time. Craft Vendor Sales Tracker does not judge it for you; it gives you the per-hour figure for each show so you can compare shows with each other and with your own number.',
     },
     {
       q: 'Should I count setup and packing down?',
-      a: 'Yes. Booth Log asks for hours worked including setup and packing down, because those hours are part of the show. Leaving them out makes every show look better than it was.',
+      a: 'Yes. Craft Vendor Sales Tracker asks for hours worked including setup and packing down, because those hours are part of the show. Leaving them out makes every show look better than it was.',
     },
   ];
   const body = `
 ${answer(`<strong>Short answer:</strong> a show was worth it if what it paid per hour, after materials, booth fee and travel, is more than you would accept for that time. Busy shows are not automatically better: in the example below the festival nets more money, but the quiet market pays more per hour.`)}
 
-    <h2>Two shows, compared the way Booth Log compares them</h2>
+    <h2>Two shows, compared the way Craft Vendor Sales Tracker compares them</h2>
     <p>Both vendors sell the same items, with materials at 30% of the price. The festival has a bigger booth fee, a longer drive, ${money(FESTIVAL.otherTravelCents)} of parking, and two long days.</p>
     ${table(['Show', 'Sales', 'All costs', 'Net', 'Hours', 'Per hour'], both.map(row))}
-    <p>Ranked by what each paid per hour (Booth Log Pro&rsquo;s season ranking does exactly this), the <strong>${n('rankByHour', both, '0', 'name')}</strong> comes first. The festival&rsquo;s extra ${money(val('worthIt', FESTIVAL, 'ledger.netCents') - val('worthIt', MARKET, 'ledger.netCents'))} of net cost an extra ${formatDuration(FESTIVAL.minutes - MARKET.minutes)} of your time.</p>
+    <p>Ranked by what each paid per hour (Pro&rsquo;s season ranking does exactly this), the <strong>${n('rankByHour', both, '0', 'name')}</strong> comes first. The festival&rsquo;s extra ${money(val('worthIt', FESTIVAL, 'ledger.netCents') - val('worthIt', MARKET, 'ledger.netCents'))} of net cost an extra ${formatDuration(FESTIVAL.minutes - MARKET.minutes)} of your time.</p>
     ${EXAMPLE_NOTE}
 
     <h2>The working, show by show</h2>
@@ -437,7 +437,7 @@ function breakEvenPage() {
       a: 'Break-even sales = fixed costs ÷ (1 − materials share). For a craft show the fixed costs are the booth fee and travel, and the materials share is what your items cost to make as a share of their price.',
     },
     {
-      q: 'Does Booth Log show break-even during the show?',
+      q: 'Does Craft Vendor Sales Tracker show break-even during the show?',
       a: 'Yes, and it is free. While you sell, it shows how many more of your best-margin item would cover the booth fee, travel and the materials already sold, and switches to "Costs covered" once you are there.',
     },
     {
@@ -455,7 +455,7 @@ ${answer(`<strong>Short answer:</strong> break-even sales = (booth fee + travel)
       <li>Break-even sales: ${w('fixedCostsCents')} &divide; ${w('marginPerDollarCents', 'count')}&cent;, rounded up to the next dollar = <strong>${w('breakEvenSalesCents')}</strong>.</li>
       <li>In items: at ${money(ex.avgPriceCents)} an item, each sale keeps ${money(ex.avgPriceCents)} less ${ex.materialsPct}% materials = ${w('itemMarginCents')}, so ${w('fixedCostsCents')} takes <strong>${w('breakEvenItems', 'count')}</strong> sales (rounded up, since half an item does not sell).</li>
     </ol>
-    <p>That rounding up is Booth Log&rsquo;s own rule: its break-even count always rounds up, because you cannot sell part of an item, and rounding down would leave you short.</p>
+    <p>That rounding up is Craft Vendor Sales Tracker&rsquo;s own rule: its break-even count always rounds up, because you cannot sell part of an item, and rounding down would leave you short.</p>
 
     <h2>Break-even sales by booth fee</h2>
     <p>With ${BE_TRAVEL.miles} miles of driving at ${IRS}&cent; a mile (${n('worthIt', BE_TRAVEL, 'travelCents')}), and nothing else. Each column is a different materials share:</p>
@@ -506,7 +506,7 @@ function feePage() {
     },
     {
       q: 'Should I pay a percentage of sales instead of a flat fee?',
-      a: 'Some shows charge a share of sales on top of, or instead of, a flat fee. Booth Log records the booth fee as one dollar figure per show, so add any percentage to it once you know your sales.',
+      a: 'Some shows charge a share of sales on top of, or instead of, a flat fee. Craft Vendor Sales Tracker records the booth fee as one dollar figure per show, so add any percentage to it once you know your sales.',
     },
   ];
   const body = `
@@ -518,13 +518,13 @@ ${answer(`<strong>Short answer:</strong> work it backwards from what you expect 
     ${EXAMPLE_NOTE}
 
     <h2>Checking the answer</h2>
-    <p>Each figure in the table is the highest fee at which Booth Log&rsquo;s own settle-up still gives at least that hourly rate. For ${money(FEE_SHOW.salesCents)} in sales and ${money(ex.targetPerHourCents)} an hour:</p>
+    <p>Each figure in the table is the highest fee at which Craft Vendor Sales Tracker&rsquo;s own settle-up still gives at least that hourly rate. For ${money(FEE_SHOW.salesCents)} in sales and ${money(ex.targetPerHourCents)} an hour:</p>
     ${working(check, { breakEvenLine: false })}
     <p>Pay ${money(5000)} more than that (${money(exFee + 5000)}) and the same day pays ${n('worthIt', over, 'ledger.netPerHourCents')} an hour.</p>
 
     <h2>Before you book</h2>
     <ul>
-      <li>Use your own past sales at similar shows if you have them. Booth Log keeps every show&rsquo;s result, so after one season you have your own numbers rather than a guess.</li>
+      <li>Use your own past sales at similar shows if you have them. Craft Vendor Sales Tracker keeps every show&rsquo;s result, so after one season you have your own numbers rather than a guess.</li>
       <li>Ask the organizer what they can share: past attendance, how many vendors, how many sell what you sell.</li>
       <li>Count the hours honestly, including the drive if it is long. A cheap booth three hours away can cost more per hour than an expensive one nearby.</li>
     </ul>
@@ -532,7 +532,7 @@ ${calculator(check, 'Starts with the fee from the worked check. ')}`;
   return {
     dir,
     title: 'How much booth fee is too much for a craft fair?',
-    description: 'How much can you pay for a craft fair booth? The most a booth fee can be at your expected sales and the hourly rate you want, worked out with Booth Log’s math.',
+    description: 'How much can you pay for a craft fair booth? The most a booth fee can be at your expected sales and the hourly rate you want, worked out with Craft Vendor Sales Tracker’s math.',
     h1: 'How much is too much for a craft fair booth fee?',
     body,
     faq,
@@ -561,11 +561,11 @@ function mileagePage() {
     },
     {
       q: 'How do I count mileage for a craft show?',
-      a: 'Count the whole trip, there and back, and multiply by the rate. Add tolls and parking separately. Booth Log has one travel line per show; put the total there and it comes out of the net with the booth fee.',
+      a: 'Count the whole trip, there and back, and multiply by the rate. Add tolls and parking separately. Craft Vendor Sales Tracker has one travel line per show; put the total there and it comes out of the net with the booth fee.',
     },
     {
       q: 'Can I deduct mileage to craft shows on my taxes?',
-      a: 'If selling is a business for you, driving to shows is usually a business expense, but the rules depend on your situation. This page is not tax advice; ask a tax professional. Booth Log Pro&rsquo;s season CSV and PDF list each show&rsquo;s travel for whoever does your taxes.',
+      a: 'If selling is a business for you, driving to shows is usually a business expense, but the rules depend on your situation. This page is not tax advice; ask a tax professional. Pro&rsquo;s season CSV and PDF list each show&rsquo;s travel for whoever does your taxes.',
     },
     {
       q: 'Should I use the IRS rate or what I spent on gas?',
@@ -616,7 +616,7 @@ function hourlyPage() {
     },
     {
       q: 'What hours should I count?',
-      a: 'Every hour the show took: setup, selling and packing down at least. Booth Log asks for hours "including setup and packing down", because that is the time the show cost you. Count the drive too if it is long.',
+      a: 'Every hour the show took: setup, selling and packing down at least. Craft Vendor Sales Tracker asks for hours "including setup and packing down", because that is the time the show cost you. Count the drive too if it is long.',
     },
     {
       q: 'Is profit per hour the same as my hourly wage?',
@@ -624,7 +624,7 @@ function hourlyPage() {
     },
     {
       q: 'Why rank shows by profit per hour instead of profit?',
-      a: 'Because a show clearing $300 over two days pays less for your time than one clearing $200 in an afternoon. Booth Log Pro ranks a season&rsquo;s shows this way for that reason.',
+      a: 'Because a show clearing $300 over two days pays less for your time than one clearing $200 in an afternoon. Pro ranks a season&rsquo;s shows this way for that reason.',
     },
   ];
   const body = `
@@ -633,14 +633,14 @@ ${answer(`<strong>Short answer:</strong> profit per hour = (sales &minus; materi
     <h2>One day, three ways to count the hours</h2>
     <p>${money(base.salesCents)} in sales, a ${money(base.boothFeeCents)} booth, ${base.miles} miles of driving and materials at ${base.materialsPct}%. The net is ${n('worthIt', base, 'ledger.netCents')} however you count; only the hours change.</p>
     ${table(['Hours counted', 'Time', 'Per hour'], variants.map(({ label, s }) => [label, n('worthIt', s, 'ledger.minutes', 'duration'), `<strong>${n('worthIt', s, 'ledger.netPerHourCents')}</strong>`]))}
-    <p>Booth Log asks for the middle one: hours worked including setup and packing down. It divides the net by minutes, not rounded hours, and rounds the answer to the cent.</p>
+    <p>Craft Vendor Sales Tracker asks for the middle one: hours worked including setup and packing down. It divides the net by minutes, not rounded hours, and rounds the answer to the cent.</p>
     ${EXAMPLE_NOTE}
 
     <h2>The working</h2>
     ${working(variants[1].s, { breakEvenLine: false })}
 
     <h2>What the figure is for</h2>
-    <p>On its own, one show&rsquo;s per-hour figure tells you whether that day paid. Across a season it tells you which shows to book again: line them up by per hour, not by sales. Free Booth Log shows every show&rsquo;s figure; Pro lines them up for you and adds up the year.</p>
+    <p>On its own, one show&rsquo;s per-hour figure tells you whether that day paid. Across a season it tells you which shows to book again: line them up by per hour, not by sales. The free version shows every show&rsquo;s figure; Pro lines them up for you and adds up the year.</p>
 ${calculator(variants[1].s, 'Starts with setup and pack-down counted. ')}`;
   return {
     dir,
@@ -672,7 +672,7 @@ function makePage() {
     },
     {
       q: 'How much do vendors make at craft fairs on average?',
-      a: 'We have not found a survey of craft fair sales we would trust, so we do not quote an average. Your own past shows are the best guide: Booth Log keeps each show&rsquo;s sales, costs and net, so after a few shows you have real numbers.',
+      a: 'We have not found a survey of craft fair sales we would trust, so we do not quote an average. Your own past shows are the best guide: Craft Vendor Sales Tracker keeps each show&rsquo;s sales, costs and net, so after a few shows you have real numbers.',
     },
     {
       q: 'How can I make more money at craft fairs?',
@@ -736,11 +736,11 @@ function stockPage() {
     },
     {
       q: 'How do I keep track of inventory at a craft show?',
-      a: 'Count each item out in the morning, record each sale, and count back in at the end. Out minus back is what left the table; compare it with what you recorded. Booth Log does this for free with its pack list and count-back.',
+      a: 'Count each item out in the morning, record each sale, and count back in at the end. Out minus back is what left the table; compare it with what you recorded. Craft Vendor Sales Tracker does this for free with its pack list and count-back.',
     },
     {
       q: 'What if the count does not match my sales?',
-      a: 'Then either a sale was not recorded or something was miscounted, and the numbers cannot tell you which. Booth Log reports the gap and its value at full price, and leaves the guessing to you.',
+      a: 'Then either a sale was not recorded or something was miscounted, and the numbers cannot tell you which. Craft Vendor Sales Tracker reports the gap and its value at full price, and leaves the guessing to you.',
     },
   ];
   const body = `
@@ -757,7 +757,7 @@ ${answer(`<strong>Short answer:</strong> bring well over your break-even count, 
     <h2>The rest: count out, count back</h2>
     <p>The only honest answer to &ldquo;how much more&rdquo; comes from your own shows. An example count at the end of a show:</p>
     ${table(['Item', 'Out', 'Back', 'Left the table', 'Sales recorded', 'Gap'], rows)}
-    <p>${r('unaccountedUnits')} ornaments left the table with no sale recorded, worth up to ${r('unaccountedValueCents', 'cents')} at full price. Booth Log calls this &ldquo;short&rdquo; and stops there: it might be a missed sale or a miscount.</p>
+    <p>${r('unaccountedUnits')} ornaments left the table with no sale recorded, worth up to ${r('unaccountedValueCents', 'cents')} at full price. Craft Vendor Sales Tracker calls this &ldquo;short&rdquo; and stops there: it might be a missed sale or a miscount.</p>
     <p>For next time, the count says the mugs went fastest (${r('lines.0.recordedSold')} of ${r('lines.0.qtyOut')}) and plenty of ornaments came home. That is the evidence to pack by.</p>
     ${EXAMPLE_NOTE}
 ${calculator({ ...ex, salesCents: 0 }, `Starts with ${money(ex.avgPriceCents)} items and no sales yet. `)}`;
@@ -797,11 +797,11 @@ function trackPage() {
     },
     {
       q: 'Is there a free craft fair sales tracker?',
-      a: 'Booth Log is free to download and the selling, the per-show result and a CSV of everything are free, with no account. A paper sheet with columns for item, quantity, price and payment works too.',
+      a: 'Craft Vendor Sales Tracker is free to download and the selling, the per-show result and a CSV of everything are free, with no account. A paper sheet with columns for item, quantity, price and payment works too.',
     },
     {
       q: 'Do I need a card reader to track sales?',
-      a: 'No. A card reader records its own card payments, but not your cash ones, and it does not know your booth fee or materials. Booth Log records every sale, whatever the payment, and does not take payments itself.',
+      a: 'No. A card reader records its own card payments, but not your cash ones, and it does not know your booth fee or materials. Craft Vendor Sales Tracker records every sale, whatever the payment, and does not take payments itself.',
     },
     {
       q: 'Why record cash and card separately?',
@@ -831,7 +831,7 @@ ${answer(`<strong>Short answer:</strong> record every sale as it happens (item, 
     </ol>
 
     <h2>Paper or app?</h2>
-    <p>A paper sheet with those five columns works, and costs nothing. Its weak spots are the busy moments, when sales go unwritten, and the adding up afterwards. Booth Log makes each sale one tap, keeps the running totals as you go, and does the result when you pack up, with no signal needed.</p>
+    <p>A paper sheet with those five columns works, and costs nothing. Its weak spots are the busy moments, when sales go unwritten, and the adding up afterwards. Craft Vendor Sales Tracker makes each sale one tap, keeps the running totals as you go, and does the result when you pack up, with no signal needed.</p>
 ${calculator(show({ salesCents: ledger.grossCents, boothFeeCents: s.boothFeeCents, otherTravelCents: s.travelCents, miles: 0, materialsPct: 25, minutes: s.minutes }), 'Starts with this day&rsquo;s totals; materials on these items were 25% of the price. ')}`;
   return {
     dir,
