@@ -132,7 +132,7 @@ const APPS = [
   {
     // Local profile: no account and no server, so no /delete/.
     slug: 'rabbitry-calendar',
-    play: 'not live',
+    play: 'live',
     name: 'Rabbitry Calendar',
     docs: ['privacy', 'terms'],
   },
