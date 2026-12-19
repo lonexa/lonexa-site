@@ -175,8 +175,8 @@ describe(PAGE, () => {
     }
   });
 
-  it('links only to its own legal pages and in-page anchors on lonexa.ai', () => {
+  it('links only to its own pages and in-page anchors on lonexa.ai', () => {
     const internal = [...hrefs].filter((h) => h.startsWith('/') || h.startsWith('#'));
-    for (const h of internal) assert.match(h, /^(\/|\/daycare-dollars\/(privacy|terms)\/|#[a-z0-9-]+)$/, h);
+    for (const h of internal) assert.match(h, /^(\/|\/daycare-dollars\/(privacy|terms|fsa-receipt)\/|#[a-z0-9-]+)$/, h);
   });
 });
