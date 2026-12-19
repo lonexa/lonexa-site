@@ -162,6 +162,12 @@ const APPS = [
     name: 'Vest Ledger',
     docs: ['privacy', 'terms'],
   },
+  {
+    // A single-player game: no account, no server, nothing to delete.
+    slug: 'brinewake',
+    name: 'Brinewake',
+    docs: ['privacy', 'terms'],
+  },
 ];
 
 /** What each document is called, and where it comes from. */
