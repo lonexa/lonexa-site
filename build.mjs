@@ -168,6 +168,12 @@ const APPS = [
     name: 'Brinewake',
     docs: ['privacy', 'terms'],
   },
+  {
+    // Local profile: no account and no server, so no /delete/.
+    slug: 'hanging-weight',
+    name: 'Hanging Weight',
+    docs: ['privacy', 'terms'],
+  },
 ];
 
 /** What each document is called, and where it comes from. */
