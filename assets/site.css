@@ -625,3 +625,8 @@ table.fairs tr:target { background: #FFF8E6; }
 .clear-labels .shell > section > .section-label { color: var(--muted); }
 .clear-labels .table-wrap th { color: var(--muted); }
 .clear-labels footer { color: var(--muted); }
+@media (max-width: 480px) {
+  .clear-labels .table-wrap table { font-size: 0.875rem; }
+  .clear-labels .table-wrap th, .clear-labels .table-wrap td { padding-inline: 0 0.6rem; }
+  .clear-labels .table-wrap th { letter-spacing: 0.04em; }
+}
