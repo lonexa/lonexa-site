@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Hand-written page. The play:* regions are filled by the build; do not edit
+     inside them. The sheet adds up with assets/tallyvend/collection-sheet.js.
+     scripts/tallyvend-collection-sheet.test.mjs checks every amount marked
+     data-calc. The PDF beside this page is this page printed with nothing typed in. -->
+<!-- play:robots --><!-- /play:robots -->
+<title>Vending machine collection sheet: free, printable, one page | Lonexa</title>
+<meta name="description" content="Free vending machine collection sheet to print on one page: meter before and now, cash, card sales, items loaded and removed for 14 machines. Type into it or print it blank.">
+<link rel="canonical" href="https://lonexa.ai/tallyvend/collection-sheet/">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Vending machine collection sheet: free and printable">
+<meta property="og:description" content="Free vending machine collection sheet to print on one page: meter before and now, cash, card sales, items loaded and removed for 14 machines. Type into it or print it blank.">
+<meta property="og:url" content="https://lonexa.ai/tallyvend/collection-sheet/">
+<meta property="og:image" content="https://lonexa.ai/assets/tallyvend/collection-sheet.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/tallyvend/collection-sheet.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What should a vending machine collection sheet include?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The route and date, then one line per machine: the meter reading last time and now, cash collected, card sales, items loaded, items removed and notes. Add a totals line and the signature of whoever collected the money."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should the cash match the meter exactly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It should be close. Coins that stay in the change tubes, a refund or a test purchase can move it a little either way. Look closer when one machine is short visit after visit, or short by much more than your others."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if my machine has no meter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Leave the meter boxes empty and go by stock. If you fill the machine to the same level every time, items loaded minus items removed is about what sold. Multiply each product by its price and compare the total with cash plus card sales."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there an app that does this?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tallyvend is our Android app for the same job. You type in cash, card sales, the meter and what you loaded, and it works out profit per machine after product cost, card fees and commission. It's free to download with unlimited machines. An optional Pro unlock, US$9.99 once, adds the cash-against-meter check, commission statement PDFs and spreadsheets."
+      }
+    }
+  ]
+}
+</script>
+<script type="module" src="/assets/tallyvend/collection-sheet.js"></script>
+</head>
+<body class="clear-labels">
+
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
+    <nav>
+      <a href="/tallyvend/">Tallyvend</a>
+      <a href="#how">How to use it</a>
+      <a href="#faq">Questions</a>
+    </nav>
+  </header>
+</div>
+
+<div class="shell doc">
+  <div class="doc-inner sheet-page">
+    <a class="backlink" href="/tallyvend/">&larr; Tallyvend</a>
+    <h1>Vending machine collection sheet</h1>
+    <p class="lede">A free route log for cash, card sales, meters and refills. <strong>Print it blank, or type into it first</strong> and the totals add themselves. One page, 14 machines.</p>
+    <p class="sheet-actions">
+      <button type="button" data-print hidden>Print the sheet</button>
+      <a href="/tallyvend/collection-sheet/vending-machine-collection-sheet.pdf">Blank sheet (PDF)</a>
+    </p>
+    <img class="sheet-picture" src="/assets/tallyvend/collection-sheet.png" width="1650" height="1275" alt="The printed sheet: route and date at the top, 14 numbered rows for machines, a totals row and two signature lines.">
+
+    <form class="sheet" id="sheet" autocomplete="off">
+      <div class="sheet-top">
+        <p class="sheet-title">Vending machine collection sheet</p>
+        <label>Route <input type="text" maxlength="30" data-col="route"></label>
+        <label>Date <input type="text" maxlength="14" data-col="date"></label>
+        <label class="sheet-no">Sheet <input type="text" maxlength="8" data-col="sheet"></label>
+      </div>
+      <table>
+        <thead>
+          <tr><th scope="col"><span class="sr">Row</span></th><th scope="col">Machine or location</th><th scope="col">Meter before</th><th scope="col">Meter now</th><th scope="col">Meter change</th><th scope="col">Cash collected</th><th scope="col">Card sales</th><th scope="col">Items loaded</th><th scope="col">Items removed</th><th scope="col">Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">1</th><td data-label="Machine or location"><input type="text" maxlength="30" data-col="machine" aria-label="Row 1, machine or location"></td><td data-label="Meter before"><input type="text" inputmode="decimal" maxlength="12" data-col="before" aria-label="Row 1, meter before"></td><td data-label="Meter now"><input type="text" inputmode="decimal" maxlength="12" data-col="now" aria-label="Row 1, meter now"></td><td data-label="Meter change" data-change></td><td data-label="Cash collected"><input type="text" inputmode="decimal" maxlength="12" data-col="cash" aria-label="Row 1, cash collected"></td><td data-label="Card sales"><input type="text" inputmode="decimal" maxlength="12" data-col="card" aria-label="Row 1, card sales"></td><td data-label="Items loaded"><input type="text" inputmode="numeric" maxlength="7" data-col="loaded" aria-label="Row 1, items loaded"></td><td data-label="Items removed"><input type="text" inputmode="numeric" maxlength="7" data-col="removed" aria-label="Row 1, items removed"></td><td data-label="Notes"><input type="text" maxlength="30" data-col="notes" aria-label="Row 1, notes"></td></tr>
+          <tr><th scope="row">2</th><td data-label="Machine or location"><input type="text" maxlength="30" data-col="machine" aria-label="Row 2, machine or location"></td><td data-label="Meter before"><input type="text" inputmode="decimal" maxlength="12" data-col="before" aria-label="Row 2, meter before"></td><td data-label="Meter now"><input type="text" inputmode="decimal" maxlength="12" data-col="now" aria-label="Row 2, meter now"></td><td data-label="Meter change" data-change></td><td data-label="Cash collected"><input type="text" inputmode="decimal" maxlength="12" data-col="cash" aria-label="Row 2, cash collected"></td><td data-label="Card sales"><input type="text" inputmode="decimal" maxlength="12" data-col="card" aria-label="Row 2, card sales"></td><td data-label="Items loaded"><input type="text" inputmode="numeric" maxlength="7" data-col="loaded" aria-label="Row 2, items loaded"></td><td data-label="Items removed"><input type="text" inputmode="numeric" maxlength="7" data-col="removed" aria-label="Row 2, items removed"></td><td data-label="Notes"><input type="text" maxlength="30" data-col="notes" aria-label="Row 2, notes"></td></tr>
+          <tr><th scope="row">3</th><td data-label="Machine or location"><input type="text" maxlength="30" data-col="machine" aria-label="Row 3, machine or location"></td><td data-label="Meter before"><input type="text" inputmode="decimal" maxlength="12" data-col="before" aria-label="Row 3, meter before"></td><td data-label="Meter now"><input type="text" inputmode="decimal" maxlength="12" data-col="now" aria-label="Row 3, meter now"></td><td data-label="Meter change" data-change></td><td data-label="Cash collected"><input type="text" inputmode="decimal" maxlength="12" data-col="cash" aria-label="Row 3, cash collected"></td><td data-label="Card sales"><input type="text" inputmode="decimal" maxlength="12" data-col="card" aria-label="Row 3, card sales"></td><td data-label="Items loaded"><input type="text" inputmode="numeric" maxlength="7" data-col="loaded" aria-label="Row 3, items loaded"></td><td data-label="Items removed"><input type="text" inputmode="numeric" maxlength="7" data-col="removed" aria-label="Row 3, items removed"></td><td data-label="Notes"><input type="text" maxlength="30" data-col="notes" aria-label="Row 3, notes"></td></tr>
+          <tr><th scope="row">4</th><td data-label="Machine or location"><input type="text" maxlength="30" data-col="machine" aria-label="Row 4, machine or location"></td><td data-label="Meter before"><input type="text" inputmode="decimal" maxlength="12" data-col="before" aria-label="Row 4, meter before"></td><td data-label="Meter now"><input type="text" inputmode="decimal" maxlength="12" data-col="now" aria-label="Row 4, meter now"></td><td data-label="Meter change" data-change></td><td data-label="Cash collected"><input type="text" inputmode="decimal" maxlength="12" data-col="cash" aria-label="Row 4, cash collected"></td><td data-label="Card sales"><input type="text" inputmode="decimal" maxlength="12" data-col="card" aria-label="Row 4, card sales"></td><td data-label="Items loaded"><input type="text" inputmode="numeric" maxlength="7" data-col="loaded" aria-label="Row 4, items loaded"></td><td data-label="Items removed"><input type="text" inputmode="numeric" maxlength="7" data-col="removed" aria-label="Row 4, items removed"></td><td data-label="Notes"><input type="text" maxlength="30" data-col="notes" aria-label="Row 4, notes"></td></tr>
+          <tr><th scope="row">5</th><td data-label="Machine or location"><input type="text" maxlength="30" data-col="machine" aria-label="Row 5, machine or location"></td><td data-label="Meter before"><input type="text" inputmode="decimal" maxlength="12" data-col="before" aria-label="Row 5, meter before"></td><td data-label="Meter now"><input type="text" inputmode="decimal" maxlength="12" data-col="now" aria-label="Row 5, meter now"></td><td data-label="Meter change" data-change></td><td data-label="Cash collected"><input type="text" inputmode="decimal" maxlength="12" data-col="cash" aria-label="Row 5, cash collected"></td><td data-label="Card sales"><input type="text" inputmode="decimal" maxlength="12" data-col="card" aria-label="Row 5, card sales"></td><td data-label="Items loaded"><input type="text" inputmode="numeric" maxlength="7" data-col="loaded" aria-label="Row 5, items loaded"></td><td data-label="Items removed"><input type="text" inputmode="numeric" maxlength="7" data-col="removed" aria-label="Row 5, items removed"></td><td data-label="Notes"><input type="text" maxlength="30" data-col="notes" aria-label="Row 5, notes"></td></tr>
+          <tr><th scope="row">6</th><td data-label="Machine or location"><input type="text" maxlength="30" data-col="machine" aria-label="Row 6, machine or location"></td><td data-label="Meter before"><input type="text" inputmode="decimal" maxlength="12" data-col="before" aria-label="Row 6, meter before"></td><td data-label="Meter now"><input type="text" inputmode="decimal" maxlength="12" data-col="now" aria-label="Row 6, meter now"></td><td data-label="Meter change" data-change></td><td data-label="Cash collected"><input type="text" inputmode="decimal" maxlength="12" data-col="cash" aria-label="Row 6, cash collected"></td><td data-label="Card sales"><input type="text" inputmode="decimal" maxlength="12" data-col="card" aria-label="Row 6, card sales"></td><td data-label="Items loaded"><input type="text" inputmode="numeric" maxlength="7" data-col="loaded" aria-label="Row 6, items loaded"></td><td data-label="Items removed"><input type="text" inputmode="numeric" maxlength="7" data-col="removed" aria-label="Row 6, items removed"></td><td data-label="Notes"><input type="text" maxlength="30" data-col="notes" aria-label="Row 6, notes"></td></tr>
+          <tr><th scope="row">7</th><td data-label="Machine or location"><input type="text" maxlength="30" data-col="machine" aria-label="Row 7, machine or location"></td><td data-label="Meter before"><input type="text" inputmode="decimal" maxlength="12" data-col="before" aria-label="Row 7, meter before"></td><td data-label="Meter now"><input type="text" inputmode="decimal" maxlength="12" data-col="now" aria-label="Row 7, meter now"></td><td data-label="Meter change" data-change></td><td data-label="Cash collected"><input type="text" inputmode="decimal" maxlength="12" data-col="cash" aria-label="Row 7, cash collected"></td><td data-label="Card sales"><input type="text" inputmode="decimal" maxlength="12" data-col="card" aria-label="Row 7, card sales"></td><td data-label="Items loaded"><input type="text" inputmode="numeric" maxlength="7" data-col="loaded" aria-label="Row 7, items loaded"></td><td data-label="Items removed"><input type="text" inputmode="numeric" maxlength="7" data-col="removed" aria-label="Row 7, items removed"></td><td data-label="Notes"><input type="text" maxlength="30" data-col="notes" aria-label="Row 7, notes"></td></tr>
+          <tr><th scope="row">8</th><td data-label="Machine or location"><input type="text" maxlength="30" data-col="machine" aria-label="Row 8, machine or location"></td><td data-label="Meter before"><input type="text" inputmode="decimal" maxlength="12" data-col="before" aria-label="Row 8, meter before"></td><td data-label="Meter now"><input type="text" inputmode="decimal" maxlength="12" data-col="now" aria-label="Row 8, meter now"></td><td data-label="Meter change" data-change></td><td data-label="Cash collected"><input type="text" inputmode="decimal" maxlength="12" data-col="cash" aria-label="Row 8, cash collected"></td><td data-label="Card sales"><input type="text" inputmode="decimal" maxlength="12" data-col="card" aria-label="Row 8, card sales"></td><td data-label="Items loaded"><input type="text" inputmode="numeric" maxlength="7" data-col="loaded" aria-label="Row 8, items loaded"></td><td data-label="Items removed"><input type="text" inputmode="numeric" maxlength="7" data-col="removed" aria-label="Row 8, items removed"></td><td data-label="Notes"><input type="text" maxlength="30" data-col="notes" aria-label="Row 8, notes"></td></tr>
+          <tr><th scope="row">9</th><td data-label="Machine or location"><input type="text" maxlength="30" data-col="machine" aria-label="Row 9, machine or location"></td><td data-label="Meter before"><input type="text" inputmode="decimal" maxlength="12" data-col="before" aria-label="Row 9, meter before"></td><td data-label="Meter now"><input type="text" inputmode="decimal" maxlength="12" data-col="now" aria-label="Row 9, meter now"></td><td data-label="Meter change" data-change></td><td data-label="Cash collected"><input type="text" inputmode="decimal" maxlength="12" data-col="cash" aria-label="Row 9, cash collected"></td><td data-label="Card sales"><input type="text" inputmode="decimal" maxlength="12" data-col="card" aria-label="Row 9, card sales"></td><td data-label="Items loaded"><input type="text" inputmode="numeric" maxlength="7" data-col="loaded" aria-label="Row 9, items loaded"></td><td data-label="Items removed"><input type="text" inputmode="numeric" maxlength="7" data-col="removed" aria-label="Row 9, items removed"></td><td data-label="Notes"><input type="text" maxlength="30" data-col="notes" aria-label="Row 9, notes"></td></tr>
+          <tr><th scope="row">10</th><td data-label="Machine or location"><input type="text" maxlength="30" data-col="machine" aria-label="Row 10, machine or location"></td><td data-label="Meter before"><input type="text" inputmode="decimal" maxlength="12" data-col="before" aria-label="Row 10, meter before"></td><td data-label="Meter now"><input type="text" inputmode="decimal" maxlength="12" data-col="now" aria-label="Row 10, meter now"></td><td data-label="Meter change" data-change></td><td data-label="Cash collected"><input type="text" inputmode="decimal" maxlength="12" data-col="cash" aria-label="Row 10, cash collected"></td><td data-label="Card sales"><input type="text" inputmode="decimal" maxlength="12" data-col="card" aria-label="Row 10, card sales"></td><td data-label="Items loaded"><input type="text" inputmode="numeric" maxlength="7" data-col="loaded" aria-label="Row 10, items loaded"></td><td data-label="Items removed"><input type="text" inputmode="numeric" maxlength="7" data-col="removed" aria-label="Row 10, items removed"></td><td data-label="Notes"><input type="text" maxlength="30" data-col="notes" aria-label="Row 10, notes"></td></tr>
+          <tr><th scope="row">11</th><td data-label="Machine or location"><input type="text" maxlength="30" data-col="machine" aria-label="Row 11, machine or location"></td><td data-label="Meter before"><input type="text" inputmode="decimal" maxlength="12" data-col="before" aria-label="Row 11, meter before"></td><td data-label="Meter now"><input type="text" inputmode="decimal" maxlength="12" data-col="now" aria-label="Row 11, meter now"></td><td data-label="Meter change" data-change></td><td data-label="Cash collected"><input type="text" inputmode="decimal" maxlength="12" data-col="cash" aria-label="Row 11, cash collected"></td><td data-label="Card sales"><input type="text" inputmode="decimal" maxlength="12" data-col="card" aria-label="Row 11, card sales"></td><td data-label="Items loaded"><input type="text" inputmode="numeric" maxlength="7" data-col="loaded" aria-label="Row 11, items loaded"></td><td data-label="Items removed"><input type="text" inputmode="numeric" maxlength="7" data-col="removed" aria-label="Row 11, items removed"></td><td data-label="Notes"><input type="text" maxlength="30" data-col="notes" aria-label="Row 11, notes"></td></tr>
+          <tr><th scope="row">12</th><td data-label="Machine or location"><input type="text" maxlength="30" data-col="machine" aria-label="Row 12, machine or location"></td><td data-label="Meter before"><input type="text" inputmode="decimal" maxlength="12" data-col="before" aria-label="Row 12, meter before"></td><td data-label="Meter now"><input type="text" inputmode="decimal" maxlength="12" data-col="now" aria-label="Row 12, meter now"></td><td data-label="Meter change" data-change></td><td data-label="Cash collected"><input type="text" inputmode="decimal" maxlength="12" data-col="cash" aria-label="Row 12, cash collected"></td><td data-label="Card sales"><input type="text" inputmode="decimal" maxlength="12" data-col="card" aria-label="Row 12, card sales"></td><td data-label="Items loaded"><input type="text" inputmode="numeric" maxlength="7" data-col="loaded" aria-label="Row 12, items loaded"></td><td data-label="Items removed"><input type="text" inputmode="numeric" maxlength="7" data-col="removed" aria-label="Row 12, items removed"></td><td data-label="Notes"><input type="text" maxlength="30" data-col="notes" aria-label="Row 12, notes"></td></tr>
+          <tr><th scope="row">13</th><td data-label="Machine or location"><input type="text" maxlength="30" data-col="machine" aria-label="Row 13, machine or location"></td><td data-label="Meter before"><input type="text" inputmode="decimal" maxlength="12" data-col="before" aria-label="Row 13, meter before"></td><td data-label="Meter now"><input type="text" inputmode="decimal" maxlength="12" data-col="now" aria-label="Row 13, meter now"></td><td data-label="Meter change" data-change></td><td data-label="Cash collected"><input type="text" inputmode="decimal" maxlength="12" data-col="cash" aria-label="Row 13, cash collected"></td><td data-label="Card sales"><input type="text" inputmode="decimal" maxlength="12" data-col="card" aria-label="Row 13, card sales"></td><td data-label="Items loaded"><input type="text" inputmode="numeric" maxlength="7" data-col="loaded" aria-label="Row 13, items loaded"></td><td data-label="Items removed"><input type="text" inputmode="numeric" maxlength="7" data-col="removed" aria-label="Row 13, items removed"></td><td data-label="Notes"><input type="text" maxlength="30" data-col="notes" aria-label="Row 13, notes"></td></tr>
+          <tr><th scope="row">14</th><td data-label="Machine or location"><input type="text" maxlength="30" data-col="machine" aria-label="Row 14, machine or location"></td><td data-label="Meter before"><input type="text" inputmode="decimal" maxlength="12" data-col="before" aria-label="Row 14, meter before"></td><td data-label="Meter now"><input type="text" inputmode="decimal" maxlength="12" data-col="now" aria-label="Row 14, meter now"></td><td data-label="Meter change" data-change></td><td data-label="Cash collected"><input type="text" inputmode="decimal" maxlength="12" data-col="cash" aria-label="Row 14, cash collected"></td><td data-label="Card sales"><input type="text" inputmode="decimal" maxlength="12" data-col="card" aria-label="Row 14, card sales"></td><td data-label="Items loaded"><input type="text" inputmode="numeric" maxlength="7" data-col="loaded" aria-label="Row 14, items loaded"></td><td data-label="Items removed"><input type="text" inputmode="numeric" maxlength="7" data-col="removed" aria-label="Row 14, items removed"></td><td data-label="Notes"><input type="text" maxlength="30" data-col="notes" aria-label="Row 14, notes"></td></tr>
+        </tbody>
+        <tfoot>
+          <tr><th scope="row" colspan="4">Totals</th><td data-label="Meter change" data-total="change"></td><td data-label="Cash collected" data-total="cash"></td><td data-label="Card sales" data-total="card"></td><td data-label="Items loaded" data-total="loaded"></td><td data-label="Items removed" data-total="removed"></td><td class="sheet-sales">Cash + card: <span data-total="sales"></span></td></tr>
+        </tfoot>
+      </table>
+      <div class="sheet-sign"><span>Collected by (signature)</span><span>Counted by (signature)</span></div>
+      <p class="sheet-foot">Meter change = meter now &minus; meter before. Free sheet from lonexa.ai/tallyvend/collection-sheet</p>
+    </form>
+    <p class="sheet-more"><button type="button" id="sheet-more">Show rows 4 to 14</button></p>
+    <ul class="sheet-checks" id="sheet-checks" aria-live="polite"></ul>
+    <p class="small">What you type stays on this page. It isn&rsquo;t sent or saved, so print before you close it. More than 14 machines? Print another sheet and number them.</p>
+
+    <h2 id="how">How to use the sheet</h2>
+    <ol>
+      <li><strong>Before you leave,</strong> copy each machine&rsquo;s last &ldquo;meter now&rdquo; into &ldquo;meter before&rdquo;.</li>
+      <li><strong>At the machine,</strong> write down the meter before you take the money out. Put the cash in its own bag, marked with the row number.</li>
+      <li><strong>While you refill,</strong> write how many items you loaded, and how many you removed because they were expired or damaged.</li>
+      <li><strong>When you count,</strong> fill in the cash for each bag. Take card sales from your card reader&rsquo;s report for the same days.</li>
+      <li><strong>Add up the columns and sign.</strong> If someone else counts the money, they sign too.</li>
+    </ol>
+
+    <h2>What the meter difference tells you</h2>
+    <p>Many machines keep a running total of the cash they have taken. Meter now minus meter before is the cash taken since your last visit, so it&rsquo;s what you should find when you count.</p>
+    <p>Check what your meter counts first, because machines differ:</p>
+    <ul>
+      <li><strong>Cash only:</strong> compare the difference with the cash you counted. The checks under the sheet assume this kind.</li>
+      <li><strong>Cash and card together:</strong> compare it with cash plus card sales.</li>
+      <li><strong>Number of sales, not dollars:</strong> multiply the difference by the price. This only works if everything in the machine costs the same.</li>
+    </ul>
+
+    <h2>A worked example</h2>
+    <p>These numbers are made up. One break room has two machines, and both meters count cash only.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Machine</th><th>Meter before</th><th>Meter now</th><th>Change</th><th>Cash</th><th>Card</th></tr></thead>
+        <tbody>
+          <tr><td>Snacks</td><td class="num" data-calc="snack.before">4,512.25</td><td class="num" data-calc="snack.now">4,700.25</td><td class="num" data-calc="snack.change">188.00</td><td class="num" data-calc="snack.cash">173.00</td><td class="num" data-calc="snack.card">96.50</td></tr>
+          <tr><td>Drinks</td><td class="num" data-calc="drink.before">2,108.50</td><td class="num" data-calc="drink.now">2,235.00</td><td class="num" data-calc="drink.change">126.50</td><td class="num" data-calc="drink.cash">126.50</td><td class="num" data-calc="drink.card">64.00</td></tr>
+          <tr><td><strong>Totals</strong></td><td></td><td></td><td class="num" data-calc="total.change">314.50</td><td class="num" data-calc="total.cash">299.50</td><td class="num" data-calc="total.card">160.50</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The drink machine matches its meter. The snack machine took $<span class="num" data-calc="snack.change">188.00</span> but only $<span class="num" data-calc="snack.cash">173.00</span> was counted, so it is <strong>$<span class="num" data-calc="snack.short">15.00</span> short</strong>.</p>
+
+    <h3>How to spot missing cash</h3>
+    <p>A short count isn&rsquo;t proof that someone took money. Check the simple causes first:</p>
+    <ol>
+      <li>Count the bag again, and read both meter numbers again.</li>
+      <li>Look for a bill stuck in the bill reader or coins caught behind the cash box.</li>
+      <li>Ask if anyone gave a refund, ran a test purchase or moved coins into the change tubes. Write it in the notes.</li>
+      <li>Compare with past sheets. One odd visit is usually a mistake. The same machine short every time needs a repair, or a look at who has the key.</li>
+    </ol>
+
+    <h3>How to work out the location&rsquo;s commission</h3>
+    <p>Add up the sheets for the month, then follow your agreement with the location. Say the two rows above are the whole month and the deal is 15%:</p>
+    <ul>
+      <li><strong>Percent of all sales:</strong> cash $<span class="num" data-calc="total.cash">299.50</span> + card $<span class="num" data-calc="total.card">160.50</span> = $<span class="num" data-calc="total.sales">460.00</span>. 15% of that is <strong>$<span class="num" data-calc="gross.commission">69.00</span></strong>.</li>
+      <li><strong>Percent after card fees:</strong> if the card reader keeps 6%, the fee is $<span class="num" data-calc="net.fee">9.63</span>. That leaves $<span class="num" data-calc="net.sales">450.37</span>, and 15% is <strong>$<span class="num" data-calc="net.commission">67.56</span></strong>.</li>
+      <li><strong>Flat monthly rent:</strong> pay the agreed amount. The sales don&rsquo;t change it.</li>
+    </ul>
+
+    <h2>When paper gets slow</h2>
+    <div class="sheet-app">
+      <div>
+        <p><a href="/tallyvend/">Tallyvend</a> is our Android app for people who run their own machines. At each stop you type the cash, the card sales and what you loaded. It adds up each location&rsquo;s commission and shows what each machine made after product cost, card fees and commission.</p>
+        <p>It&rsquo;s a free download with unlimited machines, no ads and no account. An optional Pro unlock, US$9.99 once, adds the cash-against-meter check at every stop, commission statement PDFs and spreadsheets.</p>
+        <p><!-- play:button --><a class="cta" href="https://play.google.com/store/apps/details?id=ai.lonexa.tallyvend&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3Dtallyvend-collection-sheet">Get it on Google Play &rarr;</a><!-- /play:button --></p>
+      </div>
+      <img src="/assets/tallyvend/2-visit.png" width="1080" height="1920" loading="lazy" decoding="async" alt="Logging a visit in Tallyvend: cash counted, card sales, the cash meter reading, and plus and minus buttons for each product loaded.">
+    </div>
+
+    <section id="faq">
+      <h2>Questions</h2>
+      <h3>What should a vending machine collection sheet include?</h3>
+      <p>The route and date, then one line per machine: the meter reading last time and now, cash collected, card sales, items loaded, items removed and notes. Add a totals line and the signature of whoever collected the money.</p>
+      <h3>Should the cash match the meter exactly?</h3>
+      <p>It should be close. Coins that stay in the change tubes, a refund or a test purchase can move it a little either way. Look closer when one machine is short visit after visit, or short by much more than your others.</p>
+      <h3>What if my machine has no meter?</h3>
+      <p>Leave the meter boxes empty and go by stock. If you fill the machine to the same level every time, items loaded minus items removed is about what sold. Multiply each product by its price and compare the total with cash plus card sales.</p>
+      <h3>Is there an app that does this?</h3>
+      <p>Tallyvend is our Android app for the same job. You type in cash, card sales, the meter and what you loaded, and it works out profit per machine after product cost, card fees and commission. It&rsquo;s free to download with unlimited machines. An optional Pro unlock, US$9.99 once, adds the cash-against-meter check, commission statement PDFs and spreadsheets.</p>
+    </section>
+  </div>
+</div>
+
+<div class="shell">
+  <footer>
+    <span>&copy; 2026 Lonexa LLC. A Kentucky limited liability company.</span>
+    <span>
+      <a href="/tallyvend/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
+      <a href="/tallyvend/terms/">Terms</a>
+    </span>
+  </footer>
+</div>
+
+</body>
+</html>

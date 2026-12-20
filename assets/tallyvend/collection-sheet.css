@@ -1,0 +1,109 @@
+/* /tallyvend/collection-sheet/: the sheet on a laptop, on a phone (one card per
+   machine) and on paper (one US Letter page, landscape, black on white). */
+
+.doc-inner.sheet-page { max-width: none; }
+.sheet-page > p, .sheet-page > ul, .sheet-page > ol, .sheet-page > .table-wrap, .sheet-page > section, .sheet-app { max-width: 42rem; }
+.sheet-page > .backlink { margin-bottom: 1.5rem; }
+.sheet-page h1 { max-width: none; margin-bottom: 0.75rem; }
+.sheet-page > section { padding-block: 0; }
+.sheet-page > section p { max-width: none; }
+
+.sheet-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-block: 1.25rem; }
+.sheet-page button {
+  font: 600 1rem var(--display); padding: 0.75rem 1.5rem; cursor: pointer;
+  border: 1px solid var(--ink); border-radius: 2px; background: var(--ink); color: #fff;
+}
+.sheet-page button[hidden] { display: none; }
+.sheet-page #sheet-more { background: var(--surface); color: var(--ink); }
+.sheet-picture { display: none; }
+
+.sheet { background: #fff; color: #000; border: 1px solid var(--rule); padding: 1.25rem; font-family: var(--display); }
+.sheet input, .doc .sheet [data-change] { font-family: Arial, Helvetica, sans-serif; font-weight: 400; line-height: 1.2; }
+.sheet input { font-size: inherit; width: 100%; min-width: 0; border: 0; border-radius: 0; background: transparent; color: #000; }
+.sheet-top { display: flex; align-items: flex-end; gap: 1rem; }
+.sheet-top .sheet-title { margin: 0; font-weight: 700; font-size: 1.1875rem; line-height: 1.2; color: #000; white-space: nowrap; }
+.sheet-top label { display: flex; flex: 2; align-items: flex-end; gap: 0.4rem; font-size: 0.875rem; font-weight: 600; min-width: 0; }
+.sheet-top label:nth-of-type(2) { flex: 1.2; }
+.sheet-top label.sheet-no { flex: 0.9; }
+.sheet-top input { border-bottom: 1px solid #000; padding: 0.15rem 0.25rem; }
+
+.doc .sheet table { table-layout: fixed; margin: 0.75rem 0 0; font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+.doc .sheet th, .doc .sheet td { border: 1px solid #000; padding: 0; height: 1.9rem; vertical-align: middle; }
+.doc .sheet th { font: 600 0.6875rem/1.2 var(--display); letter-spacing: 0; text-transform: none; color: #000; text-align: center; padding: 0.25rem 0.15rem; }
+.sheet th:nth-child(1) { width: 2.6%; }
+.sheet thead th:nth-child(2) { width: 20%; }
+.sheet thead th:nth-child(n+3):nth-child(-n+5) { width: 9%; }
+.sheet thead th:nth-child(6), .sheet thead th:nth-child(7) { width: 8.8%; }
+.sheet thead th:nth-child(8), .sheet thead th:nth-child(9) { width: 6.6%; }
+.sheet td input { height: 100%; padding: 0.2rem 0.3rem; }
+.sheet td input[inputmode], .sheet [data-change], .sheet td[data-total] { text-align: right; }
+.doc .sheet [data-change], .doc .sheet tfoot td { padding: 0.2rem 0.3rem; }
+.doc .sheet tfoot th, .doc .sheet tfoot td { border-top: 2.5px solid #000; font-weight: 700; font-size: 0.8125rem; }
+.doc .sheet tfoot th { text-align: right; padding-right: 0.5rem; }
+
+.sheet-sign { display: flex; gap: 2rem; margin-top: 2.5rem; }
+.sheet-sign span { flex: 1; border-top: 1px solid #000; padding-top: 0.2rem; font-size: 0.75rem; }
+.doc .sheet-foot { margin: 0.6rem 0 0; font-size: 0.6875rem; color: #000; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media screen {
+  .sheet input:focus { outline: 2px solid var(--brass); outline-offset: -2px; }
+  .sheet input[aria-invalid="true"] { background: #FBE9E7; box-shadow: inset 0 0 0 2px #B3261E; }
+}
+.sheet-more { display: none; }
+.sheet-checks:empty { display: none; }
+
+.sheet-app { display: flex; gap: 2rem; align-items: flex-start; }
+.sheet-app img { width: 11rem; height: auto; border: 1px solid var(--rule); margin-top: 1rem; }
+
+@media screen and (max-width: 860px) {
+  .sheet-picture { display: block; width: 100%; height: auto; border: 1px solid var(--rule); margin-bottom: 1rem; }
+  .sheet { padding: 1rem; }
+  .sheet input { font-size: 1rem; }
+  .sheet-top { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .sheet-top .sheet-title, .sheet-top label:first-of-type { grid-column: 1 / -1; white-space: normal; }
+  .sheet table, .sheet tbody, .sheet tfoot { display: block; }
+  .sheet thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sheet tr { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.5rem; border-top: 2px solid #000; padding-block: 0.75rem 1rem; }
+  .doc .sheet th, .doc .sheet td { border: 0; height: auto; width: auto; }
+  .doc .sheet tr > th { grid-column: 1 / -1; text-align: left; font-size: 0.9375rem; padding: 0; }
+  .sheet tbody th::before { content: "Machine "; }
+  .sheet td { grid-column: span 2; display: flex; flex-direction: column; justify-content: flex-end; }
+  .sheet td::before { content: attr(data-label); font-size: 0.75rem; font-weight: 400; line-height: 1.2; text-align: left; margin-bottom: 0.2rem; }
+  .sheet td:nth-child(2), .sheet td:nth-child(10), .sheet td.sheet-sales { grid-column: 1 / -1; }
+  .sheet td:nth-child(8), .sheet td:nth-child(9) { grid-column: span 1; }
+  .sheet td:nth-child(6), .sheet td:nth-child(7) { grid-column: span 2; }
+  .sheet td input { height: 2.5rem; border: 1px solid var(--muted); border-radius: 2px; }
+  .doc .sheet [data-change], .doc .sheet tfoot td[data-total] { padding: 0; min-height: 2.5rem; }
+  .sheet [data-change] { display: grid; align-content: space-between; }
+  .doc .sheet tfoot th, .doc .sheet tfoot td { border: 0; }
+  .doc .sheet tfoot td:nth-child(n) { grid-column: span 2; display: flex; }
+  .sheet tfoot tr { padding-bottom: 0; }
+  .sheet:not(.all-rows) tbody tr:nth-child(n+4) { display: none; }
+  .sheet td.sheet-sales::before { content: none; }
+  .doc .sheet td.sheet-sales { justify-content: flex-start; padding: 0; }
+  .sheet-sign, .sheet-foot { display: none; }
+  .sheet-more { display: block; }
+}
+@media screen and (max-width: 480px) {
+  .sheet-app { display: block; }
+}
+
+@page { size: letter landscape; margin: 0.4in; }
+@media print {
+  .masthead, footer, .sheet-page > :not(.sheet) { display: none !important; }
+  .shell, .doc { padding: 0; margin: 0; max-width: none; }
+  .sheet { border: 0; padding: 0 1px; break-inside: avoid; }
+  .sheet-top .sheet-title { font-size: 15pt; }
+  .sheet-top label { font-size: 10.5pt; }
+  .doc .sheet table { margin-top: 0.12in; font-size: 10pt; }
+  .doc .sheet thead th { font-size: 8.5pt; height: 0.42in; }
+  .doc .sheet tbody tr, .doc .sheet tbody td, .doc .sheet tbody th { height: 0.37in; }
+  .sheet input:focus { outline: none; }
+  .sheet td input, .doc .sheet [data-change], .doc .sheet tfoot td { font-size: 9pt; padding: 0.02in 0.04in; }
+  .doc .sheet tfoot th, .doc .sheet tfoot td { height: 0.38in; }
+  .doc .sheet tfoot th { font-size: 10pt; }
+  .sheet-sign { margin-top: 0.5in; }
+  .sheet-sign span { font-size: 9pt; }
+  .doc .sheet-foot { margin-top: 0.08in; font-size: 8pt; }
+}
