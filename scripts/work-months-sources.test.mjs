@@ -28,6 +28,9 @@
  *      not-affiliated line is the last paragraph of store/listing.md, checked
  *      below against that file. The product page and the 2027 rules page show
  *      it and link every SOURCES URL.
+ *    - Nanny Payday: scripts/nanny-payday/rules.ts is the app's
+ *      src/domain/rules.ts (main). Both legal pages show DISCLAIMER and link
+ *      every SOURCE_LIST URL.
  *    When an app's file changes, copy it here and fix the pages.
  */
 
@@ -40,6 +43,7 @@ import { fileURLToPath } from 'node:url';
 import { DISCLAIMER, SOURCE_LIST } from './work-months/rules.ts';
 import { DISCLAIMER as TW_DISCLAIMER, SOURCE_LIST as TW_SOURCE_LIST } from './thriftworth/sources.ts';
 import { DISCLAIMER as DD_DISCLAIMER, SOURCE_LIST as DD_SOURCE_LIST } from './daycare-dollars/rules.ts';
+import { DISCLAIMER as NP_DISCLAIMER, SOURCE_LIST as NP_SOURCE_LIST } from './nanny-payday/rules.ts';
 import { SOURCES as TH_SOURCES } from './trainee-hours/rules.ts';
 
 const ROOT = new URL('../', import.meta.url);
@@ -153,6 +157,16 @@ const OTHER_APPS = [
     urls: Object.values(TH_SOURCES),
     urlPattern: /^https:\/\/www\.bacb\.com\//,
     pages: ['trainee-hours/index.html', 'trainee-hours/bacb-2027-fieldwork-rules/index.html'],
+  },
+  {
+    app: 'Nanny Payday',
+    repo: 'lonexa-nanny-payday',
+    ref: 'origin/main',
+    vendored: [['scripts/nanny-payday/rules.ts', 'src/domain/rules.ts']],
+    disclaimer: NP_DISCLAIMER,
+    urls: NP_SOURCE_LIST.map((s) => s.url),
+    urlPattern: /^https:\/\/www\.(irs|dol)\.gov\//,
+    pages: ['nanny-payday/privacy/index.html', 'nanny-payday/terms/index.html'],
   },
 ];
 
