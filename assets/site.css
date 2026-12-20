@@ -618,3 +618,10 @@ table.fairs tr:target { background: #FFF8E6; }
 .doc .gov-disclaimer { margin-top: 1.25rem; }
 .gov-disclaimer a { white-space: nowrap; }
 .source-list li { overflow-wrap: anywhere; }
+
+/* Product pages with <body class="clear-labels">: small labels, table heads and
+   the footer in colours that clear 4.5:1 on the page background. */
+.clear-labels .eyebrow { color: #80591D; }
+.clear-labels .shell > section > .section-label { color: var(--muted); }
+.clear-labels .table-wrap th { color: var(--muted); }
+.clear-labels footer { color: var(--muted); }

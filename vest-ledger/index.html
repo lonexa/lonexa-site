@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Hand-written marketing page. The play:* regions and installUrl are filled
+     by the build from the app's play setting in build.mjs; do not edit inside
+     them. Every claim, figure and price must match the app. -->
+<!-- play:robots --><meta name="robots" content="noindex"><!-- /play:robots -->
+<title>ESPP cost basis tracker for double-taxed ESPP and RSU sales | Vest Ledger</title>
+<meta name="description" content="Work out your real ESPP and RSU cost basis, the Form 8949 fix for a double-taxed sale, and the day each ESPP lot qualifies. Free for one plan; Pro is $9.99 once.">
+<link rel="canonical" href="https://lonexa.ai/vest-ledger/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vest Ledger: fix your ESPP and RSU cost basis">
+<meta property="og:description" content="Work out your real ESPP and RSU cost basis, the Form 8949 fix for a double-taxed sale, and the day each ESPP lot qualifies. Free for one plan; Pro is $9.99 once.">
+<meta property="og:url" content="https://lonexa.ai/vest-ledger/">
+<meta property="og:image" content="https://lonexa.ai/assets/vest-ledger/1-lots.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Vest Ledger",
+  "operatingSystem": "Android",
+  "applicationCategory": "FinanceApplication",
+  "url": "https://lonexa.ai/vest-ledger/",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Lonexa LLC",
+    "url": "https://lonexa.ai"
+  },
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Download",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "name": "Vest Ledger Pro (one-time in-app purchase)",
+      "price": "9.99",
+      "priceCurrency": "USD"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I work out the cost basis of ESPP shares?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add the price you paid to the amount taxed as pay. If you sell before the lot qualifies, that amount is the value on the purchase date minus the price paid. If you sell after, it is the smaller of the discount at the offering date or your actual gain. Vest Ledger does this for each lot from the numbers on Form 3922."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the cost basis on my 1099-B wrong for ESPP shares?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For options granted after 2013, the basis brokers report does not include the amount you were already taxed on as pay. You add it back on Form 8949. Vest Ledger shows the reported basis, the corrected basis and the adjustment for each sale."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a qualifying disposition for an ESPP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A sale that comes after both two years from the offering date and one year from the purchase date. Vest Ledger shows the first day that clears both, and how many days are left."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the cost basis of RSU shares?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The value per share on the day they vested, times the shares you kept. That value was taxed as pay, so it becomes your basis."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Vest Ledger give tax advice or file my return?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is not a government app and not tax advice. Its figures are estimates from what you type, for you to check your forms against. It does not file returns or talk to the IRS. Ask a tax professional when your situation is unusual."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Vest Ledger cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is free to download, and the free version covers one plan with no limit on lots. Pro is optional and costs US$9.99 once: more plans, the Year view, a tax-season PDF, spreadsheets and a backup file. No subscription, no ads."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where are my lots and sales kept?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On your phone. There is no account and no sign-in, and your plans, lots and sales are never uploaded. With Pro you can save a backup file and restore it on a new phone."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="clear-labels">
+
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
+    <nav>
+      <a href="/">Lonexa</a>
+      <a href="#basis">ESPP basis</a>
+      <a href="#sources">Sources</a>
+      <a href="/vest-ledger/privacy/">Privacy</a>
+    </nav>
+  </header>
+</div>
+
+<div class="shell">
+  <div class="hero">
+    <aside class="gov-disclaimer" role="note" aria-label="Disclaimer">
+      <strong>Disclaimer:</strong> Vest Ledger is not a government app. It is not affiliated with, endorsed by or acting for the Internal Revenue Service (IRS) or any government agency. It is not tax advice: every figure is worked out from what you type, and a tax professional or the IRS has the final word. <a href="#sources">Sources&nbsp;&darr;</a>
+    </aside>
+    <p class="eyebrow">Vest Ledger &middot; Android &middot; ESPP and RSU cost basis</p>
+    <h1>Is your ESPP sale being taxed twice?</h1>
+    <p class="lede">
+      Your broker&rsquo;s Form 1099-B usually leaves out the part of your ESPP or RSU shares you already paid tax on. Vest Ledger keeps every purchase and vest, works out <strong>the cost basis that belongs on your return</strong>, and shows the day each ESPP lot qualifies.
+    </p>
+    <p>
+      A free download for one plan, with an <strong>optional one-time Pro unlock at US$9.99</strong>. No subscription, no ads, no account. Results are estimates from what you type, not tax advice.
+    </p>
+    <p>
+      <!-- play:button -->The Android app is coming soon to Google Play; the link goes here the day it&rsquo;s live.<!-- /play:button -->
+    </p>
+  </div>
+
+  <div class="shots" role="group" aria-label="Screenshots">
+    <img src="/assets/vest-ledger/1-lots.png" width="720" height="1280" loading="lazy" decoding="async" alt="Lots in an invented ESPP plan: real basis $13,259.00 against the $10,180.71 a broker usually reports, and days until each lot qualifies.">
+    <img src="/assets/vest-ledger/2-qualifying-date.png" width="720" height="1280" loading="lazy" decoding="async" alt="One lot of 42 shares that qualifies on December 2, 2027, with the tax result if it were sold today and what waiting would change.">
+    <img src="/assets/vest-ledger/3-sell-first.png" width="720" height="1280" loading="lazy" decoding="async" alt="The sell calculator: $1,402.80 taxed as pay, corrected basis $4,972.80, and a column (g) adjustment of minus $1,402.80.">
+    <img src="/assets/vest-ledger/4-form-8949-fix.png" width="720" height="1280" loading="lazy" decoding="async" alt="A recorded sale with its Form 8949 line, columns (a) to (h), code B and an adjustment of $872.93 in parentheses.">
+    <img src="/assets/vest-ledger/5-add-purchase.png" width="720" height="1280" loading="lazy" decoding="async" alt="Adding an ESPP purchase: offering date, purchase date, the value on each, the price paid and the shares bought.">
+    <img src="/assets/vest-ledger/6-year.png" width="720" height="1280" loading="lazy" decoding="async" alt="Pro: the Year view, with $872.93 of pay the W-2 should include and the Form 8949 totals for two sale lines.">
+    <img src="/assets/vest-ledger/7-rsu-withholding.png" width="720" height="1280" loading="lazy" decoding="async" alt="Pro: four RSU vests taxed as pay, 22% withheld against a 32% rate, and an estimated $1,957.16 likely still owed.">
+    <img src="/assets/vest-ledger/8-one-payment.png" width="720" height="1280" loading="lazy" decoding="async" alt="Pro is $9.99 once, with what it adds and what stays free.">
+  </div>
+
+  <hr class="increment-rule">
+</div>
+
+<div class="shell">
+  <section id="basis">
+    <p class="section-label">ESPP cost basis</p>
+    <h2>Why an ESPP sale can be taxed twice.</h2>
+    <p>
+      The discount on ESPP shares is taxed as pay. But for options granted after 2013, the basis on your broker&rsquo;s Form 1099-B leaves out the part you were already taxed on (<a href="https://www.irs.gov/instructions/i8949">Form 8949 instructions</a>). File it as reported and the discount is counted again as a capital gain.
+    </p>
+    <p>
+      Here is one lot from the screenshots: 42 shares bought at $85.00 when the stock was worth $118.40, sold at $131.25 before the lot qualifies. The company is invented; the arithmetic is the app&rsquo;s.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>42 ESPP shares</th><th>As the 1099-B shows it</th><th>Corrected</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Proceeds</td><td>$5,512.50</td><td>$5,512.50</td></tr>
+          <tr><td>Cost basis</td><td>$3,570.00</td><td>$4,972.80</td></tr>
+          <tr><td><strong>Capital gain</strong></td><td><strong>$1,942.50</strong></td><td><strong>$539.70</strong></td></tr>
+          <tr><td>Taxed as pay</td><td>not shown</td><td>$1,402.80</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The $1,402.80 between the two gains is the discount. Your W-2 should already include it.
+    </p>
+  </section>
+  <hr class="increment-rule">
+</div>
+
+<div class="shell">
+  <section>
+    <p class="section-label">Form 8949</p>
+    <h2>The correction, line by line.</h2>
+    <p>
+      When the 1099-B basis is wrong and its box A or D applies, the reported basis goes in column (e), code B in column (f) and the correction in column (g). Vest Ledger fills in columns (a) to (h) for every lot in a sale you record, ready to copy into your tax software. It does not file anything.
+    </p>
+    <p>
+      You can type the basis your 1099-B really shows. If you leave it empty, the app uses the price paid, which is what brokers usually report.
+    </p>
+  </section>
+  <hr class="increment-rule">
+</div>
+
+<div class="shell">
+  <section id="qualifying">
+    <p class="section-label">Qualifying date</p>
+    <h2>The day each ESPP lot qualifies.</h2>
+    <p>
+      An ESPP sale is a qualifying disposition only after two years from the offering date and one year from the purchase date (<a href="https://www.irs.gov/publications/p525">Publication 525</a>). Vest Ledger works out that day for every lot and counts down to it.
+    </p>
+    <ul>
+      <li><strong>Sold before it:</strong> the whole discount at purchase is taxed as pay.</li>
+      <li><strong>Sold on or after it:</strong> only the smaller of the discount at the offering date or your actual gain is.</li>
+    </ul>
+    <p>
+      For the lot above that day is December 2, 2027. At the same price, $630.00 would be taxed as pay instead of $1,402.80. Nobody knows what the price will be by then, so the app shows the difference and leaves the choice to you.
+    </p>
+  </section>
+  <hr class="increment-rule">
+</div>
+
+<div class="shell">
+  <section id="rsu">
+    <p class="section-label">RSU cost basis</p>
+    <h2>RSU basis is the value on the day they vest.</h2>
+    <p>
+      RSU shares are taxed as pay when they vest, and the amount taxed becomes your basis (<a href="https://www.irs.gov/publications/p551">Publication 551</a>). If your 1099-B shows zero or nothing for basis, that value is what is missing. Type in each vest, with any shares withheld for tax, and the app keeps the basis of the shares you kept.
+    </p>
+    <p>
+      Employers usually withhold federal tax on a vest at a flat 22% (<a href="https://www.irs.gov/publications/p15">Publication 15</a>). If your own top rate is higher, the gap is due at tax time. Pro&rsquo;s Year view estimates it from the rate you set. It leaves out state tax, Social Security and Medicare.
+    </p>
+  </section>
+  <hr class="increment-rule">
+</div>
+
+<div class="shell">
+  <section>
+    <p class="section-label">Price</p>
+    <h2>Free for one plan. Pro is one payment.</h2>
+    <p>
+      <strong>Free, for one ESPP or RSU plan:</strong> every purchase or vest with no limit, the qualifying date for each ESPP lot, the sell calculator, and the corrected basis and Form 8949 line for every sale.
+    </p>
+    <p>
+      <strong>Pro, one US$9.99 payment,</strong> adds:
+    </p>
+    <ul>
+      <li>More than one plan or employer, with ESPP and RSU side by side.</li>
+      <li>The Year view: the pay from ESPP sales your W-2 should include, Form 8949 totals, and RSU withholding against your own rate.</li>
+      <li>A tax-season PDF with every Form 8949 line.</li>
+      <li>Spreadsheets (CSV) of every lot and every sale.</li>
+      <li>A backup file you can restore on a new phone.</li>
+    </ul>
+    <p>
+      It is optional, it is not a subscription, and there are no ads.
+    </p>
+  </section>
+  <hr class="increment-rule">
+</div>
+
+<div class="shell">
+  <section>
+    <p class="section-label">What it leaves out</p>
+    <h2>What Vest Ledger doesn&rsquo;t cover.</h2>
+    <p>
+      Stock options (ISO and NSO), AMT, state tax and wash sales are not covered. The app never connects to a broker or an employer: you type the numbers from Form 3922 and your broker&rsquo;s confirmations. Every result is an estimate from those numbers, to check your forms against.
+    </p>
+  </section>
+  <hr class="increment-rule">
+</div>
+
+<div class="shell">
+  <section id="sources">
+    <p class="section-label">Sources</p>
+    <h2>Sources</h2>
+    <p>
+      Every rule in Vest Ledger and on this page comes from these public IRS pages:
+    </p>
+    <ul class="source-list">
+      <li>ESPP holding periods, qualifying and disqualifying sales, ordinary income and basis (Publication 525): <a href="https://www.irs.gov/publications/p525">https://www.irs.gov/publications/p525</a></li>
+      <li>Stock received as pay: the amount taxed becomes your basis (Publication 551): <a href="https://www.irs.gov/publications/p551">https://www.irs.gov/publications/p551</a></li>
+      <li>Form 3922: offering date, purchase date, prices and values for each ESPP purchase: <a href="https://www.irs.gov/forms-pubs/about-form-3922">https://www.irs.gov/forms-pubs/about-form-3922</a></li>
+      <li>Form 8949: code B, the column (g) adjustment, and short vs long term: <a href="https://www.irs.gov/instructions/i8949">https://www.irs.gov/instructions/i8949</a></li>
+      <li>22% federal withholding on supplemental wages such as RSU vests (Publication 15): <a href="https://www.irs.gov/publications/p15">https://www.irs.gov/publications/p15</a></li>
+    </ul>
+  </section>
+  <hr class="increment-rule">
+</div>
+
+<div class="shell">
+  <section id="faq">
+    <p class="section-label">Questions</p>
+    <h2>ESPP and RSU cost basis: common questions</h2>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>How do I work out the cost basis of ESPP shares?</h3></div>
+      <p>Add the price you paid to the amount taxed as pay. If you sell before the lot qualifies, that amount is the value on the purchase date minus the price paid. If you sell after, it is the smaller of the discount at the offering date or your actual gain. Vest Ledger does this for each lot from the numbers on Form 3922.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>Why is the cost basis on my 1099-B wrong for ESPP shares?</h3></div>
+      <p>For options granted after 2013, the basis brokers report does not include the amount you were already taxed on as pay. You add it back on Form 8949. Vest Ledger shows the reported basis, the corrected basis and the adjustment for each sale.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>What is a qualifying disposition for an ESPP?</h3></div>
+      <p>A sale that comes after both two years from the offering date and one year from the purchase date. Vest Ledger shows the first day that clears both, and how many days are left.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>What is the cost basis of RSU shares?</h3></div>
+      <p>The value per share on the day they vested, times the shares you kept. That value was taxed as pay, so it becomes your basis.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>Does Vest Ledger give tax advice or file my return?</h3></div>
+      <p>No. It is not a government app and not tax advice. Its figures are estimates from what you type, for you to check your forms against. It does not file returns or talk to the IRS. Ask a tax professional when your situation is unusual.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>How much does Vest Ledger cost?</h3></div>
+      <p>It is free to download, and the free version covers one plan with no limit on lots. Pro is optional and costs US$9.99 once: more plans, the Year view, a tax-season PDF, spreadsheets and a backup file. No subscription, no ads.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>Where are my lots and sales kept?</h3></div>
+      <p>On your phone. There is no account and no sign-in, and your plans, lots and sales are never uploaded. With Pro you can save a backup file and restore it on a new phone.</p>
+    </div>
+  </section>
+</div>
+
+<section class="contact">
+  <div class="shell">
+    <p class="section-label">Get it</p>
+    <h2>Vest Ledger for Android</h2>
+    <p style="margin-top:1rem">
+      Free to download, US$9.99 once for Pro. <!-- play:closing -->Coming soon to Google Play.<!-- /play:closing -->
+    </p>
+    <p>
+      There is no iPhone version yet, and we would rather say so than imply otherwise.
+      Vest Ledger is an independent app from Lonexa LLC, not from the IRS. Its figures are estimates and records, not tax advice.
+      Questions: <a href="mailto:support@lonexa.ai">support@lonexa.ai</a>.
+    </p>
+    <div class="doclinks">
+      <a href="/vest-ledger/privacy/">Privacy Policy</a>
+      <a href="/vest-ledger/terms/">Terms of Service</a>
+    </div>
+  </div>
+</section>
+
+<div class="shell">
+  <footer>
+    <span>&copy; 2026 Lonexa LLC. A Kentucky limited liability company.</span>
+    <span>
+      <a href="/vest-ledger/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
+      <a href="/vest-ledger/terms/">Terms</a>
+    </span>
+  </footer>
+</div>
+
+</body>
+</html>

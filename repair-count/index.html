@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Hand-written marketing page. The play:* regions and installUrl are filled
+     by the build from the app's play setting in build.mjs; do not edit inside
+     them. Every claim, figure and price must match the app. -->
+<!-- play:robots --><meta name="robots" content="noindex"><!-- /play:robots -->
+<title>Lemon law repair log: count repair attempts and days in the shop | Repair Count</title>
+<meta name="description" content="Log every dealer visit and count repair attempts and days in the shop beside your state’s lemon law numbers. Android app, free for one car; Pro is $6.99 once.">
+<link rel="canonical" href="https://lonexa.ai/repair-count/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Repair Count: a lemon law repair log">
+<meta property="og:description" content="Log every dealer visit and count repair attempts and days in the shop beside your state’s lemon law numbers. Android app, free for one car; Pro is $6.99 once.">
+<meta property="og:url" content="https://lonexa.ai/repair-count/">
+<meta property="og:image" content="https://lonexa.ai/assets/repair-count/1-count.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Repair Count",
+  "operatingSystem": "Android",
+  "applicationCategory": "UtilitiesApplication",
+  "url": "https://lonexa.ai/repair-count/",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Lonexa LLC",
+    "url": "https://lonexa.ai"
+  },
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Download",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "name": "Repair Count Pro (one-time in-app purchase)",
+      "price": "6.99",
+      "priceCurrency": "USD"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many repair attempts does a lemon law need?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the state. Many use three or four visits for the same defect, and some use a lower number for a dangerous one. Repair Count shows your state's number beside your own count, with a link to the official page it came from."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I count days in the shop for a lemon law?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Repair Count counts from drop-off through pick-up, both days included, unless your state says otherwise. Some states count business days instead of calendar days, and the app follows the state you pick. A day shared by two visits counts once."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I keep from each repair visit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ask for a copy of the repair order every time, with the dates and the mileage in and out, and your own words for the problem. Repair Count has a place for each of those, and Pro can keep a photo of the paper."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Repair Count tell me if my car is a lemon?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is not a government app, not a law firm and not legal advice. It keeps a record and counts what you type in. Only your state's program, an arbitrator or a lawyer can say whether a law covers your car."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work for a used car?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can log a used car and its visits and days are counted, but without state numbers. The numbers in the app are for cars, trucks and vans bought new."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Repair Count cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is free to download, and the free version covers one car with unlimited visits. Pro is optional and costs US$6.99 once: the PDF packet, photos of repair orders, reminders, more cars, a spreadsheet and a backup file. No subscription, no ads."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who sees my repair record?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nobody but you, unless you share it. There is no sign-up, the record stays on your phone, and the app sends nothing to dealers, manufacturers or law firms."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="clear-labels">
+
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
+    <nav>
+      <a href="/">Lonexa</a>
+      <a href="#states">By state</a>
+      <a href="#sources">Sources</a>
+      <a href="/repair-count/privacy/">Privacy</a>
+    </nav>
+  </header>
+</div>
+
+<div class="shell">
+  <div class="hero">
+    <aside class="gov-disclaimer" role="note" aria-label="Disclaimer">
+      <strong>Disclaimer:</strong> Repair Count is not a government app. It is not affiliated with, endorsed by or acting for any state, attorney general or other government agency. It is not a law firm and this is not legal advice: the app counts what you type in, and only your state&rsquo;s program, an arbitrator or a lawyer can say whether a law covers your car. <a href="#sources">Sources&nbsp;&darr;</a>
+    </aside>
+    <p class="eyebrow">Repair Count &middot; Android &middot; lemon law repair log</p>
+    <h1>How many times have they tried to fix it?</h1>
+    <p class="lede">
+      New car, same fault, back at the dealer again. Repair Count logs every visit and counts <strong>repair attempts for each defect and days in the shop</strong>, beside your state&rsquo;s lemon law numbers.
+    </p>
+    <p>
+      A free download for one car, with an <strong>optional one-time Pro unlock at US$6.99</strong>. No subscription, no ads, no account. It keeps a record and counts; it is not legal advice.
+    </p>
+    <p>
+      <!-- play:button -->The Android app is coming soon to Google Play; the link goes here the day it&rsquo;s live.<!-- /play:button -->
+    </p>
+  </div>
+
+  <div class="shots" role="group" aria-label="Screenshots">
+    <img src="/assets/repair-count/1-count.png" width="720" height="1280" loading="lazy" decoding="async" alt="An invented car in New York: 27 of 30 days out of service, and a transmission shudder at 3 of 4 repair visits.">
+    <img src="/assets/repair-count/2-in-the-shop.png" width="720" height="1280" loading="lazy" decoding="async" alt="A car at the dealer on day 5, with a button to tap when it is picked up.">
+    <img src="/assets/repair-count/3-pick-up.png" width="720" height="1280" loading="lazy" decoding="async" alt="Logging a pick-up: dealer, mileage, the defect, what you told them, the dates and the repair order number.">
+    <img src="/assets/repair-count/4-window.png" width="720" height="1280" loading="lazy" decoding="async" alt="The window closes on March 2, 2028 or at 18,014 miles, whichever comes first, with the days and miles left.">
+    <img src="/assets/repair-count/5-rules.png" width="720" height="1280" loading="lazy" decoding="async" alt="The Rules screen: the disclaimer, then New York&rsquo;s numbers with a link to the Attorney General&rsquo;s guide.">
+    <img src="/assets/repair-count/6-visits.png" width="720" height="1280" loading="lazy" decoding="async" alt="Four visits in a list, each with its days, defect, repair, dealer, repair order number and mileage.">
+    <img src="/assets/repair-count/7-packet.png" width="720" height="1280" loading="lazy" decoding="async" alt="Pro: a one-page PDF repair history with each defect, every visit, a letter sent and the state&rsquo;s published numbers.">
+    <img src="/assets/repair-count/8-once.png" width="720" height="1280" loading="lazy" decoding="async" alt="Pro is $6.99 once, with what it adds and what stays free.">
+  </div>
+
+  <hr class="increment-rule">
+</div>
+
+<div class="shell">
+  <section id="count">
+    <p class="section-label">Days in the shop</p>
+    <h2>What a lemon law repair log needs to count.</h2>
+    <p>
+      State lemon laws mostly look at two things: how many times the dealer has tried to fix <strong>the same defect</strong>, and how many days the car has been <strong>out of service</strong>. Here is the car from the screenshots, set to New York. The car and the dealers are invented; the counting is the app&rsquo;s.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Dropped off</th><th>Picked up</th><th>In for</th><th>Days</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>May 11</td><td>May 15</td><td>Transmission shudder</td><td>5</td></tr>
+          <tr><td>Jul 6</td><td>Jul 14</td><td>Shudder; screen goes black</td><td>9</td></tr>
+          <tr><td>Sep 21</td><td>Sep 22</td><td>Rear hatch leaks</td><td>2</td></tr>
+          <tr><td>Nov 9</td><td>Nov 19</td><td>Transmission shudder</td><td>11</td></tr>
+          <tr><td><strong>Total</strong></td><td></td><td><strong>Shudder: 3 repair visits</strong></td><td><strong>27</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      New York&rsquo;s page says 4 visits for the same defect, or 30 days. So this car is one visit short on the shudder and three days short overall, which is easy to miss when the paperwork is in four envelopes.
+    </p>
+  </section>
+  <hr class="increment-rule">
+</div>
+
+<div class="shell">
+  <section>
+    <p class="section-label">At the counter</p>
+    <h2>Two taps at the service desk.</h2>
+    <p>
+      Tap when you drop the car off and again when you get it back. Add the mileage, the repair order number, what you told them and what they say they did. Old visits can go in too, straight from the paperwork in your glovebox.
+    </p>
+    <ul>
+      <li>A visit counts once for each defect it was in for, once the car is back.</li>
+      <li>Drop-off day and pick-up day both count, unless the state says otherwise.</li>
+      <li>A visit with no defect on it, such as an oil change, is not counted.</li>
+    </ul>
+  </section>
+  <hr class="increment-rule">
+</div>
+
+<div class="shell">
+  <section id="states">
+    <p class="section-label">By state</p>
+    <h2>How many repair attempts is a lemon?</h2>
+    <p>
+      It depends on the state, and reaching a number does not by itself make your car a lemon. These are a few of the numbers in the app for new cars, each read on the official page linked.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>State</th><th>Visits, same defect</th><th>Days out of service</th><th>Counted within</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><a href="https://oag.ca.gov/consumers/general/lemon">California</a></td><td>4, or 2 if dangerous</td><td>More than 30</td><td>18 months or 18,000 miles</td></tr>
+          <tr><td><a href="https://www.myfloridalegal.com/node/1138">Florida</a></td><td>3</td><td>30</td><td>24 months</td></tr>
+          <tr><td><a href="https://illinoisattorneygeneral.gov/Page-Attachments/LemonLawEnglish.pdf">Illinois</a></td><td>4</td><td>30 business days</td><td>12 months or 12,000 miles</td></tr>
+          <tr><td><a href="https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=40103">Kentucky</a></td><td>4</td><td>30, for the same defect</td><td>12 months or 12,000 miles</td></tr>
+          <tr><td><a href="https://ag.ny.gov/publications/new-car-lemon-law-guide">New York</a></td><td>4</td><td>30</td><td>24 months or 18,000 miles</td></tr>
+          <tr><td><a href="https://codes.ohio.gov/ohio-revised-code/section-1345.73">Ohio</a></td><td>3, or 1 if dangerous</td><td>30</td><td>12 months or 18,000 miles</td></tr>
+          <tr><td><a href="https://www.txdmv.gov/motorists/consumer-protection/lemon-law">Texas</a></td><td>4, or 2 if dangerous</td><td>30, less days with a comparable loaner</td><td>24 months or 24,000 miles</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Where months and miles are both given, whichever comes first. &ldquo;Dangerous&rdquo; means a defect likely to cause death or serious injury. Some states also want a letter to the manufacturer or give it a final try. <a href="/repair-count/sources/">Every state&rsquo;s numbers, with the words from its page</a>.
+    </p>
+    <p>
+      The app has numbers for 46 states and the District of Columbia. Alabama, Alaska, New Jersey and New Mexico show no number, because their pages could not be read for this version. Your visits and days are still counted there.
+    </p>
+  </section>
+  <hr class="increment-rule">
+</div>
+
+<div class="shell">
+  <section>
+    <p class="section-label">Price</p>
+    <h2>Free for one car. Pro is one payment.</h2>
+    <p>
+      <strong>Free, for one car:</strong> unlimited visits and defects, the count beside your state&rsquo;s numbers, the date and odometer reading when your window closes, and the official page behind every number.
+    </p>
+    <p>
+      <strong>Pro, one US$6.99 payment,</strong> adds:
+    </p>
+    <ul>
+      <li>The packet: a PDF of every visit, defect and letter, in date order.</li>
+      <li>Photos of your repair orders, printed at the back of it.</li>
+      <li>Reminders 60 and 14 days before the window closes, and when a letter is due.</li>
+      <li>More than one car.</li>
+      <li>A spreadsheet of visits, and a backup file for a new phone.</li>
+    </ul>
+    <p>
+      It is optional, it is not a subscription, and there are no ads.
+    </p>
+  </section>
+  <hr class="increment-rule">
+</div>
+
+<div class="shell">
+  <section>
+    <p class="section-label">What it leaves out</p>
+    <h2>What Repair Count won&rsquo;t do.</h2>
+    <p>
+      It never tells you that your car is a lemon. It keeps a record and counts what you type in. The state numbers are for cars, trucks and vans bought new; a used car gets its visits and days counted without them. Motor homes and motorcycles are left out. Some states pause the clock for strikes, disasters or missing parts, and the app does not.
+    </p>
+  </section>
+  <hr class="increment-rule">
+</div>
+
+<div class="shell">
+  <section id="sources">
+    <p class="section-label">Sources</p>
+    <h2>Sources</h2>
+    <p>
+      Every state number in Repair Count comes from one of these 47 official pages. Laws change, so open your state&rsquo;s page before acting on a number. The <a href="/repair-count/sources/">full sources page</a> adds each state&rsquo;s numbers and the words they come from.
+    </p>
+    <ul class="source-list">
+      <li>Arizona, A.R.S. 44-1264: <a href="https://www.azleg.gov/ars/44/01264.htm">https://www.azleg.gov/ars/44/01264.htm</a></li>
+      <li>Arkansas, Act 297 of 1993, sections 3, 6 and 12: <a href="https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F1993%2FPublic%2F297.pdf">https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F1993%2FPublic%2F297.pdf</a></li>
+      <li>California, Attorney General, Lemon Law: <a href="https://oag.ca.gov/consumers/general/lemon">https://oag.ca.gov/consumers/general/lemon</a></li>
+      <li>Colorado, Attorney General advisory, Aug 2024: <a href="https://coag.gov/app/uploads/2024/08/Public-Advisory-Lemon-Law-8-6-2024.pdf">https://coag.gov/app/uploads/2024/08/Public-Advisory-Lemon-Law-8-6-2024.pdf</a></li>
+      <li>Connecticut, Dept. of Consumer Protection: <a href="https://portal.ct.gov/dcp/knowledge-base/articles/lemon-law/repair-attempts">https://portal.ct.gov/dcp/knowledge-base/articles/lemon-law/repair-attempts</a></li>
+      <li>Delaware, 6 Del. C. 5004: <a href="https://delcode.delaware.gov/title6/c050/index.html">https://delcode.delaware.gov/title6/c050/index.html</a></li>
+      <li>District of Columbia, D.C. Code 50-502: <a href="https://code.dccouncil.gov/us/dc/council/code/sections/50-502">https://code.dccouncil.gov/us/dc/council/code/sections/50-502</a></li>
+      <li>Florida, Attorney General, Lemon Law: <a href="https://www.myfloridalegal.com/node/1138">https://www.myfloridalegal.com/node/1138</a></li>
+      <li>Georgia, Dept. of Law, Lemon Law Packet: <a href="https://consumer.georgia.gov/document/business-form/georgia-lemon-law-packet/download">https://consumer.georgia.gov/document/business-form/georgia-lemon-law-packet/download</a></li>
+      <li>Hawaii, HRS 481I-3: <a href="https://data.capitol.hawaii.gov/hrscurrent/Vol11_Ch0476-0490/HRS0481I/HRS_0481I-0003.htm">https://data.capitol.hawaii.gov/hrscurrent/Vol11_Ch0476-0490/HRS0481I/HRS_0481I-0003.htm</a></li>
+      <li>Idaho, Idaho Code 48-903: <a href="https://legislature.idaho.gov/statutesrules/idstat/Title48/T48CH9/SECT48-903/">https://legislature.idaho.gov/statutesrules/idstat/Title48/T48CH9/SECT48-903/</a></li>
+      <li>Illinois, Attorney General, Lemon Law: <a href="https://illinoisattorneygeneral.gov/Page-Attachments/LemonLawEnglish.pdf">https://illinoisattorneygeneral.gov/Page-Attachments/LemonLawEnglish.pdf</a></li>
+      <li>Indiana, IC 24-5-13-15: <a href="https://iga.in.gov/ic/2025/Title_24/Article_5/Chapter_13.pdf">https://iga.in.gov/ic/2025/Title_24/Article_5/Chapter_13.pdf</a></li>
+      <li>Iowa, Iowa Code 322G.4: <a href="https://www.legis.iowa.gov/docs/code/322G.pdf">https://www.legis.iowa.gov/docs/code/322G.pdf</a></li>
+      <li>Kansas, K.S.A. 50-645: <a href="https://ksrevisor.gov/statutes/chapters/ch50/050_006_0045.html">https://ksrevisor.gov/statutes/chapters/ch50/050_006_0045.html</a></li>
+      <li>Kentucky, KRS 367.842: <a href="https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=40103">https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=40103</a></li>
+      <li>Louisiana, R.S. 51:1943: <a href="https://www.legis.la.gov/legis/Law.aspx?d=104205">https://www.legis.la.gov/legis/Law.aspx?d=104205</a></li>
+      <li>Maine, 10 M.R.S. 1163: <a href="https://www.mainelegislature.org/legis/statutes/10/title10sec1163.html">https://www.mainelegislature.org/legis/statutes/10/title10sec1163.html</a></li>
+      <li>Maryland, Attorney General, Lemon Law: <a href="https://oag.maryland.gov/i-need-to/Pages/lemon-law.aspx">https://oag.maryland.gov/i-need-to/Pages/lemon-law.aspx</a></li>
+      <li>Massachusetts, M.G.L. c. 90, 7N 1/2: <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXIV/Chapter90/Section7N1~2">https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXIV/Chapter90/Section7N1~2</a></li>
+      <li>Michigan, MCL 257.1403: <a href="https://www.legislature.mi.gov/documents/mcl/pdf/mcl-257-1403.pdf">https://www.legislature.mi.gov/documents/mcl/pdf/mcl-257-1403.pdf</a></li>
+      <li>Minnesota, Minn. Stat. 325F.665: <a href="https://www.revisor.mn.gov/statutes/cite/325F.665">https://www.revisor.mn.gov/statutes/cite/325F.665</a></li>
+      <li>Mississippi, Miss. Code 63-17-159: <a href="https://www.mmvc.ms.gov/sites/mmvc/files/Statutes/WarrantyEnforcementAct.pdf">https://www.mmvc.ms.gov/sites/mmvc/files/Statutes/WarrantyEnforcementAct.pdf</a></li>
+      <li>Missouri, RSMo 407.571: <a href="https://revisor.mo.gov/main/OneSection.aspx?section=407.571">https://revisor.mo.gov/main/OneSection.aspx?section=407.571</a></li>
+      <li>Montana, MCA 61-4-504: <a href="https://archive.legmt.gov/bills/mca/title_0610/chapter_0040/part_0050/section_0040/0610-0040-0050-0040.html">https://archive.legmt.gov/bills/mca/title_0610/chapter_0040/part_0050/section_0040/0610-0040-0050-0040.html</a></li>
+      <li>Nebraska, Neb. Rev. Stat. 60-2704: <a href="https://nebraskalegislature.gov/laws/statutes.php?statute=60-2704">https://nebraskalegislature.gov/laws/statutes.php?statute=60-2704</a></li>
+      <li>Nevada, NRS 597.630: <a href="https://www.leg.state.nv.us/nrs/nrs-597.html">https://www.leg.state.nv.us/nrs/nrs-597.html</a></li>
+      <li>New Hampshire, RSA 357-D:3: <a href="https://gc.nh.gov/rsa/html/XXXI/357-D/357-D-3.htm">https://gc.nh.gov/rsa/html/XXXI/357-D/357-D-3.htm</a></li>
+      <li>New York, Attorney General, New Car Lemon Law Guide: <a href="https://ag.ny.gov/publications/new-car-lemon-law-guide">https://ag.ny.gov/publications/new-car-lemon-law-guide</a></li>
+      <li>North Carolina, G.S. 20-351.3 and 20-351.5: <a href="https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/ByArticle/Chapter_20/Article_15A.html">https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/ByArticle/Chapter_20/Article_15A.html</a></li>
+      <li>North Dakota, N.D.C.C. 51-07-19: <a href="https://ndlegis.gov/cencode/t51c07.pdf">https://ndlegis.gov/cencode/t51c07.pdf</a></li>
+      <li>Ohio, ORC 1345.73: <a href="https://codes.ohio.gov/ohio-revised-code/section-1345.73">https://codes.ohio.gov/ohio-revised-code/section-1345.73</a></li>
+      <li>Oklahoma, 15 O.S. 901: <a href="https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=66311">https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=66311</a></li>
+      <li>Oregon, ORS 646A.406: <a href="https://www.oregonlegislature.gov/bills_laws/ors/ors646a.html">https://www.oregonlegislature.gov/bills_laws/ors/ors646a.html</a></li>
+      <li>Pennsylvania, Act 28 of 1984, sections 4 and 6: <a href="https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1984/0/0028..HTM">https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1984/0/0028..HTM</a></li>
+      <li>Rhode Island, R.I. Gen. Laws 31-5.2-5: <a href="https://webserver.rilegislature.gov/Statutes/TITLE31/31-5.2/31-5.2-5.htm">https://webserver.rilegislature.gov/Statutes/TITLE31/31-5.2/31-5.2-5.htm</a></li>
+      <li>South Carolina, S.C. Code 56-28-30 and 56-28-50: <a href="https://www.scstatehouse.gov/code/t56c028.php">https://www.scstatehouse.gov/code/t56c028.php</a></li>
+      <li>South Dakota, SDCL 32-6D-5: <a href="https://sdlegislature.gov/api/Statutes/32-6D-5.html">https://sdlegislature.gov/api/Statutes/32-6D-5.html</a></li>
+      <li>Tennessee, Attorney General, consumer guide: <a href="https://www.tn.gov/content/dam/tn/attorneygeneral/documents/consumer/militaryguide/chapter01.pdf">https://www.tn.gov/content/dam/tn/attorneygeneral/documents/consumer/militaryguide/chapter01.pdf</a></li>
+      <li>Texas, Dept. of Motor Vehicles, Lemon Law: <a href="https://www.txdmv.gov/motorists/consumer-protection/lemon-law">https://www.txdmv.gov/motorists/consumer-protection/lemon-law</a></li>
+      <li>Utah, Utah Code 13-20-5: <a href="https://le.utah.gov/xcode/Title13/Chapter20/C13-20-S5_1800010118000101.html">https://le.utah.gov/xcode/Title13/Chapter20/C13-20-S5_1800010118000101.html</a></li>
+      <li>Vermont, 9 V.S.A. 4172: <a href="https://legislature.vermont.gov/statutes/section/09/115/04172">https://legislature.vermont.gov/statutes/section/09/115/04172</a></li>
+      <li>Virginia, Va. Code 59.1-207.11 and 59.1-207.13: <a href="https://law.lis.virginia.gov/vacodefull/title59.1/chapter17.3/">https://law.lis.virginia.gov/vacodefull/title59.1/chapter17.3/</a></li>
+      <li>Washington, RCW 19.118.021 and 19.118.041: <a href="https://app.leg.wa.gov/rcw/default.aspx?cite=19.118&amp;full=true">https://app.leg.wa.gov/rcw/default.aspx?cite=19.118&amp;full=true</a></li>
+      <li>West Virginia, W. Va. Code 46A-6A-5: <a href="https://code.wvlegislature.gov/46A-6A-5/">https://code.wvlegislature.gov/46A-6A-5/</a></li>
+      <li>Wisconsin, Wis. Stat. 218.0171: <a href="https://docs.legis.wisconsin.gov/statutes/statutes/218/i/0171">https://docs.legis.wisconsin.gov/statutes/statutes/218/i/0171</a></li>
+      <li>Wyoming, W.S. 40-17-101: <a href="https://wyoleg.gov/statutes/compress/title40.pdf">https://wyoleg.gov/statutes/compress/title40.pdf</a></li>
+    </ul>
+  </section>
+  <hr class="increment-rule">
+</div>
+
+<div class="shell">
+  <section id="faq">
+    <p class="section-label">Questions</p>
+    <h2>Lemon law repair logs: common questions</h2>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>How many repair attempts does a lemon law need?</h3></div>
+      <p>It depends on the state. Many use three or four visits for the same defect, and some use a lower number for a dangerous one. Repair Count shows your state&rsquo;s number beside your own count, with a link to the official page it came from.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>How do I count days in the shop for a lemon law?</h3></div>
+      <p>Repair Count counts from drop-off through pick-up, both days included, unless your state says otherwise. Some states count business days instead of calendar days, and the app follows the state you pick. A day shared by two visits counts once.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>What should I keep from each repair visit?</h3></div>
+      <p>Ask for a copy of the repair order every time, with the dates and the mileage in and out, and your own words for the problem. Repair Count has a place for each of those, and Pro can keep a photo of the paper.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>Can Repair Count tell me if my car is a lemon?</h3></div>
+      <p>No. It is not a government app, not a law firm and not legal advice. It keeps a record and counts what you type in. Only your state&rsquo;s program, an arbitrator or a lawyer can say whether a law covers your car.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>Does it work for a used car?</h3></div>
+      <p>You can log a used car and its visits and days are counted, but without state numbers. The numbers in the app are for cars, trucks and vans bought new.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>How much does Repair Count cost?</h3></div>
+      <p>It is free to download, and the free version covers one car with unlimited visits. Pro is optional and costs US$6.99 once: the PDF packet, photos of repair orders, reminders, more cars, a spreadsheet and a backup file. No subscription, no ads.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>Who sees my repair record?</h3></div>
+      <p>Nobody but you, unless you share it. There is no sign-up, the record stays on your phone, and the app sends nothing to dealers, manufacturers or law firms.</p>
+    </div>
+  </section>
+</div>
+
+<section class="contact">
+  <div class="shell">
+    <p class="section-label">Get it</p>
+    <h2>Repair Count for Android</h2>
+    <p style="margin-top:1rem">
+      Free to download, US$6.99 once for Pro. <!-- play:closing -->Coming soon to Google Play.<!-- /play:closing -->
+    </p>
+    <p>
+      There is no iPhone version yet, and we would rather say so than imply otherwise.
+      Repair Count is an independent app from Lonexa LLC, not from any state. It keeps records and counts; it is not legal advice.
+      Questions: <a href="mailto:support@lonexa.ai">support@lonexa.ai</a>.
+    </p>
+    <div class="doclinks">
+      <a href="/repair-count/sources/">Official sources</a>
+      <a href="/repair-count/privacy/">Privacy Policy</a>
+      <a href="/repair-count/terms/">Terms of Service</a>
+    </div>
+  </div>
+</section>
+
+<div class="shell">
+  <footer>
+    <span>&copy; 2026 Lonexa LLC. A Kentucky limited liability company.</span>
+    <span>
+      <a href="/repair-count/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
+      <a href="/repair-count/terms/">Terms</a>
+    </span>
+  </footer>
+</div>
+
+</body>
+</html>
