@@ -131,7 +131,7 @@ const APPS = [
   {
     // Local profile: no account and no server, so no /delete/.
     slug: 'work-months',
-    play: 'not live',
+    play: 'live',
     name: 'Work Months',
     docs: ['privacy', 'terms'],
   },
