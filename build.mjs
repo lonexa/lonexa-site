@@ -151,7 +151,7 @@ const APPS = [
   {
     // Local profile: no account and no server, so no /delete/.
     slug: 'tallyvend',
-    play: 'not live',
+    play: 'live',
     name: 'Tallyvend',
     docs: ['privacy', 'terms'],
   },
