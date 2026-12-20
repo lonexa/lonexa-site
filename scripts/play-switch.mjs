@@ -49,6 +49,25 @@ export const SWITCHED = {
         no account; the route stays on the phone.`,
     links: [],
   },
+  'vest-ledger': {
+    pkg: 'ai.lonexa.vestledger',
+    pages: ['vest-ledger/'],
+    card: `A cost basis tracker for ESPP and RSU shares: type each purchase or vest
+        and see the corrected basis, the Form 8949 line for a sale, and the day
+        each ESPP lot qualifies. It is not a government app and not tax advice;
+        every figure is an estimate from what you type. There is no account; your
+        lots stay on the phone.`,
+    links: [],
+  },
+  'repair-count': {
+    pkg: 'ai.lonexa.repaircount',
+    pages: ['repair-count/'],
+    card: `A repair log for a car that keeps going back to the dealer: count repair
+        visits for each defect and days in the shop beside your state&rsquo;s lemon
+        law numbers. It is not a government app and not legal advice; it counts
+        what you type in. There is no account; the record stays on the phone.`,
+    links: [['/repair-count/sources/', 'Official sources']],
+  },
 };
 
 export const storeUrl = (pkg) => `https://play.google.com/store/apps/details?id=${pkg}`;

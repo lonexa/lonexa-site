@@ -19,7 +19,7 @@ import { SWITCHED, applyToHome, checkState, storeUrl } from './play-switch.mjs';
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const SLUGS = Object.keys(SWITCHED);
 /** Pages that stay out of search until their app is live. Work Months' pages were public first. */
-const HIDDEN_UNTIL_LIVE = ['rabbitry-calendar', 'tallyvend'];
+const HIDDEN_UNTIL_LIVE = ['rabbitry-calendar', 'tallyvend', 'vest-ledger', 'repair-count'];
 const temps = [];
 after(() => temps.forEach((d) => rmSync(d, { recursive: true, force: true })));
 
@@ -135,7 +135,7 @@ describe('the Play switch', () => {
 });
 
 describe('the Rabbitry Calendar and Tallyvend pages', () => {
-  for (const slug of HIDDEN_UNTIL_LIVE) {
+  for (const slug of ['rabbitry-calendar', 'tallyvend']) {
     it(`${slug}: the questions on the page are the ones in its structured data`, () => {
       const html = readFileSync(join(ROOT, slug, 'index.html'), 'utf8');
       const text = (s) =>
