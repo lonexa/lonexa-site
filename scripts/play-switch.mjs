@@ -158,17 +158,20 @@ export function applyToPage(html, app, dir) {
   return out;
 }
 
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
 function card(app) {
+  const name = esc(app.storeName ?? app.name);
   const { card: text, links } = SWITCHED[app.slug];
   const all = [
-    [`/${app.slug}/`, `About ${app.name}`],
+    [`/${app.slug}/`, `About ${name}`],
     ...links,
     [`/${app.slug}/privacy/`, 'Privacy Policy'],
     [`/${app.slug}/terms/`, 'Terms of Service'],
   ];
   return `    <div class="product" style="margin-top:2rem">
       <div class="product-head">
-        <h3><a href="/${app.slug}/">${app.name}</a></h3>
+        <h3><a href="/${app.slug}/">${name}</a></h3>
         <span class="status">Android &middot; On Google Play</span>
       </div>
       <p>
