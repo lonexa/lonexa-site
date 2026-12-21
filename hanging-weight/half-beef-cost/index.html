@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Hand-written page. The calculator runs the app's own share and bill code
+     (assets/hanging-weight/domain/). scripts/hanging-weight-calculator.test.mjs
+     checks every number marked data-calc or data-usda, and that this page stays
+     out of search until the app is on Google Play. -->
+<!-- play:robots --><meta name="robots" content="noindex"><!-- /play:robots -->
+<title>Hanging weight vs take-home weight: what a half or quarter beef costs | Lonexa</title>
+<meta name="description" content="Farms price a half or quarter beef by hanging weight, but you take home about 60 to 75% of it. See what each pound in your freezer really costs, with a free calculator.">
+<link rel="canonical" href="https://lonexa.ai/hanging-weight/half-beef-cost/">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Hanging weight vs take-home weight: what a half or quarter beef costs">
+<meta property="og:description" content="Turn a price per hanging pound into the total bill, the pounds you take home and the cost of each packaged pound.">
+<meta property="og:url" content="https://lonexa.ai/hanging-weight/half-beef-cost/">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between hanging weight and take-home weight?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hanging weight is the carcass after the hide, head, feet and organs are removed. Take-home weight is the packaged meat after it has been chilled, boned and trimmed. Expect to take home about 60 to 75% of the hanging weight, with boneless cuts at the low end."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does half a beef cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Half of a 720 lb carcass is 360 lb. At USDA's December 2026 average for grass-fed halves, $5.85 a hanging pound plus processing, that is $2,506.90 for roughly 223 lb of packaged beef, or $11.23 a pound."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much meat is in a quarter beef?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A quarter of a 720 lb carcass is 180 lb hanging. That is about 112 lb packaged with mostly boneless cuts, or up to about 135 lb with more bone left in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much freezer space do I need for a quarter beef?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "University of Minnesota Extension says at least 4.5 cubic feet of a chest freezer, or 5.5 of an upright, for a 142 lb quarter. Plan on about twice that for a half."
+      }
+    }
+  ]
+}
+</script>
+<script type="module" src="/assets/hanging-weight/half-beef.js"></script>
+</head>
+<body class="clear-labels">
+
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
+    <nav>
+      <a href="#calculator">Calculator</a>
+      <a href="#faq">Questions</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </header>
+</div>
+
+<div class="shell doc">
+  <div class="doc-inner">
+    <h1>Hanging weight vs take-home weight: what a half or quarter beef costs</h1>
+
+    <p class="lede">
+      <strong>Farms often price beef by the pound of hanging weight, but you take home only about 60 to 75% of those pounds.</strong>
+      A half at <span class="num" data-usda="hanging.half">$5.85</span> a hanging pound works out to about
+      <strong class="num" data-calc="half.perLb">$11.23</strong> for each pound in your freezer, once the butcher is paid.
+    </p>
+
+    <h2 id="calculator">Work out your share</h2>
+    <form class="calc" id="beef-calc" autocomplete="off">
+      <div class="calc-fields">
+        <div class="calc-field"><label for="c-units">Your share</label><select id="c-units" name="units"><option value="48">Whole</option><option value="24" selected>Half</option><option value="16">Third</option><option value="12">Quarter</option><option value="6">Eighth</option></select></div>
+        <div class="calc-field"><label for="c-price">Farm&rsquo;s price per hanging lb ($)</label><input id="c-price" name="price" type="text" inputmode="decimal" value="5.85"></div>
+        <div class="calc-field"><label for="c-weight">Weight of the whole animal (lb)</label><input id="c-weight" name="weight" type="text" inputmode="decimal" value="720"></div>
+        <div class="calc-field"><label for="c-weightIs">That weight is</label><select id="c-weightIs" name="weightIs"><option value="hanging" selected>Hanging weight</option><option value="live">Live weight</option></select></div>
+        <div class="calc-field"><label for="c-killFee">Kill fee, whole animal ($)</label><input id="c-killFee" name="killFee" type="text" inputmode="decimal" value="125"></div>
+        <div class="calc-field"><label for="c-cutWrap">Cut and wrap per hanging lb ($)</label><input id="c-cutWrap" name="cutWrap" type="text" inputmode="decimal" value="0.94"></div>
+        <div class="calc-field"><label for="c-processing">Who charges those fees</label><select id="c-processing" name="processing"><option value="buyer" selected>The butcher bills me</option><option value="farm">The farm adds them</option><option value="included">Already in the price</option></select></div>
+        <div class="calc-field"><label for="c-takeHomePct">Take-home (% of hanging)</label><input id="c-takeHomePct" name="takeHomePct" type="text" inputmode="numeric" value="62"></div>
+      </div>
+      <div class="calc-out" id="beef-out" aria-live="polite"></div>
+      <noscript><p>The calculator needs JavaScript. The worked examples below use the same sums.</p></noscript>
+    </form>
+    <p class="small">It starts with USDA&rsquo;s averages for grass-fed halves. Type in your farm&rsquo;s and butcher&rsquo;s own numbers. Nothing you type leaves this page.</p>
+
+    <h2>Three weights, one animal</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Weight</th><th>What it is</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Live</strong></td><td>The animal standing on the farm</td><td class="num" data-calc="live.weight">1,200 lb</td></tr>
+          <tr><td><strong>Hanging</strong></td><td>The carcass, without hide, head, feet and organs. About 60% of live</td><td class="num" data-calc="live.hanging">720 lb</td></tr>
+          <tr><td><strong>Take-home</strong></td><td>The packages, after chilling, boning and trimming. Here, 62% of hanging</td><td class="num" data-calc="whole.takeHome">446.4 lb</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Between hanging and take-home, what goes is water, bone and fat. A carcass loses 2 to 5% of its weight just cooling down, and more while it ages.<sup><a href="#sources">1</a></sup>
+    </p>
+
+    <h2>What a quarter, half and whole cost</h2>
+    <p>These use a 720 lb carcass and USDA&rsquo;s average grass-fed prices from its December 18, 2026 report.<sup><a href="#sources">2</a></sup> Your farm may charge more or less.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>Quarter</th><th>Half</th><th>Whole</th></tr></thead>
+        <tbody>
+          <tr><td>Hanging weight</td><td class="num" data-calc="quarter.share">180 lb</td><td class="num" data-calc="half.share">360 lb</td><td class="num" data-calc="whole.share">720 lb</td></tr>
+          <tr><td>Farm&rsquo;s price per lb</td><td class="num" data-usda="hanging.quarter">$6.32</td><td class="num" data-usda="hanging.half">$5.85</td><td class="num" data-usda="hanging.whole">$5.90</td></tr>
+          <tr><td>To the farm</td><td class="num" data-calc="quarter.meat">$1,137.60</td><td class="num" data-calc="half.meat">$2,106.00</td><td class="num" data-calc="whole.meat">$4,248.00</td></tr>
+          <tr><td>Share of the kill fee</td><td class="num" data-calc="quarter.kill">$31.25</td><td class="num" data-calc="half.kill">$62.50</td><td class="num" data-calc="whole.kill">$125.00</td></tr>
+          <tr><td>Cut and wrap</td><td class="num" data-calc="quarter.cut">$169.20</td><td class="num" data-calc="half.cut">$338.40</td><td class="num" data-calc="whole.cut">$676.80</td></tr>
+          <tr><td><strong>Total</strong></td><td class="num"><strong data-calc="quarter.total">$1,338.05</strong></td><td class="num"><strong data-calc="half.total">$2,506.90</strong></td><td class="num"><strong data-calc="whole.total">$5,049.80</strong></td></tr>
+          <tr><td>Take-home, at 62%</td><td class="num" data-calc="quarter.takeHome">111.6 lb</td><td class="num" data-calc="half.takeHome">223.2 lb</td><td class="num" data-calc="whole.takeHome">446.4 lb</td></tr>
+          <tr><td><strong>Per packaged lb</strong></td><td class="num"><strong data-calc="quarter.perLb">$11.99</strong></td><td class="num"><strong data-calc="half.perLb">$11.23</strong></td><td class="num"><strong data-calc="whole.perLb">$11.31</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Kill fee $125 a head and cut and wrap at $0.94 a hanging pound, also USDA averages.</p>
+
+    <h2>Comparing two farms&rsquo; prices</h2>
+    <p>Farms quote in three ways, and the lowest number is not always the cheapest beef. Turn each one into a price per packaged pound first. Here are USDA&rsquo;s averages for a half:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>The quote</th><th>Average</th><th>Per packaged lb</th></tr></thead>
+        <tbody>
+          <tr><td>Hanging weight, processing extra</td><td class="num" data-usda="hanging.half">$5.85</td><td class="num" data-calc="half.perLb">$11.23</td></tr>
+          <tr><td>Hanging weight, processing included</td><td class="num" data-usda="included.half">$7.48</td><td class="num" data-calc="halfIncluded.perLb">$12.06</td></tr>
+          <tr><td>Packaged weight</td><td class="num" data-usda="packaged.half">$12.70</td><td class="num" data-usda="packaged.half">$12.70</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Each average comes from the farms that quote that way, so this shows how to convert a price, not which way is the better deal.</p>
+
+    <h2>Why one half gives more than another</h2>
+    <ul>
+      <li><strong>Bone-in or boneless.</strong> Mississippi State&rsquo;s example steer, cut mostly boneless, gives 470 lb from a 756 lb carcass, or 62%.<sup><a href="#sources">1</a></sup> Ohio State&rsquo;s example keeps 75%.<sup><a href="#sources">3</a></sup> At 75%, the same half is <span class="num" data-calc="halfBoneIn.takeHome">270 lb</span> at <span class="num" data-calc="halfBoneIn.perLb">$9.28</span> a pound. Leaving bones in adds weight, but the meat you can eat is the same.<sup><a href="#sources">4</a></sup></li>
+      <li><strong>Fat.</strong> A fatter carcass loses more to trimming. Asking for leaner ground beef lowers the take-home weight too.</li>
+      <li><strong>Aging.</strong> The longer it hangs, the more water it loses.</li>
+    </ul>
+
+    <h2>Ask before you pay a deposit</h2>
+    <ul>
+      <li>Is the price per pound on live, hanging or packaged weight?</li>
+      <li>Do you bill the weight on the day of slaughter, or after it has cooled?</li>
+      <li>Are the kill fee and cut and wrap in the price? If not, who bills me?</li>
+      <li>Is a quarter a front, a hind, or a mix of both? A hindquarter has no ribeyes, chuck roasts or brisket. A mixed quarter is often called a split side.<sup><a href="#sources">4</a></sup></li>
+      <li>Do vacuum packing, patties or sausage cost extra?</li>
+    </ul>
+
+    <h2>If you sell the beef</h2>
+    <p>
+      This calculator uses the billing code from Hanging Weight, an Android app we are making for farms that sell by the share. You type the hanging weight once and it works out every buyer&rsquo;s bill, less the deposit they paid. <!-- play:closing -->Coming soon to Google Play.<!-- /play:closing -->
+    </p>
+
+    <section id="faq">
+      <h2>Questions</h2>
+      <h3>What is the difference between hanging weight and take-home weight?</h3>
+      <p>Hanging weight is the carcass after the hide, head, feet and organs are removed. Take-home weight is the packaged meat after it has been chilled, boned and trimmed. Expect to take home about 60 to 75% of the hanging weight, with boneless cuts at the low end.</p>
+      <h3>How much does half a beef cost?</h3>
+      <p>Half of a 720 lb carcass is 360 lb. At USDA&rsquo;s December 2026 average for grass-fed halves, $5.85 a hanging pound plus processing, that is $2,506.90 for roughly 223 lb of packaged beef, or $11.23 a pound.</p>
+      <h3>How much meat is in a quarter beef?</h3>
+      <p>A quarter of a 720 lb carcass is 180 lb hanging. That is about 112 lb packaged with mostly boneless cuts, or up to about 135 lb with more bone left in.</p>
+      <h3>How much freezer space do I need for a quarter beef?</h3>
+      <p>University of Minnesota Extension says at least 4.5 cubic feet of a chest freezer, or 5.5 of an upright, for a 142 lb quarter. Plan on about twice that for a half.</p>
+    </section>
+
+    <section id="sources">
+      <h2>Sources</h2>
+      <ol>
+        <li><a href="https://extension.msstate.edu/sites/default/files/publications/P3489_web.pdf">Mississippi State University Extension: How Much Meat to Expect from a Beef Animal</a></li>
+        <li><a href="https://www.ams.usda.gov/mnreports/lsmngfbeef.pdf">USDA: National Grass Fed Beef Report</a>, December 18, 2026. It covers 84 producers and two state reports. The link always opens the newest one.</li>
+        <li><a href="https://jefferson.osu.edu/sites/jefferson/files/imce/Selling%20and%20Pricing%20Freezer%20Beef%20Corrected.pdf">Ohio State University Extension: Selling and Pricing Freezer Beef</a></li>
+        <li><a href="https://livestock.extension.wisc.edu/articles/how-much-meat-should-a-beef-animal-yield/">University of Wisconsin Extension: How Much Meat Should a Beef Animal Yield?</a></li>
+        <li><a href="https://extension.umn.edu/food/preparing/cooking-at-home/buying-animals-for-meat-processing">University of Minnesota Extension: Buying Animals for Meat Processing</a> (freezer space)</li>
+      </ol>
+      <p class="small">Read December 21, 2026. Take-home weights are estimates; your butcher&rsquo;s scale has the final word.</p>
+    </section>
+  </div>
+</div>
+
+<div class="shell">
+  <footer>
+    <span>&copy; 2026 Lonexa LLC. Not affiliated with USDA or the universities named here.</span>
+    <span>
+      <a href="/hanging-weight/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
+      <a href="/hanging-weight/terms/">Terms</a>
+    </span>
+  </footer>
+</div>
+
+</body>
+</html>
