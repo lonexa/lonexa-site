@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="/assets/site.css">
 <style>
   #chart td { white-space: nowrap; }
-  @media screen and (max-width: 40rem) { #chart .wd { display: none; } }
+  @media screen and (max-width: 40rem) { #chart .wd { display: none; } #chart td, #chart th { padding-inline: 0.25rem; } #chart th { letter-spacing: 0; } }
   /* Printing gives the month chart on its own, one page for the barn wall. */
   @media print {
     body > *:not(#main), #main .doc-inner > *:not(#chart), #chart .no-print { display: none !important; }
