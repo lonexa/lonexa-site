@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Hand-written page. The calculator runs the code in assets/nanny-payday/.
+     scripts/nanny-payday-calculator.test.mjs checks every figure and date marked
+     data-rule or data-calc. The play:pitch region is filled by the build. -->
+<title>Nanny tax calculator for 2026 and 2027: what a nanny costs you | Lonexa</title>
+<meta name="description" content="Free nanny tax calculator for 2026 and 2027. Type the hourly rate and hours to see yearly wages, Social Security and Medicare, federal unemployment tax, the total cost and what to set aside each week.">
+<link rel="canonical" href="https://lonexa.ai/nanny-payday/nanny-tax-calculator/">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Nanny tax calculator for 2026 and 2027">
+<meta property="og:description" content="Free nanny tax calculator for 2026 and 2027. Type the hourly rate and hours to see yearly wages, Social Security and Medicare, federal unemployment tax, the total cost and what to set aside each week.">
+<meta property="og:url" content="https://lonexa.ai/nanny-payday/nanny-tax-calculator/">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much can I pay a nanny before I owe taxes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In 2026, Social Security and Medicare start once you pay one person $3,000 in cash wages in the year. In 2027 it is $3,100. Once you reach the limit, tax is due on everything you paid them that year, back to the first dollar. Federal unemployment tax has its own test: $1,000 or more to all your household employees together in any calendar quarter of this year or last year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does a nanny cost on top of their pay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your share of Social Security and Medicare is 7.65% of their wages: 6.2% plus 1.45%. Federal unemployment tax adds up to $42 a year for each person, which is 0.6% of the first $7,000. That rate depends on paying your state's unemployment tax in full and on time. State taxes come on top."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I have to take taxes out of my nanny's pay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Social Security and Medicare: their 7.65% is due once they reach the year's limit. You can take it out of each check or pay it yourself. If you pay it, the amount counts as pay for their income tax, but not as Social Security or Medicare wages. Federal income tax: only if they ask you to withhold it and you agree."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When are the W-2 and Schedule H due?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For 2026 pay, the W-2 is due February 1, 2027, both to your nanny and to the Social Security Administration. Schedule H goes with your tax return by April 15, 2027. For 2027 pay, the dates are January 31, 2028 and April 18, 2028."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I send in the money I set aside?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "These taxes go on Schedule H with your own federal tax return. Don't leave it all until then: the IRS can charge a penalty if you don't pay during the year. You can make estimated tax payments, or ask your own employer to withhold more from your paycheck."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a nanny get overtime?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually, yes. Federal law asks for time and a half after 40 hours in a workweek, and you can't average two weeks together. A nanny who lives in your home and is employed by your family is exempt from federal overtime, but your state may differ."
+      }
+    }
+  ]
+}
+</script>
+<script type="module" src="/assets/nanny-payday/calculator.js"></script>
+</head>
+<body class="clear-labels">
+
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
+    <nav>
+      <a href="#limits">2026 and 2027</a>
+      <a href="#left-out">Left out</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </header>
+</div>
+
+<div class="shell doc">
+  <div class="doc-inner">
+    <a class="backlink" href="/">&larr; Lonexa</a>
+    <aside class="gov-disclaimer" role="note" aria-label="Disclaimer">
+      <strong>Disclaimer:</strong> This is not a government site. It is run by Lonexa LLC, a private company, and is not affiliated with, endorsed by or acting for the Internal Revenue Service (IRS), the Social Security Administration, the Department of Labor or any government agency. It is a calculator, not tax or legal advice. Official pages: <a href="https://www.irs.gov/publications/p926">IRS Publication 926</a>, <a href="https://www.irs.gov/instructions/i1040sh">Schedule H</a>, <a href="https://www.irs.gov/instructions/iw2w3">Form W-2</a>, <a href="https://www.irs.gov/taxtopics/tc756">IRS Topic 756</a>, <a href="https://www.ssa.gov/oact/cola/CovThresh.html">SSA limits</a>, <a href="https://www.ssa.gov/oact/cola/cbb.html">SSA wage base</a>, <a href="https://www.dol.gov/agencies/whd/fact-sheets/23-flsa-overtime-pay">Labor: overtime</a>, <a href="https://www.dol.gov/agencies/whd/fact-sheets/79b-flsa-live-in-domestic-workers">Labor: live-in workers</a>.
+    </aside>
+    <h1>Nanny tax calculator for 2026 and 2027</h1>
+
+    <p class="lede">
+      Type what you pay and see <strong>what your nanny really costs for the year, and what to set aside each week</strong> for the IRS.
+    </p>
+
+    <form class="calc" id="nanny-calc" autocomplete="off">
+      <div class="calc-fields">
+        <div class="calc-field"><label for="n-year">Tax year</label><select id="n-year" name="year"><option value="2026">2026</option><option value="2027" selected>2027</option></select></div>
+        <div class="calc-field"><label for="n-rate">Hourly rate ($)</label><input id="n-rate" name="rate" type="text" inputmode="decimal" value="24"></div>
+        <div class="calc-field"><label for="n-hours">Hours a week</label><input id="n-hours" name="hours" type="text" inputmode="decimal" value="45"></div>
+        <div class="calc-field"><label for="n-weeks">Weeks paid in that year</label><input id="n-weeks" name="weeks" type="text" inputmode="numeric" value="50"></div>
+        <div class="calc-field"><label for="n-covers">Nanny&rsquo;s 7.65% share</label><select id="n-covers" name="covers"><option value="no" selected>From their pay</option><option value="yes">We pay it</option></select></div>
+      </div>
+      <div class="calc-out" id="nanny-out" aria-live="polite"></div>
+      <noscript><p>The calculator needs JavaScript. The worked example and limits below don&rsquo;t.</p></noscript>
+    </form>
+    <p class="small">Hours over 40 in a week are paid at time and a half. FUTA is worked out at 0.6%, for one employee whose paid weeks run back to back. Nothing you type leaves this page.</p>
+
+    <!-- play:pitch --><!-- /play:pitch -->
+
+    <h2>A worked example</h2>
+    <p>$24 an hour, 45 hours a week, 50 weeks in 2027, with the nanny&rsquo;s share taken out of their pay:</p>
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><td>One week: 40 hours at $24, plus 5 hours at $36</td><td class="num" data-calc="weekGross">$1,140.00</td></tr>
+          <tr><td>Yearly wages: 50 weeks</td><td class="num" data-calc="wages">$57,000.00</td></tr>
+          <tr><td>Your 7.65%</td><td class="num" data-calc="employerShare">$4,360.50</td></tr>
+          <tr><td>FUTA: 0.6% of the first $7,000</td><td class="num" data-calc="futa">$42.00</td></tr>
+          <tr><td><strong>Total yearly cost to you</strong></td><td class="num" data-calc="yearCost">$61,402.50</td></tr>
+          <tr><td>For the IRS: your 7.65%, their 7.65% and FUTA</td><td class="num" data-calc="irs">$8,763.00</td></tr>
+          <tr><td><strong>Set aside each week</strong></td><td class="num" data-calc="setAside">$175.26</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section id="limits">
+      <h2>The 2026 and 2027 limits and dates</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>2026</th><th>2027</th></tr></thead>
+          <tbody>
+            <tr><td>Social Security and Medicare start at (cash wages to one person)</td><td class="num" data-rule="2026.ficaThreshold">$3,000</td><td class="num" data-rule="2027.ficaThreshold">$3,100</td></tr>
+            <tr><td>Social Security stops above (Medicare doesn&rsquo;t)</td><td class="num" data-rule="2026.ssBase">$184,500</td><td class="num" data-rule="2027.ssBase">$192,300</td></tr>
+            <tr><td>FUTA starts at (all household employees, any quarter of that year or the year before)</td><td class="num" data-rule="futaQuarter">$1,000</td><td class="num" data-rule="futaQuarter">$1,000</td></tr>
+            <tr><td>FUTA applies to each person&rsquo;s first</td><td class="num" data-rule="futaCap">$7,000</td><td class="num" data-rule="futaCap">$7,000</td></tr>
+            <tr><td>W-2 due to your nanny and to SSA</td><td data-rule="2026.w2Due">Feb 1, 2027</td><td data-rule="2027.w2Due">Jan 31, 2028</td></tr>
+            <tr><td>Schedule H due with your tax return</td><td data-rule="2026.scheduleHDue">Apr 15, 2027</td><td data-rule="2027.scheduleHDue">Apr 18, 2028</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>What counts is the day you pay, not the day they worked. You need a W-2 for anyone who reaches the Social Security and Medicare limit, and for anyone you withhold federal income tax for.</p>
+    </section>
+
+    <section id="left-out">
+      <h2>What this calculator leaves out</h2>
+      <ul>
+        <li><strong>State taxes.</strong> You may owe state unemployment tax or other state employment taxes, and some states require workers&rsquo; compensation insurance. Ask your state&rsquo;s agency. Paying state unemployment tax in full and on time is what brings FUTA down from 6% to 0.6%.</li>
+        <li><strong>California in 2026.</strong> It is the only state with a reduced FUTA credit for 2026, so FUTA costs more there. Worksheet 2 in the <a href="https://www.irs.gov/instructions/i1040sh">Schedule H instructions</a> works it out.</li>
+        <li><strong>Income tax withholding.</strong> You withhold federal income tax only if your nanny asks and you agree. They fill in a Form W-4 and the amount comes from IRS tables. It comes out of their pay, so it doesn&rsquo;t change your cost, but it does add to what you send the IRS.</li>
+        <li><strong>Family members.</strong> Pay to your spouse, your child under 21 or your parent isn&rsquo;t counted for Social Security, Medicare or FUTA. Some parents who look after your child do count for Social Security and Medicare: read the exceptions in <a href="https://www.irs.gov/publications/p926">Publication 926</a>.</li>
+        <li><strong>Workers under 18.</strong> Someone under 18 at any time in the year isn&rsquo;t counted for Social Security and Medicare, unless household work is their main job. A student&rsquo;s main job isn&rsquo;t household work.</li>
+        <li><strong>Live-in nannies.</strong> If they live in your home and your family employs them, federal overtime doesn&rsquo;t apply, so the wages above are too high for weeks over 40 hours. Some states ask for more.</li>
+        <li><strong>More than one employee, or pay last year.</strong> The $1,000 quarter test adds up everyone you pay and also looks at last year, so FUTA can be due even when this page shows $0.</li>
+        <li><strong>Wages over $200,000.</strong> A 0.9% Additional Medicare Tax has to be withheld from their pay above that.</li>
+        <li><strong>Food, housing and other pay that isn&rsquo;t cash.</strong> It isn&rsquo;t counted here.</li>
+      </ul>
+    </section>
+
+    <section id="faq">
+      <h2>Questions</h2>
+      <h3>How much can I pay a nanny before I owe taxes?</h3>
+      <p>In 2026, Social Security and Medicare start once you pay one person $3,000 in cash wages in the year. In 2027 it is $3,100. Once you reach the limit, tax is due on everything you paid them that year, back to the first dollar. Federal unemployment tax has its own test: $1,000 or more to all your household employees together in any calendar quarter of this year or last year.</p>
+      <h3>How much does a nanny cost on top of their pay?</h3>
+      <p>Your share of Social Security and Medicare is 7.65% of their wages: 6.2% plus 1.45%. Federal unemployment tax adds up to $42 a year for each person, which is 0.6% of the first $7,000. That rate depends on paying your state&rsquo;s unemployment tax in full and on time. State taxes come on top.</p>
+      <h3>Do I have to take taxes out of my nanny&rsquo;s pay?</h3>
+      <p>Social Security and Medicare: their 7.65% is due once they reach the year&rsquo;s limit. You can take it out of each check or pay it yourself. If you pay it, the amount counts as pay for their income tax, but not as Social Security or Medicare wages. Federal income tax: only if they ask you to withhold it and you agree.</p>
+      <h3>When are the W-2 and Schedule H due?</h3>
+      <p>For 2026 pay, the W-2 is due February 1, 2027, both to your nanny and to the Social Security Administration. Schedule H goes with your tax return by April 15, 2027. For 2027 pay, the dates are January 31, 2028 and April 18, 2028.</p>
+      <h3>How do I send in the money I set aside?</h3>
+      <p>These taxes go on Schedule H with your own federal tax return. Don&rsquo;t leave it all until then: the IRS can charge a penalty if you don&rsquo;t pay during the year. You can make estimated tax payments, or ask your own employer to withhold more from your paycheck.</p>
+      <h3>Does a nanny get overtime?</h3>
+      <p>Usually, yes. Federal law asks for time and a half after 40 hours in a workweek, and you can&rsquo;t average two weeks together. A nanny who lives in your home and is employed by your family is exempt from federal overtime, but your state may differ.</p>
+    </section>
+
+    <section id="sources">
+      <h2>Sources</h2>
+      <p>Every rate, limit and date above was read on these pages on December 21, 2026. Rules change, so check the official page before you file. If it differs from this page, follow the official page.</p>
+      <ul class="source-list">
+        <li>Household employer rates, 2027 limits and dates, who is exempt (IRS Publication 926): <a href="https://www.irs.gov/publications/p926">https://www.irs.gov/publications/p926</a></li>
+        <li>2026 limits, FUTA, credit reduction states, 2026 dates (IRS, Schedule H instructions): <a href="https://www.irs.gov/instructions/i1040sh">https://www.irs.gov/instructions/i1040sh</a></li>
+        <li>2026 Form W-2 due date (IRS, Form W-2 instructions): <a href="https://www.irs.gov/instructions/iw2w3">https://www.irs.gov/instructions/iw2w3</a></li>
+        <li>Employment taxes for household employees, paying during the year (IRS Topic 756): <a href="https://www.irs.gov/taxtopics/tc756">https://www.irs.gov/taxtopics/tc756</a></li>
+        <li>Household employee limits by year (Social Security Administration): <a href="https://www.ssa.gov/oact/cola/CovThresh.html">https://www.ssa.gov/oact/cola/CovThresh.html</a></li>
+        <li>Social Security wage base by year (Social Security Administration): <a href="https://www.ssa.gov/oact/cola/cbb.html">https://www.ssa.gov/oact/cola/cbb.html</a></li>
+        <li>Overtime after 40 hours in a workweek (Department of Labor): <a href="https://www.dol.gov/agencies/whd/fact-sheets/23-flsa-overtime-pay">https://www.dol.gov/agencies/whd/fact-sheets/23-flsa-overtime-pay</a></li>
+        <li>Live-in workers and overtime (Department of Labor): <a href="https://www.dol.gov/agencies/whd/fact-sheets/79b-flsa-live-in-domestic-workers">https://www.dol.gov/agencies/whd/fact-sheets/79b-flsa-live-in-domestic-workers</a></li>
+      </ul>
+    </section>
+  </div>
+</div>
+
+<div class="shell">
+  <footer>
+    <span>&copy; 2026 Lonexa LLC. A Kentucky limited liability company.</span>
+    <span><a href="mailto:support@lonexa.ai">support@lonexa.ai</a></span>
+  </footer>
+</div>
+
+</body>
+</html>
