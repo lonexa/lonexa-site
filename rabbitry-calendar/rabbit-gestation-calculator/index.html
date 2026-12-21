@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Hand-written page. The calculator and chart run the app's own date code
+     (assets/rabbitry-calendar/domain/). scripts/rabbitry-calendar-gestation.test.mjs
+     checks every date and day number marked data-day or data-date. -->
+<title>Rabbit gestation calculator: due date, nest box date and breeding chart | Lonexa</title>
+<meta name="description" content="Free rabbit gestation calculator. Enter the day she was bred and get the due date, plus palpation, nest box and weaning dates. Includes a breeding chart you can print for any month.">
+<link rel="canonical" href="https://lonexa.ai/rabbitry-calendar/rabbit-gestation-calculator/">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Rabbit gestation calculator and breeding chart">
+<meta property="og:description" content="Free rabbit gestation calculator. Enter the day she was bred and get the due date, plus palpation, nest box and weaning dates. Includes a breeding chart you can print for any month.">
+<meta property="og:url" content="https://lonexa.ai/rabbitry-calendar/rabbit-gestation-calculator/">
+<meta property="og:image" content="https://lonexa.ai/assets/rabbitry-calendar/1-due-this-week.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  #chart td { white-space: nowrap; }
+  @media screen and (max-width: 40rem) { #chart .wd { display: none; } #chart td, #chart th { padding-inline: 0.25rem; } #chart th { letter-spacing: 0; } }
+  /* Printing gives the month chart on its own, one page for the barn wall. */
+  @media print {
+    body > *:not(#main), #main .doc-inner > *:not(#chart), #chart .no-print { display: none !important; }
+    @page { margin: 12mm; }
+    .doc, #chart, #chart .table-wrap { margin: 0; padding: 0; }
+    #chart h2, #chart h3 { margin: 0 0 4pt; font-size: 13pt; }
+    #chart table { margin: 0; font-size: 9pt; line-height: 1.2; }
+    #chart td, #chart th { padding: 2.5pt 6pt; }
+  }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How long is a rabbit pregnant?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "About 31 days. WabbitWiki puts it at 30 to 32 days and says about 98 percent of normal litters arrive between 30 and 33 days after breeding. A few come as early as day 29 or as late as day 35."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When should I put the nest box in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Around day 28, which is about 3 days before she is due. Utah State University Extension says to give it at least 3 days before the birth. If you wait for the due date, a doe who kindles early has nowhere to put the litter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if my rabbit is past her due date?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Up to day 33 is normal, and a small number of litters come as late as day 35. Small litters tend to run longer. Count again from the day you saw them mate, and leave the nest box in. If she passes day 35, or strains, bleeds or stops eating at any point, call a vet who treats rabbits."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When can I palpate a doe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "From day 10 to day 14 after breeding. The chart uses day 12. Feeling nothing does not prove she is open, so if you aren't sure, put the nest box in on day 28 anyway."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When do I take the nest box out and wean the kits?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "WabbitWiki says the box can come out once the kits are 18 days old. For weaning, Utah State says not before 4 weeks and Purina suggests 8 weeks unless you are very experienced. This page uses 6 weeks, in the middle."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there an app that reminds me of these dates?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Rabbitry Calendar is our Android app, and it uses the same date code as this page. Record a breeding and it can remind you at 7 in the morning on each day, even with no signal. Calendars for three does are free. Pro is US$9.99 once and covers every doe. No ads and no account."
+      }
+    }
+  ]
+}
+</script>
+<script type="module" src="/assets/rabbitry-calendar/gestation.js"></script>
+</head>
+<body>
+
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
+    <nav>
+      <a href="/rabbitry-calendar/">Rabbitry Calendar</a>
+      <a href="#faq">Questions</a>
+    </nav>
+  </header>
+</div>
+
+<div class="shell doc" id="main">
+  <div class="doc-inner">
+    <a class="backlink" href="/rabbitry-calendar/">&larr; Rabbitry Calendar</a>
+    <h1>Rabbit gestation calculator and breeding chart</h1>
+
+    <p class="lede">
+      <strong>A doe is due about <span data-day="due">31</span> days after breeding. Put the nest box in on day <span data-day="nest_box">28</span>.</strong>
+      Bred on March 18, she is due <strong data-date="due">April 18</strong>, and the box goes in on <span data-date="nest_box">April 15</span>.
+    </p>
+
+    <form class="calc" id="gestation-calc" autocomplete="off">
+      <div class="calc-fields">
+        <div class="calc-field"><label for="g-bred">Day she was bred</label><input id="g-bred" name="bred" type="date"></div>
+        <div class="calc-field"><label for="g-kindled">Day she kindled (if she has)</label><input id="g-kindled" name="kindled" type="date"></div>
+      </div>
+      <div class="calc-out" id="gestation-out" aria-live="polite"></div>
+      <noscript><p>The calculator needs JavaScript. The day counts below work by hand too.</p></noscript>
+    </form>
+    <p class="small">The day she was bred counts as day 0. Nothing you type leaves this page.</p>
+
+    <h2>What happens on which day</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Step</th><th>Day</th><th>Normal range</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td>Palpate</td><td>Day <span data-day="palpate">12</span></td><td>10 to 14</td><td><a href="https://www.wabbitwiki.com/wiki/Pregnant">WabbitWiki</a></td></tr>
+          <tr><td>Nest box in</td><td>Day <span data-day="nest_box">28</span></td><td>At least 3 days before birth</td><td><a href="https://www.wabbitwiki.com/wiki/Pregnant">WabbitWiki</a>, <a href="https://extension.usu.edu/small-acreage-livestock/research/basic-rabbit-selection-and-breeding-consideration">Utah State</a></td></tr>
+          <tr><td>Due</td><td>Day <span data-day="due">31</span></td><td>30 to 33</td><td><a href="https://www.wabbitwiki.com/wiki/Pregnant">WabbitWiki</a></td></tr>
+          <tr><td>Late check</td><td>Day <span data-day="late_check">34</span></td><td>A few kindle as late as 35</td><td><a href="https://www.wabbitwiki.com/wiki/Pregnant">WabbitWiki</a></td></tr>
+          <tr><td>Nest box out</td><td><span data-day="box_out">18</span> days after birth</td><td>18 days or later</td><td><a href="https://www.wabbitwiki.com/wiki/Pregnant">WabbitWiki</a></td></tr>
+          <tr><td>Wean</td><td><span data-day="wean">42</span> days after birth</td><td>4 to 8 weeks</td><td><a href="https://extension.usu.edu/small-acreage-livestock/research/basic-rabbit-selection-and-breeding-consideration">Utah State</a>, <a href="https://www.purinamills.com/rabbit-food/education/detail/rabbit-kindling-and-rabbit-weaning">Purina</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Utah State gives a slightly wider range for pregnancy, 28 to 33 days with an average of 30. That is another reason not to leave the nest box until the last day.
+    </p>
+
+    <section id="chart" hidden>
+      <h2>Rabbit breeding chart to print</h2>
+      <div class="calc-field no-print" style="max-width:16rem;margin-bottom:1rem"><label for="g-month">Month she was bred</label><select id="g-month"></select></div>
+      <h3 id="chart-title"></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Bred</th><th>Palpate</th><th>Nest box in</th><th>Due</th><th>Late check</th></tr></thead>
+          <tbody id="chart-body"></tbody>
+        </table>
+      </div>
+      <p class="no-print"><button type="button" class="cta" id="chart-print">Print this month</button></p>
+    </section>
+
+    <h2>Get reminded on the day</h2>
+    <p>
+      A chart works if you look at it. With several does bred on different days, the nest box is the date that slips. Rabbitry Calendar, our free Android app, lists every bred doe&rsquo;s next step and can remind you at 7 in the morning, even in a barn with no signal. You can change any of the day counts above to match how you do it.
+    </p>
+    <p>
+      <a class="cta" href="https://play.google.com/store/apps/details?id=ai.lonexa.rabbitrycalendar&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3Drabbitry-calendar-rabbit-gestation-calculator">Get it on Google Play &rarr;</a>
+    </p>
+
+    <section id="faq">
+      <h2>Questions</h2>
+      <h3>How long is a rabbit pregnant?</h3>
+      <p>About 31 days. WabbitWiki puts it at 30 to 32 days and says about 98 percent of normal litters arrive between 30 and 33 days after breeding. A few come as early as day 29 or as late as day 35.</p>
+      <h3>When should I put the nest box in?</h3>
+      <p>Around day 28, which is about 3 days before she is due. Utah State University Extension says to give it at least 3 days before the birth. If you wait for the due date, a doe who kindles early has nowhere to put the litter.</p>
+      <h3>What if my rabbit is past her due date?</h3>
+      <p>Up to day 33 is normal, and a small number of litters come as late as day 35. Small litters tend to run longer. Count again from the day you saw them mate, and leave the nest box in. If she passes day 35, or strains, bleeds or stops eating at any point, call a vet who treats rabbits.</p>
+      <h3>When can I palpate a doe?</h3>
+      <p>From day 10 to day 14 after breeding. The chart uses day 12. Feeling nothing does not prove she is open, so if you aren&rsquo;t sure, put the nest box in on day 28 anyway.</p>
+      <h3>When do I take the nest box out and wean the kits?</h3>
+      <p>WabbitWiki says the box can come out once the kits are 18 days old. For weaning, Utah State says not before 4 weeks and Purina suggests 8 weeks unless you are very experienced. This page uses 6 weeks, in the middle.</p>
+      <h3>Is there an app that reminds me of these dates?</h3>
+      <p>Rabbitry Calendar is our Android app, and it uses the same date code as this page. Record a breeding and it can remind you at 7 in the morning on each day, even with no signal. Calendars for three does are free. Pro is US$9.99 once and covers every doe. No ads and no account.</p>
+    </section>
+    <p class="small">These are typical husbandry dates, not veterinary advice.</p>
+  </div>
+</div>
+
+<div class="shell">
+  <footer>
+    <span>&copy; 2026 Lonexa LLC. Not affiliated with WabbitWiki, Utah State University or Purina.</span>
+    <span>
+      <a href="/rabbitry-calendar/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
+      <a href="/rabbitry-calendar/terms/">Terms</a>
+    </span>
+  </footer>
+</div>
+
+</body>
+</html>
