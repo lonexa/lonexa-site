@@ -1,0 +1,13 @@
+{
+  "source": "USDA Agricultural Marketing Service, National Grass Fed Beef Report (Quarterly), 2026 Quarter 4",
+  "url": "https://www.ams.usda.gov/mnreports/lsmngfbeef.pdf",
+  "published": "2026-12-18",
+  "read": "2026-12-21",
+  "nextRelease": "2027-03-26",
+  "note": "Direct to consumer, carcass section. Dollars per pound, [low, high, average]; slaughter is dollars a head. The address always serves the newest report.",
+  "hanging": { "whole": [4.00, 7.90, 5.90], "half": [4.25, 6.95, 5.85], "quarter": [4.50, 8.00, 6.32] },
+  "included": { "whole": [5.25, 8.50, 7.23], "half": [5.25, 9.75, 7.48], "quarter": [6.50, 9.00, 7.73] },
+  "packaged": { "whole": [6.85, 15.50, 11.89], "half": [8.89, 16.50, 12.70], "quarter": [9.00, 18.03, 13.29] },
+  "processing": [0.57, 1.25, 0.94],
+  "slaughter": [100, 150, 125]
+}
