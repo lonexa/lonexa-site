@@ -140,6 +140,7 @@ const APPS = [
     slug: 'rabbitry-calendar',
     play: 'live',
     name: 'Rabbitry Calendar',
+    storeName: 'Rabbit Breeding & Pedigree',
     docs: ['privacy', 'terms'],
   },
   {
