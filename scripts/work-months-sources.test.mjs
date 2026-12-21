@@ -29,8 +29,9 @@
  *      below against that file. The product page and the 2027 rules page show
  *      it and link every SOURCES URL.
  *    - Nanny Payday: scripts/nanny-payday/rules.ts is the app's
- *      src/domain/rules.ts (main). Both legal pages show DISCLAIMER and link
- *      every SOURCE_LIST URL.
+ *      src/domain/rules.ts (main), and so are numbers, pay, tax and estimate.
+ *      The product page and both legal pages show DISCLAIMER and link every
+ *      SOURCE_LIST URL.
  *    When an app's file changes, copy it here and fix the pages.
  */
 
@@ -162,11 +163,11 @@ const OTHER_APPS = [
     app: 'Nanny Payday',
     repo: 'lonexa-nanny-payday',
     ref: 'origin/main',
-    vendored: [['scripts/nanny-payday/rules.ts', 'src/domain/rules.ts']],
+    vendored: ['rules', 'numbers', 'pay', 'tax', 'estimate'].map((f) => [`scripts/nanny-payday/${f}.ts`, `src/domain/${f}.ts`]),
     disclaimer: NP_DISCLAIMER,
     urls: NP_SOURCE_LIST.map((s) => s.url),
     urlPattern: /^https:\/\/www\.(irs|dol)\.gov\//,
-    pages: ['nanny-payday/privacy/index.html', 'nanny-payday/terms/index.html'],
+    pages: ['nanny-payday/index.html', 'nanny-payday/privacy/index.html', 'nanny-payday/terms/index.html'],
   },
 ];
 

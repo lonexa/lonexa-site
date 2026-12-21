@@ -185,6 +185,7 @@ const APPS = [
   {
     // Local profile: no account and no server, so no /delete/.
     slug: 'nanny-payday',
+    play: 'not live',
     name: 'Nanny Payday',
     docs: ['privacy', 'terms'],
   },
@@ -526,7 +527,7 @@ ${rows}
   for (const app of APPS) {
     checkState(app);
     if (app.play === undefined) continue;
-    for (const dir of SWITCHED[app.slug].pages) {
+    for (const dir of [...SWITCHED[app.slug].pages, ...(SWITCHED[app.slug].openPages ?? [])]) {
       rewrite(`${dir}index.html`, (html) => applyToPage(html, app, dir));
     }
     console.log(`play ${app.slug.padEnd(20)} ${app.play}`);

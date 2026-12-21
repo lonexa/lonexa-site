@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Hand-written marketing page. The play:* regions and installUrl are filled
+     by the build from the app's play setting in build.mjs; do not edit inside
+     them. Every claim, figure and price must match the app. -->
+<!-- play:robots --><meta name="robots" content="noindex"><!-- /play:robots -->
+<title>Nanny payroll app: paychecks, overtime and nanny tax | Nanny Payday</title>
+<meta name="description" content="Type your nanny’s hours and see the paycheck, overtime and what to set aside for taxes. Android app, free for one person; Pro is $14.99 once, not a subscription.">
+<link rel="canonical" href="https://lonexa.ai/nanny-payday/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nanny Payday: pay and nanny tax">
+<meta property="og:description" content="Type your nanny’s hours and see the paycheck, overtime and what to set aside for taxes. Android app, free for one person; Pro is $14.99 once, not a subscription.">
+<meta property="og:url" content="https://lonexa.ai/nanny-payday/">
+<meta property="og:image" content="https://lonexa.ai/assets/nanny-payday/1-payday.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Nanny Payday",
+  "operatingSystem": "Android",
+  "applicationCategory": "FinanceApplication",
+  "url": "https://lonexa.ai/nanny-payday/",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Lonexa LLC",
+    "url": "https://lonexa.ai"
+  },
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Download",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "name": "Nanny Payday Pro (one-time in-app purchase)",
+      "price": "14.99",
+      "priceCurrency": "USD"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I work out nanny taxes myself?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Type the hours you paid for. Nanny Payday works out regular pay and overtime, takes out Social Security and Medicare or lets you cover them, and shows what to keep for the IRS. It keeps the year's totals, so you know when you reach $3,000 in 2026 or $3,100 in 2027."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Nanny Payday pay my nanny or file my taxes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It doesn't move money, file forms or pay the IRS. It works out the figures, and you pay your nanny, send the tax and file the W-2 and Schedule H yourself."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I forgot to withhold taxes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add what you have already paid this year. If you pass the limit without having withheld, the next check offers to catch up. Leave it off and the app asks again next time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it handle state taxes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not the working out. There are no state income tax tables: you type the amount you agreed to take out. State unemployment tax and workers' compensation aren't covered."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Nanny Payday cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is free to download, and the free version covers one person with unlimited paychecks. Pro is optional and costs US$14.99 once: pay stubs, W-2 and Schedule H figures, tax dates, reminders, more people, a spreadsheet and a backup file. No subscription, no ads."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who sees my nanny's pay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nobody but you, unless you share it. There is no sign-up, the records stay on your phone, and the app never asks for anyone's Social Security number."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="clear-labels">
+
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
+    <nav>
+      <a href="/">Lonexa</a>
+      <a href="/nanny-payday/nanny-tax-calculator/">Calculator</a>
+      <a href="#sources">Sources</a>
+      <a href="/nanny-payday/privacy/">Privacy</a>
+    </nav>
+  </header>
+</div>
+
+<div class="shell">
+  <div class="hero">
+    <aside class="gov-disclaimer" role="note" aria-label="Disclaimer">
+      <strong>Disclaimer:</strong> Nanny Payday is not a government app. It is not affiliated with, endorsed by or acting for the Internal Revenue Service (IRS), the Department of Labor or any government agency. It is a calculator, not tax or legal advice. <a href="#sources">Sources&nbsp;&darr;</a>
+    </aside>
+    <p class="eyebrow">Nanny Payday &middot; Android &middot; pay and nanny tax</p>
+    <h1>Hours in, paycheck out.</h1>
+    <p class="lede">
+      You pay a nanny, a sitter or someone who looks after a parent. Type the hours and see <strong>what to hand over and what to keep for the IRS</strong>, every payday.
+    </p>
+    <p>
+      A free download for one person, with an <strong>optional one-time Pro unlock at US$14.99</strong>. No subscription, no ads, no account.
+    </p>
+    <p>
+      <!-- play:button -->The Android app is coming soon to Google Play; the link goes here the day it&rsquo;s live.<!-- /play:button -->
+    </p>
+  </div>
+
+  <div class="shots" role="group" aria-label="Screenshots">
+    <img src="/assets/nanny-payday/1-payday.png" width="720" height="1280" loading="lazy" decoding="async" alt="Paying Rosa for 45 hours: hand over $1,052.79 and keep $181.26 for the IRS.">
+    <img src="/assets/nanny-payday/2-check.png" width="720" height="1280" loading="lazy" decoding="async" alt="One check in detail: regular hours, overtime, Social Security, Medicare, income tax and take-home pay.">
+    <img src="/assets/nanny-payday/3-crossing.png" width="720" height="1280" loading="lazy" decoding="async" alt="A check that passes the $3,100 limit for 2027, with an offer to take what earlier checks missed.">
+    <img src="/assets/nanny-payday/4-cost.png" width="720" height="1280" loading="lazy" decoding="async" alt="What would it cost? $24 an hour for 45 hours and 50 weeks comes to $61,402.50 a year.">
+    <img src="/assets/nanny-payday/5-stub.png" width="720" height="1280" loading="lazy" decoding="async" alt="Pro: a pay stub PDF with this check and the year so far.">
+    <img src="/assets/nanny-payday/6-forms.png" width="720" height="1280" loading="lazy" decoding="async" alt="Pro: W-2 boxes for one person, filled in from the year&rsquo;s checks.">
+    <img src="/assets/nanny-payday/7-sending.png" width="720" height="1280" loading="lazy" decoding="async" alt="Pro: what to send the IRS by each estimated tax date, and what has been sent.">
+    <img src="/assets/nanny-payday/8-once.png" width="720" height="1280" loading="lazy" decoding="async" alt="Pro is $14.99 once, with what it adds and what stays free.">
+  </div>
+
+  <hr class="increment-rule">
+</div>
+
+<div class="shell">
+  <section>
+    <p class="section-label">One payday</p>
+    <h2>45 hours at $24. Two envelopes.</h2>
+    <p>
+      This is the check from the first screenshot. Social Security and Medicare come out of the nanny&rsquo;s pay, and you owe the same again.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Step</th><th>Amount</th></tr></thead>
+        <tbody>
+          <tr><td>40 hours at $24, plus 5 at time and a half</td><td data-calc="gross">$1,140.00</td></tr>
+          <tr><td>Their Social Security and Medicare</td><td data-calc="taken">$87.21</td></tr>
+          <tr><td><strong>Hand over</strong></td><td data-calc="net">$1,052.79</td></tr>
+          <tr><td>Your share, the same again</td><td data-calc="employer">$87.21</td></tr>
+          <tr><td>Federal unemployment tax, until $7,000 of pay</td><td data-calc="futa">$6.84</td></tr>
+          <tr><td><strong>Keep for the IRS</strong></td><td data-calc="irs">$181.26</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Want the whole year first? The <a href="/nanny-payday/nanny-tax-calculator/">free nanny tax calculator</a> runs the app&rsquo;s own cost estimate in your browser.
+    </p>
+  </section>
+  <hr class="increment-rule">
+</div>
+
+<div class="shell">
+  <section>
+    <p class="section-label">Free</p>
+    <h2>Everything you need to pay one person.</h2>
+    <ul>
+      <li>As many paychecks as you like, with overtime counted week by week even if you pay every other week.</li>
+      <li>Social Security and Medicare taken out, or covered by you if that&rsquo;s the deal.</li>
+      <li>Any federal or state income tax you&rsquo;ve agreed to take out. You type the amount.</li>
+      <li>Bonuses, holiday pay, and gas money paid back untaxed.</li>
+      <li>The year&rsquo;s totals, and how close you are to the $3,000 limit (2026) or $3,100 (2027).</li>
+      <li>Already paid them this year? Add it, and the totals come out right.</li>
+      <li>What if: start from an hourly rate or the take-home pay they asked for, and see your yearly cost.</li>
+    </ul>
+  </section>
+  <hr class="increment-rule">
+</div>
+
+<div class="shell">
+  <section>
+    <p class="section-label">Price</p>
+    <h2>Pro is one payment.</h2>
+    <p>
+      <strong>Pro, one US$14.99 payment,</strong> adds:
+    </p>
+    <ul>
+      <li>A pay stub PDF for each check, with the year so far.</li>
+      <li>W-2 boxes for each person, down to the new overtime code TT.</li>
+      <li>Schedule H, line by line, ready to copy onto the form.</li>
+      <li>The four estimated tax dates, what each one adds up to, and what you&rsquo;ve sent.</li>
+      <li>Reminders for payday, tax dates and the W-2 deadline.</li>
+      <li>A second employee, and a third.</li>
+      <li>A spreadsheet of every check, plus a backup file for your next phone.</li>
+    </ul>
+    <p>
+      It is optional, it is not a subscription, and there are no ads.
+    </p>
+  </section>
+  <hr class="increment-rule">
+</div>
+
+<div class="shell">
+  <section>
+    <p class="section-label">What it leaves out</p>
+    <h2>What Nanny Payday leaves to you.</h2>
+    <p>
+      The app doesn&rsquo;t move money, file forms or pay the IRS. It has no state income tax tables: you type the amount. State unemployment tax, workers&rsquo; compensation and pay given as food or housing aren&rsquo;t covered either. It has figures for 2026 and 2027.
+    </p>
+  </section>
+  <hr class="increment-rule">
+</div>
+
+<div class="shell">
+  <section id="sources">
+    <p class="section-label">Sources</p>
+    <h2>Sources</h2>
+    <p>
+      The rates, limits and dates in Nanny Payday come from these pages, read on December 20, 2026 and again on December 21. The same list is in the app, beside each rule.
+    </p>
+    <ul class="source-list">
+      <li>Household employer rates, yearly limits, who is exempt, due dates (IRS Publication 926): <a href="https://www.irs.gov/publications/p926">https://www.irs.gov/publications/p926</a></li>
+      <li>Schedule H, line by line: <a href="https://www.irs.gov/instructions/i1040sh">https://www.irs.gov/instructions/i1040sh</a></li>
+      <li>Form W-2 boxes, code TT and due dates: <a href="https://www.irs.gov/instructions/iw2w3">https://www.irs.gov/instructions/iw2w3</a></li>
+      <li>Employment taxes for household employees (IRS Topic 756): <a href="https://www.irs.gov/taxtopics/tc756">https://www.irs.gov/taxtopics/tc756</a></li>
+      <li>Overtime after 40 hours in a workweek (Department of Labor): <a href="https://www.dol.gov/agencies/whd/fact-sheets/23-flsa-overtime-pay">https://www.dol.gov/agencies/whd/fact-sheets/23-flsa-overtime-pay</a></li>
+      <li>Live-in workers and overtime (Department of Labor): <a href="https://www.dol.gov/agencies/whd/fact-sheets/79b-flsa-live-in-domestic-workers">https://www.dol.gov/agencies/whd/fact-sheets/79b-flsa-live-in-domestic-workers</a></li>
+    </ul>
+  </section>
+  <hr class="increment-rule">
+</div>
+
+<div class="shell">
+  <section id="faq">
+    <p class="section-label">Questions</p>
+    <h2>Paying a nanny yourself: common questions</h2>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>How do I work out nanny taxes myself?</h3></div>
+      <p>Type the hours you paid for. Nanny Payday works out regular pay and overtime, takes out Social Security and Medicare or lets you cover them, and shows what to keep for the IRS. It keeps the year&rsquo;s totals, so you know when you reach $3,000 in 2026 or $3,100 in 2027.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>Does Nanny Payday pay my nanny or file my taxes?</h3></div>
+      <p>No. It doesn&rsquo;t move money, file forms or pay the IRS. It works out the figures, and you pay your nanny, send the tax and file the W-2 and Schedule H yourself.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>What if I forgot to withhold taxes?</h3></div>
+      <p>Add what you have already paid this year. If you pass the limit without having withheld, the next check offers to catch up. Leave it off and the app asks again next time.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>Does it handle state taxes?</h3></div>
+      <p>Not the working out. There are no state income tax tables: you type the amount you agreed to take out. State unemployment tax and workers&rsquo; compensation aren&rsquo;t covered.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>How much does Nanny Payday cost?</h3></div>
+      <p>It is free to download, and the free version covers one person with unlimited paychecks. Pro is optional and costs US$14.99 once: pay stubs, W-2 and Schedule H figures, tax dates, reminders, more people, a spreadsheet and a backup file. No subscription, no ads.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>Who sees my nanny&rsquo;s pay?</h3></div>
+      <p>Nobody but you, unless you share it. There is no sign-up, the records stay on your phone, and the app never asks for anyone&rsquo;s Social Security number.</p>
+    </div>
+  </section>
+</div>
+
+<section class="contact">
+  <div class="shell">
+    <p class="section-label">Get it</p>
+    <h2>Nanny Payday for Android</h2>
+    <p style="margin-top:1rem">
+      Free to download, US$14.99 once for Pro. <!-- play:closing -->Coming soon to Google Play.<!-- /play:closing -->
+    </p>
+    <p>
+      There is no iPhone version yet.
+      Nanny Payday is an independent app from Lonexa LLC, not from the IRS or any agency.
+      Questions: <a href="mailto:support@lonexa.ai">support@lonexa.ai</a>.
+    </p>
+    <div class="doclinks">
+      <a href="/nanny-payday/nanny-tax-calculator/">Nanny tax calculator</a>
+      <a href="/nanny-payday/privacy/">Privacy Policy</a>
+      <a href="/nanny-payday/terms/">Terms of Service</a>
+    </div>
+  </div>
+</section>
+
+<div class="shell">
+  <footer>
+    <span>&copy; 2026 Lonexa LLC. A Kentucky limited liability company.</span>
+    <span>
+      <a href="/nanny-payday/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
+      <a href="/nanny-payday/terms/">Terms</a>
+    </span>
+  </footer>
+</div>
+
+</body>
+</html>

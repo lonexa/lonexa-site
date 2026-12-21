@@ -10,7 +10,9 @@
  *     structured data;
  *   - the app's card on the homepage;
  *   - on a page with a play:robots region, whether search engines may index
- *     it, and with that whether the sitemap lists it.
+ *     it, and with that whether the sitemap lists it;
+ *   - on a free page that is public before the app is (openPages), the
+ *     play:pitch region: empty until live, then the app, its page and its button.
  *
  * The pages stay hand-written. The build only fills the regions between
  * `<!-- play:NAME -->` and `<!-- /play:NAME -->`, so do not edit inside them.
@@ -18,7 +20,10 @@
 
 export const STATES = ['live', 'not live'];
 
-/** Package and homepage card for every app that has the switch, in card order. */
+/**
+ * Package and homepage card for every app that has the switch, in card order.
+ * `openPages` are always in search and never mention the app until it is live.
+ */
 export const SWITCHED = {
   'work-months': {
     pkg: 'ai.lonexa.workmonths',
@@ -68,6 +73,20 @@ export const SWITCHED = {
         what you type in. There is no account; the record stays on the phone.`,
     links: [['/repair-count/sources/', 'Official sources']],
   },
+  'nanny-payday': {
+    pkg: 'ai.lonexa.nannypayday',
+    pages: ['nanny-payday/'],
+    openPages: ['nanny-payday/nanny-tax-calculator/'],
+    pitch: `<h2>Do this every payday</h2>
+    <p>
+      The weekly amount above is an average. <a href="/nanny-payday/">Nanny Payday</a>, our Android app, works out each paycheck from the hours you really paid: what to hand over, and what to keep for the IRS. It is free for one person. Pro is US$14.99 once, not a subscription.
+    </p>`,
+    card: `Paychecks for a nanny or caregiver you pay yourself: type the hours and see
+        overtime, take-home pay and what to set aside for taxes. It is not a
+        government app and not tax advice; it is a calculator. There is no account;
+        pay records stay on the phone.`,
+    links: [['/nanny-payday/nanny-tax-calculator/', 'Nanny tax calculator']],
+  },
 };
 
 export const storeUrl = (pkg) => `https://play.google.com/store/apps/details?id=${pkg}`;
@@ -87,6 +106,10 @@ const REGIONS = {
     'not live': () => 'The Android app is coming soon to Google Play; the link goes here the day it&rsquo;s live.',
   },
   closing: { live: button, 'not live': () => 'Coming soon to Google Play.' },
+  pitch: {
+    live: (pkg, dir, pitch) => `${pitch}\n    <p>${button(pkg, dir)}</p>`,
+    'not live': () => '',
+  },
 };
 
 /** Replace what is between a region's markers. Returns null when the region is not there. */
@@ -112,16 +135,16 @@ export function checkState(app) {
 
 /** One of an app's pages, in the app's current state. */
 export function applyToPage(html, app, dir) {
-  const { pkg } = SWITCHED[app.slug];
+  const { pkg, pitch } = SWITCHED[app.slug];
   let out = html;
   let links = 0;
   for (const [name, states] of Object.entries(REGIONS)) {
-    const next = fill(out, `play:${name}`, states[app.play](pkg, dir));
+    const next = fill(out, `play:${name}`, states[app.play](pkg, dir, pitch));
     if (next === null) continue;
     out = next;
     if (name !== 'robots') links += 1;
   }
-  if (!links) throw new Error(`${dir}: no play:button or play:closing region`);
+  if (!links) throw new Error(`${dir}: no play:button, play:closing or play:pitch region`);
 
   // JSON-LD cannot hold comments, so installUrl is keyed on the app's url line.
   if (out.includes('"@type": "SoftwareApplication"')) {

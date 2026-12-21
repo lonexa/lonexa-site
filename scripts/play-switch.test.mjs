@@ -19,7 +19,7 @@ import { SWITCHED, applyToHome, checkState, storeUrl } from './play-switch.mjs';
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const SLUGS = Object.keys(SWITCHED);
 /** Pages that stay out of search until their app is live. Work Months' pages were public first. */
-const HIDDEN_UNTIL_LIVE = ['rabbitry-calendar', 'tallyvend', 'vest-ledger', 'repair-count'];
+const HIDDEN_UNTIL_LIVE = ['rabbitry-calendar', 'tallyvend', 'vest-ledger', 'repair-count', 'nanny-payday'];
 const temps = [];
 after(() => temps.forEach((d) => rmSync(d, { recursive: true, force: true })));
 
@@ -49,11 +49,23 @@ const read = (dir, file) => readFileSync(join(dir, file), 'utf8');
 const all = (state) => Object.fromEntries(SLUGS.map((s) => [s, state]));
 
 function assertState(dir, slug, live) {
-  const { pkg, pages } = SWITCHED[slug];
+  const { pkg, pages, openPages = [] } = SWITCHED[slug];
   const home = read(dir, 'index.html');
   const sitemap = read(dir, 'sitemap.xml');
   assert.equal(home.includes(`<h3><a href="/${slug}/">`), live, `${slug}: homepage card`);
   assert.equal(home.includes(`href="/${slug}/"`), live, `${slug}: homepage link`);
+
+  // Free pages that are public first: always in search, silent about the app until it is live.
+  for (const page of openPages) {
+    const html = read(dir, `${page}index.html`);
+    const name = slug.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
+    const hrefs = [...html.matchAll(/href="(https:\/\/play\.google\.com[^"]*)"/g)].map((m) => m[1]);
+    assert.deepEqual(hrefs, live ? [`${storeUrl(pkg)}&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3D${page.replace(/\/$/, '').replaceAll('/', '-')}`] : [], `${page}: Play button`);
+    assert.equal(html.includes(`href="/${slug}/"`), live, `${page}: link to the app's page`);
+    assert.equal(html.includes(name), live, `${page}: names the app`);
+    assert.doesNotMatch(html, /noindex|coming soon/i, page);
+    assert.ok(sitemap.includes(`<loc>https://lonexa.ai/${page}</loc>`), `${page}: sitemap`);
+  }
 
   for (const page of pages) {
     const html = read(dir, `${page}index.html`);
@@ -95,7 +107,7 @@ describe('the Play switch', () => {
   it('one app can go live alone, and switching back restores every page', () => {
     const dir = copySite(all('not live'));
     build(dir);
-    const files = ['index.html', 'sitemap.xml', ...SLUGS.flatMap((s) => SWITCHED[s].pages.map((p) => `${p}index.html`))];
+    const files = ['index.html', 'sitemap.xml', ...SLUGS.flatMap((s) => [...SWITCHED[s].pages, ...(SWITCHED[s].openPages ?? [])].map((p) => `${p}index.html`))];
     const before = files.map((f) => read(dir, f));
     for (const slug of SLUGS) {
       setStates(dir, { [slug]: 'live' });
@@ -120,7 +132,7 @@ describe('the Play switch', () => {
     const dir = copySite(all('not live'));
     build(dir);
     for (const slug of HIDDEN_UNTIL_LIVE) {
-      for (const f of ['index.html', 'legal/index.html', `${slug}/privacy/index.html`, `${slug}/terms/index.html`]) {
+      for (const f of ['index.html', 'legal/index.html', `${slug}/privacy/index.html`, `${slug}/terms/index.html`, ...(SWITCHED[slug].openPages ?? []).map((p) => `${p}index.html`)]) {
         assert.ok(!read(dir, f).includes(`href="/${slug}/"`), `${f} links to /${slug}/`);
       }
     }
