@@ -43,8 +43,6 @@ export const SOURCES = {
   factSheet2025: 'https://www.ssa.gov/cola/factsheets/2025.html',
   factSheet2024: 'https://www.ssa.gov/cola/factsheets/2024.html',
   factSheet2023: 'https://www.ssa.gov/cola/factsheets/2023.html',
-  redBookNew2027: 'https://www.ssa.gov/redbook/eng/whatsnew.htm',
-  redBookNew2026: 'https://www.ssa.gov/redbook/newfor2026.htm',
   redBookTwp: 'https://www.ssa.gov/redbook/eng/twp.htm',
   redBookEpe: 'https://www.ssa.gov/redbook/eng/epe.htm',
   redBookEarnedIncome: 'https://www.ssa.gov/redbook/eng/earned-income-exclusion.htm',
@@ -57,6 +55,7 @@ export const SOURCES = {
   oactSsi: 'https://www.ssa.gov/oact/cola/SSIamts.html',
   pomsWhenPaid: 'https://secure.ssa.gov/poms.nsf/lnx/0410505005',
   pomsSsiTwoMonths: 'https://secure.ssa.gov/poms.nsf/lnx/0502005001',
+  ticketHelp: 'https://choosework.ssa.gov/findhelp',
 } as const;
 
 /**
@@ -87,10 +86,11 @@ export const SOURCE_LIST: { label: string; url: string }[] = [
   { label: 'Impairment-related work expenses (IRWE)', url: SOURCES.redBookIrwe },
   { label: 'Blind work expenses', url: SOURCES.redBookBlind },
   { label: 'Subsidies and special conditions', url: SOURCES.redBookSubsidy },
+  { label: 'Free help with working while on benefits (Ticket to Work)', url: SOURCES.ticketHelp },
 ];
 
 /** Ticket to Work help line, quoted on More. */
-export const HELP_LINE = { phone: '1-866-968-7842', url: 'https://choosework.ssa.gov/findhelp' } as const;
+export const HELP_LINE = { phone: '1-866-968-7842', url: SOURCES.ticketHelp } as const;
 
 const D = 100; // dollars to cents
 
