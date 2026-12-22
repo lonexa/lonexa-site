@@ -31,9 +31,11 @@ const PAGES = [
   {
     slug: 'repair-count',
     price: '6.99',
-    disclaimer: plain(stateSources.match(/^Repair Count is not a government app\..*$/m)[0]),
-    sources: [...stateSources.matchAll(/^\[[^\]]+\]\((https:\/\/[^)]+)\)$/gm)].map((m) => m[1]),
-    count: 47,
+    // The listing's wording, which is shorter than the app's own (the one in content/repair-count/sources.md).
+    disclaimer: 'Repair Count is not a government app and does not represent any state, attorney general or government agency. It is not affiliated with or endorsed by them, and it is not legal advice.',
+    // 47 state pages, plus the federal holidays behind business days.
+    sources: [...[...stateSources.matchAll(/^\[[^\]]+\]\((https:\/\/[^)]+)\)$/gm)].map((m) => m[1]), 'https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/'],
+    count: 48,
   },
 ];
 
