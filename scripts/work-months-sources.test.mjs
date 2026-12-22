@@ -74,9 +74,9 @@ const hrefs = (html) =>
   new Set([...html.replace(/<!--[\s\S]*?-->/g, '').matchAll(/<a\s[^>]*href="([^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, '&')));
 
 describe('Work Months sources and disclaimer', () => {
-  it('SOURCE_LIST is the 17 sources the app ships', () => {
-    assert.ok(SOURCE_LIST.length >= 17, `only ${SOURCE_LIST.length} sources`);
-    for (const s of SOURCE_LIST) assert.match(s.url, /^https:\/\/(www|secure)\.ssa\.gov\//, s.url);
+  it('SOURCE_LIST is the 18 sources the app ships', () => {
+    assert.ok(SOURCE_LIST.length >= 18, `only ${SOURCE_LIST.length} sources`);
+    for (const s of SOURCE_LIST) assert.match(s.url, /^https:\/\/(www|secure|choosework)\.ssa\.gov\//, s.url);
   });
 
   it('the vendored rules.ts matches the app', { skip: !existsSync(APP_RULES) && 'lonexa-work-months not next to this repo' }, () => {
