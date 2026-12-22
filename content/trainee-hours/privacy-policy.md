@@ -1,7 +1,7 @@
 # Privacy Policy — Trainee Hours
 
 **Trainee Hours**
-Last updated: 2026-12-07
+Last updated: 2026-12-21
 
 Trainee Hours is published by Lonexa LLC.
 
@@ -12,13 +12,29 @@ Trainee Hours is published by Lonexa LLC.
 Trainee Hours has no account and no sign-in. The sessions you log (dates,
 hours, supervised or independent, observation minutes, notes), the supervisors
 you add (names and certification numbers), and your own name, BACB ID and
-fieldwork start date are kept in a database on your phone. They are never sent
-to us or to anyone else. We cannot see them, we cannot recover them, and we
-hold no copy.
+fieldwork start date are kept in a database on your phone. The app never sends
+them to us, and they reach anyone else only if you choose to save or share a
+file (see "Files you save or share"). We cannot see them, we cannot recover
+them, and we hold no copy.
 
 There are no ads, no advertising identifier and no analytics SDK. The app does
 not use your location, camera, contacts, microphone or photos. It does not
 connect to the BACB or to any supervisor or employer system.
+
+## Files you save or share
+
+The app can write your records to a file when you ask it to: a backup file, a
+spreadsheet (CSV) or a PDF sheet. A backup file holds everything you entered:
+every session and note (including ones you deleted), your supervisors' names
+and certification numbers, and your own name, BACB ID and fieldwork start
+date. It is not encrypted, so anyone who has the file can read it.
+
+You choose where each file goes, such as Google Drive, an email or a folder on
+your phone. From then on it is covered by that service's own privacy policy,
+and deleting it is up to you. We do not receive a copy.
+
+When you restore a backup, the app reads only the file you pick, on your
+phone, and does not send it anywhere.
 
 ## Crash reports
 
@@ -46,9 +62,11 @@ used only for delivering updates. It does not carry your records.
 
 ## Your data
 
-Because your records never leave your phone, uninstalling the app deletes them.
-Export first if you want to keep them: with Pro, the app writes a spreadsheet
-(CSV) of every session and printable PDF sheets for each month.
+Your records are kept only on your phone, so uninstalling the app deletes them.
+Save a backup first if you want to keep them: Settings, then Save a backup. It
+is free, and you can restore it on another phone. With Pro, the app also writes
+a spreadsheet (CSV) of every session and printable PDF sheets for each month.
+Files you saved or shared earlier stay where you put them.
 
 ## Contact
 
