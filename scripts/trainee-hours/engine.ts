@@ -1,0 +1,466 @@
+import {
+  ADJUSTMENTS_CONFIRMED,
+  CONCENTRATED_MULTIPLIER,
+  RULES,
+  type FieldworkRules,
+  type FieldworkType,
+  type RuleSetId,
+} from './rules.ts';
+
+/**
+ * The fieldwork engine. Pure arithmetic over logged sessions: no React, no
+ * database, no clock. Every quantity is integer minutes so a boundary like
+ * "exactly 130 hours" or "exactly 5%" is exact, never a float that lands a
+ * hair either side.
+ */
+
+export interface FieldworkSession {
+  id: string;
+  /** Local calendar date, YYYY-MM-DD. Never a timestamp: a session on 31 Dec belongs to December wherever the phone is. */
+  onDate: string;
+  minutes: number;
+  /** Supervisor present (counts as supervised hours and as one supervisor-trainee contact). */
+  supervised: boolean;
+  /** Supervision format, meaningful only when supervised. */
+  group: boolean;
+  /** Restricted activity (direct therapy) vs unrestricted. */
+  restricted: boolean;
+  /** Minutes of this session in which a supervisor observed the trainee with a client. 0 = no observation. */
+  observationMinutes: number;
+  supervisorId: string;
+}
+
+/** "2026-12" from "2026-12-31". */
+export function monthOf(onDate: string): string {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(onDate)) throw new Error(`Not a calendar date: ${onDate}`);
+  return onDate.slice(0, 7);
+}
+
+export interface MonthTotals {
+  totalMinutes: number;
+  supervisedMinutes: number;
+  independentMinutes: number;
+  individualMinutes: number;
+  groupMinutes: number;
+  contacts: number;
+  observations: number;
+  observationMinutes: number;
+  restrictedMinutes: number;
+  unrestrictedMinutes: number;
+  sessions: number;
+}
+
+export function totals(sessions: readonly FieldworkSession[]): MonthTotals {
+  const t: MonthTotals = {
+    totalMinutes: 0,
+    supervisedMinutes: 0,
+    independentMinutes: 0,
+    individualMinutes: 0,
+    groupMinutes: 0,
+    contacts: 0,
+    observations: 0,
+    observationMinutes: 0,
+    restrictedMinutes: 0,
+    unrestrictedMinutes: 0,
+    sessions: sessions.length,
+  };
+  for (const s of sessions) {
+    const m = Math.max(0, Math.round(s.minutes));
+    t.totalMinutes += m;
+    if (s.supervised) {
+      t.supervisedMinutes += m;
+      t.contacts += 1;
+      if (s.group) t.groupMinutes += m;
+      else t.individualMinutes += m;
+    } else {
+      t.independentMinutes += m;
+    }
+    if (s.restricted) t.restrictedMinutes += m;
+    else t.unrestrictedMinutes += m;
+    const obs = Math.max(0, Math.round(s.observationMinutes));
+    if (obs > 0) {
+      t.observations += 1;
+      t.observationMinutes += obs;
+    }
+  }
+  return t;
+}
+
+export type CheckId = 'min-hours' | 'max-hours' | 'supervision' | 'contacts' | 'observation' | 'group';
+
+export interface Check {
+  id: CheckId;
+  /** 'pass', 'fail', or 'unchecked' when the rule is not confirmed for this rule set. */
+  status: 'pass' | 'fail' | 'unchecked';
+  /** One plain sentence: what was needed and what was logged. */
+  message: string;
+}
+
+export interface Verdict {
+  ruleSet: RuleSetId;
+  type: FieldworkType;
+  rules: FieldworkRules;
+  totals: MonthTotals;
+  passes: boolean;
+  checks: Check[];
+  failures: Check[];
+  /** Minutes this month that count toward the total under this rule set. */
+  countedMinutes: number;
+  /** The supervised part of countedMinutes (the rest is independent), so a summary's A + B always equals its total. */
+  countedSupervisedMinutes: number;
+  /** One sentence on how countedMinutes was reached, when it differs from the logged total. */
+  countedNote: string | null;
+}
+
+/** "12 h 30 min", "45 min", "130 h", "1,200 h", "0 h". */
+export function hm(minutes: number): string {
+  const m = Math.max(0, Math.round(minutes));
+  const h = Math.floor(m / 60);
+  const r = m % 60;
+  // Thousands by hand: Intl is not dependable across Hermes builds.
+  const hs = String(h).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  if (m === 0) return '0 h';
+  if (h === 0) return `${r} min`;
+  if (r === 0) return `${hs} h`;
+  return `${hs} h ${r} min`;
+}
+
+/**
+ * Short form for a stat figure: "81.5 h", "45 min", "1,200 h". Tenths are
+ * rounded down, like pct(), so 129 h 59 min reads 129.9 h and never looks
+ * like it reached a 130 h line it didn't. Screens put the exact hm() beside it.
+ */
+export function hShort(minutes: number): string {
+  const m = Math.max(0, Math.round(minutes));
+  if (m === 0) return '0 h';
+  if (m < 60) return `${m} min`;
+  const tenths = Math.floor((m * 10) / 60);
+  const whole = String(Math.floor(tenths / 10)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const frac = tenths % 10;
+  return frac ? `${whole}.${frac} h` : `${whole} h`;
+}
+
+/** 1 decimal, e.g. "4.8%". 0% for an empty month. */
+export function pct(part: number, whole: number): string {
+  if (whole <= 0) return '0%';
+  const tenths = Math.floor((part * 1000) / whole) / 10;
+  return `${tenths.toFixed(1).replace(/\.0$/, '')}%`;
+}
+
+function permilleLabel(p: number): string {
+  return `${(p / 10).toString()}%`;
+}
+
+/** supervised/total >= permille/1000, in integers. */
+export function meetsSupervision(supervised: number, total: number, permille: number): boolean {
+  if (total <= 0) return false;
+  return supervised * 1000 >= permille * total;
+}
+
+/** Smallest extra supervised minutes x with (s+x)/(t+x) >= p. */
+export function extraSupervisedNeeded(supervised: number, total: number, permille: number): number {
+  if (meetsSupervision(supervised, total, permille)) return 0;
+  // (s + x) * 1000 >= p * (t + x)  =>  x >= (p*t - 1000*s) / (1000 - p)
+  return Math.ceil((permille * total - 1000 * supervised) / (1000 - permille));
+}
+
+/** Most independent minutes that keep the supervision share at or above p. */
+function maxIndependentFor(supervised: number, permille: number): number {
+  // s*1000 >= p*(s+i)  =>  i <= s*(1000-p)/p
+  return Math.floor((supervised * (1000 - permille)) / permille);
+}
+
+export function evaluate(sessions: readonly FieldworkSession[], ruleSet: RuleSetId, type: FieldworkType): Verdict {
+  const rules = RULES[ruleSet][type];
+  const t = totals(sessions);
+  const checks: Check[] = [];
+
+  const minH = rules.monthMinMinutes;
+  checks.push(
+    t.totalMinutes >= minH
+      ? { id: 'min-hours', status: 'pass', message: `${hm(t.totalMinutes)} logged; at least ${hm(minH)} needed.` }
+      : {
+          id: 'min-hours',
+          status: 'fail',
+          message: `Only ${hm(t.totalMinutes)} logged. A month needs at least ${hm(minH)}, or none of it counts. ${hm(minH - t.totalMinutes)} to go.`,
+        },
+  );
+
+  const maxH = rules.monthMaxMinutes;
+  checks.push(
+    t.totalMinutes <= maxH
+      ? { id: 'max-hours', status: 'pass', message: `Under the ${hm(maxH)} monthly cap.` }
+      : {
+          id: 'max-hours',
+          status: 'fail',
+          message: `${hm(t.totalMinutes - maxH)} over the ${hm(maxH)} monthly cap. Hours above ${hm(maxH)} can't be counted.`,
+        },
+  );
+
+  const p = rules.supervisionPermille;
+  if (meetsSupervision(t.supervisedMinutes, t.totalMinutes, p)) {
+    checks.push({
+      id: 'supervision',
+      status: 'pass',
+      message: `${pct(t.supervisedMinutes, t.totalMinutes)} supervised; ${permilleLabel(p)} needed.`,
+    });
+  } else {
+    const extra = t.totalMinutes > 0 ? extraSupervisedNeeded(t.supervisedMinutes, t.totalMinutes, p) : 0;
+    checks.push({
+      id: 'supervision',
+      status: 'fail',
+      message:
+        t.totalMinutes === 0
+          ? `No hours logged, so no supervision. ${permilleLabel(p)} of hours must be supervised.`
+          : `Only ${pct(t.supervisedMinutes, t.totalMinutes)} of hours were supervised; ${permilleLabel(p)} is needed. Add ${hm(extra)} more supervised time.`,
+    });
+  }
+
+  if (rules.minContacts === null) {
+    checks.push({
+      id: 'contacts',
+      status: 'unchecked',
+      message: `${t.contacts} supervisor contact${t.contacts === 1 ? '' : 's'}. Not checked: no ${ruleSet} minimum confirmed.`,
+    });
+  } else if (rules.minContacts === 0) {
+    checks.push({ id: 'contacts', status: 'pass', message: `${t.contacts} supervisor contact${t.contacts === 1 ? '' : 's'}; no minimum under ${ruleSet}.` });
+  } else if (t.contacts >= rules.minContacts) {
+    checks.push({ id: 'contacts', status: 'pass', message: `${t.contacts} supervisor contacts; ${rules.minContacts} needed.` });
+  } else {
+    checks.push({
+      id: 'contacts',
+      status: 'fail',
+      message: `Only ${t.contacts} of ${rules.minContacts} supervisor contacts this month. ${rules.minContacts - t.contacts} more needed.`,
+    });
+  }
+
+  if (rules.minObservationMinutes !== null) {
+    const need = rules.minObservationMinutes;
+    checks.push(
+      t.observationMinutes >= need
+        ? { id: 'observation', status: 'pass', message: `${hm(t.observationMinutes)} observed with a client; ${hm(need)} needed.` }
+        : {
+            id: 'observation',
+            status: 'fail',
+            message: `Only ${hm(t.observationMinutes)} of observation with a client; ${hm(need)} is needed. ${hm(need - t.observationMinutes)} more.`,
+          },
+    );
+  } else if (rules.minObservations !== null) {
+    const need = rules.minObservations;
+    checks.push(
+      t.observations >= need
+        ? { id: 'observation', status: 'pass', message: `${t.observations} observation${t.observations === 1 ? '' : 's'} with a client; ${need} needed.` }
+        : {
+            id: 'observation',
+            status: 'fail',
+            message: `No supervisor observation of you with a client this month. Without one, none of the month counts.`,
+          },
+    );
+  }
+
+  const groupOk = t.groupMinutes * 1000 <= rules.groupMaxPermille * t.supervisedMinutes;
+  checks.push(
+    groupOk
+      ? { id: 'group', status: 'pass', message: `Group supervision ${hm(t.groupMinutes)}, within half of supervised time.` }
+      : {
+          id: 'group',
+          status: 'fail',
+          message: `Group supervision (${hm(t.groupMinutes)}) is more than individual (${hm(t.individualMinutes)}). Group can be at most half of supervised time.`,
+        },
+  );
+
+  const failures = checks.filter((c) => c.status === 'fail');
+  const passes = failures.length === 0;
+  const { countedMinutes, countedSupervisedMinutes, countedNote } = counted(t, rules, failures, passes);
+
+  return { ruleSet, type, rules, totals: t, passes, checks, failures, countedMinutes, countedSupervisedMinutes, countedNote };
+}
+
+/**
+ * How many of the month's minutes count.
+ *
+ * 2022 follows the Handbook's adjustment table (see rules.ts). 2027 has no
+ * published table, so a month that misses anything counts 0 there. Concentrated
+ * hours can't be adjusted under either rule set.
+ */
+function counted(
+  t: MonthTotals,
+  rules: FieldworkRules,
+  failures: Check[],
+  passes: boolean,
+): { countedMinutes: number; countedSupervisedMinutes: number; countedNote: string | null } {
+  if (passes) return { countedMinutes: t.totalMinutes, countedSupervisedMinutes: t.supervisedMinutes, countedNote: null };
+  const failed = new Set(failures.map((f) => f.id));
+
+  if (rules.ruleSet === '2027' && rules.type === 'concentrated') {
+    return { countedMinutes: 0, countedSupervisedMinutes: 0, countedNote: 'Concentrated hours may not be prorated or adjusted, so this month counts 0.' };
+  }
+  if (!ADJUSTMENTS_CONFIRMED[rules.ruleSet]) {
+    return {
+      countedMinutes: 0,
+      countedSupervisedMinutes: 0,
+      countedNote: 'Counted as 0 here. The BACB has not published how a 2027 month that misses a rule can be adjusted.',
+    };
+  }
+  if (failed.has('observation') || failed.has('min-hours')) {
+    return { countedMinutes: 0, countedSupervisedMinutes: 0, countedNote: 'No hours from this month are eligible (BACB Handbook adjustment table).' };
+  }
+  if (rules.type === 'concentrated') {
+    return { countedMinutes: 0, countedSupervisedMinutes: 0, countedNote: 'Concentrated hours may not be prorated or adjusted, so this month counts 0.' };
+  }
+
+  // Adjust in the Handbook's order of effect: trim group, cap, restore the
+  // supervision share by trimming independent hours, then prorate contacts.
+  let individual = t.individualMinutes;
+  let group = t.groupMinutes;
+  let independent = t.independentMinutes;
+  if (failed.has('group')) group = Math.min(group, individual);
+  let supervised = individual + group;
+  if (independent + supervised > rules.monthMaxMinutes) {
+    independent = Math.max(0, rules.monthMaxMinutes - supervised);
+    if (supervised > rules.monthMaxMinutes) supervised = rules.monthMaxMinutes;
+  }
+  if (!meetsSupervision(supervised, independent + supervised, rules.supervisionPermille)) {
+    independent = Math.min(independent, maxIndependentFor(supervised, rules.supervisionPermille));
+  }
+  let total = independent + supervised;
+  if (failed.has('contacts') && rules.minContacts) {
+    const met = Math.min(t.contacts, rules.minContacts);
+    total = Math.floor((total * met) / rules.minContacts);
+    supervised = Math.min(total, Math.floor((supervised * met) / rules.minContacts));
+  }
+  if (total < rules.monthMinMinutes) {
+    return { countedMinutes: 0, countedSupervisedMinutes: 0, countedNote: `After adjusting, under ${hm(rules.monthMinMinutes)}, so nothing counts.` };
+  }
+  return {
+    countedMinutes: total,
+    countedSupervisedMinutes: supervised,
+    countedNote: `About ${hm(total)} can count after adjusting with your supervisor (BACB Handbook adjustment table).`,
+  };
+}
+
+export interface MonthReport {
+  month: string;
+  supervisorId: string;
+  sessions: FieldworkSession[];
+  v2022: Verdict;
+  v2027: Verdict;
+}
+
+/** One report per (calendar month, supervisor): each M-FVF is checked on its own (Handbook p.16). */
+export function monthReports(sessions: readonly FieldworkSession[], type: FieldworkType): MonthReport[] {
+  const groups = new Map<string, FieldworkSession[]>();
+  for (const s of sessions) {
+    const key = `${monthOf(s.onDate)}|${s.supervisorId}`;
+    const list = groups.get(key);
+    if (list) list.push(s);
+    else groups.set(key, [s]);
+  }
+  return [...groups.entries()]
+    .map(([key, list]) => {
+      const [month = '', supervisorId = ''] = key.split('|');
+      return { month, supervisorId, sessions: list, v2022: evaluate(list, '2022', type), v2027: evaluate(list, '2027', type) };
+    })
+    .sort((a, b) => (a.month === b.month ? a.supervisorId.localeCompare(b.supervisorId) : a.month.localeCompare(b.month)));
+}
+
+/**
+ * The month's cap is per calendar month across every supervisor (Handbook
+ * p.16, "per calendar month"), so a trainee with two supervisors can be under
+ * each form's cap and still over the month's.
+ */
+export function monthCapAcrossSupervisors(sessions: readonly FieldworkSession[], month: string, ruleSet: RuleSetId, type: FieldworkType): Check {
+  const total = sessions.filter((s) => monthOf(s.onDate) === month).reduce((n, s) => n + Math.max(0, Math.round(s.minutes)), 0);
+  const cap = RULES[ruleSet][type].monthMaxMinutes;
+  return total <= cap
+    ? { id: 'max-hours', status: 'pass', message: `${hm(total)} across all supervisors, under ${hm(cap)}.` }
+    : { id: 'max-hours', status: 'fail', message: `${hm(total)} across all supervisors is ${hm(total - cap)} over the ${hm(cap)} monthly cap.` };
+}
+
+export interface Progress {
+  ruleSet: RuleSetId;
+  type: FieldworkType;
+  targetHours: number;
+  countedMinutes: number;
+  loggedMinutes: number;
+  /** Minutes logged in months (per supervisor) that count less than logged. */
+  lostMinutes: number;
+  monthsCounted: number;
+  monthsShort: number;
+  /** Fraction 0..1, capped at 1. */
+  fraction: number;
+  unrestrictedMinutes: number;
+  unrestrictedNeededMinutes: number;
+  unrestrictedOk: boolean;
+}
+
+export function progress(reports: readonly MonthReport[], ruleSet: RuleSetId, type: FieldworkType): Progress {
+  const rules = RULES[ruleSet][type];
+  let countedMinutes = 0;
+  let loggedMinutes = 0;
+  let monthsCounted = 0;
+  let monthsShort = 0;
+  let unrestrictedMinutes = 0;
+  for (const r of reports) {
+    const v = ruleSet === '2022' ? r.v2022 : r.v2027;
+    countedMinutes += v.countedMinutes;
+    loggedMinutes += v.totals.totalMinutes;
+    unrestrictedMinutes += v.totals.unrestrictedMinutes;
+    if (v.passes) monthsCounted += 1;
+    else monthsShort += 1;
+  }
+  const targetMinutes = rules.totalHours * 60;
+  const unrestrictedNeededMinutes = Math.ceil((targetMinutes * rules.unrestrictedMinPermille) / 1000);
+  return {
+    ruleSet,
+    type,
+    targetHours: rules.totalHours,
+    countedMinutes,
+    loggedMinutes,
+    lostMinutes: loggedMinutes - countedMinutes,
+    monthsCounted,
+    monthsShort,
+    fraction: Math.min(1, countedMinutes / targetMinutes),
+    unrestrictedMinutes,
+    unrestrictedNeededMinutes,
+    unrestrictedOk: loggedMinutes > 0 && unrestrictedMinutes * 1000 >= rules.unrestrictedMinPermille * loggedMinutes,
+  };
+}
+
+/** Mixed fieldwork: concentrated x 1.33 + supervised, measured against 2,000 (sources: CONCENTRATED_MULTIPLIER in rules.ts). */
+export function combinedHours(ruleSet: RuleSetId, supervisedHours: number, concentratedHours: number): { combined: number; meets: boolean } {
+  const combined = supervisedHours + concentratedHours * CONCENTRATED_MULTIPLIER[ruleSet];
+  return { combined, meets: combined >= RULES[ruleSet].supervised.totalHours };
+}
+
+/** Last day of the 5-year window, counted by calendar month from the start month (Handbook p.16: May 1, 2020 -> April 30, 2025). */
+export function windowEnd(startDate: string, years = 5): string {
+  const y = Number(startDate.slice(0, 4));
+  const m = Number(startDate.slice(5, 7));
+  const endYear = y + years;
+  const endMonth = m - 1; // the month before the start month, `years` later
+  const yy = endMonth === 0 ? endYear - 1 : endYear;
+  const mm = endMonth === 0 ? 12 : endMonth;
+  const last = new Date(Date.UTC(yy, mm, 0)).getUTCDate();
+  return `${yy}-${String(mm).padStart(2, '0')}-${String(last).padStart(2, '0')}`;
+}
+
+/** "December 2026". */
+export function monthLabel(month: string): string {
+  const names = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const m = Number(month.slice(5, 7));
+  return `${names[m - 1] ?? month} ${month.slice(0, 4)}`;
+}
+
+export function shiftMonth(month: string, delta: number): string {
+  const y = Number(month.slice(0, 4));
+  const m = Number(month.slice(5, 7)) - 1 + delta;
+  const yy = y + Math.floor(m / 12);
+  const mm = ((m % 12) + 12) % 12;
+  return `${yy}-${String(mm + 1).padStart(2, '0')}`;
+}
+
+/** Local calendar date today, YYYY-MM-DD. Not toISOString(), which is UTC and flips the day in the evening in the US. */
+export function localToday(now: Date = new Date()): string {
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+}
