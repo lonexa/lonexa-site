@@ -178,6 +178,12 @@ const APPS = [
     docs: ['privacy', 'terms'],
   },
   {
+    // A single-player game: no account, no server, nothing to delete.
+    slug: 'rimehold',
+    name: 'Rimehold',
+    docs: ['privacy', 'terms'],
+  },
+  {
     // Local profile: no account and no server, so no /delete/.
     slug: 'hanging-weight',
     name: 'Hanging Weight',
