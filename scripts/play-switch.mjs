@@ -27,7 +27,7 @@ export const STATES = ['live', 'not live'];
 export const SWITCHED = {
   'work-months': {
     pkg: 'ai.lonexa.workmonths',
-    pages: ['work-months/', 'work-months/ssdi-2027-work-limits/'],
+    pages: ['work-months/', 'work-months/ssdi-2027-work-limits/', 'work-months/trial-work-month-log/'],
     card: `A work tracker for people on SSDI or SSI: type each paycheck and see
         whether it is a trial work month, whether it is over the SGA limit, and
         an SSI estimate with every step shown. It is not a government app, and
