@@ -27,21 +27,40 @@ export function isCurrencyCode(code        )          {
 }
 
 /**
+ * One formatter per currency and number of decimals, kept for as long as the app
+ * is open. On Android each `new Intl.NumberFormat` builds a Java formatter, and a
+ * long list formats hundreds of amounts every time it is drawn. null = this
+ * runtime does not know the code.
+ */
+const formatters = new Map                                  ();
+
+function formatterFor(currency        , maximumFractionDigits        )                           {
+  const key = `${currency}/${maximumFractionDigits}`;
+  let f = formatters.get(key);
+  if (f === undefined) {
+    try {
+      f = new Intl.NumberFormat(undefined, { style: 'currency', currency, minimumFractionDigits: 2, maximumFractionDigits });
+    } catch {
+      f = null;
+    }
+    formatters.set(key, f);
+  }
+  return f;
+}
+
+/**
  * "$12.50", "£3.20", "CA$4.00". Falls back to "XYZ 12.50" if this runtime's
  * Intl does not know the code, so a typo in Settings never crashes a screen.
  */
 export function formatMoney(cents        , currency = 'USD')         {
   const amount = roundCents(cents) / 100;
   try {
-    return new Intl.NumberFormat(undefined, {
-      style: 'currency',
-      currency,
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    }).format(amount);
+    const f = formatterFor(currency, 2);
+    if (f) return f.format(amount);
   } catch {
-    return `${currency} ${amount.toFixed(2)}`;
+    // Some runtimes only refuse a code when they format with it.
   }
+  return `${currency} ${amount.toFixed(2)}`;
 }
 
 /** Unit costs are often fractions of a cent: show up to 4 decimals of the currency, trimmed. */
@@ -49,15 +68,12 @@ export function formatUnitCost(cents        , currency = 'USD')         {
   const amount = cents / 100;
   if (Math.abs(cents) >= 100 || Number.isInteger(cents)) return formatMoney(cents, currency);
   try {
-    return new Intl.NumberFormat(undefined, {
-      style: 'currency',
-      currency,
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 4,
-    }).format(amount);
+    const f = formatterFor(currency, 4);
+    if (f) return f.format(amount);
   } catch {
-    return `${currency} ${amount.toFixed(4).replace(/0+$/, '').replace(/\.$/, '')}`;
+    // As in formatMoney.
   }
+  return `${currency} ${amount.toFixed(4).replace(/0+$/, '').replace(/\.$/, '')}`;
 }
 
 /**
