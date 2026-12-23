@@ -1,0 +1,97 @@
+/* /work-months/trial-work-month-log/: the log on a laptop, on a phone (one card per
+   month) and on paper (one US Letter page, portrait, black on white). */
+
+.doc-inner.log-page { max-width: none; }
+.log-page > p, .log-page > ul, .log-page > ol, .log-page > section, .log-app { max-width: 42rem; }
+.log-page > .backlink { margin-bottom: 1.5rem; }
+.log-page h1 { max-width: none; }
+.log-page > section { padding-block: 0; }
+.log-page > section p { max-width: none; }
+
+.log-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-block: 1.25rem; }
+.log-page button {
+  font: 600 1rem var(--display); padding: 0.75rem 1.5rem; cursor: pointer;
+  border: 1px solid var(--ink); border-radius: 2px; background: var(--ink); color: #fff;
+}
+.log-page button[hidden] { display: none; }
+.log-page #log-more { background: var(--surface); color: var(--ink); }
+
+.log { background: #fff; color: #000; border: 1px solid var(--rule); padding: 1.25rem; font-family: var(--display); max-width: 56rem; }
+.log input, .log textarea, .log select {
+  font: 400 1rem/1.25 Arial, Helvetica, sans-serif; width: 100%; min-width: 0; margin: 0;
+  border: 0; border-radius: 0; background: transparent; color: #000;
+}
+.log textarea { display: block; resize: none; overflow: hidden; }
+.log-top { display: flex; align-items: flex-end; gap: 1rem; }
+.log-top .log-title { margin: 0; font-weight: 700; font-size: 1.1875rem; line-height: 1.2; color: #000; white-space: nowrap; }
+.log-top label { display: flex; flex: 3; align-items: flex-end; gap: 0.4rem; font-size: 0.875rem; font-weight: 600; min-width: 0; }
+.log-top label.log-no { flex: 1; }
+.log-top input { border-bottom: 1px solid #000; padding: 0.15rem 0.25rem; }
+.doc .log-rule, .doc .log-foot { color: #000; font: 400 0.875rem/1.4 Arial, Helvetica, sans-serif; margin: 0.75rem 0 0; }
+.doc .log-foot { font-size: 0.8125rem; margin-top: 0.5rem; }
+.doc .log strong { color: #000; font-weight: 700; }
+
+.doc .log table { table-layout: fixed; margin: 0.75rem 0 0; font-variant-numeric: tabular-nums; }
+.doc .log th, .doc .log td { border: 1px solid #000; padding: 0; height: 3rem; vertical-align: middle; }
+.doc .log th { font: 600 0.75rem/1.2 var(--display); letter-spacing: 0; text-transform: none; color: #000; text-align: center; padding: 0.25rem 0.15rem; }
+.log th:nth-child(1) { width: 3.5%; }
+.log thead th:nth-child(2) { width: 12%; }
+.log thead th:nth-child(3) { width: 20%; }
+.log thead th:nth-child(4) { width: 12%; }
+.log thead th:nth-child(5) { width: 11%; }
+.log thead th:nth-child(6) { width: 11.5%; }
+.log thead th:nth-child(7) { width: 9%; }
+.log td input, .log td select, .log td textarea { padding: 0.2rem 0.3rem; height: 2.95rem; }
+.log td input[inputmode] { text-align: right; }
+.log td [data-col="count"], .log td select { text-align: center; text-align-last: center; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media screen {
+  .log input:focus, .log select:focus, .log textarea:focus { outline: 2px solid var(--brass); outline-offset: -2px; }
+}
+.log-more { display: none; }
+
+.log-app { display: flex; gap: 2rem; align-items: flex-start; }
+.log-app img { flex: none; width: 11rem; height: auto; border: 1px solid var(--rule); margin-top: 1rem; }
+
+@media screen and (max-width: 860px) {
+  .log { padding: 1rem; }
+  .log-top { flex-wrap: wrap; gap: 0.75rem 1rem; }
+  .log-top .log-title { flex: 1 0 100%; }
+  .log table, .log tbody { display: block; }
+  .log thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .log tr { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; border-top: 2px solid #000; padding-block: 0.75rem 1rem; }
+  .doc .log th, .doc .log td { border: 0; height: auto; width: auto; }
+  .doc .log tr > th { grid-column: 1 / -1; text-align: left; font-size: 0.9375rem; padding: 0; }
+  .log tbody th::before { content: "Line "; }
+  .log td { display: flex; flex-direction: column; justify-content: flex-end; }
+  .log td::before { content: attr(data-label); font: 400 0.8125rem/1.2 Arial, Helvetica, sans-serif; margin-bottom: 0.2rem; }
+  .log td:nth-child(3), .log td:nth-child(8) { grid-column: 1 / -1; }
+  .log td:nth-child(2) { grid-column: 1 / -1; }
+  .log td input, .log td select { height: 2.75rem; border: 1px solid var(--muted); border-radius: 2px; }
+  .log td textarea { height: 3.25rem; border: 1px solid var(--muted); border-radius: 2px; }
+  .log.short tbody tr:nth-child(n+4) { display: none; }
+  .log-foot { overflow-wrap: anywhere; }
+  .log-more { display: block; }
+}
+@media screen and (max-width: 480px) {
+  .log-app { display: block; }
+}
+
+@page { size: letter portrait; margin: 0.45in; }
+@media print {
+  .masthead, footer, .log-page > :not(.log) { display: none !important; }
+  .shell, .doc { padding: 0; margin: 0; max-width: none; }
+  .log { border: 0; padding: 0 1px; max-width: none; break-inside: avoid; }
+  .log-top .log-title { font-size: 16pt; }
+  .log-top label { font-size: 11pt; }
+  .doc .log-rule { font-size: 10pt; margin-top: 0.12in; }
+  .doc .log table { margin-top: 0.12in; }
+  .doc .log thead th { font-size: 9pt; height: 0.5in; }
+  .doc .log tbody th, .doc .log tbody td { height: 0.6in; }
+  .log td input, .log td select, .log td textarea { font-size: 10pt; height: 0.58in; padding: 0.03in 0.05in; }
+  .log td textarea { padding-top: 0.12in; }
+  .log td select { appearance: none; opacity: 1; }
+  .log input:focus, .log select:focus, .log textarea:focus { outline: none; caret-color: transparent; }
+  .doc .log-foot { font-size: 9pt; margin-top: 0.1in; }
+}
