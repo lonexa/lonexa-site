@@ -414,6 +414,9 @@ ${rows}
       exact rows. An item a guide doesn&rsquo;t list is shown as &mdash;.
     </p>
     <p>
+      Have a whole bag? <a href="/thriftworth/bag-of-clothes-donation-value/">Add up a bag of clothes</a>.
+    </p>
+    <p>
       Jump to:
       ${Object.entries(GROUPS).map(([k, l]) => `<a href="#${k}">${typo(l)}</a>`).join(' &middot;\n      ')}
     </p>
