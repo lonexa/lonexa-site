@@ -59,7 +59,7 @@ ${faq}
   <header class="masthead">
     <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
     <nav>
-      <a href="/${p.slug}/">${p.appHtml}</a>
+      <a href="/${p.slug}/">${p.navLabel ?? p.appHtml}</a>
       <a href="#faq">Questions</a>
       <a href="/${p.slug}/privacy/">Privacy</a>
     </nav>

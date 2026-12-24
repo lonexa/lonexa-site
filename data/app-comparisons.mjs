@@ -252,7 +252,7 @@ export const PAGES = [
     link: 'Fieldwork trackers compared',
   },
   {
-    slug: 'maker-cost', topic: 'best-craft-pricing-app', pkg: 'ai.lonexa.makercost', appHtml: 'Craft Cost Pricing Calculator', checked: CHECKED,
+    slug: 'maker-cost', topic: 'best-craft-pricing-app', pkg: 'ai.lonexa.makercost', appHtml: 'Craft Cost Pricing Calculator', navLabel: 'Pricing app', checked: CHECKED,
     title: 'Best craft pricing calculator apps for Android (2026)',
     description: 'Six craft pricing apps compared: free limits, ads, Etsy fees, stock tracking and one-time prices, for crochet, candles, vinyl, jewelry and more.',
     h1: 'The best craft pricing calculator apps',
