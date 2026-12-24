@@ -272,6 +272,19 @@ export function withhold(book: Book, d: Draft): Withholding {
   return { ss, medicare, catchUp, missed, crosses, waiting: false, net, problem: net < 0 ? 'What you take out is more than the pay.' : null };
 }
 
+/**
+ * A saved check, opened again. What it took is history, so it stays until
+ * something that sets it is changed: the day, the pay, the income tax, who
+ * covers it or the catch-up. Settings changed since then are for the next check.
+ */
+export function withholdAgain(book: Book, d: Draft, saved: Pick<Paid, 'paidOn' | 'gross' | 'fed' | 'state' | 'familyPays' | 'coverage' | 'ss' | 'medicare'> & { catchUp: number }): Withholding {
+  const w = withhold(book, d);
+  const changed = (['paidOn', 'gross', 'fed', 'state', 'familyPays', 'coverage'] as const).some((k) => d[k] !== saved[k]) || d.catchUp !== (saved.catchUp !== 0);
+  if (changed || !taxYear(yearOf(d.paidOn))) return w;
+  const { ss, medicare, catchUp } = saved;
+  return { ...w, ss, medicare, catchUp, waiting: w.waiting && ss + medicare === 0, net: d.gross - d.fed - d.state - ss - medicare, problem: null };
+}
+
 export interface SetAside {
   /** Withheld from them for the IRS on this check. */
   fromPay: number;
