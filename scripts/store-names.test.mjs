@@ -33,4 +33,18 @@ describe('Google Play names', () => {
       assert.ok(read('legal/index.html').includes(`<strong>${esc(storeName)}</strong> (${name} on your phone)`), 'legal list');
     });
   }
+
+  it('the ThriftWorth value and bag pages use the Google Play name', () => {
+    const { name, storeName } = apps.find((a) => a.slug === 'thriftworth');
+    const items = JSON.parse(read('data/thriftworth-values.json')).items.map((i) => `value/${i.slug}/`);
+    for (const dir of ['bag-of-clothes-donation-value/', 'value/', ...items]) {
+      const page = read(`thriftworth/${dir}index.html`);
+      assert.ok(page.includes(`<a href="/thriftworth/">${esc(storeName)}</a>`), `${dir} link to the app`);
+      const left = page
+        .replace(`${name} does not represent a government entity`, '') // the app's own disclaimer, word for word
+        .replace(`Once installed, it is called ${name} on your phone.`, '')
+        .replace(`${name} is the name on your phone of our app`, '');
+      assert.ok(!left.includes(name), `${dir} still says ${name}`);
+    }
+  });
 });

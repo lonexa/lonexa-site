@@ -101,6 +101,7 @@ const APPS = [
     // Local profile, like Booth Log: no account and no server, so no /delete/.
     slug: 'thriftworth',
     name: 'ThriftWorth',
+    storeName: 'Donation Value Guide & Tracker',
     docs: ['privacy', 'terms'],
   },
   {

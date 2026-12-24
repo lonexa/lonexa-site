@@ -390,7 +390,7 @@
         ["gwwy", "Toys, games, sports equipment", "Board games", 1, 1], ["gwwy", "Toys, games, sports equipment", "Puzzles", 0.5, 0.5],
         ["gwwy", "Toys, games, sports equipment", "Stuffed animals", 0.5, 1]
       ],
-      "tip": "The guides list only board games, puzzles and stuffed animals. For other toys, ThriftWorth lets you enter your own figure; the IRS standard is what a buyer would pay for it used." },
+      "tip": "The guides list only board games, puzzles and stuffed animals. For other toys, our Android app lets you enter your own figure; the IRS standard is what a buyer would pay for it used." },
     { "slug": "baby-gear", "name": "Crib, high chair and stroller", "noun": "donated baby furniture", "group": "toys", "inApp": true,
       "rows": [
         ["sa", "Furniture", "Crib (w/mattress)", 26, 104], ["sa", "Furniture", "High Chair", 10, 52],
