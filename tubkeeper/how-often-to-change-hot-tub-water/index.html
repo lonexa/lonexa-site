@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Hand-written page. Every day count is checked against the app's own schedule
+     code by scripts/tubkeeper-water-change.test.mjs. -->
+<title>How often should you change hot tub water? By gallons and use | Tubkeeper</title>
+<meta name="description" content="Every 3 to 4 months for most hot tubs, 1 to 3 months for an inflatable, sooner with heavy use. Work out your own date from gallons and soakers.">
+<link rel="canonical" href="https://lonexa.ai/tubkeeper/how-often-to-change-hot-tub-water/">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="How often should you change hot tub water?">
+<meta property="og:description" content="Every 3 to 4 months for most hot tubs, 1 to 3 months for an inflatable, sooner with heavy use. Work out your own date from gallons and soakers.">
+<meta property="og:url" content="https://lonexa.ai/tubkeeper/how-often-to-change-hot-tub-water/">
+<meta property="og:image" content="https://lonexa.ai/assets/tubkeeper/4-drain-schedule.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How often should I change my hot tub water?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every three to four months for most built-in hot tubs, according to Jacuzzi, Hot Spring and Hydropool. Change it sooner if a lot of people use the tub: gallons divided by three, divided by the average number of soakers a day, gives the days."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often should I change inflatable hot tub water?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every one to three months, says Bestway, which makes SaluSpa. Inflatable tubs hold less water, so the same number of people wears it out faster."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often should I change hot tub water if it’s not used?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The use formula never comes due for an empty tub, so go by the calendar. Three to four months is the usual advice, and Hydropool says a lightly used tub may stretch to six. Keep testing it in between."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I still have to change the water if it’s clear?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Dissolved solids build up even in water that looks clear. Jacuzzi says to drain when total dissolved solids pass 1,500 ppm."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
+    <nav>
+      <a href="/tubkeeper/">Tubkeeper</a>
+      <a href="/tubkeeper/dose/">Dose guides</a>
+      <a href="/tubkeeper/privacy/">Privacy</a>
+    </nav>
+  </header>
+</div>
+
+<div class="shell doc">
+  <div class="doc-inner">
+    <a class="backlink" href="/tubkeeper/">&larr; Tubkeeper</a>
+    <h1>How often should you change hot tub water?</h1>
+
+    <p class="lede">
+      <strong>Every three to four months</strong> for most hot tubs, and <strong>every one to three months</strong> for an inflatable. The more people soak, and the smaller the tub, the sooner it needs changing.
+    </p>
+    <p>
+      Jacuzzi&rsquo;s formula turns that into days: <strong>gallons &divide; 3 &divide; the average number of people who use it each day</strong>. A 300-gallon tub with three people a day needs new water every <span data-gallons="300" data-soaks="21">33 days</span>.
+    </p>
+
+    <h2>Work out your date</h2>
+    <p>Count each person each time: two people, three evenings a week, is 6 soaks. Nothing you type leaves this page.</p>
+    <form class="calc" id="water-calc" autocomplete="off">
+      <div class="calc-fields">
+        <div class="calc-field"><label for="w-gallons">Gallons in the tub</label><input id="w-gallons" type="text" inputmode="decimal" value="350"></div>
+        <div class="calc-field"><label for="w-soaks">Soaks a week</label><input id="w-soaks" type="text" inputmode="decimal" value="14"></div>
+        <div class="calc-field"><label for="w-type">Longest wait</label><select id="w-type"><option value="120">Built-in: 120 days</option><option value="90">Inflatable: 90 days</option></select></div>
+        <div class="calc-field"><label for="w-last">Last water change (optional)</label><input id="w-last" type="date"></div>
+      </div>
+      <div class="calc-out" id="water-out" aria-live="polite"></div>
+      <noscript><p>The calculator needs JavaScript. The table below works without it.</p></noscript>
+    </form>
+
+    <h2>By tub size and use</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Tub</th><th>7 soaks a week</th><th>14 a week</th><th>21 a week</th><th>28 a week</th></tr></thead>
+        <tbody>
+          <tr><td>200 gallons</td><td data-gallons="200" data-soaks="7">66 days</td><td data-gallons="200" data-soaks="14">33 days</td><td data-gallons="200" data-soaks="21">22 days</td><td data-gallons="200" data-soaks="28">16 days</td></tr>
+          <tr><td>250 gallons</td><td data-gallons="250" data-soaks="7">83 days</td><td data-gallons="250" data-soaks="14">41 days</td><td data-gallons="250" data-soaks="21">27 days</td><td data-gallons="250" data-soaks="28">20 days</td></tr>
+          <tr><td>300 gallons</td><td data-gallons="300" data-soaks="7">100 days</td><td data-gallons="300" data-soaks="14">50 days</td><td data-gallons="300" data-soaks="21">33 days</td><td data-gallons="300" data-soaks="28">25 days</td></tr>
+          <tr><td>350 gallons</td><td data-gallons="350" data-soaks="7">116 days</td><td data-gallons="350" data-soaks="14">58 days</td><td data-gallons="350" data-soaks="21">38 days</td><td data-gallons="350" data-soaks="28">29 days</td></tr>
+          <tr><td>400 gallons</td><td data-gallons="400" data-soaks="7">120 days*</td><td data-gallons="400" data-soaks="14">66 days</td><td data-gallons="400" data-soaks="21">44 days</td><td data-gallons="400" data-soaks="28">33 days</td></tr>
+          <tr><td>500 gallons</td><td data-gallons="500" data-soaks="7">120 days*</td><td data-gallons="500" data-soaks="14">83 days</td><td data-gallons="500" data-soaks="21">55 days</td><td data-gallons="500" data-soaks="28">41 days</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>* The formula gives longer than 120 days here, so the four-month limit applies. For an inflatable, stop at 90 days.</p>
+
+    <h2>What the makers say</h2>
+    <ul>
+      <li><strong>Jacuzzi:</strong> every three to four months on average, adjusted with the formula above.</li>
+      <li><strong>Hot Spring:</strong> every three to four months for most spas with traditional water care. With a salt water system, the water can last up to a year.</li>
+      <li><strong>Hydropool:</strong> every three to four months, about every two to three with heavier use, and up to six if you use it less.</li>
+      <li><strong>Bestway (SaluSpa inflatables):</strong> every one to three months.</li>
+    </ul>
+    <p>If your owner&rsquo;s manual gives a shorter time, follow the manual.</p>
+
+    <h2>Change it now if</h2>
+    <ul>
+      <li>It stays cloudy or foamy after you&rsquo;ve balanced it.</li>
+      <li>It smells bad.</li>
+      <li>The chemicals stop working as they should, or it takes more sanitizer than usual for no clear reason.</li>
+      <li>Total dissolved solids are over 1,500 ppm, if your kit measures them.</li>
+    </ul>
+
+    <h2>After the refill</h2>
+    <p>
+      Turn the power off at the breaker before you drain, and clean the shell and filter while it&rsquo;s empty. Then test the new water before anyone gets in. Balance alkalinity first, then pH, then calcium hardness, then sanitizer. Our <a href="/tubkeeper/dose/">dose guides</a> give the amounts for tubs from 200 to 700 gallons.
+    </p>
+
+    <h2>Keeping the date on your phone</h2>
+    <p>
+      We make <a href="/tubkeeper/">Tubkeeper</a>, an Android app that does this count for you. Log who soaked and the drain date moves with it, never later than the maximum you set. The drain date, test log and history are free, with no account. A one-time US$6.99 purchase adds reminders and every chemical dose after the first. It&rsquo;s available in the United States.
+    </p>
+    <p style="margin-top:1.5rem">
+      <a class="cta" href="https://play.google.com/store/apps/details?id=ai.lonexa.tubkeeper&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3Dtubkeeper-how-often-to-change-hot-tub-water">Get Tubkeeper on Google Play &rarr;</a>
+    </p>
+
+    <h2>Questions</h2>
+    <h3>How often should I change my hot tub water?</h3>
+    <p>Every three to four months for most built-in hot tubs, according to Jacuzzi, Hot Spring and Hydropool. Change it sooner if a lot of people use the tub: gallons divided by three, divided by the average number of soakers a day, gives the days.</p>
+    <h3>How often should I change inflatable hot tub water?</h3>
+    <p>Every one to three months, says Bestway, which makes SaluSpa. Inflatable tubs hold less water, so the same number of people wears it out faster.</p>
+    <h3>How often should I change hot tub water if it’s not used?</h3>
+    <p>The use formula never comes due for an empty tub, so go by the calendar. Three to four months is the usual advice, and Hydropool says a lightly used tub may stretch to six. Keep testing it in between.</p>
+    <h3>Do I still have to change the water if it’s clear?</h3>
+    <p>Yes. Dissolved solids build up even in water that looks clear. Jacuzzi says to drain when total dissolved solids pass 1,500 ppm.</p>
+
+    <h2 id="sources">Sources</h2>
+    <ul>
+      <li><a href="https://www.jacuzzi.com/en-us/How-Often-to-Change-Hot-Tub-Water.html">Jacuzzi: how often to change hot tub water</a>. The formula, three to four months, the warning signs and the 1,500 ppm figure.</li>
+      <li><a href="https://www.hotspring.com/faq/how-often-should-you-change-hot-tub-water">Hot Spring: how often should you change hot tub water?</a> Three to four months, and salt systems.</li>
+      <li><a href="https://www.hydropoolhottubs.com/Learning-Centre/Blogs/how-often-change-hot-tub-water">Hydropool: how often should you change hot tub water?</a> Heavier and lighter use, and signs it&rsquo;s time.</li>
+      <li><a href="https://bestwayusa.com/blogs/news/how-to-keep-your-inflatable-hot-tub-water-clean">Bestway: how to change inflatable hot tub water</a>. One to three months.</li>
+    </ul>
+    <p>Read on 24&nbsp;December&nbsp;2026. General information. A schedule can&rsquo;t tell you the water is safe; only a fresh test tells you what&rsquo;s in it today.</p>
+  </div>
+</div>
+
+<div class="shell">
+  <footer>
+    <span>&copy; 2026 Lonexa LLC. Not affiliated with Jacuzzi, Hot Spring, Hydropool or Bestway.</span>
+    <span>
+      <a href="/tubkeeper/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
+      <a href="/tubkeeper/terms/">Terms</a>
+    </span>
+  </footer>
+</div>
+
+<script type="module" src="/assets/tubkeeper/water-change.js"></script>
+</body>
+</html>
