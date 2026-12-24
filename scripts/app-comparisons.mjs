@@ -80,10 +80,10 @@ ${p.disclaimer ? `    <aside class="gov-disclaimer" role="note" aria-label="Disc
 ` : ''}
     <h2>${p.tableTitle}</h2>
     <div class="table-wrap">
-      <table>
+      <table class="compare">
         <thead><tr><th>App</th><th>Good for</th><th>Cost (US)</th><th>Know first</th></tr></thead>
         <tbody>
-${p.rows.map((r) => `          <tr><td>${r.url ? `<a href="${r.url}">${r.name}</a>` : `<strong>${r.name}</strong>`}</td><td>${r.good}</td><td>${r.cost}</td><td>${r.know}</td></tr>`).join('\n')}
+${p.rows.map((r) => `          <tr><td>${r.url ? `<a href="${r.url}">${r.name}</a>` : `<strong>${r.name}</strong>`}</td><td data-label="Good for">${r.good}</td><td data-label="Cost">${r.cost}</td><td data-label="Know first">${r.know}</td></tr>`).join('\n')}
         </tbody>
       </table>
     </div>

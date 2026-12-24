@@ -630,3 +630,13 @@ table.fairs tr:target { background: #FFF8E6; }
   .clear-labels .table-wrap th, .clear-labels .table-wrap td { padding-inline: 0 0.6rem; }
   .clear-labels .table-wrap th { letter-spacing: 0.04em; }
 }
+
+/* App comparison tables: one stacked block per app on a phone, so the price is never off screen. */
+@media (max-width: 640px) {
+  .compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .compare, .compare tbody, .compare tr, .compare td { display: block; width: auto; }
+  .compare tr { padding: 0.9rem 0; border-bottom: 1px solid var(--rule); }
+  .compare td { padding: 0.15rem 0; border: 0; }
+  .compare td:first-child { font-weight: 600; }
+  .compare td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); }
+}
