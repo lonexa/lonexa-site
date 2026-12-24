@@ -596,12 +596,13 @@ function lastmod(file) {
 }
 
 /**
- * Every Play link carries an install referrer naming the page it came from,
+ * Every Play link to one of our apps (ai.lonexa.*; other companies' apps on the
+ * comparison pages are linked plainly) carries an install referrer naming the page it came from,
  * so Play Console's acquisition report can say which page sent an install.
  * The marketing pages are hand-written, so the build cannot add it for you;
  * it fails instead, and prints the exact href to paste in.
  */
-const PLAY_HREF = /href="(https:\/\/play\.google\.com\/store\/apps\/details\?id=[^"]*)"/g;
+const PLAY_HREF = /href="(https:\/\/play\.google\.com\/store\/apps\/details\?id=ai\.lonexa\.[^"]*)"/g;
 
 const urls = [];
 for (const file of findPages().sort()) {
