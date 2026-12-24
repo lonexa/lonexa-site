@@ -27,6 +27,9 @@ const ROOT = new URL('../', import.meta.url);
 const DATA = JSON.parse(readFileSync(new URL('data/thriftworth-values.json', ROOT), 'utf8'));
 const { sources: SOURCES, groups: GROUPS, items: ITEMS, checked: CHECKED } = DATA;
 
+/** The app's Google Play title: the `storeName` build.mjs gives it (scripts/store-names.test.mjs checks they match). */
+const APP = 'Donation Value Guide &amp; Tracker';
+
 const PLAY = 'https://play.google.com/store/apps/details?id=ai.lonexa.thriftworth';
 const playHref = (dir) =>
   `${PLAY}&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3D${dir.replace(/\/$/, '').split('/').join('-')}`;
@@ -181,7 +184,7 @@ ${ldjson}
   <header class="masthead">
     <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
     <nav>
-      <a href="/thriftworth/">ThriftWorth</a>
+      <a href="/thriftworth/">${APP}</a>
       <a href="/thriftworth/value/">All items</a>
       <a href="/thriftworth/privacy/">Privacy</a>
     </nav>
@@ -239,23 +242,24 @@ const taxSection = `
 function thriftworthSection(item, s, dir) {
   const inApp = item.inApp && s.sa.length;
   const which = inApp
-    ? `ThriftWorth has the Salvation Army guide built in, including ${typo(joinList(s.sa.map(rowName).slice(0, 3)))}${s.sa.length > 3 ? ' and the rest of the rows above' : ''}. Pick the item and its condition and it suggests a value: good condition uses the low end of the range, like new the high end. You can change any figure.`
-    : `ThriftWorth has the Salvation Army guide built in, and ${typo(lower(item.name))} isn&rsquo;t one of its rows. Add it as your own item with the value you choose from the ranges above; the app marks it as your own estimate, so you always know which figures came from the guide.`;
+    ? `The app has the Salvation Army guide built in, including ${typo(joinList(s.sa.map(rowName).slice(0, 3)))}${s.sa.length > 3 ? ' and the rest of the rows above' : ''}. Pick the item and its condition and it suggests a value: good condition uses the low end of the range, like new the high end. You can change any figure.`
+    : `The app has the Salvation Army guide built in, and ${typo(lower(item.name))} isn&rsquo;t one of its rows. Add it as your own item with the value you choose from the ranges above; the app marks it as your own estimate, so you always know which figures came from the guide.`;
   return `
-    <h2>Logging it with ThriftWorth</h2>
+    <h2>Logging it on your phone</h2>
     <p>
-      <a href="/thriftworth/">ThriftWorth</a> is our Android donation tracker.
+      <a href="/thriftworth/">${APP}</a> is our Android donation
+      tracker. Once installed, it is called ThriftWorth on your phone.
       ${which}
     </p>
     <p>
       It keeps a photo of each receipt inside the app, adds up the year, and
       tells you when you reach the $250, $500 and $5,000 points above. Your
       records stay on your phone, with no account. Logging is free;
-      <strong>ThriftWorth Pro is a one-time US$7.99 purchase</strong> that adds
+      <strong>Pro is a one-time US$7.99 purchase</strong> that adds
       a Form 8283 worksheet PDF and a statement for each drop-off.
     </p>
     <p style="margin-top:1.5rem">
-      <a class="cta" href="${playHref(dir)}">Get ThriftWorth on Google Play &rarr;</a>
+      <a class="cta" href="${playHref(dir)}">Get it on Google Play &rarr;</a>
     </p>`;
 }
 
@@ -341,7 +345,7 @@ ${sourcesSection(s.sources)}
     dir,
     html: page({
       dir,
-      title: `${item.name} donation value: Goodwill and Salvation Army guides | ThriftWorth`,
+      title: `${item.name} donation value: Goodwill and Salvation Army guides | Lonexa`,
       description: `What ${item.noun} is worth for a tax deduction: low and high values from ${nGuides}, each linked, plus how to log it and when Form 8283 applies.`,
       h1: `${typo(item.name)} donation value`,
       body,
@@ -423,18 +427,19 @@ ${rows}
 ${groups}
 ${taxSection}
 
-    <h2>Logging donations with ThriftWorth</h2>
+    <h2>Logging donations on your phone</h2>
     <p>
-      <a href="/thriftworth/">ThriftWorth</a> is our Android donation tracker.
+      <a href="/thriftworth/">${APP}</a> is our Android donation
+      tracker. Once installed, it is called ThriftWorth on your phone.
       It has the Salvation Army guide built in: pick an item and its condition and
       it suggests a value from the guide&rsquo;s range, which you can change. It
       keeps receipt photos, adds up the year against the IRS thresholds above, and
       keeps everything on your phone with no account. Logging is free;
-      <strong>ThriftWorth Pro is a one-time US$7.99 purchase</strong> for the Form
+      <strong>Pro is a one-time US$7.99 purchase</strong> for the Form
       8283 worksheet and per-drop-off statement PDFs.
     </p>
     <p style="margin-top:1.5rem">
-      <a class="cta" href="${playHref(dir)}">Get ThriftWorth on Google Play &rarr;</a>
+      <a class="cta" href="${playHref(dir)}">Get it on Google Play &rarr;</a>
     </p>
 
     <h2>Questions</h2>
@@ -446,13 +451,13 @@ ${sourcesSection(SOURCE_ORDER)}
     dir,
     html: page({
       dir,
-      title: 'Donation value guide: what used clothes, furniture and more are worth | ThriftWorth',
+      title: 'Donation value guide: what used clothes, furniture and more are worth | Lonexa',
       description: `Donation values for ${ITEMS.length} common items, from the Salvation Army guide and four regional Goodwill guides, each figure linked to its source, plus how to log donations for taxes.`,
       h1: 'Donation value guide: what used items are worth',
       body,
       ldjson: faqJsonLd(faq),
       backHref: '/thriftworth/',
-      backLabel: 'ThriftWorth',
+      backLabel: APP,
     }),
   };
 }

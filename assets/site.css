@@ -80,6 +80,8 @@ body {
 
 .masthead nav a { color: var(--muted); text-decoration: none; white-space: nowrap; }
 .masthead nav a:hover { color: var(--brass); }
+/* A long app name in the nav takes a second line instead of running off a small phone. */
+@media (max-width: 389px) { .masthead nav a { white-space: normal; text-align: right; } }
 
 /* ---------- the increment rule (signature) ----------
    A machinist's scale: minor ticks every 9px, major every 45px. The product
