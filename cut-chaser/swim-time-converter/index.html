@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Hand-written page. scripts/cut-chaser-converter.test.mjs checks every
+     example, factor and comparison on it. -->
+<title>Swim time converter: SCY, LCM and SCM (yards to meters) | Cut Chaser</title>
+<meta name="description" content="Convert a swim time between short course yards, long course meters and short course meters. An estimate, with the published formula shown and a check against USA Swimming's own cuts.">
+<link rel="canonical" href="https://lonexa.ai/cut-chaser/swim-time-converter/">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Swim time converter: SCY, LCM and SCM">
+<meta property="og:description" content="Yards to long course or short course meters, and back. An estimate, with the published formula and how far off it tends to be.">
+<meta property="og:url" content="https://lonexa.ai/cut-chaser/swim-time-converter/">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I convert a short course yards time to long course meters?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For events up to 200, multiply the yards time by 1.11, then add turn time for every 50: 0.80 seconds in freestyle and IM, 0.70 in fly, 0.60 in backstroke and 1.00 in breaststroke. A 1:05.32 in the 100 yard free comes to about 1:14.11 in long course meters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I convert a 500 yard free to a 400 meter free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply the 500 yard time by 0.8925 for a 50-meter pool, or by 0.875 for a 25-meter pool. A 6:10.00 for 500 yards is roughly 5:30.23 for 400 long course meters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a converted time official?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is an estimate. Some meets accept converted times for entry and many do not, so follow the meet announcement and use the method it names."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does another converter give a different answer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is more than one set of factors. High schools and colleges have their own charts, and club software lets each team change its numbers. This page uses the formula SportsEngine Motion publishes for USA Swimming teams."
+      }
+    }
+  ]
+}
+</script>
+<script type="module" src="/assets/cut-chaser/converter.js"></script>
+</head>
+<body>
+
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
+    <nav>
+      <a href="/cut-chaser/">Cut Chaser</a>
+      <a href="/cut-chaser/times/">Time standards</a>
+      <a href="#faq">Questions</a>
+    </nav>
+  </header>
+</div>
+
+<div class="shell doc">
+  <div class="doc-inner">
+    <a class="backlink" href="/cut-chaser/">&larr; Cut Chaser</a>
+    <h1>Swim time converter: yards, long course and short course meters</h1>
+
+    <p class="lede">Type a time to see roughly what it is worth in the other two pools. <strong>The answer is an estimate, not an official time.</strong> It uses the <a href="https://motion-help.sportsengine.com/en/articles/8538107-how-to-perform-course-conversion-factoring-of-times">formula SportsEngine Motion publishes</a> for USA Swimming teams.</p>
+
+    <form class="calc" id="swim-calc" autocomplete="off">
+      <div class="calc-fields">
+        <div class="calc-field"><label for="s-time">Time</label><input id="s-time" name="time" type="text" value="1:05.32" aria-describedby="s-help"></div>
+        <div class="calc-field"><label for="s-event">Event</label><select id="s-event" name="event"><option value="50 free">50 Free</option><option value="100 free" selected>100 Free</option><option value="200 free">200 Free</option><option value="500 free">500 Free yards / 400 Free meters</option><option value="1000 free">1000 Free yards / 800 Free meters</option><option value="1650 free">1650 Free yards / 1500 Free meters</option><option value="50 back">50 Back</option><option value="100 back">100 Back</option><option value="200 back">200 Back</option><option value="50 breast">50 Breast</option><option value="100 breast">100 Breast</option><option value="200 breast">200 Breast</option><option value="50 fly">50 Fly</option><option value="100 fly">100 Fly</option><option value="200 fly">200 Fly</option><option value="100 im">100 IM</option><option value="200 im">200 IM</option><option value="400 im">400 IM</option></select></div>
+        <div class="calc-field"><label for="s-from">Swum in</label><select id="s-from" name="from"><option value="scy" selected>SCY: 25-yard pool</option><option value="lcm">LCM: 50-meter pool</option><option value="scm">SCM: 25-meter pool</option></select></div>
+      </div>
+      <div class="calc-out" id="swim-out" aria-live="polite"></div>
+      <noscript><p>The converter needs JavaScript. The formula below works by hand too.</p></noscript>
+    </form>
+    <p class="small" id="s-help">Type 1:05.32, or just 10532. Nothing you type leaves this page.</p>
+
+    <h2>The formula</h2>
+    <p>A meter is longer than a yard, so a yards time is multiplied by a factor. A 50-meter pool has half as many walls, so time is added for the missing turns. Going the other way, the turns come off first and the factor divides.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Event</th><th>Yards to LCM</th><th>Yards to SCM</th><th>SCM to LCM</th></tr></thead>
+        <tbody>
+          <tr><td>Free and IM</td><td>&times; 1.11, + 0.80 per 50</td><td>&times; 1.11</td><td>+ 0.80 per 50</td></tr>
+          <tr><td>Fly</td><td>&times; 1.11, + 0.70 per 50</td><td>&times; 1.11</td><td>+ 0.70 per 50</td></tr>
+          <tr><td>Back</td><td>&times; 1.11, + 0.60 per 50</td><td>&times; 1.11</td><td>+ 0.60 per 50</td></tr>
+          <tr><td>Breast</td><td>&times; 1.11, + 1.00 per 50</td><td>&times; 1.11</td><td>+ 1.00 per 50</td></tr>
+          <tr><td>500 yd / 400 m Free</td><td>&times; 0.8925</td><td>&times; 0.875</td><td>+ 6.40</td></tr>
+          <tr><td>1000 yd / 800 m Free</td><td>&times; 0.8925</td><td>&times; 0.875</td><td>+ 12.80</td></tr>
+          <tr><td>1650 yd / 1500 m Free</td><td>&times; 1.02</td><td>&times; 0.997</td><td>+ 24.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">SportsEngine&rsquo;s table for USA Swimming teams gives no separate factor for distance free between yards and short course meters. For those three we use the long distance factors from the first half of the same page. We round to the nearest hundredth.</p>
+
+    <h2>Examples</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Swim</th><th>Time</th><th>Sum</th><th>Estimate</th></tr></thead>
+        <tbody>
+          <tr data-conv="100 free|scy|1:05.32|lcm"><td>100 Free, SCY to LCM</td><td class="num">1:05.32</td><td>1:05.32 × 1.11 + 1.60</td><td class="num">1:14.11</td></tr>
+          <tr data-conv="500 free|scy|6:10.00|lcm"><td>500 Free, SCY to LCM</td><td class="num">6:10.00</td><td>6:10.00 × 0.8925</td><td class="num">5:30.23</td></tr>
+          <tr data-conv="100 back|lcm|1:20.00|scy"><td>100 Back, LCM to SCY</td><td class="num">1:20.00</td><td>(1:20.00 − 1.20) ÷ 1.11</td><td class="num">1:10.99</td></tr>
+          <tr data-conv="50 breast|scm|40.00|scy"><td>50 Breast, SCM to SCY</td><td class="num">40.00</td><td>40.00 ÷ 1.11</td><td class="num">36.04</td></tr>
+          <tr data-conv="400 im|scy|5:30.00|lcm"><td>400 IM, SCY to LCM</td><td class="num">5:30.00</td><td>5:30.00 × 1.11 + 6.40</td><td class="num">6:12.70</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>How far off can it be?</h2>
+    <p>USA Swimming publishes separate cuts for yards and long course, so we converted every yards cut and compared it with the real long course cut for the same age group, gender and level. Across <span data-stat="n">948</span> pairs, the typical gap was <strong><span data-stat="median">1.2</span>%</strong>. The estimate was faster than the real cut <span data-stat="fast">84</span>% of the time. Backstroke was the furthest off, about <span data-stat="back">3.4</span>% too fast.</p>
+    <p>Girls 11&ndash;12, A cuts:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Event</th><th>Yards cut</th><th>Converted</th><th>Real LCM cut</th><th>Estimate is</th></tr></thead>
+        <tbody>
+          <tr data-check="50 free"><td>50 Free</td><td class="num">29.29</td><td class="num">33.31</td><td class="num">33.19</td><td>0.12 slower</td></tr>
+          <tr data-check="100 free"><td>100 Free</td><td class="num">1:03.99</td><td class="num">1:12.63</td><td class="num">1:13.39</td><td>0.76 faster</td></tr>
+          <tr data-check="500 free"><td>500 Free / 400 Free</td><td class="num">6:14.49</td><td class="num">5:34.23</td><td class="num">5:36.79</td><td>2.56 faster</td></tr>
+          <tr data-check="100 back"><td>100 Back</td><td class="num">1:12.99</td><td class="num">1:22.22</td><td class="num">1:24.79</td><td>2.57 faster</td></tr>
+          <tr data-check="100 breast"><td>100 Breast</td><td class="num">1:22.19</td><td class="num">1:33.23</td><td class="num">1:33.99</td><td>0.76 faster</td></tr>
+          <tr data-check="100 fly"><td>100 Fly</td><td class="num">1:12.09</td><td class="num">1:21.42</td><td class="num">1:22.59</td><td>1.17 faster</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>So a converted time that just makes a long course cut may not be enough in the water. Swimmers also differ: strong turns help more in a short pool. This compares cuts, not one swimmer&rsquo;s races.</p>
+
+    <h2>When you can use a converted time</h2>
+    <ul>
+      <li><strong>For a rough goal</strong> before the first long course meet of the summer, yes.</li>
+      <li><strong>For meet entry,</strong> only if the meet announcement allows it, and with the method it names. The Team Manager manual from Hy-Tek, a meet software maker, says <a href="https://hytek.active.com/User_Guides_HTML/SwTM7/HTML/courseconversion.htm">most national and international swim organizations don&rsquo;t recognize course conversions</a>. Some local groups do: Georgia Swimming <a href="https://www.gomotionapp.com/lscszgs/__doc__/Proof%20of%20Times%20in%20SCM%20(2).pdf">accepts short course meters times</a> as proof of time using these same factors.</li>
+      <li><strong>For high school or college,</strong> use their own charts. The high school federation&rsquo;s is <a href="https://nfhs.org/resources/sports/swimming-and-diving-distance-conversion-chart">here</a>.</li>
+      <li><strong>For a B to AAAA cut,</strong> no. Look up the cut for the pool the race was in: <a href="/cut-chaser/times/">every USA Swimming motivational time</a>, and <a href="/cut-chaser/times/scy-vs-lcm/">why yards and meters have separate cuts</a>.</li>
+    </ul>
+
+    <h2>Track the real times</h2>
+    <p>Cut Chaser, our Android app, doesn&rsquo;t convert. It keeps each swim with the pool it was swum in, and shows the cut it makes there and the gap to the next one. Free for one swimmer, with no ads and no account.</p>
+    <p>
+      <a class="cta" href="https://play.google.com/store/apps/details?id=ai.lonexa.cutchaser&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3Dcut-chaser-swim-time-converter">Get Cut Chaser on Google Play &rarr;</a>
+    </p>
+
+    <section id="faq">
+      <h2>Questions</h2>
+      <h3>How do I convert a short course yards time to long course meters?</h3>
+      <p>For events up to 200, multiply the yards time by 1.11, then add turn time for every 50: 0.80 seconds in freestyle and IM, 0.70 in fly, 0.60 in backstroke and 1.00 in breaststroke. A 1:05.32 in the 100 yard free comes to about 1:14.11 in long course meters.</p>
+      <h3>How do I convert a 500 yard free to a 400 meter free?</h3>
+      <p>Multiply the 500 yard time by 0.8925 for a 50-meter pool, or by 0.875 for a 25-meter pool. A 6:10.00 for 500 yards is roughly 5:30.23 for 400 long course meters.</p>
+      <h3>Is a converted time official?</h3>
+      <p>No. It is an estimate. Some meets accept converted times for entry and many do not, so follow the meet announcement and use the method it names.</p>
+      <h3>Why does another converter give a different answer?</h3>
+      <p>There is more than one set of factors. High schools and colleges have their own charts, and club software lets each team change its numbers. This page uses the formula SportsEngine Motion publishes for USA Swimming teams.</p>
+    </section>
+
+    <h2>Sources</h2>
+    <ul>
+      <li>The method: SportsEngine Motion, <a href="https://motion-help.sportsengine.com/en/articles/8538107-how-to-perform-course-conversion-factoring-of-times">How to Perform Course Conversion/Factoring of Times</a>, dated August&nbsp;6,&nbsp;2026.</li>
+      <li>The same factors, printed by a USA Swimming local committee: Georgia Swimming, <a href="https://www.gomotionapp.com/lscszgs/__doc__/Proof%20of%20Times%20in%20SCM%20(2).pdf">Proof of Times in SCM</a> (PDF).</li>
+      <li>Hy-Tek Team Manager manual, <a href="https://hytek.active.com/User_Guides_HTML/SwTM7/HTML/courseconversion.htm">Course Conversion</a>.</li>
+      <li>National Federation of State High School Associations, <a href="https://nfhs.org/resources/sports/swimming-and-diving-distance-conversion-chart">Swimming and Diving Distance Conversion Chart</a>.</li>
+      <li>The cuts we compared with: USA Swimming&rsquo;s <a href="https://www.usaswimming.org/docs/default-source/timesdocuments/time-standards/2025/2028-motivational-standards-age-group.pdf">2028 Motivational Standards (age group) PDF</a>.</li>
+      <li>Conversion sources read Dec&nbsp;25,&nbsp;2026. Cut Chaser and Lonexa are not affiliated with or endorsed by USA Swimming, SportsEngine, Hy-Tek, Georgia Swimming or the NFHS.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="shell">
+  <footer>
+    <span>&copy; 2026 Lonexa LLC. Cut Chaser is not affiliated with or endorsed by USA Swimming.</span>
+    <span>
+      <a href="/cut-chaser/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
+      <a href="/cut-chaser/terms/">Terms</a>
+    </span>
+  </footer>
+</div>
+
+</body>
+</html>
