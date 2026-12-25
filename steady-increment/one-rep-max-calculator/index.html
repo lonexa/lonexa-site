@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Rep Max Calculator: Estimated Max and Working Weights</title>
+<meta name="description" content="Enter a weight and reps to estimate your one rep max with the Epley, Brzycki and Lombardi formulas, plus a table of working weights and plates. Pounds or kilograms.">
+<link rel="canonical" href="https://lonexa.ai/steady-increment/one-rep-max-calculator/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="One Rep Max Calculator: Estimated Max and Working Weights">
+<meta property="og:description" content="Enter a weight and reps to estimate your one rep max with the Epley, Brzycki and Lombardi formulas, plus a table of working weights and plates. Pounds or kilograms.">
+<meta property="og:url" content="https://lonexa.ai/steady-increment/one-rep-max-calculator/">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/steady-increment/calculators.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How accurate is a one rep max calculator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Close enough to plan training, not to promise a lift. A 2006 study of 70 people found that sets of 5 predicted a tested max better than sets of 10 or 20, and advised using no more than 10 reps. It covered the bench press and leg press, so other lifts may be further off."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my single not the same as the Epley number?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Epley adds a little even at one rep: 225 becomes 232.5. If you lifted a weight once and had nothing left, that weight is your max, so this page shows it as the answer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which formula should I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pick one and stay with it, so that changes in the number come from you and not the formula. Epley and Brzycki give the same answer at 10 reps. Below 10, Epley is slightly higher."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="clear-labels">
+
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
+    <nav>
+      <a href="/steady-increment/">The app</a>
+      <a href="/steady-increment/plate-calculator/">Plate calculator</a>
+    </nav>
+  </header>
+</div>
+
+<div class="shell doc calc-page">
+  <div class="doc-inner">
+    <a class="backlink" href="/steady-increment/">&larr; Steady Increment</a>
+    <h1>One rep max calculator</h1>
+
+    <form class="calc" id="orm" autocomplete="off">
+      <div class="calc-fields">
+        <div class="calc-field"><label for="orm-weight">Weight lifted</label><input id="orm-weight" type="text" inputmode="decimal" value="225"></div>
+        <fieldset><legend>Unit</legend><div class="units">
+          <label><input type="radio" name="unit" value="lb" checked><span>lb</span></label><label><input type="radio" name="unit" value="kg"><span>kg</span></label>
+        </div></fieldset>
+        <div class="calc-field"><label for="orm-reps">Reps you did</label><input id="orm-reps" type="text" inputmode="numeric" value="5"></div>
+        <div class="calc-field"><label for="orm-left">Reps you had left</label><select id="orm-left"><option value="0" selected>None</option><option value="1">1 more</option><option value="2">2 more</option><option value="3">3 more</option><option value="4">4 more</option></select></div>
+      </div>
+      <div class="calc-out" id="orm-out" aria-live="polite"><p class="big">About <strong>263 lb</strong> <span class="also">(119 kg)</span></p><p class="calc-note">Estimated one rep max. The three formulas give 253 to 264 lb.</p></div>
+      <noscript><p>The calculator needs JavaScript. The formulas below work by hand.</p></noscript>
+    </form>
+    <p>This is an estimate, not a tested max. It gets less reliable as the reps go up, so use a hard set of 10 reps or fewer. Nothing you type leaves this page.</p>
+
+    <div id="orm-tables">
+    <h2>Working weights by percentage</h2>
+    <p>&ldquo;Load&rdquo; is rounded down to a weight you can put on a <span id="orm-bar">45 lb</span> bar with standard plates.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Of max</th><th>Exact</th><th>Load</th><th>Each side</th></tr></thead>
+        <tbody id="orm-rows"><tr><td>95%</td><td class="num">249.4</td><td class="num"><strong>245</strong></td><td>45 / 45 / 10</td></tr><tr><td>90%</td><td class="num">236.3</td><td class="num"><strong>235</strong></td><td>45 / 45 / 5</td></tr><tr><td>85%</td><td class="num">223.1</td><td class="num"><strong>220</strong></td><td>45 / 35 / 5 / 2.5</td></tr><tr><td>80%</td><td class="num">210</td><td class="num"><strong>210</strong></td><td>45 / 35 / 2.5</td></tr><tr><td>75%</td><td class="num">196.9</td><td class="num"><strong>195</strong></td><td>45 / 25 / 5</td></tr><tr><td>70%</td><td class="num">183.8</td><td class="num"><strong>180</strong></td><td>45 / 10 / 10 / 2.5</td></tr><tr><td>65%</td><td class="num">170.6</td><td class="num"><strong>170</strong></td><td>35 / 25 / 2.5</td></tr><tr><td>60%</td><td class="num">157.5</td><td class="num"><strong>155</strong></td><td>45 / 10</td></tr><tr><td>55%</td><td class="num">144.4</td><td class="num"><strong>140</strong></td><td>45 / 2.5</td></tr><tr><td>50%</td><td class="num">131.3</td><td class="num"><strong>130</strong></td><td>35 / 5 / 2.5</td></tr></tbody>
+      </table>
+    </div>
+    <p>Different bar, or missing some plates? Use the <a href="/steady-increment/plate-calculator/">plate calculator</a> and tick the plates you own.</p>
+    </div>
+
+    <h2>The three formulas</h2>
+    <p>The main answer uses Epley. The other two show how far apart reasonable estimates can be.</p>
+    <div class="table-wrap" id="orm-formulas">
+      <table>
+        <thead><tr><th>Formula</th><th>Your max</th></tr></thead>
+        <tbody id="orm-formula-rows"><tr><td>Epley</td><td class="num">262.5 lb</td></tr><tr><td>Brzycki</td><td class="num">253.1 lb</td></tr><tr><td>Lombardi</td><td class="num">264.3 lb</td></tr></tbody>
+      </table>
+    </div>
+    <ul>
+      <li><strong>Epley (1985):</strong> weight &times; (1 + reps &divide; 30)</li>
+      <li><strong>Brzycki (1993):</strong> weight &times; 36 &divide; (37 &minus; reps)</li>
+      <li><strong>Lombardi (1989):</strong> weight &times; reps<sup>0.10</sup></li>
+    </ul>
+    <p>Reps you had left are added to the reps you did before the formula runs. Five reps with two left counts as seven.</p>
+
+    <h2>Let your workout log do this</h2>
+    <p>
+      <a href="/steady-increment/">Steady Increment</a> is our free workout log for Android. It estimates your max from the sets you log, using the same Epley formula and counting reps left when you record them. Each weighted lift gets a percent-of-max table rounded to what your gym can load. Then it works out the weight and reps for your next set. Every feature is free, with no ads and no account needed.
+    </p>
+    <p style="margin-top:1.5rem">
+      <a class="cta" href="https://play.google.com/store/apps/details?id=ai.lonexa.steadyincrement&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3Dsteady-increment-one-rep-max-calculator">Get it on Google Play &rarr;</a>
+    </p>
+
+    <section id="faq" style="padding-block:0">
+    <h2>Questions</h2>
+    <h3>How accurate is a one rep max calculator?</h3>
+    <p>Close enough to plan training, not to promise a lift. A 2006 study of 70 people found that sets of 5 predicted a tested max better than sets of 10 or 20, and advised using no more than 10 reps. It covered the bench press and leg press, so other lifts may be further off.</p>
+    <h3>Why is my single not the same as the Epley number?</h3>
+    <p>Epley adds a little even at one rep: 225 becomes 232.5. If you lifted a weight once and had nothing left, that weight is your max, so this page shows it as the answer.</p>
+    <h3>Which formula should I use?</h3>
+    <p>Pick one and stay with it, so that changes in the number come from you and not the formula. Epley and Brzycki give the same answer at 10 reps. Below 10, Epley is slightly higher.</p>
+    </section>
+
+    <h2 id="sources">Sources</h2>
+    <ul class="source-list">
+      <li>Epley, B. (1985). Poundage chart. In <em>Boyd Epley Workout</em>. Body Enterprises, Lincoln, Nebraska.</li>
+      <li>Brzycki, M. (1993). <a href="https://doi.org/10.1080/07303084.1993.10606684">Strength testing: predicting a one-rep max from reps-to-fatigue</a>. <em>Journal of Physical Education, Recreation &amp; Dance</em>, 64(1), 88&ndash;90.</li>
+      <li>Lombardi, V. P. (1989). <em>Beginning Weight Training</em>. W.C. Brown.</li>
+      <li>Reynolds, J. M., Gordon, T. J. and Robergs, R. A. (2006). <a href="https://pubmed.ncbi.nlm.nih.gov/16937972/">Prediction of one repetition maximum strength from multiple repetition maximum testing and anthropometry</a>. <em>Journal of Strength and Conditioning Research</em>, 20(3), 584&ndash;592.</li>
+    </ul>
+    <p>More about the app: <a href="/steady-increment/progressive-overload-app/">how it sets your next weight</a>, <a href="/steady-increment/switch/">bringing your history from another app</a>, and how it compares with <a href="/steady-increment/vs-hevy/">Hevy</a> and <a href="/steady-increment/vs-alpha-progression/">Alpha Progression</a>.</p>
+  </div>
+</div>
+
+<div class="shell">
+  <footer>
+    <span>&copy; 2026 Lonexa LLC. A Kentucky limited liability company.</span>
+    <span>
+      <a href="/steady-increment/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
+      <a href="/steady-increment/terms/">Terms</a>
+    </span>
+  </footer>
+</div>
+
+<script type="module" src="/assets/steady-increment/one-rep-max.js"></script>
+</body>
+</html>
