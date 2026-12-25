@@ -47,4 +47,13 @@ describe('Google Play names', () => {
       assert.ok(!left.includes(name), `${dir} still says ${name}`);
     }
   });
+
+  it('the vending collection sheet uses the Google Play name', () => {
+    const { name, storeName } = apps.find((a) => a.slug === 'tallyvend');
+    const page = read('tallyvend/collection-sheet/index.html');
+    assert.ok(page.includes(`<a href="/tallyvend/">${esc(storeName)}</a>`), 'link to the app');
+    const installed = `Once installed, it is called ${name} on your phone.`;
+    assert.ok(page.includes(installed), 'installed name');
+    assert.ok(!page.replace(installed, '').includes(name), `still says ${name}`);
+  });
 });
