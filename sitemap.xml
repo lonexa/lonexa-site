@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://lonexa.ai/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://lonexa.ai/booth-log/</loc>
@@ -847,6 +847,10 @@
   <url>
     <loc>https://lonexa.ai/tubkeeper/terms/</loc>
     <lastmod>2026-10-31</lastmod>
+  </url>
+  <url>
+    <loc>https://lonexa.ai/vest-ledger/</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://lonexa.ai/vest-ledger/privacy/</loc>
