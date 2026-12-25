@@ -767,7 +767,7 @@ ${both
 ${rows.join('\n')}
 
     <h2>Can you convert a yards time to meters?</h2>
-    <p>Conversion charts and calculators exist, but USA Swimming&rsquo;s motivational standards are published as separate tables, not as one table and a conversion factor. Cut Chaser never converts: a yards swim is checked only against yards cuts, and a meters swim against meters cuts. If a meet accepts converted times for entry, its meet announcement says so and says how.</p>
+    <p>Only roughly. Our <a href="/cut-chaser/swim-time-converter/">swim time converter</a> gives an estimate and shows the published formula, but USA Swimming&rsquo;s motivational standards are published as separate tables, not as one table and a conversion factor. Cut Chaser never converts: a yards swim is checked only against yards cuts, and a meters swim against meters cuts. If a meet accepts converted times for entry, its meet announcement says so and says how.</p>
 ${appBlock(dir, 'Each swim is logged with its course, so yards and meters times sit side by side without ever being mixed up, each with its own cut and gap.')}
 ${sources({ pages: `pages ${pageOf('scy', ag, 'F')} (short course yards) and ${pageOf('lcm', ag, 'F')} (long course meters) for the 11&ndash;12 rows` })}`;
 
