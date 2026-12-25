@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Hand-written page; build.mjs never touches it. Every tax fact comes from the
+     irs.gov pages in the Sources section. The disclaimer is the app's, word for word,
+     plus one line. scripts/daycare-dollars-statement.test.mjs checks it. -->
+<title>Year-end daycare statement for taxes: free printable for Form 2441</title>
+<meta name="description" content="A free printable year-end statement for a daycare, sitter or camp to give parents: provider name, address, taxpayer ID and the amount paid, matched to IRS Form 2441. Not an IRS form.">
+<link rel="canonical" href="https://lonexa.ai/daycare-dollars/provider-statement/">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Year-end daycare statement for taxes: free printable">
+<meta property="og:description" content="One page a childcare provider fills in and signs, with what parents need for Form 2441.">
+<meta property="og:url" content="https://lonexa.ai/daycare-dollars/provider-statement/">
+<meta property="og:image" content="https://lonexa.ai/assets/daycare-dollars/5-providers.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .statement h3 { margin-top: 0; }
+  .statement .calc-fields { grid-template-columns: 1fr 1fr; align-items: end; }
+  .statement .calc-wide { grid-column: 1 / -1; margin-bottom: 0; }
+  .statement fieldset { border: 0; border-top: 1px solid var(--rule); margin: 1rem 0 0; padding: 0.75rem 0 0; min-width: 0; }
+  .statement legend { float: left; width: 100%; padding: 0; margin-bottom: 0.4rem; font-weight: 600; }
+  .statement .child { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 1rem; align-items: end; }
+  .statement .child legend, .statement .child-name { grid-column: 1 / -1; }
+  .statement .kinds label { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0.25rem 1.1rem 0.25rem 0; }
+  .statement .kinds input { width: auto; margin: 0; }
+  .statement .totals { border-top: 1px solid var(--ink); margin: 1rem 0 0; padding-top: 0.6rem; }
+  .statement .totals div { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 0.4rem; }
+  .statement .totals dt { font-weight: 600; }
+  .statement .totals dd { margin: 0; min-width: 8rem; min-height: 1.6em; text-align: right; border-bottom: 1px solid var(--ink); font-variant-numeric: tabular-nums; }
+  .statement .problem { color: #9B1C1C; margin: 0; }
+  .statement .sign { margin-top: 1rem; }
+  .statement .sign span { display: block; border-top: 1px solid var(--ink); margin-top: 2.75rem; padding-top: 0.25rem; font-size: 0.875rem; }
+  .statement .not-irs { font-size: 0.875rem; margin: 1rem 0 0; }
+  .statement-actions button { font: inherit; padding: 0.625rem 1.125rem; border: 1px solid var(--ink); border-radius: 2px; background: var(--ink); color: #fff; cursor: pointer; }
+  @media print {
+    @page { size: letter portrait; margin: 0.6in; }
+    body { background: #fff; }
+    .masthead, footer, .doc-inner > :not(.statement) { display: none; }
+    .shell, .doc, .doc-inner { padding: 0; margin: 0; max-width: none; }
+    .statement { border: 0; background: #fff; margin: 0; padding: 0; }
+    .statement .calc-fields { grid-template-columns: 1fr 1fr; gap: 0.4rem 1rem; }
+    .statement .child { grid-template-columns: 1.9fr 1fr 1fr 1fr 1.2fr; gap: 0 0.8rem; break-inside: avoid; }
+    .statement .child .child-name { grid-column: auto; }
+    .statement .child label { line-height: 1.3; }
+    .statement legend { margin-bottom: 0; }
+    .statement label { color: #000; }
+    .statement input::placeholder { color: transparent; }
+    .statement input:focus { outline: none; }
+    .statement input[type="text"] { border: 0; border-bottom: 1px solid #000; padding: 0.2rem 0; }
+    .statement .problem:empty { display: none; }
+  }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Year-end daycare statement for taxes: free printable",
+  "datePublished": "2026-12-25",
+  "url": "https://lonexa.ai/daycare-dollars/provider-statement/",
+  "image": "https://lonexa.ai/assets/daycare-dollars/5-providers.png",
+  "author": { "@type": "Organization", "name": "Lonexa LLC", "url": "https://lonexa.ai" },
+  "publisher": { "@type": "Organization", "name": "Lonexa LLC", "url": "https://lonexa.ai" }
+}
+</script>
+</head>
+<body class="clear-labels">
+
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
+    <nav>
+      <a href="/daycare-dollars/">Daycare Dollars</a>
+      <a href="#statement">Statement</a>
+      <a href="/daycare-dollars/privacy/">Privacy</a>
+    </nav>
+  </header>
+</div>
+
+<div class="shell doc">
+  <div class="doc-inner">
+    <a class="backlink" href="/daycare-dollars/">&larr; Daycare Dollars</a>
+    <aside class="gov-disclaimer" role="note" aria-label="Disclaimer">
+      <strong>Disclaimer:</strong> Daycare Dollars is not a government app. It has no affiliation with the IRS, the U.S. Treasury or any government agency, or with any FSA administrator or employer. It files nothing for you, and its credit figures are estimates, not tax advice. This page is not from the IRS, and the statement on it is not an IRS form. <a href="#sources">Sources&nbsp;&darr;</a>
+    </aside>
+    <h1>Year-end daycare statement for taxes</h1>
+
+    <p class="lede">Parents who claim the child and dependent care credit, or who got dependent care benefits at work, list each care provider on IRS Form 2441. They need four things from you: <strong>your name, your address, your taxpayer ID and the amount they paid in the year</strong>. This one-page statement covers all four. The provider fills it in, signs it and gives it to the family.</p>
+
+    <h2>Free printable statement</h2>
+    <p>Fill it in here and print it, or print it blank. What you type stays on this page: it isn&rsquo;t sent or saved. Once printed it can carry a Social Security number, so hand it over in person or in a sealed envelope.</p>
+    <form class="calc statement" id="statement" autocomplete="off">
+      <h3>Childcare provider statement</h3>
+      <div class="calc-fields">
+        <div class="calc-field"><label for="s-year">For payments made in (year)</label><input id="s-year" type="text" inputmode="numeric"></div>
+        <div class="calc-field"><label for="s-family">Paid by (parent or guardian)</label><input id="s-family" type="text"></div>
+        <div class="calc-field calc-wide"><label for="s-provider">Care provider&rsquo;s name</label><input id="s-provider" type="text"></div>
+        <div class="calc-field calc-wide"><label for="s-street">Address (number, street, apt. no.)</label><input id="s-street" type="text"></div>
+        <div class="calc-field"><label for="s-city">City, state and ZIP code</label><input id="s-city" type="text"></div>
+        <div class="calc-field"><label for="s-tin">Taxpayer identification number</label><input id="s-tin" type="text"></div>
+      </div>
+      <div class="kinds" role="radiogroup" aria-label="Kind of number">
+        <label><input type="radio" name="kind" id="s-ssn"> SSN</label>
+        <label><input type="radio" name="kind" id="s-itin"> ITIN</label>
+        <label><input type="radio" name="kind" id="s-ein"> EIN</label>
+        <label><input type="radio" name="kind" id="s-exempt"> Tax-exempt 501(c)(3)</label>
+      </div>
+      <fieldset class="child">
+        <legend>Child 1</legend>
+        <div class="calc-field child-name"><label for="s-child-1">Name</label><input id="s-child-1" type="text"></div>
+        <div class="calc-field"><label for="s-from-1">Care from</label><input id="s-from-1" type="text" placeholder="MM/DD/YYYY"></div>
+        <div class="calc-field"><label for="s-to-1">Care to</label><input id="s-to-1" type="text" placeholder="MM/DD/YYYY"></div>
+        <div class="calc-field"><label for="s-paid-1">Paid in the year</label><input id="s-paid-1" type="text" inputmode="decimal"></div>
+        <div class="calc-field"><label for="s-other-1">Of that, for care in another year</label><input id="s-other-1" type="text" inputmode="decimal"></div>
+      </fieldset>
+      <fieldset class="child">
+        <legend>Child 2</legend>
+        <div class="calc-field child-name"><label for="s-child-2">Name</label><input id="s-child-2" type="text"></div>
+        <div class="calc-field"><label for="s-from-2">Care from</label><input id="s-from-2" type="text" placeholder="MM/DD/YYYY"></div>
+        <div class="calc-field"><label for="s-to-2">Care to</label><input id="s-to-2" type="text" placeholder="MM/DD/YYYY"></div>
+        <div class="calc-field"><label for="s-paid-2">Paid in the year</label><input id="s-paid-2" type="text" inputmode="decimal"></div>
+        <div class="calc-field"><label for="s-other-2">Of that, for care in another year</label><input id="s-other-2" type="text" inputmode="decimal"></div>
+      </fieldset>
+      <fieldset class="child">
+        <legend>Child 3</legend>
+        <div class="calc-field child-name"><label for="s-child-3">Name</label><input id="s-child-3" type="text"></div>
+        <div class="calc-field"><label for="s-from-3">Care from</label><input id="s-from-3" type="text" placeholder="MM/DD/YYYY"></div>
+        <div class="calc-field"><label for="s-to-3">Care to</label><input id="s-to-3" type="text" placeholder="MM/DD/YYYY"></div>
+        <div class="calc-field"><label for="s-paid-3">Paid in the year</label><input id="s-paid-3" type="text" inputmode="decimal"></div>
+        <div class="calc-field"><label for="s-other-3">Of that, for care in another year</label><input id="s-other-3" type="text" inputmode="decimal"></div>
+      </fieldset>
+      <dl class="totals">
+        <div><dt>Total paid in the year</dt><dd id="s-total" aria-live="polite"></dd></div>
+        <div><dt>Of that, for care in another year</dt><dd id="s-total-other" aria-live="polite"></dd></div>
+      </dl>
+      <p class="problem" id="s-problem" role="status"></p>
+      <div class="sign"><span>Provider&rsquo;s signature and date</span></div>
+      <p class="not-irs"><strong>Not an IRS form.</strong> This is a private layout from lonexa.ai, not made or approved by the IRS, and it does not replace Form W-10. Keep it with your tax records.</p>
+    </form>
+    <p class="statement-actions"><button type="button" id="s-print">Print the statement</button></p>
+
+    <h2>Where each line goes on Form 2441</h2>
+    <p>These are the line numbers on the <a href="https://www.irs.gov/pub/irs-pdf/f2441.pdf">2026 Form 2441</a>.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>On the statement</th><th>Form 2441</th><th>What the IRS says</th></tr></thead>
+        <tbody>
+          <tr><td>Provider&rsquo;s name</td><td>Line 1a</td><td>One entry for each person or organization that provided care.</td></tr>
+          <tr><td>Address</td><td>Line 1b</td><td>Street, apartment, city, state and ZIP code.</td></tr>
+          <tr><td>Taxpayer ID</td><td>Line 1c</td><td>SSN or ITIN for an individual, EIN for others. A tax-exempt organization is entered as &ldquo;Tax-Exempt.&rdquo;</td></tr>
+          <tr><td>Total paid in the year</td><td>Line 1e</td><td>What was actually paid to the provider in the year, whenever the care happened, not reduced by any reimbursement.</td></tr>
+          <tr><td>Each child&rsquo;s amount</td><td>Line 2, column (d)</td><td>Only qualified expenses for care both given and paid for in the year, so leave out the &ldquo;another year&rdquo; part. Overnight camp, and schooling from kindergarten up, don&rsquo;t qualify.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>If an employer paid the provider on the family&rsquo;s behalf, line 1e includes that money too. Line 1d asks whether the provider was the family&rsquo;s household employee. The parent answers that one: the form says it generally includes nannies but not daycare centers. Parents who got dependent care benefits fill in Part III of the form first, and don&rsquo;t count the benefits on line 28 in column (d).</p>
+
+    <h2>Why &ldquo;another year&rdquo; is on the statement</h2>
+    <p>The IRS form doesn&rsquo;t ask for dates of care. We added them because the amount paid and the amount that counts toward the credit can differ:</p>
+    <ul>
+      <li><strong>Paid in 2026 for care in 2027:</strong> it can only be used to figure the 2027 credit.</li>
+      <li><strong>Care in 2025, paid in 2026:</strong> it goes through line 9b and a worksheet in the instructions, not column (d).</li>
+      <li><strong>Care in 2026, not paid until 2027:</strong> leave it off the 2026 statement. It may increase the parent&rsquo;s 2027 credit.</li>
+    </ul>
+
+    <h2>For providers: which number to give</h2>
+    <p><a href="https://www.irs.gov/pub/irs-pdf/fw10.pdf">Form W-10</a> is the IRS&rsquo;s own form for this. Its instructions say:</p>
+    <ul>
+      <li><strong>Individuals and sole proprietors</strong> give a Social Security number. A resident or nonresident alien who doesn&rsquo;t have one and isn&rsquo;t eligible for one gives an ITIN.</li>
+      <li><strong>Other businesses and organizations</strong> give an EIN.</li>
+      <li><strong>501(c)(3) tax-exempt organizations</strong> don&rsquo;t have to supply a number. They give their name and address and write &ldquo;tax-exempt.&rdquo;</li>
+      <li><strong>You have to give a correct number when a family asks,</strong> even if you don&rsquo;t have to file a return. There is a penalty for each failure unless there is reasonable cause. The penalty doesn&rsquo;t apply to 501(c)(3) organizations.</li>
+    </ul>
+
+    <h2>For parents: get a Form W-10 as well</h2>
+    <p>If a name, address or number on Form 2441 turns out to be wrong, the IRS can disallow the credit, and the tax break on dependent care benefits, unless you can show you tried properly to get it right. It calls this due diligence, and any one of these in your records shows it:</p>
+    <ul>
+      <li>a Form W-10 the provider filled in</li>
+      <li>a copy of the provider&rsquo;s Social Security card</li>
+      <li>a recently printed letterhead or printed invoice with the provider&rsquo;s name, address and taxpayer ID</li>
+      <li>your employer&rsquo;s statement, if the provider is your employer&rsquo;s dependent care plan</li>
+      <li>the provider&rsquo;s completed Form W-4, if they are your household employee and gave you one to have income tax withheld</li>
+    </ul>
+    <p>Our statement isn&rsquo;t named on that list, so <strong>ask for a signed Form W-10 too</strong>. W-10 has no space for the amount paid, which is what this statement adds. Don&rsquo;t send the W-10 in with your return; keep it.</p>
+    <p><strong>If the provider won&rsquo;t give you the details,</strong> fill in what you know on Form 2441, enter &ldquo;See Attached Statement&rdquo; on the lines you can&rsquo;t complete, and attach a note saying the provider didn&rsquo;t give you the information you asked for.</p>
+    <p>Claiming from a dependent care FSA during the year? That takes a receipt with dates of care: use the <a href="/daycare-dollars/fsa-receipt/">free receipt template</a>.</p>
+
+    <h2>How Daycare Dollars helps</h2>
+    <p><a href="/daycare-dollars/">Daycare Dollars</a> is our Android app for logging each payment with its dates of care and a receipt photo, so you can check a provider&rsquo;s year-end total against your own record. It is free for one child and one provider, with no ads and no account. Pro is one US$5.99 payment, not a subscription.</p>
+    <p><a class="cta" href="https://play.google.com/store/apps/details?id=ai.lonexa.daycaredollars&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3Ddaycare-dollars-provider-statement">Get it on Google Play &rarr;</a></p>
+
+    <section id="sources">
+      <h2>Sources</h2>
+      <p>All from the IRS, read on December 25, 2026:</p>
+      <ul class="source-list">
+        <li>Form 2441 for 2026, lines 1a to 1e and line 2: <a href="https://www.irs.gov/pub/irs-pdf/f2441.pdf">www.irs.gov/pub/irs-pdf/f2441.pdf</a></li>
+        <li>Instructions for Form 2441 (2026): what goes on each line, care paid for in a different year, a provider who won&rsquo;t give details: <a href="https://www.irs.gov/instructions/i2441">www.irs.gov/instructions/i2441</a></li>
+        <li>About Form 2441: <a href="https://www.irs.gov/forms-pubs/about-form-2441">www.irs.gov/forms-pubs/about-form-2441</a></li>
+        <li>Form W-10 (Rev. October 2020) and its instructions: which number to give, the penalty, due diligence: <a href="https://www.irs.gov/pub/irs-pdf/fw10.pdf">www.irs.gov/pub/irs-pdf/fw10.pdf</a></li>
+        <li>About Form W-10: <a href="https://www.irs.gov/forms-pubs/about-form-w-10">www.irs.gov/forms-pubs/about-form-w-10</a></li>
+      </ul>
+    </section>
+  </div>
+</div>
+
+<div class="shell">
+  <footer>
+    <span>&copy; 2026 Lonexa LLC. A Kentucky limited liability company.</span>
+    <span>
+      <a href="/daycare-dollars/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
+      <a href="/daycare-dollars/terms/">Terms</a>
+    </span>
+  </footer>
+</div>
+
+<script type="module" src="/assets/daycare-dollars/provider-statement.js"></script>
+</body>
+</html>
