@@ -168,7 +168,7 @@ const APPS = [
   {
     // Local profile: no account and no server, so no /delete/.
     slug: 'vest-ledger',
-    play: 'not live',
+    play: 'live',
     name: 'Vest Ledger',
     docs: ['privacy', 'terms'],
   },
