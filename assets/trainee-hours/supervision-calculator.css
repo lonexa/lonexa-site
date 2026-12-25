@@ -1,0 +1,14 @@
+/* /trainee-hours/supervision-percentage-calculator/ */
+.sup-times { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; }
+.sup-times fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.sup-times legend { padding: 0; margin-bottom: 0.35rem; font-weight: 600; font-size: 0.9375rem; line-height: 1.3; }
+.sup-times legend span { display: block; font-weight: 400; font-size: 0.875rem; color: var(--muted); }
+.sup-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.calc input:focus-visible, .calc select:focus-visible { outline: 2px solid var(--brass); outline-offset: 1px; }
+.sup-sets { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.5rem 1.5rem; }
+.doc .sup-sets h3 { margin: 0.75rem 0 0; }
+.doc .sup-sets p { margin-top: 0; }
+.doc .sup-sets ul { list-style: none; margin: 0.5rem 0; padding: 0; }
+.sup-sets li { margin-block: 0.4rem; }
+.sup-sets .short { color: #9A1F16; font-weight: 600; }
+.sup-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

@@ -157,7 +157,7 @@ const OTHER_APPS = [
     listingHas: TH_DISCLAIMER,
     urls: Object.values(TH_SOURCES),
     urlPattern: /^https:\/\/www\.bacb\.com\//,
-    pages: ['trainee-hours/index.html', 'trainee-hours/bacb-2027-fieldwork-rules/index.html', 'trainee-hours/fieldwork-log/index.html'],
+    pages: ['trainee-hours/index.html', 'trainee-hours/bacb-2027-fieldwork-rules/index.html', 'trainee-hours/fieldwork-log/index.html', 'trainee-hours/supervision-percentage-calculator/index.html'],
   },
   {
     app: 'Nanny Payday',
