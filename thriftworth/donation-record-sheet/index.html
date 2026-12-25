@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Hand-written page. The sheet adds up with assets/thriftworth/donation-sheet.js.
+     scripts/thriftworth-donation-sheet.test.mjs checks the example against
+     data/thriftworth-values.json, the disclaimer and the sources. The PDF beside
+     this page is this page printed with nothing typed in. -->
+<title>Donation record sheet: free printable donation log (PDF)</title>
+<meta name="description" content="Free one-page donation log sheet for clothes and household items. Print it blank or type into it and the totals add up. Date, charity, item, value and receipt.">
+<link rel="canonical" href="https://lonexa.ai/thriftworth/donation-record-sheet/">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Printable donation record sheet, free">
+<meta property="og:description" content="Free one-page donation log sheet for clothes and household items. Print it blank or type into it and the totals add up. Date, charity, item, value and receipt.">
+<meta property="og:url" content="https://lonexa.ai/thriftworth/donation-record-sheet/">
+<meta property="og:image" content="https://lonexa.ai/assets/thriftworth/donation-sheet.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/thriftworth/donation-sheet.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What should a donation log include?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One line for each kind of item: the date you gave it, the charity’s name and address, what it was, its condition, how many, the value of each, how you decided that value, and whether you got a receipt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it as a Goodwill or Salvation Army donation log sheet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It works for any charity: write that location’s name and address on the line. We aren’t affiliated with Goodwill or The Salvation Army."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this sheet a donation receipt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A receipt or written acknowledgment comes from the charity. This is your own list, to keep with it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there an app that does this?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, ours: Donation Value Guide & Tracker for Android, called ThriftWorth on your phone. Logging drop-offs, valuing items, photos, the yearly total and spreadsheet export are free. Pro is a one-time purchase that adds two kinds of PDF for tax time."
+      }
+    }
+  ]
+}
+</script>
+<script type="module" src="/assets/thriftworth/donation-sheet.js"></script>
+</head>
+<body class="clear-labels">
+
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
+    <nav>
+      <a href="/thriftworth/">Donation tracker</a>
+      <a href="#records">IRS records</a>
+      <a href="#faq">Questions</a>
+    </nav>
+  </header>
+</div>
+
+<div class="shell doc">
+  <div class="doc-inner sheet-page">
+    <a class="backlink" href="/thriftworth/">&larr; Donation Value Guide &amp; Tracker</a>
+    <h1>Printable donation record sheet</h1>
+    <p class="lede">A free donation log for clothes, books, furniture and household items. <strong>Print it blank, or type into it first</strong> and the totals add themselves. One page, 15 lines.</p>
+    <aside class="gov-disclaimer" role="note" aria-label="Disclaimer">
+      <strong>Disclaimer:</strong> ThriftWorth does not represent a government entity. It is an independent app made by Lonexa LLC, with no connection to the Internal Revenue Service (IRS) or any other agency, and the IRS has not reviewed or approved it. It files nothing for you and is not tax advice. <a href="#sources">Sources&nbsp;&darr;</a>
+    </aside>
+    <p class="sheet-actions">
+      <button type="button" data-print hidden>Print the sheet</button>
+      <a href="/thriftworth/donation-record-sheet/donation-record-sheet.pdf">Blank sheet (PDF)</a>
+    </p>
+    <img class="sheet-picture" src="/assets/thriftworth/donation-sheet.png" width="1650" height="1275" alt="The printed sheet: name and year at the top, 15 numbered lines for donated items and a totals row.">
+
+    <form class="sheet" id="sheet" autocomplete="off">
+      <div class="sheet-top">
+        <p class="sheet-title">Donation record sheet</p>
+        <label>Name <input type="text" maxlength="34" data-col="name"></label>
+        <label>Year <input type="text" inputmode="numeric" maxlength="4" data-col="year"></label>
+        <label>Sheet <input type="text" maxlength="8" data-col="sheet"></label>
+      </div>
+      <table>
+        <thead>
+          <tr><th scope="col"><span class="sr">Line</span></th><th scope="col">Date given</th><th scope="col">Charity name and address</th><th scope="col">Item</th><th scope="col">Condition</th><th scope="col">How many</th><th scope="col">Value each ($)</th><th scope="col">Total ($)</th><th scope="col">How the value was decided</th><th scope="col">Receipt?</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">1</th><td data-label="Date given"><input type="text" maxlength="10" data-col="date" aria-label="Line 1, date given"></td><td data-label="Charity name and address"><textarea rows="2" maxlength="90" data-col="charity" aria-label="Line 1, charity name and address"></textarea></td><td data-label="Item"><textarea rows="2" maxlength="75" data-col="item" aria-label="Line 1, item"></textarea></td><td data-label="Condition"><input type="text" maxlength="10" data-col="condition" aria-label="Line 1, condition"></td><td data-label="How many"><input type="text" inputmode="numeric" maxlength="5" data-col="count" aria-label="Line 1, how many"></td><td data-label="Value each ($)"><input type="text" inputmode="decimal" maxlength="9" data-col="each" aria-label="Line 1, value each in dollars"></td><td data-label="Total ($)" data-line-total></td><td data-label="How the value was decided"><textarea rows="2" maxlength="45" data-col="how" aria-label="Line 1, how the value was decided"></textarea></td><td data-label="Receipt?"><div class="receipt"><label><input type="checkbox" data-col="receipt-yes" aria-label="Line 1, receipt: yes">Yes</label><label><input type="checkbox" data-col="receipt-no" aria-label="Line 1, receipt: no">No</label></div></td></tr>
+          <tr><th scope="row">2</th><td data-label="Date given"><input type="text" maxlength="10" data-col="date" aria-label="Line 2, date given"></td><td data-label="Charity name and address"><textarea rows="2" maxlength="90" data-col="charity" aria-label="Line 2, charity name and address"></textarea></td><td data-label="Item"><textarea rows="2" maxlength="75" data-col="item" aria-label="Line 2, item"></textarea></td><td data-label="Condition"><input type="text" maxlength="10" data-col="condition" aria-label="Line 2, condition"></td><td data-label="How many"><input type="text" inputmode="numeric" maxlength="5" data-col="count" aria-label="Line 2, how many"></td><td data-label="Value each ($)"><input type="text" inputmode="decimal" maxlength="9" data-col="each" aria-label="Line 2, value each in dollars"></td><td data-label="Total ($)" data-line-total></td><td data-label="How the value was decided"><textarea rows="2" maxlength="45" data-col="how" aria-label="Line 2, how the value was decided"></textarea></td><td data-label="Receipt?"><div class="receipt"><label><input type="checkbox" data-col="receipt-yes" aria-label="Line 2, receipt: yes">Yes</label><label><input type="checkbox" data-col="receipt-no" aria-label="Line 2, receipt: no">No</label></div></td></tr>
+          <tr><th scope="row">3</th><td data-label="Date given"><input type="text" maxlength="10" data-col="date" aria-label="Line 3, date given"></td><td data-label="Charity name and address"><textarea rows="2" maxlength="90" data-col="charity" aria-label="Line 3, charity name and address"></textarea></td><td data-label="Item"><textarea rows="2" maxlength="75" data-col="item" aria-label="Line 3, item"></textarea></td><td data-label="Condition"><input type="text" maxlength="10" data-col="condition" aria-label="Line 3, condition"></td><td data-label="How many"><input type="text" inputmode="numeric" maxlength="5" data-col="count" aria-label="Line 3, how many"></td><td data-label="Value each ($)"><input type="text" inputmode="decimal" maxlength="9" data-col="each" aria-label="Line 3, value each in dollars"></td><td data-label="Total ($)" data-line-total></td><td data-label="How the value was decided"><textarea rows="2" maxlength="45" data-col="how" aria-label="Line 3, how the value was decided"></textarea></td><td data-label="Receipt?"><div class="receipt"><label><input type="checkbox" data-col="receipt-yes" aria-label="Line 3, receipt: yes">Yes</label><label><input type="checkbox" data-col="receipt-no" aria-label="Line 3, receipt: no">No</label></div></td></tr>
+          <tr><th scope="row">4</th><td data-label="Date given"><input type="text" maxlength="10" data-col="date" aria-label="Line 4, date given"></td><td data-label="Charity name and address"><textarea rows="2" maxlength="90" data-col="charity" aria-label="Line 4, charity name and address"></textarea></td><td data-label="Item"><textarea rows="2" maxlength="75" data-col="item" aria-label="Line 4, item"></textarea></td><td data-label="Condition"><input type="text" maxlength="10" data-col="condition" aria-label="Line 4, condition"></td><td data-label="How many"><input type="text" inputmode="numeric" maxlength="5" data-col="count" aria-label="Line 4, how many"></td><td data-label="Value each ($)"><input type="text" inputmode="decimal" maxlength="9" data-col="each" aria-label="Line 4, value each in dollars"></td><td data-label="Total ($)" data-line-total></td><td data-label="How the value was decided"><textarea rows="2" maxlength="45" data-col="how" aria-label="Line 4, how the value was decided"></textarea></td><td data-label="Receipt?"><div class="receipt"><label><input type="checkbox" data-col="receipt-yes" aria-label="Line 4, receipt: yes">Yes</label><label><input type="checkbox" data-col="receipt-no" aria-label="Line 4, receipt: no">No</label></div></td></tr>
+          <tr><th scope="row">5</th><td data-label="Date given"><input type="text" maxlength="10" data-col="date" aria-label="Line 5, date given"></td><td data-label="Charity name and address"><textarea rows="2" maxlength="90" data-col="charity" aria-label="Line 5, charity name and address"></textarea></td><td data-label="Item"><textarea rows="2" maxlength="75" data-col="item" aria-label="Line 5, item"></textarea></td><td data-label="Condition"><input type="text" maxlength="10" data-col="condition" aria-label="Line 5, condition"></td><td data-label="How many"><input type="text" inputmode="numeric" maxlength="5" data-col="count" aria-label="Line 5, how many"></td><td data-label="Value each ($)"><input type="text" inputmode="decimal" maxlength="9" data-col="each" aria-label="Line 5, value each in dollars"></td><td data-label="Total ($)" data-line-total></td><td data-label="How the value was decided"><textarea rows="2" maxlength="45" data-col="how" aria-label="Line 5, how the value was decided"></textarea></td><td data-label="Receipt?"><div class="receipt"><label><input type="checkbox" data-col="receipt-yes" aria-label="Line 5, receipt: yes">Yes</label><label><input type="checkbox" data-col="receipt-no" aria-label="Line 5, receipt: no">No</label></div></td></tr>
+          <tr><th scope="row">6</th><td data-label="Date given"><input type="text" maxlength="10" data-col="date" aria-label="Line 6, date given"></td><td data-label="Charity name and address"><textarea rows="2" maxlength="90" data-col="charity" aria-label="Line 6, charity name and address"></textarea></td><td data-label="Item"><textarea rows="2" maxlength="75" data-col="item" aria-label="Line 6, item"></textarea></td><td data-label="Condition"><input type="text" maxlength="10" data-col="condition" aria-label="Line 6, condition"></td><td data-label="How many"><input type="text" inputmode="numeric" maxlength="5" data-col="count" aria-label="Line 6, how many"></td><td data-label="Value each ($)"><input type="text" inputmode="decimal" maxlength="9" data-col="each" aria-label="Line 6, value each in dollars"></td><td data-label="Total ($)" data-line-total></td><td data-label="How the value was decided"><textarea rows="2" maxlength="45" data-col="how" aria-label="Line 6, how the value was decided"></textarea></td><td data-label="Receipt?"><div class="receipt"><label><input type="checkbox" data-col="receipt-yes" aria-label="Line 6, receipt: yes">Yes</label><label><input type="checkbox" data-col="receipt-no" aria-label="Line 6, receipt: no">No</label></div></td></tr>
+          <tr><th scope="row">7</th><td data-label="Date given"><input type="text" maxlength="10" data-col="date" aria-label="Line 7, date given"></td><td data-label="Charity name and address"><textarea rows="2" maxlength="90" data-col="charity" aria-label="Line 7, charity name and address"></textarea></td><td data-label="Item"><textarea rows="2" maxlength="75" data-col="item" aria-label="Line 7, item"></textarea></td><td data-label="Condition"><input type="text" maxlength="10" data-col="condition" aria-label="Line 7, condition"></td><td data-label="How many"><input type="text" inputmode="numeric" maxlength="5" data-col="count" aria-label="Line 7, how many"></td><td data-label="Value each ($)"><input type="text" inputmode="decimal" maxlength="9" data-col="each" aria-label="Line 7, value each in dollars"></td><td data-label="Total ($)" data-line-total></td><td data-label="How the value was decided"><textarea rows="2" maxlength="45" data-col="how" aria-label="Line 7, how the value was decided"></textarea></td><td data-label="Receipt?"><div class="receipt"><label><input type="checkbox" data-col="receipt-yes" aria-label="Line 7, receipt: yes">Yes</label><label><input type="checkbox" data-col="receipt-no" aria-label="Line 7, receipt: no">No</label></div></td></tr>
+          <tr><th scope="row">8</th><td data-label="Date given"><input type="text" maxlength="10" data-col="date" aria-label="Line 8, date given"></td><td data-label="Charity name and address"><textarea rows="2" maxlength="90" data-col="charity" aria-label="Line 8, charity name and address"></textarea></td><td data-label="Item"><textarea rows="2" maxlength="75" data-col="item" aria-label="Line 8, item"></textarea></td><td data-label="Condition"><input type="text" maxlength="10" data-col="condition" aria-label="Line 8, condition"></td><td data-label="How many"><input type="text" inputmode="numeric" maxlength="5" data-col="count" aria-label="Line 8, how many"></td><td data-label="Value each ($)"><input type="text" inputmode="decimal" maxlength="9" data-col="each" aria-label="Line 8, value each in dollars"></td><td data-label="Total ($)" data-line-total></td><td data-label="How the value was decided"><textarea rows="2" maxlength="45" data-col="how" aria-label="Line 8, how the value was decided"></textarea></td><td data-label="Receipt?"><div class="receipt"><label><input type="checkbox" data-col="receipt-yes" aria-label="Line 8, receipt: yes">Yes</label><label><input type="checkbox" data-col="receipt-no" aria-label="Line 8, receipt: no">No</label></div></td></tr>
+          <tr><th scope="row">9</th><td data-label="Date given"><input type="text" maxlength="10" data-col="date" aria-label="Line 9, date given"></td><td data-label="Charity name and address"><textarea rows="2" maxlength="90" data-col="charity" aria-label="Line 9, charity name and address"></textarea></td><td data-label="Item"><textarea rows="2" maxlength="75" data-col="item" aria-label="Line 9, item"></textarea></td><td data-label="Condition"><input type="text" maxlength="10" data-col="condition" aria-label="Line 9, condition"></td><td data-label="How many"><input type="text" inputmode="numeric" maxlength="5" data-col="count" aria-label="Line 9, how many"></td><td data-label="Value each ($)"><input type="text" inputmode="decimal" maxlength="9" data-col="each" aria-label="Line 9, value each in dollars"></td><td data-label="Total ($)" data-line-total></td><td data-label="How the value was decided"><textarea rows="2" maxlength="45" data-col="how" aria-label="Line 9, how the value was decided"></textarea></td><td data-label="Receipt?"><div class="receipt"><label><input type="checkbox" data-col="receipt-yes" aria-label="Line 9, receipt: yes">Yes</label><label><input type="checkbox" data-col="receipt-no" aria-label="Line 9, receipt: no">No</label></div></td></tr>
+          <tr><th scope="row">10</th><td data-label="Date given"><input type="text" maxlength="10" data-col="date" aria-label="Line 10, date given"></td><td data-label="Charity name and address"><textarea rows="2" maxlength="90" data-col="charity" aria-label="Line 10, charity name and address"></textarea></td><td data-label="Item"><textarea rows="2" maxlength="75" data-col="item" aria-label="Line 10, item"></textarea></td><td data-label="Condition"><input type="text" maxlength="10" data-col="condition" aria-label="Line 10, condition"></td><td data-label="How many"><input type="text" inputmode="numeric" maxlength="5" data-col="count" aria-label="Line 10, how many"></td><td data-label="Value each ($)"><input type="text" inputmode="decimal" maxlength="9" data-col="each" aria-label="Line 10, value each in dollars"></td><td data-label="Total ($)" data-line-total></td><td data-label="How the value was decided"><textarea rows="2" maxlength="45" data-col="how" aria-label="Line 10, how the value was decided"></textarea></td><td data-label="Receipt?"><div class="receipt"><label><input type="checkbox" data-col="receipt-yes" aria-label="Line 10, receipt: yes">Yes</label><label><input type="checkbox" data-col="receipt-no" aria-label="Line 10, receipt: no">No</label></div></td></tr>
+          <tr><th scope="row">11</th><td data-label="Date given"><input type="text" maxlength="10" data-col="date" aria-label="Line 11, date given"></td><td data-label="Charity name and address"><textarea rows="2" maxlength="90" data-col="charity" aria-label="Line 11, charity name and address"></textarea></td><td data-label="Item"><textarea rows="2" maxlength="75" data-col="item" aria-label="Line 11, item"></textarea></td><td data-label="Condition"><input type="text" maxlength="10" data-col="condition" aria-label="Line 11, condition"></td><td data-label="How many"><input type="text" inputmode="numeric" maxlength="5" data-col="count" aria-label="Line 11, how many"></td><td data-label="Value each ($)"><input type="text" inputmode="decimal" maxlength="9" data-col="each" aria-label="Line 11, value each in dollars"></td><td data-label="Total ($)" data-line-total></td><td data-label="How the value was decided"><textarea rows="2" maxlength="45" data-col="how" aria-label="Line 11, how the value was decided"></textarea></td><td data-label="Receipt?"><div class="receipt"><label><input type="checkbox" data-col="receipt-yes" aria-label="Line 11, receipt: yes">Yes</label><label><input type="checkbox" data-col="receipt-no" aria-label="Line 11, receipt: no">No</label></div></td></tr>
+          <tr><th scope="row">12</th><td data-label="Date given"><input type="text" maxlength="10" data-col="date" aria-label="Line 12, date given"></td><td data-label="Charity name and address"><textarea rows="2" maxlength="90" data-col="charity" aria-label="Line 12, charity name and address"></textarea></td><td data-label="Item"><textarea rows="2" maxlength="75" data-col="item" aria-label="Line 12, item"></textarea></td><td data-label="Condition"><input type="text" maxlength="10" data-col="condition" aria-label="Line 12, condition"></td><td data-label="How many"><input type="text" inputmode="numeric" maxlength="5" data-col="count" aria-label="Line 12, how many"></td><td data-label="Value each ($)"><input type="text" inputmode="decimal" maxlength="9" data-col="each" aria-label="Line 12, value each in dollars"></td><td data-label="Total ($)" data-line-total></td><td data-label="How the value was decided"><textarea rows="2" maxlength="45" data-col="how" aria-label="Line 12, how the value was decided"></textarea></td><td data-label="Receipt?"><div class="receipt"><label><input type="checkbox" data-col="receipt-yes" aria-label="Line 12, receipt: yes">Yes</label><label><input type="checkbox" data-col="receipt-no" aria-label="Line 12, receipt: no">No</label></div></td></tr>
+          <tr><th scope="row">13</th><td data-label="Date given"><input type="text" maxlength="10" data-col="date" aria-label="Line 13, date given"></td><td data-label="Charity name and address"><textarea rows="2" maxlength="90" data-col="charity" aria-label="Line 13, charity name and address"></textarea></td><td data-label="Item"><textarea rows="2" maxlength="75" data-col="item" aria-label="Line 13, item"></textarea></td><td data-label="Condition"><input type="text" maxlength="10" data-col="condition" aria-label="Line 13, condition"></td><td data-label="How many"><input type="text" inputmode="numeric" maxlength="5" data-col="count" aria-label="Line 13, how many"></td><td data-label="Value each ($)"><input type="text" inputmode="decimal" maxlength="9" data-col="each" aria-label="Line 13, value each in dollars"></td><td data-label="Total ($)" data-line-total></td><td data-label="How the value was decided"><textarea rows="2" maxlength="45" data-col="how" aria-label="Line 13, how the value was decided"></textarea></td><td data-label="Receipt?"><div class="receipt"><label><input type="checkbox" data-col="receipt-yes" aria-label="Line 13, receipt: yes">Yes</label><label><input type="checkbox" data-col="receipt-no" aria-label="Line 13, receipt: no">No</label></div></td></tr>
+          <tr><th scope="row">14</th><td data-label="Date given"><input type="text" maxlength="10" data-col="date" aria-label="Line 14, date given"></td><td data-label="Charity name and address"><textarea rows="2" maxlength="90" data-col="charity" aria-label="Line 14, charity name and address"></textarea></td><td data-label="Item"><textarea rows="2" maxlength="75" data-col="item" aria-label="Line 14, item"></textarea></td><td data-label="Condition"><input type="text" maxlength="10" data-col="condition" aria-label="Line 14, condition"></td><td data-label="How many"><input type="text" inputmode="numeric" maxlength="5" data-col="count" aria-label="Line 14, how many"></td><td data-label="Value each ($)"><input type="text" inputmode="decimal" maxlength="9" data-col="each" aria-label="Line 14, value each in dollars"></td><td data-label="Total ($)" data-line-total></td><td data-label="How the value was decided"><textarea rows="2" maxlength="45" data-col="how" aria-label="Line 14, how the value was decided"></textarea></td><td data-label="Receipt?"><div class="receipt"><label><input type="checkbox" data-col="receipt-yes" aria-label="Line 14, receipt: yes">Yes</label><label><input type="checkbox" data-col="receipt-no" aria-label="Line 14, receipt: no">No</label></div></td></tr>
+          <tr><th scope="row">15</th><td data-label="Date given"><input type="text" maxlength="10" data-col="date" aria-label="Line 15, date given"></td><td data-label="Charity name and address"><textarea rows="2" maxlength="90" data-col="charity" aria-label="Line 15, charity name and address"></textarea></td><td data-label="Item"><textarea rows="2" maxlength="75" data-col="item" aria-label="Line 15, item"></textarea></td><td data-label="Condition"><input type="text" maxlength="10" data-col="condition" aria-label="Line 15, condition"></td><td data-label="How many"><input type="text" inputmode="numeric" maxlength="5" data-col="count" aria-label="Line 15, how many"></td><td data-label="Value each ($)"><input type="text" inputmode="decimal" maxlength="9" data-col="each" aria-label="Line 15, value each in dollars"></td><td data-label="Total ($)" data-line-total></td><td data-label="How the value was decided"><textarea rows="2" maxlength="45" data-col="how" aria-label="Line 15, how the value was decided"></textarea></td><td data-label="Receipt?"><div class="receipt"><label><input type="checkbox" data-col="receipt-yes" aria-label="Line 15, receipt: yes">Yes</label><label><input type="checkbox" data-col="receipt-no" aria-label="Line 15, receipt: no">No</label></div></td></tr>
+        </tbody>
+        <tfoot>
+          <tr><th scope="row" colspan="5">Totals for this sheet</th><td data-label="Items" data-total="items"></td><td class="sheet-gap"></td><td data-label="Value" data-total="value"></td><td class="sheet-gap" colspan="2"></td></tr>
+        </tfoot>
+      </table>
+      <p class="sheet-foot">If the date and charity are blank, they are the same as the line above. Keep this with the charity&rsquo;s receipts. Not tax advice. Free from lonexa.ai/thriftworth/donation-record-sheet</p>
+    </form>
+    <p class="sheet-more"><button type="button" id="sheet-more">Show lines 4 to 15</button></p>
+    <ul class="sheet-checks" id="sheet-checks" aria-live="polite"></ul>
+    <noscript><p>The adding up needs JavaScript. The blank PDF works without it.</p></noscript>
+    <p class="small">What you type stays on this page. It isn&rsquo;t sent or saved, so print before you close it. To keep a copy, choose &ldquo;Save as PDF&rdquo; where you&rsquo;d pick the printer.</p>
+
+    <h2 id="how">How to fill in the donation log</h2>
+    <ol>
+      <li><strong>Use one line for each kind of item.</strong> &ldquo;Women&rsquo;s blouses, 5&rdquo; is one line.</li>
+      <li><strong>Write the date and the charity once per drop-off.</strong> Leave them blank on the lines below until the next one.</li>
+      <li><strong>Note the condition before you hand it over,</strong> such as good or like new.</li>
+      <li><strong>Put the value of one item, then how you decided it:</strong> a thrift shop&rsquo;s price, or a charity&rsquo;s guide. Our <a href="/thriftworth/value/">donation value list</a> shows five charity guides side by side.</li>
+      <li><strong>Tick yes or no for the receipt,</strong> and keep the receipt with the sheet.</li>
+    </ol>
+    <p>Start a new sheet each year. More than 15 lines? Print another and number them.</p>
+
+    <h2 id="example">Itemized donation list: a filled-in example</h2>
+    <p><strong>This example is made up,</strong> including the charities. The values are real figures from <a href="https://satruck.org/Home/DonationValueGuide">The Salvation Army&rsquo;s Donation Value Guide</a>, which is a charity&rsquo;s list, not an IRS one. We used the low end for good and the high end for like new. Where the date and charity are blank, they&rsquo;re the same as the line above.</p>
+    <div class="table-wrap">
+      <table class="example">
+        <thead><tr><th>Date</th><th>Charity</th><th>Item</th><th>Condition</th><th>How many</th><th>Each ($)</th><th>Total ($)</th><th>How decided</th><th>Receipt</th></tr></thead>
+        <tbody>
+          <tr data-guide="Women&#x27;s Clothing|Blouse"><td data-label="Date">11/14/2026</td><td data-label="Charity">Example Thrift Shop, 123 Main St, Anytown</td><td data-label="Item">Women&rsquo;s blouses, cotton</td><td data-label="Condition">Good</td><td class="num" data-label="How many">5</td><td class="num" data-label="Each ($)">3.00</td><td class="num" data-label="Total ($)">15.00</td><td data-label="How decided">Salvation Army guide, $3 to $12</td><td data-label="Receipt">Yes</td></tr>
+          <tr data-guide="Men&#x27;s Clothing|Shirt"><td data-label="Date"></td><td data-label="Charity"></td><td data-label="Item">Men&rsquo;s dress shirts</td><td data-label="Condition">Good</td><td class="num" data-label="How many">8</td><td class="num" data-label="Each ($)">3.00</td><td class="num" data-label="Total ($)">24.00</td><td data-label="How decided">Salvation Army guide, $3 to $12</td><td data-label="Receipt">Yes</td></tr>
+          <tr data-guide="Household Goods|Coffeemaker"><td data-label="Date"></td><td data-label="Charity"></td><td data-label="Item">Coffeemaker, 12-cup</td><td data-label="Condition">Like new</td><td class="num" data-label="How many">1</td><td class="num" data-label="Each ($)">16.00</td><td class="num" data-label="Total ($)">16.00</td><td data-label="How decided">Salvation Army guide, $4 to $16</td><td data-label="Receipt">Yes</td></tr>
+          <tr data-guide="Miscellaneous|Book (hardback)"><td data-label="Date">12/05/2026</td><td data-label="Charity">Sample Charity Store, 45 Oak Ave, Anytown</td><td data-label="Item">Hardback books, novels</td><td data-label="Condition">Good</td><td class="num" data-label="How many">10</td><td class="num" data-label="Each ($)">1.00</td><td class="num" data-label="Total ($)">10.00</td><td data-label="How decided">Salvation Army guide, $1 to $3</td><td data-label="Receipt">Yes</td></tr>
+          <tr data-guide="Women&#x27;s Clothing|Coat"><td data-label="Date"></td><td data-label="Charity"></td><td data-label="Item">Women&rsquo;s winter coat, wool</td><td data-label="Condition">Good</td><td class="num" data-label="How many">1</td><td class="num" data-label="Each ($)">10.00</td><td class="num" data-label="Total ($)">10.00</td><td data-label="How decided">Salvation Army guide, $10 to $41</td><td data-label="Receipt">Yes</td></tr>
+          <tr data-example-total><td colspan="4"><strong>Totals (made-up example)</strong></td><td class="num" data-label="Items"><strong>25</strong></td><td></td><td class="num" data-label="Value"><strong>$75.00</strong></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="records">What records the IRS asks for</h2>
+    <p>For donated items, the records depend on the amount of the deduction claimed. This is a summary of IRS Publication 526, not advice on what you can deduct. Source for the table: <a href="https://www.irs.gov/publications/p526">https://www.irs.gov/publications/p526</a></p>
+    <div class="table-wrap">
+      <table class="records">
+        <thead><tr><th>Amount claimed</th><th>What the IRS asks for</th></tr></thead>
+        <tbody>
+          <tr><td>Less than $250</td><td>A receipt from the charity with its name and address, the date and place of the gift, and a description of the items. If a receipt is impractical to get, such as at an unattended drop site, reliable written records for each item can be used. Those also give the condition of clothing and household items, the fair market value, and how you figured it.</td></tr>
+          <tr><td>$250 to $500</td><td>A written acknowledgment from the charity. It describes what you gave and says whether you got any goods or services in return, with an estimate of their value if you did. You must receive it by the date you file or the due date of your return, including extensions, whichever comes first.</td></tr>
+          <tr><td>More than $500, up to $5,000</td><td>The written acknowledgment, plus Form 8283, Section A.</td></tr>
+          <tr><td>More than $5,000</td><td>The written acknowledgment, Form 8283, Section B, and, with some exceptions, a written appraisal from a qualified appraiser.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>How the $250 and $500 levels are counted</h3>
+    <ul>
+      <li><strong>$250 is per gift.</strong> Separate gifts aren&rsquo;t combined to see if you reached it. <a href="https://www.irs.gov/publications/p526">https://www.irs.gov/publications/p526</a></li>
+      <li><strong>$500 is for the year.</strong> When the total deduction for all noncash gifts is over $500, Form 8283 goes with the tax return. <a href="https://www.irs.gov/publications/p526">https://www.irs.gov/publications/p526</a></li>
+      <li><strong>Similar items count together,</strong> even when they went to different charities. Books are one group, and clothing is another. <a href="https://www.irs.gov/publications/p526">https://www.irs.gov/publications/p526</a> and <a href="https://www.irs.gov/instructions/i8283">https://www.irs.gov/instructions/i8283</a></li>
+    </ul>
+    <h3>Which year a gift counts for</h3>
+    <p>The IRS counts a gift in the year you actually make it. That is usually when it&rsquo;s delivered to the charity. Some people carry part of a deduction into a later year; the publication explains when. <a href="https://www.irs.gov/publications/p526">https://www.irs.gov/publications/p526</a></p>
+    <h3>What it says about value and condition</h3>
+    <ul>
+      <li><strong>Value:</strong> used clothing is usually worth far less than you paid. What buyers actually pay in thrift or consignment shops is an indication of its value on the day you gave it. <a href="https://www.irs.gov/publications/p561">https://www.irs.gov/publications/p561</a></li>
+      <li><strong>How it was decided:</strong> Form 8283 asks for the method. &ldquo;Thrift shop value&rdquo; is the example the instructions give for clothing and household items. <a href="https://www.irs.gov/instructions/i8283">https://www.irs.gov/instructions/i8283</a></li>
+      <li><strong>Condition:</strong> clothing and household items generally have to be in good used condition or better. <a href="https://www.irs.gov/publications/p526">https://www.irs.gov/publications/p526</a></li>
+    </ul>
+    <p>Whether you itemize, and what you can deduct, is between you and your tax preparer.</p>
+
+    <h2 id="app">If you&rsquo;d rather keep the log on your phone</h2>
+    <div class="sheet-app">
+      <div>
+        <p><a href="/thriftworth/">Donation Value Guide &amp; Tracker</a> is our Android app for the same job. Once installed, it is called ThriftWorth on your phone. Choose an item, how many and its condition, and it suggests a value from the Salvation Army guide. You can change any figure. It keeps your receipt photos and your total for the year.</p>
+        <p><strong>Free:</strong> logging drop-offs, valuing items, photos, the yearly total and spreadsheet export. <strong>Pro,</strong> a one-time purchase, creates two PDFs: a Form 8283 Section A worksheet, and a statement for each drop-off. There&rsquo;s no account and no subscription, and it works offline.</p>
+        <p><a class="cta" href="https://play.google.com/store/apps/details?id=ai.lonexa.thriftworth&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3Dthriftworth-donation-record-sheet">Get it on Google Play &rarr;</a></p>
+        <p>Moving from ItsDeductible? See <a href="/thriftworth/itsdeductible-alternative/">six replacements compared</a>, including ones that import your old file.</p>
+      </div>
+      <img src="/assets/thriftworth/2-log-a-drop-off.png" width="1080" height="1920" loading="lazy" decoding="async" alt="Logging a drop-off in the app.">
+    </div>
+
+    <section id="faq">
+      <h2>Questions</h2>
+      <h3>What should a donation log include?</h3>
+      <p>One line for each kind of item: the date you gave it, the charity’s name and address, what it was, its condition, how many, the value of each, how you decided that value, and whether you got a receipt.</p>
+      <h3>Can I use it as a Goodwill or Salvation Army donation log sheet?</h3>
+      <p>Yes. It works for any charity: write that location’s name and address on the line. We aren’t affiliated with Goodwill or The Salvation Army.</p>
+      <h3>Is this sheet a donation receipt?</h3>
+      <p>No. A receipt or written acknowledgment comes from the charity. This is your own list, to keep with it.</p>
+      <h3>Is there an app that does this?</h3>
+      <p>Yes, ours: Donation Value Guide &amp; Tracker for Android, called ThriftWorth on your phone. Logging drop-offs, valuing items, photos, the yearly total and spreadsheet export are free. Pro is a one-time purchase that adds two kinds of PDF for tax time.</p>
+    </section>
+
+    <h2 id="sources">Sources</h2>
+    <p>Read on irs.gov on December 25, 2026. That day the newest Publication 526 was the one for 2025 returns. Check the same pages for a newer edition before you file.</p>
+    <ul class="source-list">
+      <li>IRS Publication 526, Charitable Contributions (2025 edition, for 2025 returns): <a href="https://www.irs.gov/publications/p526">https://www.irs.gov/publications/p526</a></li>
+      <li>IRS Publication 561, Determining the Value of Donated Property (revised December 2025): <a href="https://www.irs.gov/publications/p561">https://www.irs.gov/publications/p561</a></li>
+      <li>IRS Instructions for Form 8283, Noncash Charitable Contributions (revised December 2025): <a href="https://www.irs.gov/instructions/i8283">https://www.irs.gov/instructions/i8283</a></li>
+    </ul>
+    <p>Example values come from a charity, not a government agency: The Salvation Army Donation Value Guide, <a href="https://satruck.org/Home/DonationValueGuide">https://satruck.org/Home/DonationValueGuide</a></p>
+    <p>Something out of date? Write to <a href="mailto:support@lonexa.ai">support@lonexa.ai</a> and we&rsquo;ll fix it.</p>
+  </div>
+</div>
+
+<div class="shell">
+  <footer>
+    <span>&copy; 2026 Lonexa LLC. Not affiliated with the IRS, Goodwill or The Salvation Army.</span>
+    <span>
+      <a href="/thriftworth/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
+      <a href="/thriftworth/terms/">Terms</a>
+    </span>
+  </footer>
+</div>
+
+</body>
+</html>

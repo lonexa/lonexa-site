@@ -49,7 +49,7 @@ export const PAGES = [
     </ul>`],
       ['What ours does', `<p>On the phone the app is called ThriftWorth. Pick each item and its condition, and it suggests a figure from the Salvation Army&rsquo;s Donation Value Guide, which is built in. You can change any figure. It keeps your photos and the receipt, adds up the year, and tells you when a gift needs a written acknowledgment (<a href="https://www.irs.gov/publications/p526">$250 or more</a>) or the year needs <a href="https://www.irs.gov/forms-pubs/about-form-8283">Form 8283</a> (more than $500 of noncash gifts).</p>
     <p>There is no sign-in and nothing is uploaded. The one-time Pro purchase makes a Form 8283 Section A worksheet and a statement for each drop-off as PDFs. You or your preparer still enter the numbers. On Google Play it is listed as &ldquo;Donation Value Guide &amp; Tracker&rdquo;.</p>
-    <p>Only need a few values? Our <a href="/thriftworth/value/">donation value list</a> is free on the web, no app needed.</p>`],
+    <p>Only need a few values? Our <a href="/thriftworth/value/">donation value list</a> is free on the web, no app needed. Prefer paper? Print our <a href="/thriftworth/donation-record-sheet/">donation record sheet</a>.</p>`],
       ['Before you switch', `<ul>
       <li><strong>Find your old export.</strong> Look for a CSV or ZIP file from ItsDeductible in your downloads. Importers need it.</li>
       <li><strong>Check that you itemize.</strong> Donated goods only lower your tax if you itemize on Schedule A. The new 2026 deduction for people who don&rsquo;t itemize is for cash gifts (<a href="https://www.irs.gov/taxtopics/tc506">IRS Topic 506</a>).</li>
