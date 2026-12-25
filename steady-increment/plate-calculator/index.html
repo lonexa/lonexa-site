@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barbell Plate Calculator: Tick the Plates You Own (lb, kg)</title>
+<meta name="description" content="Enter a target weight and bar weight to see the plates for each side. Tick the plates you own, and if the exact weight can’t be made you get the nearest loads below and above.">
+<link rel="canonical" href="https://lonexa.ai/steady-increment/plate-calculator/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Barbell Plate Calculator: Tick the Plates You Own (lb, kg)">
+<meta property="og:description" content="Enter a target weight and bar weight to see the plates for each side. Tick the plates you own, and if the exact weight can’t be made you get the nearest loads below and above.">
+<meta property="og:url" content="https://lonexa.ai/steady-increment/plate-calculator/">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/steady-increment/calculators.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does the bar weigh?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most full-size gym barbells are 45 lb or 20 kg. Shorter, lighter and Smith machine bars vary, so check the end of the bar or ask the gym, then type that number in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I take the load below or above?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If the target was meant to be hard, take the one below. The one above is there for when you have reps to spare."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I mix pound and kilogram plates?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not on this page. It works in one unit at a time. A 20 kg plate is about 44.1 lb, so swapping one for a 45 lb plate changes the total by about 1 lb."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="clear-labels">
+
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
+    <nav>
+      <a href="/steady-increment/">The app</a>
+      <a href="/steady-increment/one-rep-max-calculator/">One rep max</a>
+    </nav>
+  </header>
+</div>
+
+<div class="shell doc calc-page">
+  <div class="doc-inner">
+    <a class="backlink" href="/steady-increment/">&larr; Steady Increment</a>
+    <h1>Barbell plate calculator</h1>
+
+    <form class="calc" id="plates" autocomplete="off">
+      <div class="calc-fields">
+        <div class="calc-field"><label for="plate-target">Total weight</label><input id="plate-target" type="text" inputmode="decimal" value="225"></div>
+        <fieldset><legend>Unit</legend><div class="units">
+          <label><input type="radio" name="unit" value="lb" checked><span>lb</span></label><label><input type="radio" name="unit" value="kg"><span>kg</span></label>
+        </div></fieldset>
+        <div class="calc-field"><label for="plate-bar">Bar weight</label><input id="plate-bar" type="text" inputmode="decimal" value="45"></div>
+      </div>
+      <div class="calc-out" id="plate-out" aria-live="polite"><p class="big"><strong>45 / 45</strong> <span class="also">each side</span></p><div class="bar" aria-hidden="true"><b></b><i style="height:80px">45</i><i style="height:80px">45</i><b class="end"></b></div><p class="calc-note">225 lb with a 45 lb bar.</p></div>
+      <fieldset class="plates-owned"><legend>Plates you own (tap to change)</legend>
+        <div class="plate-list" id="plate-list"><label class="plate"><input type="checkbox" name="plate" value="55"><span>55</span></label><label class="plate"><input type="checkbox" name="plate" value="45" checked><span>45</span></label><label class="plate"><input type="checkbox" name="plate" value="35" checked><span>35</span></label><label class="plate"><input type="checkbox" name="plate" value="25" checked><span>25</span></label><label class="plate"><input type="checkbox" name="plate" value="10" checked><span>10</span></label><label class="plate"><input type="checkbox" name="plate" value="5" checked><span>5</span></label><label class="plate"><input type="checkbox" name="plate" value="2.5" checked><span>2.5</span></label><label class="plate"><input type="checkbox" name="plate" value="1.25"><span>1.25</span></label><label class="plate"><input type="checkbox" name="plate" value="1"><span>1</span></label><label class="plate"><input type="checkbox" name="plate" value="0.5"><span>0.5</span></label></div>
+      </fieldset>
+      <details>
+        <summary>Only have a few of some?</summary>
+        <p class="calc-note">Type how many pairs you have. A pair is one plate for each side. Boxes left empty count as 8 pairs.</p>
+        <div class="pair-list" id="pair-list"><div class="calc-field"><label for="pairs-55">55 lb</label><input id="pairs-55" data-plate="55" type="text" inputmode="numeric" placeholder="8"></div><div class="calc-field"><label for="pairs-45">45 lb</label><input id="pairs-45" data-plate="45" type="text" inputmode="numeric" placeholder="8"></div><div class="calc-field"><label for="pairs-35">35 lb</label><input id="pairs-35" data-plate="35" type="text" inputmode="numeric" placeholder="8"></div><div class="calc-field"><label for="pairs-25">25 lb</label><input id="pairs-25" data-plate="25" type="text" inputmode="numeric" placeholder="8"></div><div class="calc-field"><label for="pairs-10">10 lb</label><input id="pairs-10" data-plate="10" type="text" inputmode="numeric" placeholder="8"></div><div class="calc-field"><label for="pairs-5">5 lb</label><input id="pairs-5" data-plate="5" type="text" inputmode="numeric" placeholder="8"></div><div class="calc-field"><label for="pairs-2.5">2.5 lb</label><input id="pairs-2.5" data-plate="2.5" type="text" inputmode="numeric" placeholder="8"></div><div class="calc-field"><label for="pairs-1.25">1.25 lb</label><input id="pairs-1.25" data-plate="1.25" type="text" inputmode="numeric" placeholder="8"></div><div class="calc-field"><label for="pairs-1">1 lb</label><input id="pairs-1" data-plate="1" type="text" inputmode="numeric" placeholder="8"></div><div class="calc-field"><label for="pairs-0.5">0.5 lb</label><input id="pairs-0.5" data-plate="0.5" type="text" inputmode="numeric" placeholder="8"></div></div>
+      </details>
+      <noscript><p>The calculator needs JavaScript. The sum below works by hand.</p></noscript>
+    </form>
+    <p>Total weight includes the bar. Both sides get the same plates, and collars aren&rsquo;t counted. Nothing you type leaves this page.</p>
+
+    <h2>Doing it by hand</h2>
+    <p>Take the bar off the total and halve what&rsquo;s left. That is the weight for each side. For 225 lb on a 45 lb bar: 225 &minus; 45 = 180, and half of 180 is 90, so two 45s a side.</p>
+    <p>Starting with the biggest plate that fits works when you have a full set. With a few sizes missing it can stop short. With only 45s and 25s, 200 lb needs 77.5 a side. A 45 and a 25 make 185 lb in total, but three 25s make <strong>195 lb</strong>. This page tries every combination, so it finds the 195.</p>
+
+    <h2>Common loads on a 45 lb bar</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Total</th><th>Each side</th></tr></thead>
+        <tbody>
+          <tr data-load="95"><td>95 lb</td><td>25</td></tr>
+          <tr data-load="135"><td>135 lb</td><td>45</td></tr>
+          <tr data-load="155"><td>155 lb</td><td>45 / 10</td></tr>
+          <tr data-load="185"><td>185 lb</td><td>45 / 25</td></tr>
+          <tr data-load="205"><td>205 lb</td><td>45 / 35</td></tr>
+          <tr data-load="225"><td>225 lb</td><td>45 / 45</td></tr>
+          <tr data-load="275"><td>275 lb</td><td>45 / 45 / 25</td></tr>
+          <tr data-load="315"><td>315 lb</td><td>45 / 45 / 45</td></tr>
+          <tr data-load="365"><td>365 lb</td><td>45 / 45 / 45 / 25</td></tr>
+          <tr data-load="405"><td>405 lb</td><td>45 / 45 / 45 / 45</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Plates worked out for every set</h2>
+    <p>
+      <a href="/steady-increment/">Steady Increment</a> is our free workout log for Android. Save your gym&rsquo;s bar and plates once, and it only asks for barbell weights you can load, with the plates for each side a tap away. It uses the same search as this page, but never goes over the weight you asked for. Every feature is free, with no ads and no account needed.
+    </p>
+    <p style="margin-top:1.5rem">
+      <a class="cta" href="https://play.google.com/store/apps/details?id=ai.lonexa.steadyincrement&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3Dsteady-increment-plate-calculator">Get it on Google Play &rarr;</a>
+    </p>
+
+    <section id="faq" style="padding-block:0">
+    <h2>Questions</h2>
+    <h3>How much does the bar weigh?</h3>
+    <p>Most full-size gym barbells are 45 lb or 20 kg. Shorter, lighter and Smith machine bars vary, so check the end of the bar or ask the gym, then type that number in.</p>
+    <h3>Should I take the load below or above?</h3>
+    <p>If the target was meant to be hard, take the one below. The one above is there for when you have reps to spare.</p>
+    <h3>Can I mix pound and kilogram plates?</h3>
+    <p>Not on this page. It works in one unit at a time. A 20 kg plate is about 44.1 lb, so swapping one for a 45 lb plate changes the total by about 1 lb.</p>
+    </section>
+
+    <h2>Next</h2>
+    <p>Not sure what weight to aim for? The <a href="/steady-increment/one-rep-max-calculator/">one rep max calculator</a> turns a set you&rsquo;ve done into working weights.</p>
+    <p>More about the app: <a href="/steady-increment/progressive-overload-app/">how it sets your next weight</a>, <a href="/steady-increment/switch/">bringing your history from another app</a>, and how it compares with <a href="/steady-increment/vs-hevy/">Hevy</a> and <a href="/steady-increment/vs-alpha-progression/">Alpha Progression</a>.</p>
+  </div>
+</div>
+
+<div class="shell">
+  <footer>
+    <span>&copy; 2026 Lonexa LLC. A Kentucky limited liability company.</span>
+    <span>
+      <a href="/steady-increment/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
+      <a href="/steady-increment/terms/">Terms</a>
+    </span>
+  </footer>
+</div>
+
+<script type="module" src="/assets/steady-increment/plate-calculator.js"></script>
+</body>
+</html>
