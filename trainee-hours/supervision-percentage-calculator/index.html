@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Hand-written page. scripts/trainee-hours-supervision-calculator.test.mjs checks
+     the sums, and every data-rule and data-need figure against the app's rules. -->
+<title>BCBA supervision percentage calculator, 2022 and 2027 | Lonexa</title>
+<meta name="description" content="Free BCBA supervision percentage calculator. Type a month's independent and supervised hours to see your percentage against the 2022 and 2027 BACB requirements.">
+<link rel="canonical" href="https://lonexa.ai/trainee-hours/supervision-percentage-calculator/">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="BCBA supervision percentage calculator">
+<meta property="og:description" content="Free BCBA supervision percentage calculator. Type a month's independent and supervised hours to see your percentage against the 2022 and 2027 BACB requirements.">
+<meta property="og:url" content="https://lonexa.ai/trainee-hours/supervision-percentage-calculator/">
+<meta property="og:image" content="https://lonexa.ai/assets/trainee-hours/3-supervision-hours.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/trainee-hours/supervision-calculator.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What percentage of BCBA fieldwork hours must be supervised?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each month, 5% for supervised fieldwork. For concentrated supervised fieldwork it is 10% under the 2022 requirements (BCBA Handbook, p. 19) and 7.5% under the 2027 requirements (2027 BCBA Requirements, p. 2)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate my supervision percentage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide supervised hours by total fieldwork hours, then multiply by 100. The total is independent plus supervised hours (BCBA Handbook, p. 19). With 95 independent and 5 supervised hours, that is 5 ÷ 100, or 5%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which requirements apply to me, 2022 or 2027?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The ones in place when you apply, whenever you did the hours. Apply before January 1, 2027 and it is the 2022 set. Apply on or after that date and it is the 2027 set. If you aren't sure, the BACB strongly recommends planning to meet both (BACB transition guidance, pp. 1–2)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does time my supervisor spends observing me count as supervised hours?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if they give you feedback in real time. If they watch a recording on their own and send feedback later, it can count as your observation, but not as supervised hours (BCBA Handbook, p. 20)."
+      }
+    }
+  ]
+}
+</script>
+<script type="module" src="/assets/trainee-hours/supervision-calculator.js"></script>
+</head>
+<body class="clear-labels">
+
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
+    <nav>
+      <a href="/trainee-hours/">Trainee Hours</a>
+      <a href="/trainee-hours/fieldwork-log/">Fieldwork log</a>
+      <a href="#faq">Questions</a>
+    </nav>
+  </header>
+</div>
+
+<div class="shell doc">
+  <div class="doc-inner">
+    <a class="backlink" href="/trainee-hours/">&larr; Trainee Hours</a>
+    <h1>BCBA supervision percentage calculator</h1>
+    <p class="lede">Type one month&rsquo;s hours to see <strong>what share was supervised</strong>, whether it reaches the 2022 and 2027 minimums, and how much more you need.</p>
+    <aside class="gov-disclaimer" role="note" aria-label="Disclaimer">
+      <strong>Disclaimer:</strong> Trainee Hours is not affiliated with, endorsed by or sponsored by the Behavior Analyst Certification Board (BACB). BCBA and BACB are the BACB&rsquo;s marks, used here only to say which requirements the app checks. <a href="#sources">Sources&nbsp;&darr;</a>
+    </aside>
+
+    <form class="calc" id="sup-calc" autocomplete="off">
+      <div class="calc-field calc-wide"><label for="s-type">Fieldwork type</label><select id="s-type"><option value="supervised">Supervised fieldwork</option><option value="concentrated">Concentrated supervised fieldwork</option></select></div>
+      <div class="sup-times">
+        <fieldset>
+          <legend>Independent<span>Supervisor not present</span></legend>
+          <div class="sup-pair">
+            <div class="calc-field"><label for="s-ind-h">Hours</label><input id="s-ind-h" type="text" inputmode="decimal" maxlength="7"></div>
+            <div class="calc-field"><label for="s-ind-m">Minutes</label><input id="s-ind-m" type="text" inputmode="numeric" maxlength="2"></div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Supervised<span>Supervisor present, individual and group</span></legend>
+          <div class="sup-pair">
+            <div class="calc-field"><label for="s-sup-h">Hours</label><input id="s-sup-h" type="text" inputmode="decimal" maxlength="7"></div>
+            <div class="calc-field"><label for="s-sup-m">Minutes</label><input id="s-sup-m" type="text" inputmode="numeric" maxlength="2"></div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Group part (optional)<span>How much of the supervised time was group</span></legend>
+          <div class="sup-pair">
+            <div class="calc-field"><label for="s-grp-h">Hours</label><input id="s-grp-h" type="text" inputmode="decimal" maxlength="7"></div>
+            <div class="calc-field"><label for="s-grp-m">Minutes</label><input id="s-grp-m" type="text" inputmode="numeric" maxlength="2"></div>
+          </div>
+        </fieldset>
+      </div>
+      <div class="calc-out" id="sup-out" aria-live="polite"></div>
+      <noscript><p>The calculator needs JavaScript. The table below works without it.</p></noscript>
+    </form>
+    <p>Use one calendar month at a time. If you have more than one supervisor or site with its own monthly form, work out each one separately, because each has to meet the requirements by itself (<a href="https://www.bacb.com/bcba-handbook">BCBA Handbook, p.&nbsp;16</a>). What you type stays on this page. It isn&rsquo;t sent or saved.</p>
+
+    <h2 id="table">Supervised hours needed, by monthly total</h2>
+    <p>The total includes the supervised hours.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Total</th><th>Supervised, <span data-rule="any.supervised.share">5%</span></th><th>Concentrated 2022, <span data-rule="2022.concentrated.share">10%</span></th><th>Concentrated 2027, <span data-rule="2027.concentrated.share">7.5%</span></th></tr></thead>
+        <tbody>
+          <tr><td>20&nbsp;h</td><td data-need="supervised.20">1&nbsp;h</td><td data-need="2022.concentrated.20">2&nbsp;h</td><td data-need="2027.concentrated.20">1&nbsp;h&nbsp;30&nbsp;min</td></tr>
+          <tr><td>40&nbsp;h</td><td data-need="supervised.40">2&nbsp;h</td><td data-need="2022.concentrated.40">4&nbsp;h</td><td data-need="2027.concentrated.40">3&nbsp;h</td></tr>
+          <tr><td>60&nbsp;h</td><td data-need="supervised.60">3&nbsp;h</td><td data-need="2022.concentrated.60">6&nbsp;h</td><td data-need="2027.concentrated.60">4&nbsp;h&nbsp;30&nbsp;min</td></tr>
+          <tr><td>80&nbsp;h</td><td data-need="supervised.80">4&nbsp;h</td><td data-need="2022.concentrated.80">8&nbsp;h</td><td data-need="2027.concentrated.80">6&nbsp;h</td></tr>
+          <tr><td>100&nbsp;h</td><td data-need="supervised.100">5&nbsp;h</td><td data-need="2022.concentrated.100">10&nbsp;h</td><td data-need="2027.concentrated.100">7&nbsp;h&nbsp;30&nbsp;min</td></tr>
+          <tr><td>120&nbsp;h</td><td data-need="supervised.120">6&nbsp;h</td><td data-need="2022.concentrated.120">12&nbsp;h</td><td data-need="2027.concentrated.120">9&nbsp;h</td></tr>
+          <tr><td>130&nbsp;h</td><td data-need="supervised.130">6&nbsp;h&nbsp;30&nbsp;min</td><td data-need="2022.concentrated.130">13&nbsp;h</td><td data-need="2027.concentrated.130">9&nbsp;h&nbsp;45&nbsp;min</td></tr>
+          <tr><td>160&nbsp;h</td><td data-need="supervised.160">8&nbsp;h</td><td>Over the limit</td><td data-need="2027.concentrated.160">12&nbsp;h</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>A month can have <span data-rule="2022.supervised.hours">20&ndash;130</span> hours under the 2022 requirements (<a href="https://www.bacb.com/bcba-handbook">Handbook, p.&nbsp;16</a>) and <span data-rule="2027.supervised.hours">20&ndash;160</span> under the 2027 ones (<a href="https://www.bacb.com/bcba-2027-requirements">2027 Requirements, p.&nbsp;2</a>), so the 160-hour row is for 2027 only.</p>
+
+    <h2>What else a month needs</h2>
+    <p>The percentage is one of several monthly requirements.</p>
+    <ul>
+      <li><strong>Group supervision:</strong> at most <span data-rule="any.group">50%</span> of supervised hours, under both sets (<a href="https://www.bacb.com/bcba-handbook">Handbook, p.&nbsp;20</a>; <a href="https://www.bacb.com/bcba-2027-requirements">2027 Requirements, p.&nbsp;2</a>).</li>
+      <li><strong>Observation with a client:</strong> <span data-rule="2022.supervised.observation">1</span> a month under 2022 (<a href="https://www.bacb.com/bcba-handbook">Handbook, p.&nbsp;20</a>). Under 2027, <span data-rule="2027.supervised.observation">60</span> minutes in total, or <span data-rule="2027.concentrated.observation">90</span> for concentrated (<a href="https://www.bacb.com/bcba-2027-requirements">2027 Requirements, p.&nbsp;2</a>).</li>
+      <li><strong>Supervisor contacts:</strong> <span data-rule="2022.supervised.contacts">4</span> a month under 2022, or <span data-rule="2022.concentrated.contacts">6</span> for concentrated (<a href="https://www.bacb.com/bcba-handbook">Handbook, p.&nbsp;20</a>). The 2027 requirements have no minimum (<a href="https://www.bacb.com/wp-content/Mar2022_Newsletter/">BACB newsletter, March 2022, p.&nbsp;4</a>).</li>
+    </ul>
+    <p>This page doesn&rsquo;t work out how many hours still count when a month falls short. Go over that with your supervisor. We explain what the BACB has and hasn&rsquo;t said about it in <a href="/trainee-hours/bacb-2027-fieldwork-rules/">the 2022 and 2027 rules side by side</a>.</p>
+
+    <h2>Check it as you go</h2>
+    <p><a href="/trainee-hours/">Trainee Hours</a> is our free Android app. Log each session and it keeps this percentage up to date, along with the other monthly requirements. Your records stay on your phone, with no account and no ads. An optional Pro unlock, US$9.99 once, adds printable monthly and final sheets, CSV export and more than one supervisor.</p>
+    <p><a class="cta" href="https://play.google.com/store/apps/details?id=ai.lonexa.traineehours&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3Dtrainee-hours-supervision-percentage-calculator">Get it free on Google Play &rarr;</a></p>
+    <p>On paper: our <a href="/trainee-hours/fieldwork-log/">printable fieldwork log</a> fits a month on one page.</p>
+
+    <section id="faq">
+      <h2>Questions</h2>
+      <h3>What percentage of BCBA fieldwork hours must be supervised?</h3>
+      <p>Each month, 5% for supervised fieldwork. For concentrated supervised fieldwork it is 10% under the 2022 requirements (<a href="https://www.bacb.com/bcba-handbook">BCBA Handbook, p.&nbsp;19</a>) and 7.5% under the 2027 requirements (<a href="https://www.bacb.com/bcba-2027-requirements">2027 BCBA Requirements, p.&nbsp;2</a>).</p>
+      <h3>How do I calculate my supervision percentage?</h3>
+      <p>Divide supervised hours by total fieldwork hours, then multiply by 100. The total is independent plus supervised hours (<a href="https://www.bacb.com/bcba-handbook">BCBA Handbook, p.&nbsp;19</a>). With 95 independent and 5 supervised hours, that is 5 &divide; 100, or 5%.</p>
+      <h3>Which requirements apply to me, 2022 or 2027?</h3>
+      <p>The ones in place when you apply, whenever you did the hours. Apply before January 1, 2027 and it is the 2022 set. Apply on or after that date and it is the 2027 set. If you aren&rsquo;t sure, the BACB strongly recommends planning to meet both (<a href="https://www.bacb.com/BCBA-2027-transition-resource">BACB transition guidance, pp.&nbsp;1&ndash;2</a>).</p>
+      <h3>Does time my supervisor spends observing me count as supervised hours?</h3>
+      <p>Only if they give you feedback in real time. If they watch a recording on their own and send feedback later, it can count as your observation, but not as supervised hours (<a href="https://www.bacb.com/bcba-handbook">BCBA Handbook, p.&nbsp;20</a>).</p>
+    </section>
+
+    <h2 id="sources">Sources</h2>
+    <p>The BACB&rsquo;s own documents, last read 25&nbsp;December&nbsp;2026. If anything here disagrees with bacb.com, bacb.com is right.</p>
+    <ul class="source-list">
+      <li><a href="https://www.bacb.com/bcba-handbook">BCBA Handbook</a> (updated 11/2026), pp.&nbsp;14&ndash;20 and 26</li>
+      <li><a href="https://www.bacb.com/bcba-2027-requirements">2027 BCBA Requirements</a> (updated 02/2026), p.&nbsp;2</li>
+      <li><a href="https://www.bacb.com/BCBA-2027-transition-resource">Guidance for Meeting the BCBA Requirements During the 2027 Transition</a> (updated 01/2026), pp.&nbsp;1&ndash;4</li>
+      <li><a href="https://www.bacb.com/wp-content/BACB-Monthly-Fieldwork-Verification-Form-Individual-2022">2022 Monthly Fieldwork Verification Form, Individual Supervisor</a> (version 08/2023)</li>
+      <li><a href="https://www.bacb.com/wp-content/BACB-Monthly-Fieldwork-Verification-Form-Individual-2027">2027 Monthly Fieldwork Verification Form, Individual Supervisor</a> (version 06/2026)</li>
+      <li><a href="https://www.bacb.com/wp-content/Mar2022_Newsletter/">BACB Newsletter, March 2022</a>, p.&nbsp;4</li>
+      <li><a href="https://www.bacb.com/documenting-fieldwork-helpful-answers-to-your-faqs/">Documenting Fieldwork: Helpful Answers to Your FAQs</a> (updated April 2026)</li>
+    </ul>
+  </div>
+</div>
+
+<div class="shell">
+  <footer>
+    <span>&copy; 2026 Lonexa LLC. Not affiliated with, endorsed by or sponsored by the Behavior Analyst Certification Board.</span>
+    <span>
+      <a href="/trainee-hours/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
+      <a href="/trainee-hours/terms/">Terms</a>
+    </span>
+  </footer>
+</div>
+
+</body>
+</html>
