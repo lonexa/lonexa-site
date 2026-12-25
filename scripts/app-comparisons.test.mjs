@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { PAGES } from '../data/app-comparisons.mjs';
+import { PAGES, feeCents, vendsoftMonthly, roundkeepMonthly } from '../data/app-comparisons.mjs';
 import { render, playUrl } from './app-comparisons.mjs';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
@@ -51,4 +51,19 @@ for (const p of PAGES) {
 
 test('other companies’ Play links carry no Lonexa referrer', () => {
   for (const p of PAGES) for (const r of p.rows) assert.ok(!/referrer|utm_/.test(r.url ?? ''), r.name);
+});
+
+test('craft fair card fees: worked by hand', () => {
+  // 2.6% of $20 is 52 cents, plus 15. PayPal: 45.8 + 9. SumUp: 52 + 10. Venmo: 38 + 10.
+  for (const [k, cents] of [['square', 67], ['paypal', 54.8], ['sumup', 62], ['venmo', 48]]) assert.ok(Math.abs(feeCents(k, 20) - cents) < 1e-9, k);
+  const page = read('booth-log/best-pos-for-craft-fairs/index.html');
+  for (const s of ['$0.67', '$26.80', '$24.80', '$21.92', '$19.20', '$7.60 apart']) assert.ok(page.includes(s), s);
+  assert.match(page, /<em>not<\/em> a POS/);
+});
+
+test('vending software prices: worked by hand', () => {
+  assert.deepEqual([5, 10, 25, 26, 30].map(vendsoftMonthly), [19, 26.5, 49, 49, 49]);
+  assert.deepEqual([5, 25, 26, 100].map(roundkeepMonthly), [19, 19, 49, 49]);
+  const page = read('tallyvend/vending-machine-management-software/index.html');
+  for (const s of ['$228', '$318', '$588']) assert.ok(page.includes(s), s);
 });

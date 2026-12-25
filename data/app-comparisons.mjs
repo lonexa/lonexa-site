@@ -8,13 +8,26 @@ import { DISCLAIMER as TW_DISCLAIMER } from '../scripts/thriftworth/sources.ts';
 const play = (id) => `https://play.google.com/store/apps/details?id=${id}`;
 const CHECKED = '24&nbsp;December&nbsp;2026';
 
+/** In-person fees on the plans with no monthly cost: [percent, cents per sale]. */
+export const CARD_FEES = { square: [2.6, 15], paypal: [2.29, 9], sumup: [2.6, 10], venmo: [1.9, 10] };
+const rate = (k) => `${CARD_FEES[k][0]}% + ${CARD_FEES[k][1]}&cent;`;
+export const feeCents = (k, dollars) => dollars * CARD_FEES[k][0] + CARD_FEES[k][1];
+const usd = (n) => `$${n.toFixed(2).replace(/\.00$/, '')}`;
+/** The fee on `sales` sales of `dollars`; with `less`, how much more than that other service. */
+const fee = (k, dollars, sales = 1, less = null) =>
+  `$${((sales * (feeCents(k, dollars) - (less ? feeCents(less, dollars) : 0))) / 100).toFixed(2)}`;
+
+/** Monthly list price for `n` machines, on whichever VendSoft plan is cheaper (its Business plan starts at $199). */
+export const vendsoftMonthly = (n) => Math.min(19 + Math.max(0, n - 5) * 1.5, 49 + Math.max(0, n - 30) * 1.5);
+export const roundkeepMonthly = (n) => (n <= 25 ? 19 : 49);
+
 export const PAGES = [
   {
-    slug: 'thriftworth', topic: 'itsdeductible-alternative', pkg: 'ai.lonexa.thriftworth', appHtml: 'ThriftWorth', checked: CHECKED,
+    slug: 'thriftworth', topic: 'itsdeductible-alternative', pkg: 'ai.lonexa.thriftworth', appHtml: 'Donation Value Guide &amp; Tracker', navLabel: 'Donation tracker', checked: CHECKED,
     title: 'ItsDeductible alternatives: 6 replacements compared (2026)',
     description: 'ItsDeductible closed in October 2025. Six replacements compared: which import your old file, which export to TurboTax, what is free, and which need no account.',
     h1: 'ItsDeductible alternatives, compared',
-    lede: 'Intuit closed ItsDeductible in October 2025. If you want to <strong>bring in your old ItsDeductible file or send a file to TurboTax Desktop</strong>, look at DeductIt, Deductible Duck or ItsDeducted. If you&rsquo;d rather keep records <strong>on your phone with no account and no subscription</strong>, look at Donations Tracker, GiveTally or our ThriftWorth.',
+    lede: 'Intuit closed ItsDeductible in October 2025. If you want to <strong>bring in your old ItsDeductible file or send a file to TurboTax Desktop</strong>, look at DeductIt, Deductible Duck or ItsDeducted. If you&rsquo;d rather keep records <strong>on your phone with no account and no subscription</strong>, look at Donations Tracker, GiveTally or our Donation Value Guide &amp; Tracker.',
     stake: 'It does <em>not</em> import ItsDeductible files or export to TurboTax, and for many former ItsDeductible users that settles it.',
     disclaimer: TW_DISCLAIMER,
     tableTitle: 'Six replacements side by side',
@@ -24,17 +37,17 @@ export const PAGES = [
       { name: 'ItsDeducted', url: 'https://itsdeducted.com/pricing', good: 'Least typing: photos of a pile, pasted lists, spreadsheets. Excel and TXF export on the free plan', cost: 'Free up to $750 of tracked value, then $29.99 a year', know: 'PDF reports and receipt attachments are Pro' },
       { name: 'Donations Tracker', url: play('net.namreh.donationsTracker'), good: 'Cash, goods and mileage kept on the phone, with receipts and a ZIP or CSV export', cost: 'Free to start; $4.99 once for unlimited tracking and exports', know: 'You set up your own values for goods' },
       { name: 'GiveTally', url: play('com.axionaiapps.deductly'), good: 'Cash and goods with suggested values, no account, works offline', cost: 'Free for 25 item entries, then $14.99 a year or $39.99 once', know: 'PDF and CSV are Pro' },
-      { name: 'ThriftWorth (ours)', good: 'Donated goods: Salvation Army guide values, receipt photos, and warnings at the $250, $500 and $5,000 lines', cost: 'Free with no entry limit, spreadsheet export included; $7.99 once for tax-time PDFs', know: 'Android only. No import, no TXF, no web version' },
+      { name: 'Donation Value Guide &amp; Tracker (ours)', good: 'Donated goods: Salvation Army guide values, receipt photos, and warnings at the $250, $500 and $5,000 lines', cost: 'Free with no entry limit, spreadsheet export included; $7.99 once for tax-time PDFs', know: 'Android only. No import, no TXF, no web version' },
     ],
     sections: [
       ['Which one to pick', `<ul>
       <li><strong>You have years of ItsDeductible history:</strong> DeductIt or Deductible Duck. Both say they import the files ItsDeductible exported.</li>
       <li><strong>You file with TurboTax Desktop and don&rsquo;t want to retype:</strong> any of the three with TXF export. ItsDeducted includes it free up to its $750 limit.</li>
       <li><strong>You file with TurboTax Online:</strong> Deductible Duck says Online can&rsquo;t take a TXF file, so expect to type totals in. DeductIt sells an automated entry tool in Pro.</li>
-      <li><strong>You give mostly cash or drive for charity:</strong> DeductIt or Donations Tracker. ThriftWorth is built around donated goods.</li>
-      <li><strong>You drop off bags at a thrift store a few times a year and want it private:</strong> this is the case ThriftWorth is for.</li>
+      <li><strong>You give mostly cash or drive for charity:</strong> DeductIt or Donations Tracker. Ours is built around donated goods.</li>
+      <li><strong>You drop off bags at a thrift store a few times a year and want it private:</strong> this is the case ours is for.</li>
     </ul>`],
-      ['What ThriftWorth does', `<p>Pick each item and its condition, and it suggests a figure from the Salvation Army&rsquo;s Donation Value Guide, which is built in. You can change any figure. It keeps your photos and the receipt, adds up the year, and tells you when a gift needs a written acknowledgment (<a href="https://www.irs.gov/publications/p526">$250 or more</a>) or the year needs <a href="https://www.irs.gov/forms-pubs/about-form-8283">Form 8283</a> (more than $500 of noncash gifts).</p>
+      ['What ours does', `<p>On the phone the app is called ThriftWorth. Pick each item and its condition, and it suggests a figure from the Salvation Army&rsquo;s Donation Value Guide, which is built in. You can change any figure. It keeps your photos and the receipt, adds up the year, and tells you when a gift needs a written acknowledgment (<a href="https://www.irs.gov/publications/p526">$250 or more</a>) or the year needs <a href="https://www.irs.gov/forms-pubs/about-form-8283">Form 8283</a> (more than $500 of noncash gifts).</p>
     <p>There is no sign-in and nothing is uploaded. The one-time Pro purchase makes a Form 8283 Section A worksheet and a statement for each drop-off as PDFs. You or your preparer still enter the numbers. On Google Play it is listed as &ldquo;Donation Value Guide &amp; Tracker&rdquo;.</p>
     <p>Only need a few values? Our <a href="/thriftworth/value/">donation value list</a> is free on the web, no app needed.</p>`],
       ['Before you switch', `<ul>
@@ -44,9 +57,9 @@ export const PAGES = [
     </ul>`],
     ],
     faq: [
-      ['Is there a free ItsDeductible replacement?', 'Yes, with limits that differ. DeductIt’s free plan has unlimited donations and ItsDeductible import. ItsDeducted is free up to $750 of tracked value and Deductible Duck up to $1,000. ThriftWorth logs donated goods free with no entry limit, but has no import.'],
-      ['Which ItsDeductible alternative works with TurboTax?', 'DeductIt, Deductible Duck and ItsDeducted all say they export a TXF file for TurboTax Desktop. DeductIt charges for it. ThriftWorth does not make a TurboTax file.'],
-      ['Can I import my old ItsDeductible data?', 'DeductIt, Deductible Duck and ItsDeducted say they import files exported from ItsDeductible. You need the file you saved before it closed. ThriftWorth cannot import it.'],
+      ['Is there a free ItsDeductible replacement?', 'Yes, with limits that differ. DeductIt’s free plan has unlimited donations and ItsDeductible import. ItsDeducted is free up to $750 of tracked value and Deductible Duck up to $1,000. Ours logs donated goods free with no entry limit, but has no import.'],
+      ['Which ItsDeductible alternative works with TurboTax?', 'DeductIt, Deductible Duck and ItsDeducted all say they export a TXF file for TurboTax Desktop. DeductIt charges for it. Ours does not make a TurboTax file.'],
+      ['Can I import my old ItsDeductible data?', 'DeductIt, Deductible Duck and ItsDeducted say they import files exported from ItsDeductible. You need the file you saved before it closed. Ours cannot import it.'],
     ],
     sourceNote: 'Each app&rsquo;s own page or store listing, read 24 December 2026. The October 2025 closing date is from Intuit&rsquo;s community forum. General information, not tax advice.',
     sources: [
@@ -293,5 +306,114 @@ export const PAGES = [
     ],
     footer: 'Not affiliated with Etsy, Square or any app compared here.',
     link: 'Craft pricing apps compared',
+  },
+  {
+    slug: 'booth-log', topic: 'best-pos-for-craft-fairs', pkg: 'ai.lonexa.boothlog', appHtml: 'Craft Vendor Sales Tracker', navLabel: 'Sales tracker', checked: CHECKED,
+    title: 'Best POS for craft fairs: Square, PayPal, SumUp, Venmo (2026)',
+    description: 'What Square, PayPal POS, SumUp and Venmo take from a $20 craft fair sale, what the card readers cost, and what works when the hall has no signal.',
+    h1: 'The best POS for craft fairs, by what it costs you',
+    lede: '<strong>Lowest card fee and cheapest first reader:</strong> PayPal POS. <strong>Venues with bad signal:</strong> Square, which can hold card payments until you&rsquo;re back online. <strong>No reader at all:</strong> all four can take a tap on your phone. The fees are close, so pick the one you&rsquo;ll be comfortable using with a line at the table.',
+    stake: 'Ours is <em>not</em> a POS and can&rsquo;t take a card. It works beside any of these and tells you what the show earned.',
+    tableTitle: 'Four ways to get paid, and two trackers',
+    rows: [
+      { name: 'Square', url: 'https://squareup.com/us/en/pricing', good: 'The safest pick for a first fair. Item buttons, stock counts, receipts, and card payments while offline', cost: `No monthly fee. ${rate('square')} per tap, dip or swipe. Reader $59`, know: 'The highest fee here, by a few cents a sale' },
+      { name: 'PayPal POS', url: 'https://www.paypal.com/us/business/pos-system/pricing', good: 'Lowest fee here for a card in person. Used to be called Zettle', cost: `No monthly fee. ${rate('paypal')} per card or QR payment. First reader $29, then $79 each`, know: 'Typing a card number in costs 3.49% + 9&cent;' },
+      { name: 'SumUp', url: 'https://www.sumup.com/en-us/pricing/', good: 'A simple reader and no monthly fee', cost: `${rate('sumup')} in person. Plus reader $54, on sale for $37 when we looked`, know: 'Typing a card number in costs 3.5% + 15&cent;. The Solo reader was sold out' },
+      { name: 'Venmo business profile', url: 'https://venmo.com/resources/our-fees/', good: 'A printed QR code for buyers who already have Venmo', cost: `${rate('venmo')} on a payment to your business profile. Tap to Pay is 2.29% + 9&cent;`, know: 'The buyer needs the app, so it&rsquo;s a second way to pay, not the only one' },
+      { name: 'VendStats', url: play('com.codewerx.vendstats'), good: 'A sales and stock tracker for markets, with booth fees and material costs', cost: 'Free with ads; in-app purchases', know: 'Tracks sales. Its listing doesn&rsquo;t mention taking cards. 10,000+ installs, no Google Play rating shown' },
+      { name: 'Craft Vendor Sales Tracker (ours)', good: 'What each show paid you per hour, after booth fee, travel and materials', cost: 'Free, no ads; Pro $12.99 once', know: 'Doesn&rsquo;t take cards or connect to a card reader. Ranking shows against each other is Pro. Android only' },
+    ],
+    sections: [
+      ['What the fee costs you at a fair', `<p>Each one takes a percentage plus a few cents per sale. The cents matter most when you sell small things.</p>
+    <div class="table-wrap">
+      <table class="compare">
+        <thead><tr><th>Fee on</th><th>One $5 sale</th><th>One $20 sale</th><th>A show: 40 sales of $20</th></tr></thead>
+        <tbody>
+${[['square', 'Square'], ['sumup', 'SumUp'], ['paypal', 'PayPal POS'], ['venmo', 'Venmo (QR code)']].map(([k, n]) => `          <tr><td>${n}</td><td data-label="$5 sale">${fee(k, 5)}</td><td data-label="$20 sale">${fee(k, 20)}</td><td data-label="40 sales of $20">${fee(k, 20, 40)}</td></tr>`).join('\n')}
+        </tbody>
+      </table>
+    </div>
+    <p>On $800 of sales the most and least expensive are ${fee('square', 20, 40, 'venmo')} apart. Your booth fee, the drive and your materials will move your profit far more than the choice of card reader.</p>`],
+      ['If the venue has no signal', `<ul>
+      <li><strong>Square</strong> can take card payments offline. Reconnect within 24 hours or they are declined, and you carry the loss if a card turns out to be bad. Turn the setting on before the day.</li>
+      <li><strong>PayPal and SumUp:</strong> the pages we read don&rsquo;t mention taking cards offline, so ask them before you rely on it. PayPal&rsquo;s app listing says a stable connection may be required.</li>
+      <li><strong>Anyone:</strong> bring change, and test your phone at the venue during setup.</li>
+    </ul>`],
+      ['Do you need a reader?', `<p>Not always. Square, PayPal, SumUp and Venmo all offer Tap to Pay, which uses the phone itself for contactless cards and phone wallets. A reader is still useful for a card that has to be inserted, and it means you don&rsquo;t hand your phone around.</p>`],
+      ['What a POS won&rsquo;t tell you', `<p>Any of these will show what you sold. The answer to &ldquo;should I book this fair again?&rdquo; also needs the booth fee, the drive, what the stock cost to make and the hours you stood there. A notebook does the job, and so does our free <a href="/booth-log/guides/">craft fair profit calculator</a>.</p>
+    <p>Our app does the same sum as you go: tap each sale, mark it cash or card, then enter the booth fee, travel and hours when you pack up. It means tapping a card sale twice, once in your POS and once in ours. If you&rsquo;d rather not, use your POS and run the calculator afterward. On the phone the app is called Booth Log.</p>`],
+    ],
+    faq: [
+      ['What is the best card reader for craft fairs?', 'PayPal’s first reader is the cheapest here at $29, with the lowest card fee. Square’s costs $59 and can take payments offline, which is worth the difference if your fairs are in fields or basements.'],
+      ['Is Square good for craft shows?', 'Yes. It has no monthly fee on the free plan, item buttons and an offline mode. It takes 2.6% plus 15 cents per card, so a $20 sale costs you about 67 cents.'],
+      ['Can I take cards at a craft fair without a card reader?', 'Yes. Square, PayPal POS, SumUp and Venmo offer Tap to Pay on a phone, for contactless cards and phone wallets. Check that your own phone is supported before the day.'],
+      ['Does Craft Vendor Sales Tracker take card payments?', 'No. Keep your card reader. Ours records that a sale was paid by card so your totals add up, then works out what the show earned.'],
+    ],
+    sourceNote: 'Fees are for the United States on the plans with no monthly fee, read 24 December 2026. Fees and reader prices change, so check before you order. The install count is Google Play&rsquo;s that day.',
+    sources: [
+      ['https://squareup.com/us/en/pricing', 'Square pricing'],
+      ['https://squareup.com/us/en/hardware/contactless-chip-reader', 'Square reader price and offline payments'],
+      ['https://squareup.com/help/us/en/article/5068-what-are-square-s-fees', 'Square fees, including Tap to Pay'],
+      ['https://www.paypal.com/us/business/pos-system/pricing', 'PayPal POS pricing'],
+      [play('com.izettle.android'), 'PayPal POS app'],
+      ['https://www.sumup.com/en-us/pricing/', 'SumUp pricing'],
+      ['https://www.sumup.com/en-us/card-readers/', 'SumUp card readers'],
+      ['https://venmo.com/resources/our-fees/', 'Venmo fees'],
+      [play('com.codewerx.vendstats'), 'VendStats Vendor Sales Tracker'],
+    ],
+    footer: 'Not affiliated with Square, PayPal, SumUp, Venmo or any app compared here.',
+    link: 'POS and card readers for craft fairs compared',
+  },
+  {
+    slug: 'tallyvend', topic: 'vending-machine-management-software', pkg: 'ai.lonexa.tallyvend', appHtml: 'Tallyvend', checked: CHECKED,
+    title: 'Vending machine management software for small routes (2026)',
+    description: 'VendSoft, Roundkeep and three phone apps compared for routes of 1 to 30 machines: monthly cost, free limits, inventory, card readers and commissions.',
+    h1: 'Vending machine management software for small routes',
+    lede: '<strong>Warehouse stock, pick lists and live card-reader data:</strong> VendSoft. <strong>Matching card-reader exports to your cash counts:</strong> Roundkeep. <strong>Three machines or fewer:</strong> Vending Route is free and does the most. <strong>More machines, no monthly bill, and you only want to know the profit:</strong> ours.',
+    stake: 'It is new, has no Google Play rating yet, and does much less than VendSoft.',
+    tableTitle: 'Five options side by side',
+    rows: [
+      { name: 'VendSoft', url: 'https://www.vendsoft.com/pricing/', good: 'The full system: warehouse and machine stock, pick lists, routes, commissions, Nayax and Cantaloupe data', cost: 'From $19 a month for 5 machines, then $1.50 per machine. 14-day trial', know: 'No free plan on its price list. In business since 2012' },
+      { name: 'Roundkeep', url: 'https://roundkeep.io/pricing', good: 'Cash counts, expenses, and matching card-reader exports to machines. Made by a working operator', cost: '$19 a month up to 25 machines, $49 up to 100. 30-day trial', know: 'New, and has no free plan. Runs in the browser, on a phone too' },
+      { name: 'Vending Route: Inventory &amp; DEX', url: play('com.adelyons.vendingroute'), good: 'Pick lists, DEX files, spoilage dates, and visits recorded with no signal', cost: 'Free for 3 machines and one route; Pro by subscription', know: 'Commission statements, Nayax and imports are Pro' },
+      { name: 'CoilRoute', url: play('com.appfactory.coilroute'), good: 'Counting each coil and working out the refill, offline and with no account', cost: 'Free for 3 machines and 30 products; Premium in the app', know: 'Its listing says it does no accounting' },
+      { name: 'Tallyvend (ours)', good: 'Profit per machine after product, card fees and the site&rsquo;s commission', cost: 'Free for any number of machines, no ads; Pro $9.99 once', know: 'No stock counts, pick lists, card-reader connection or driver accounts. Statement PDFs and backup are Pro. Android only' },
+    ],
+    sections: [
+      ['What a year costs', `<p>List prices, paid monthly, after any trial.</p>
+    <div class="table-wrap">
+      <table class="compare">
+        <thead><tr><th>Machines</th><th>VendSoft</th><th>Roundkeep</th><th>Tallyvend</th></tr></thead>
+        <tbody>
+${[5, 10, 30].map((n) => `          <tr><td>${n} machines</td><td data-label="VendSoft">${usd(vendsoftMonthly(n) * 12)}</td><td data-label="Roundkeep">${usd(roundkeepMonthly(n) * 12)}</td><td data-label="Tallyvend">Free, or $9.99 once</td></tr>`).join('\n')}
+        </tbody>
+      </table>
+    </div>
+    <p>VendSoft&rsquo;s figure uses whichever plan is cheaper at that size. Paying Roundkeep yearly saves two months. The monthly systems do more. The question is whether you&rsquo;d use what you pay for.</p>`],
+      ['Which one fits your route', `<ul>
+      <li><strong>One to three machines:</strong> a free app or a sheet of paper is enough. Our <a href="/tallyvend/collection-sheet/">printable collection sheet</a> needs no app at all.</li>
+      <li><strong>You keep running out of the good sellers:</strong> you need stock counts and pick lists. Choose VendSoft or Vending Route. Tallyvend won&rsquo;t fix that.</li>
+      <li><strong>Your machines have Nayax or Cantaloupe readers:</strong> VendSoft connects to both, and Roundkeep reads their exports. In ours you type the card total yourself.</li>
+      <li><strong>Someone else fills the machines:</strong> choose one with driver accounts, such as VendSoft or Vending Route Pro.</li>
+      <li><strong>You fill them yourself and want to know which ones pay:</strong> that is what ours is for.</li>
+    </ul>`],
+      ['What to check in a trial', `<p>Put one real machine in for one real month. Enter the cash, the card sales, the card fees, what you paid for the product and what the site owner gets. If the software can&rsquo;t show you the profit on that machine, it&rsquo;s tracking stock, not your business. Also export your data before the trial ends, so you know you can leave.</p>`],
+      ['What ours does', `<p>At each stop, type the cash you counted, the card sales and what you loaded. It takes off the product cost, the card fees and the site&rsquo;s commission, whether that is a percent of gross, a percent after card fees or a flat rent, and shows profit per machine and per site. Your route stays on your phone with no account, so a lost phone means lost records unless you save a backup, which is part of Pro.</p>`],
+    ],
+    faq: [
+      ['Is there free vending machine management software?', 'Yes, with limits. Vending Route and CoilRoute are free for up to 3 machines. Tallyvend is free for any number, but it tracks money, not stock. VendSoft and Roundkeep offer trials and then start at $19 a month.'],
+      ['What is a cheaper alternative to VendSoft?', 'Roundkeep costs less from 6 to 25 machines, at a flat $19 a month. If you only need profit and commissions, Tallyvend is free. None of the cheaper ones matches VendSoft’s warehouse stock tracking and list of card-reader connections.'],
+      ['Do I need software for one vending machine?', 'No. Write down cash, card sales, product cost and commission after each visit. Software starts to help when you can’t remember which machine earned what.'],
+      ['Does Tallyvend track inventory?', 'No. It records what you load at each stop so it can work out product cost and estimate what sells. It doesn’t keep a stock count of your machines or storage.'],
+    ],
+    sourceNote: 'Each product&rsquo;s own pricing page or Google Play listing, read 24 December 2026. Prices are in US dollars.',
+    sources: [
+      ['https://www.vendsoft.com/pricing/', 'VendSoft pricing'],
+      ['https://roundkeep.io/pricing', 'Roundkeep pricing'],
+      [play('com.adelyons.vendingroute'), 'Vending Route: Inventory &amp; DEX'],
+      [play('com.appfactory.coilroute'), 'CoilRoute: Vending Restock'],
+    ],
+    footer: 'Not affiliated with any company or app compared here.',
+    link: 'Vending software for small routes compared',
   },
 ];
