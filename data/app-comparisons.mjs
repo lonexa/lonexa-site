@@ -320,7 +320,7 @@ export const PAGES = [
       { name: 'PayPal POS', url: 'https://www.paypal.com/us/business/pos-system/pricing', good: 'Lowest fee here for a card in person. Used to be called Zettle', cost: `No monthly fee. ${rate('paypal')} per card or QR payment. First reader $29, then $79 each`, know: 'Typing a card number in costs 3.49% + 9&cent;' },
       { name: 'SumUp', url: 'https://www.sumup.com/en-us/pricing/', good: 'A simple reader and no monthly fee', cost: `${rate('sumup')} in person. Plus reader $54, on sale for $37 when we looked`, know: 'Typing a card number in costs 3.5% + 15&cent;. The Solo reader was sold out' },
       { name: 'Venmo business profile', url: 'https://venmo.com/resources/our-fees/', good: 'A printed QR code for buyers who already have Venmo', cost: `${rate('venmo')} on a payment to your business profile. Tap to Pay is 2.29% + 9&cent;`, know: 'The buyer needs the app, so it&rsquo;s a second way to pay, not the only one' },
-      { name: 'VendStats', url: play('com.codewerx.vendstats'), good: 'A sales and stock tracker for markets, with booth fees and material costs', cost: 'Free with ads; in-app purchases', know: 'Tracks sales. Its listing doesn&rsquo;t mention taking cards. 10,000+ installs, 4.2 stars' },
+      { name: 'VendStats', url: play('com.codewerx.vendstats'), good: 'A sales and stock tracker for markets, with booth fees and material costs', cost: 'Free with ads; in-app purchases', know: 'Tracks sales. Its listing doesn&rsquo;t mention taking cards. 10,000+ installs, no Google Play rating shown' },
       { name: 'Craft Vendor Sales Tracker (ours)', good: 'What each show paid you per hour, after booth fee, travel and materials', cost: 'Free, no ads; Pro $12.99 once', know: 'Doesn&rsquo;t take cards or connect to a card reader. Ranking shows against each other is Pro. Android only' },
     ],
     sections: [
@@ -349,7 +349,7 @@ ${[['square', 'Square'], ['sumup', 'SumUp'], ['paypal', 'PayPal POS'], ['venmo',
       ['Can I take cards at a craft fair without a card reader?', 'Yes. Square, PayPal POS, SumUp and Venmo offer Tap to Pay on a phone, for contactless cards and phone wallets. Check that your own phone is supported before the day.'],
       ['Does Craft Vendor Sales Tracker take card payments?', 'No. Keep your card reader. Ours records that a sale was paid by card so your totals add up, then works out what the show earned.'],
     ],
-    sourceNote: 'Fees are for the United States on the plans with no monthly fee, read 24 December 2026. Fees and reader prices change, so check before you order. The ratings and install counts are Google Play&rsquo;s that day.',
+    sourceNote: 'Fees are for the United States on the plans with no monthly fee, read 24 December 2026. Fees and reader prices change, so check before you order. The install count is Google Play&rsquo;s that day.',
     sources: [
       ['https://squareup.com/us/en/pricing', 'Square pricing'],
       ['https://squareup.com/us/en/hardware/contactless-chip-reader', 'Square reader price and offline payments'],
