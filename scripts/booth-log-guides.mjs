@@ -328,6 +328,11 @@ ${calculator(s)}
 ${guides}
     </ul>
 
+    <h2>Before the show</h2>
+    <ul>
+      <li><a href="/booth-log/how-much-change-for-a-craft-fair/">How much change to bring to a craft fair</a>: which bills you need for your prices, and a cash box check for closing time</li>
+    </ul>
+
     <h2>Where to sell</h2>
     <ul>
       <li><a href="/booth-log/craft-fairs/kentucky/">Craft fairs in Kentucky 2027</a>: dates, booth fees and vendor application deadlines for 30 shows, with a deadlines calendar</li>

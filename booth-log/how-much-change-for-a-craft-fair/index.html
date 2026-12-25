@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Hand-written. Every amount carries data-calc and is checked by scripts/booth-log-cash-box.test.mjs. -->
+<title>How much change to bring to a craft fair (with a calculator)</title>
+<meta name="description" content="Bring about $100 in small bills to start, then match the mix to your prices. See how many fives and ones you need, and how to check your cash box after the show.">
+<link rel="canonical" href="https://lonexa.ai/booth-log/how-much-change-for-a-craft-fair/">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="How much change to bring to a craft fair (with a calculator)">
+<meta property="og:description" content="Bring about $100 in small bills to start, then match the mix to your prices. See how many fives and ones you need, and how to check your cash box after the show.">
+<meta property="og:url" content="https://lonexa.ai/booth-log/how-much-change-for-a-craft-fair/">
+<meta property="og:image" content="https://lonexa.ai/assets/booth-log/3-one-tap.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much cash should I bring to a craft fair as a vendor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "About $100 in small bills is a reasonable start for a one-day table. The mix matters more than the total: if most customers would pay $12 with a $20 bill, ten of them in a row need $80.00, as 10 fives and 30 ones."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need coins for a craft fair?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not if every price is a whole dollar with any sales tax already in it. If you add tax at the table, or price in cents, bring at least a roll of quarters ($10.00) and some dimes, nickels and pennies."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if someone pays with a $50 or $100 bill?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One $12 sale paid with a $50 bill takes $38.00 out of your change: 3 tens, 1 five and 3 ones. You can put up a small sign saying you can't change large bills early in the day."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I know what my cash box should hold at the end?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Starting change plus cash sales, minus anything you took out. Card and app payments don't count, so you need cash sales kept apart from the rest."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
+    <nav>
+      <a href="/booth-log/">Craft Vendor Sales Tracker</a>
+      <a href="/booth-log/guides/">Guides</a>
+      <a href="/booth-log/privacy/">Privacy</a>
+    </nav>
+  </header>
+</div>
+
+<div class="shell doc">
+  <div class="doc-inner">
+    <a class="backlink" href="/booth-log/guides/">&larr; All craft fair guides</a>
+    <h1>How much change should you bring to a craft fair?</h1>
+
+    <div class="safety">
+      <p><strong>Short answer:</strong> about $100 in small bills is a reasonable start for a one-day table, and the mix matters more than the total. Work it out from your usual sale. If most people would hand you a $20 bill for a $12 item, ten of them in a row need <span class="num" data-calc="bring.1200.total">$80.00</span>: <strong><span data-calc="bring.1200.mix">10 fives and 30 ones</span></strong>.</p>
+    </div>
+
+    <h2 id="calculator">What to bring, from your own prices</h2>
+    <p>This plans for a bad run: every customer pays with the same large bill before anyone hands you small ones. Include sales tax in the amount if you add it at the table.</p>
+    <form class="calc" id="cb-bring-form">
+      <div class="calc-fields">
+        <div class="calc-field"><label for="cb-price">Usual sale ($)</label><input id="cb-price" type="text" inputmode="decimal" autocomplete="off" value="12"></div>
+        <div class="calc-field"><label for="cb-bill">They hand you</label><select id="cb-bill"><option value="1000">a $10 bill</option><option value="2000" selected>a $20 bill</option><option value="5000">a $50 bill</option></select></div>
+        <div class="calc-field"><label for="cb-customers">Customers in a row</label><input id="cb-customers" type="text" inputmode="numeric" autocomplete="off" value="10"></div>
+      </div>
+      <div class="calc-out" id="cb-bring" aria-live="polite"><noscript><p>The calculator needs JavaScript. The table below works without it.</p></noscript></div>
+    </form>
+
+    <h2>Change for ten customers with $20 bills</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Sale</th><th>Change each</th><th>Bring for ten</th><th>Total</th></tr></thead>
+      <tbody>
+        <tr><td>$5</td><td><span class="num" data-calc="bring.500.each">$15.00</span></td><td><span data-calc="bring.500.mix">10 tens and 10 fives</span></td><td><span class="num" data-calc="bring.500.total">$150.00</span></td></tr>
+        <tr><td>$8</td><td><span class="num" data-calc="bring.800.each">$12.00</span></td><td><span data-calc="bring.800.mix">10 tens and 20 ones</span></td><td><span class="num" data-calc="bring.800.total">$120.00</span></td></tr>
+        <tr><td>$10</td><td><span class="num" data-calc="bring.1000.each">$10.00</span></td><td><span data-calc="bring.1000.mix">10 tens</span></td><td><span class="num" data-calc="bring.1000.total">$100.00</span></td></tr>
+        <tr><td>$12</td><td><span class="num" data-calc="bring.1200.each">$8.00</span></td><td><span data-calc="bring.1200.mix">10 fives and 30 ones</span></td><td><span class="num" data-calc="bring.1200.total">$80.00</span></td></tr>
+        <tr><td>$15</td><td><span class="num" data-calc="bring.1500.each">$5.00</span></td><td><span data-calc="bring.1500.mix">10 fives</span></td><td><span class="num" data-calc="bring.1500.total">$50.00</span></td></tr>
+        <tr><td>$18</td><td><span class="num" data-calc="bring.1800.each">$2.00</span></td><td><span data-calc="bring.1800.mix">20 ones</span></td><td><span class="num" data-calc="bring.1800.total">$20.00</span></td></tr>
+      </tbody>
+    </table></div>
+    <p>Prices in $5 steps need no ones at all. A $12 or $18 price uses up ones fast.</p>
+
+    <h2>Is $100 enough?</h2>
+    <p>One vendor writing for the <a href="https://mainefarmersmarkets.org/handling-your-money-at-market/">Maine Federation of Farmers&rsquo; Markets</a> starts each market with exactly $100: five tens, five fives and twenty-five ones. If everyone paid with a $20 bill, that mix would last for <span class="num" data-calc="covers.1500">10</span> sales at $15, <span class="num" data-calc="covers.800">8</span> at $8, but only <span class="num" data-calc="covers.1200">6</span> at $12. In practice some people pay with fives and ones, which refills the box.</p>
+    <p>If many of your buyers pay by card, you may need less. We haven&rsquo;t found a survey of what vendors carry, so treat $100 as a starting point. After your first show, write down which bills ran low.</p>
+
+    <h2>Three ways to need less change</h2>
+    <ul>
+      <li><strong>Price in whole dollars, or $5 steps.</strong> If your state lets you include sales tax in the price, that also saves you the coins.</li>
+      <li><strong>Get the bills a day or two early.</strong> Ask your bank for fives and ones, not a stack of twenties.</li>
+      <li><strong>Keep the customer&rsquo;s bill in view until you&rsquo;ve given the change.</strong> Then nobody has to remember whether it was a ten or a twenty.</li>
+    </ul>
+
+    <h2 id="check">After the show: does the cash box match?</h2>
+    <p>Write down your starting change before the first sale. At closing, the box should hold the starting change, plus cash sales, minus anything you took out, such as lunch. Leave card and app payments out.</p>
+    <form class="calc" id="cb-check-form">
+      <div class="calc-fields">
+        <div class="calc-field"><label for="cb-start">Starting change ($)</label><input id="cb-start" type="text" inputmode="decimal" autocomplete="off" value="80"></div>
+        <div class="calc-field"><label for="cb-sales">Cash sales ($)</label><input id="cb-sales" type="text" inputmode="decimal" autocomplete="off" value="204"></div>
+        <div class="calc-field"><label for="cb-out">Taken out ($)</label><input id="cb-out" type="text" inputmode="decimal" autocomplete="off" value="10"></div>
+        <div class="calc-field"><label for="cb-count">You counted ($)</label><input id="cb-count" type="text" inputmode="decimal" autocomplete="off" value="262"></div>
+      </div>
+      <div class="calc-out" id="cb-check" aria-live="polite"><noscript><p>The calculator needs JavaScript. The example below works without it.</p></noscript></div>
+    </form>
+    <p>Example: start with $80, sell 17 items at $12 for cash (<span class="num" data-calc="check.sales">$204.00</span>) and take out $10 for lunch. The box should hold <span class="num" data-calc="check.expected">$274.00</span>. If you count $262, you&rsquo;re <span class="num" data-calc="check.short">$12.00</span> short, exactly one sale. Look first for a card sale written down as cash.</p>
+    <p class="small">Both calculators run in your browser. Nothing you type is sent or saved. The prices and sales on this page are made-up examples.</p>
+
+    <h2>Keeping cash sales apart from card sales</h2>
+    <p>
+      Paper works: two columns, cash and card. <a href="/booth-log/">Craft Vendor Sales Tracker</a>, our Android app, does it as you sell. Pick cash, card or other, tap the item, and when you settle up it shows the cash total by itself. It has no box for your starting change, so keep that number on paper and add it here.
+    </p>
+    <p>
+      That part is free, with no ads and no account, and it works with no signal. The app also takes off the booth fee, travel and materials to show what the day paid per hour. Pro is a one-time US$12.99 for comparing shows across a season. It&rsquo;s sold in the US, Canada, Australia and New Zealand; there&rsquo;s no iPhone version.
+    </p>
+    <p style="margin-top:1.5rem">
+      <a class="cta" href="https://play.google.com/store/apps/details?id=ai.lonexa.boothlog&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3Dbooth-log-how-much-change-for-a-craft-fair">Get Craft Vendor Sales Tracker on Google Play &rarr;</a>
+    </p>
+
+    <h2 id="faq">Questions</h2>
+    <h3>How much cash should I bring to a craft fair as a vendor?</h3>
+    <p>About $100 in small bills is a reasonable start for a one-day table. The mix matters more than the total: if most customers would pay $12 with a $20 bill, ten of them in a row need <span class="num" data-calc="bring.1200.total">$80.00</span>, as <span class="num" data-calc="bring.1200.mix">10 fives and 30 ones</span>.</p>
+    <h3>Do I need coins for a craft fair?</h3>
+    <p>Not if every price is a whole dollar with any sales tax already in it. If you add tax at the table, or price in cents, bring at least a roll of quarters ($10.00) and some dimes, nickels and pennies.</p>
+    <h3>What if someone pays with a $50 or $100 bill?</h3>
+    <p>One $12 sale paid with a $50 bill takes <span class="num" data-calc="fifty.each">$38.00</span> out of your change: <span class="num" data-calc="fifty.mix">3 tens, 1 five and 3 ones</span>. You can put up a small sign saying you can't change large bills early in the day.</p>
+    <h3>How do I know what my cash box should hold at the end?</h3>
+    <p>Starting change plus cash sales, minus anything you took out. Card and app payments don't count, so you need cash sales kept apart from the rest.</p>
+
+    <h2>More guides</h2>
+    <ul>
+      <li><a href="/booth-log/guides/how-much-inventory-to-bring-to-a-craft-show/">How much inventory to bring to a craft show</a></li>
+      <li><a href="/booth-log/guides/how-to-track-sales-at-a-craft-fair/">How to track sales at a craft fair</a></li>
+      <li><a href="/booth-log/guides/">Craft fair profit calculator</a></li>
+    </ul>
+  </div>
+</div>
+<script type="module" src="/assets/booth-log/cash-box.js"></script>
+
+<div class="shell">
+  <footer>
+    <span>&copy; 2026 Lonexa LLC. No ads, no affiliate links. Not affiliated with, endorsed by or sponsored by any craft fair, market organizer, payment company or marketplace. Not tax advice.</span>
+    <span>
+      <a href="/booth-log/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
+      <a href="/booth-log/terms/">Terms</a>
+    </span>
+  </footer>
+</div>
+
+</body>
+</html>
