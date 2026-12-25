@@ -56,7 +56,7 @@ export const SWITCHED = {
   },
   'vest-ledger': {
     pkg: 'ai.lonexa.vestledger',
-    pages: ['vest-ledger/'],
+    pages: ['vest-ledger/', 'vest-ledger/espp-rsu-cost-basis-calculator/'],
     card: `A cost basis tracker for ESPP and RSU shares: type each purchase or vest
         and see the corrected basis, the Form 8949 line for a sale, and the day
         each ESPP lot qualifies. It is not a government app and not tax advice;

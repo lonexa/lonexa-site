@@ -45,7 +45,7 @@ test('the example bags, their total and every sentence that quotes them add up',
 test('disclaimer, linked .gov sources, one tagged Play button, and nothing sent or stored', () => {
   assert.ok(page.includes(DISCLAIMER));
   const sources = page.slice(page.indexOf('id="sources"'));
-  for (const url of new Set(page.match(/https:\/\/www\.irs\.gov\/[^"]+/g))) assert.ok(sources.includes(url), url);
+  for (const url of new Set(page.match(/https:\/\/www\.irs\.gov\/[^"<]+/g))) assert.ok(sources.includes(url), url);
   assert.equal([...page.matchAll(/play\.google\.com[^"]*id=ai\.lonexa\.thriftworth[^"]*thriftworth-bag-of-clothes-donation-value"/g)].length, 1);
   assert.doesNotMatch(script, /fetch|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|cookie/);
 });
