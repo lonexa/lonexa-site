@@ -155,6 +155,7 @@ const APPS = [
     slug: 'tallyvend',
     play: 'live',
     name: 'Tallyvend',
+    storeName: 'Vending Machine Profit Tracker',
     docs: ['privacy', 'terms'],
   },
   {
