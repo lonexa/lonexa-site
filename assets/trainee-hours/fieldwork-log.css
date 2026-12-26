@@ -13,6 +13,8 @@
   font: 600 1rem var(--display); padding: 0.75rem 1.5rem; cursor: pointer;
   border: 1px solid var(--ink); border-radius: 2px; background: var(--ink); color: #fff;
 }
+.log-page .log-get { font: 600 1rem var(--display); padding: 0.75rem 1.5rem; border: 1px solid var(--ink); border-radius: 2px; background: var(--ink); color: #fff; text-decoration: none; }
+.log-page .log-actions button { background: var(--surface); color: var(--ink); }
 .log-page button[hidden] { display: none; }
 .log-page #log-more { background: var(--surface); color: var(--ink); }
 .log-picture, .log .p, .log-more { display: none; }

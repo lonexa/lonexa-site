@@ -6,14 +6,15 @@
 <!-- Hand-written page. The log adds up with assets/trainee-hours/fieldwork-log.js.
      scripts/trainee-hours-fieldwork-log.test.mjs checks the sums, and every limit
      marked data-rule against the app's rules. The PDF beside this page is this
-     page printed with nothing typed in. -->
-<title>BCBA fieldwork log template, 2022 and 2027: free, printable | Lonexa</title>
-<meta name="description" content="Free BCBA fieldwork log template to print, or fill in on screen with totals added for you. One page a month for supervised and independent hours, with 2022 and 2027 limits.">
+     page printed with nothing typed in. The Excel file is made by
+     scripts/trainee-hours-excel.mjs. -->
+<title>BCBA fieldwork log template: free Excel and PDF, 2022 and 2027</title>
+<meta name="description" content="Free BCBA fieldwork tracker for Excel, plus a one-page monthly log to print or fill in on screen. Checks your months against the BACB’s 2022 or 2027 limits.">
 <link rel="canonical" href="https://lonexa.ai/trainee-hours/fieldwork-log/">
 
 <meta property="og:type" content="article">
-<meta property="og:title" content="BCBA fieldwork log template: free and printable">
-<meta property="og:description" content="Free BCBA fieldwork log template to print, or fill in on screen with totals added for you. One page a month for supervised and independent hours, with 2022 and 2027 limits.">
+<meta property="og:title" content="BCBA fieldwork log template: free Excel and PDF">
+<meta property="og:description" content="Free BCBA fieldwork tracker for Excel, plus a one-page monthly log to print or fill in on screen. Checks your months against the BACB’s 2022 or 2027 limits.">
 <meta property="og:url" content="https://lonexa.ai/trainee-hours/fieldwork-log/">
 <meta property="og:image" content="https://lonexa.ai/assets/trainee-hours/fieldwork-log.png">
 
@@ -35,6 +36,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "No. It is an unofficial personal log. The BACB lets supervisors and trainees make their own system for ongoing records (BCBA Handbook, p. 21), and this can be part of yours. It does not replace the Monthly or Final Fieldwork Verification Form. The BACB accepts only its own current versions of those (p. 22)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the BACB have its own fieldwork tracker?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not one you can download now. The BACB used to offer a spreadsheet, called the Experience Tracker and later the Fieldwork Tracker. On December 25, 2026 we couldn't find it on bacb.com. Copies on other sites were made before the 2027 rules. The BACB says you and your supervisor can make your own system (BACB, Documenting Fieldwork). If you're audited, you fill in the audit log the BACB gives you, not your own spreadsheet (BACB, Fieldwork Audit Process)."
       }
     },
     {
@@ -81,6 +90,7 @@
     <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
     <nav>
       <a href="/trainee-hours/">Trainee Hours</a>
+      <a href="#excel">Excel tracker</a>
       <a href="#how">How to use it</a>
       <a href="#faq">Questions</a>
     </nav>
@@ -91,13 +101,14 @@
   <div class="doc-inner log-page">
     <a class="backlink" href="/trainee-hours/">&larr; Trainee Hours</a>
     <h1>BCBA fieldwork log</h1>
-    <p class="lede">A free monthly log for supervised and independent hours. <strong>Print it blank, or fill it in here</strong> and the totals add themselves. One page, 25 sessions.</p>
+    <p class="lede">A free log for supervised and independent hours. <strong>Download the Excel tracker</strong> for your whole fieldwork, or <strong>print a one-page log</strong> for one month. You can also fill the log in here and the totals add themselves.</p>
     <p class="log-actions">
+      <a class="log-get" href="/trainee-hours/fieldwork-log/bcba-fieldwork-tracker.xlsx" download>Download the Excel tracker</a>
       <button type="button" data-print hidden>Print the log</button>
       <a href="/trainee-hours/fieldwork-log/bcba-fieldwork-log.pdf">Blank log (PDF)</a>
     </p>
     <p><strong>This is an unofficial personal log.</strong> It does not replace the BACB&rsquo;s Monthly or Final Fieldwork Verification Forms. <a href="#forms">Get the official forms&nbsp;&darr;</a></p>
-    <p><strong>Leave out client names</strong>, initials, birth dates, addresses and anything else that could identify a client. What you type stays in this browser tab. It isn&rsquo;t sent or saved, so print it or save it as a PDF before you close the page.</p>
+    <p><strong>Leave out client names</strong>, initials, birth dates, addresses and anything else that could identify a client. What you type on this page stays in this browser tab. It isn&rsquo;t sent or saved, so print it or save it as a PDF before you close the page.</p>
     <aside class="gov-disclaimer" role="note" aria-label="Disclaimer">
       <strong>Disclaimer:</strong> Trainee Hours is not affiliated with, endorsed by or sponsored by the Behavior Analyst Certification Board (BACB). BCBA and BACB are the BACB&rsquo;s marks, used here only to say which requirements the app checks. <a href="#sources">Sources&nbsp;&darr;</a>
     </aside>
@@ -182,7 +193,19 @@
     <ul class="log-issues" id="log-issues" aria-live="polite"></ul>
     <div class="log-result" id="log-result"></div>
 
-    <h2 id="how">How to use the log</h2>
+    <h2 id="excel">The Excel tracker</h2>
+    <p><a href="/trainee-hours/fieldwork-log/bcba-fieldwork-tracker.xlsx" download>bcba-fieldwork-tracker.xlsx</a> is free, with no sign-up. It&rsquo;s an ordinary workbook with no macros, and every formula is in plain view. Type your sessions once and the rest fills in:</p>
+    <ul>
+      <li><strong>Start here:</strong> choose the 2022 or 2027 rules, and supervised or concentrated fieldwork. Every limit is listed with the BACB document it comes from and the date we checked it.</li>
+      <li><strong>Log:</strong> one line per session, with drop-down lists and room for 2,000 lines. A line that isn&rsquo;t complete says what it still needs.</li>
+      <li><strong>Months:</strong> total hours, supervised percentage, contacts, observation and group share for each month, whether each rule is met, and what is short.</li>
+      <li><strong>Totals:</strong> your progress to 2,000 or 1,500 hours, and your overall unrestricted share.</li>
+    </ul>
+    <p>If Excel opens it in Protected View, choose Enable Editing. In Google Sheets, upload it to Google Drive and open it from there. We compared its sums with our app&rsquo;s in LibreOffice, for both sets of rules and both fieldwork types. We haven&rsquo;t tested it in Excel or Google Sheets, so if something looks wrong there, write to <a href="mailto:support@lonexa.ai">support@lonexa.ai</a>.</p>
+    <p><strong>The BACB, not this file, decides whether hours count.</strong> A month that misses any rule adds nothing to your progress in the file, even where your supervisor could reduce the hours to fit. Use a separate copy for each supervisor or organization, and leave out client details.</p>
+    <p>Rather not do this in a spreadsheet? <a href="#app">Our Android app</a> does the same checks on your phone.</p>
+
+    <h2 id="how">How to use the one-page log</h2>
     <ol>
       <li><strong>Start a new log each month,</strong> for each supervisor or organization. You can log only one fieldwork type per month under each one (<a href="https://www.bacb.com/bcba-handbook">Handbook, p.&nbsp;15</a>).</li>
       <li><strong>Use one line per session.</strong> Start a new line when a supervisor joins or leaves, or when you switch between restricted and unrestricted work. A session that runs past midnight stays on the day it started, except on the last day of the month: end it at 12:00&nbsp;AM and carry the rest to the next log.</li>
@@ -229,7 +252,7 @@
     </div>
     <p>The 2022 monthly form takes decimal hours and the 2027 one takes hours and minutes, so the log&rsquo;s main totals show both, like 2:30&nbsp;(2.50).</p>
 
-    <h2>Log it on your phone instead</h2>
+    <h2 id="app">Log it on your phone instead</h2>
     <div class="log-app">
       <div>
         <p><a href="/trainee-hours/">Trainee Hours</a> is our free Android app. Clock in and out or type the times, and it checks each month against the 2022 and 2027 numbers as you go. If something is short, it says how much more you need.</p>
@@ -243,6 +266,8 @@
       <h2>Questions</h2>
       <h3>Is this an official BACB form?</h3>
       <p>No. It is an unofficial personal log. The BACB lets supervisors and trainees make their own system for ongoing records (<a href="https://www.bacb.com/bcba-handbook">BCBA Handbook, p.&nbsp;21</a>), and this can be part of yours. It does not replace the Monthly or Final Fieldwork Verification Form. The BACB accepts only its own current versions of those (<a href="https://www.bacb.com/bcba-handbook">p.&nbsp;22</a>).</p>
+      <h3>Does the BACB have its own fieldwork tracker?</h3>
+      <p>Not one you can download now. The BACB used to offer a spreadsheet, called the Experience Tracker and later the Fieldwork Tracker. On December 25, 2026 we couldn&rsquo;t find it on bacb.com. Copies on other sites were made before the 2027 rules. The BACB says you and your supervisor can make your own system (<a href="https://www.bacb.com/documenting-fieldwork-helpful-answers-to-your-faqs/">BACB, Documenting Fieldwork</a>). If you&rsquo;re audited, you fill in the audit log the BACB gives you, not your own spreadsheet (<a href="https://www.bacb.com/wp-content/Fieldwork-Audit-Process-FAQs-and-Resources">BACB, Fieldwork Audit Process</a>).</p>
       <h3>What does a BCBA fieldwork log need to include?</h3>
       <p>For every session: the date, start time, end time, fieldwork type and whether the activity was restricted or unrestricted. Independent hours also need the supervisor&rsquo;s name. Supervised hours need individual or group, plus a short summary of the supervision. Observations need their own start and end times, the setting name and the supervisor&rsquo;s name (<a href="https://www.bacb.com/bcba-handbook">BCBA Handbook, p.&nbsp;21</a>). This log has a place for each one.</p>
       <h3>Do I follow the 2022 or the 2027 requirements?</h3>
@@ -254,7 +279,7 @@
     </section>
 
     <h2 id="sources">Sources</h2>
-    <p>The BACB&rsquo;s own documents, last read 22&nbsp;December&nbsp;2026. If anything here disagrees with bacb.com, bacb.com is right.</p>
+    <p>The BACB&rsquo;s own documents, last read 25&nbsp;December&nbsp;2026. If anything here disagrees with bacb.com, bacb.com is right.</p>
     <ul class="source-list">
       <li><a href="https://www.bacb.com/bcba-handbook">BCBA Handbook</a> (updated 11/2026), pp.&nbsp;14&ndash;22 and 26</li>
       <li><a href="https://www.bacb.com/bcba-2027-requirements">2027 BCBA Requirements</a> (updated 02/2026)</li>
@@ -263,6 +288,7 @@
       <li><a href="https://www.bacb.com/wp-content/BACB-Monthly-Fieldwork-Verification-Form-Individual-2027">2027 Monthly Fieldwork Verification Form, Individual Supervisor</a> (version 06/2026)</li>
       <li><a href="https://www.bacb.com/wp-content/Mar2022_Newsletter/">BACB Newsletter, March 2022</a>, pp.&nbsp;4&ndash;5</li>
       <li><a href="https://www.bacb.com/documenting-fieldwork-helpful-answers-to-your-faqs/">Documenting Fieldwork: Helpful Answers to Your FAQs</a> (updated April 2026)</li>
+      <li><a href="https://www.bacb.com/wp-content/Fieldwork-Audit-Process-FAQs-and-Resources">Fieldwork Audit Process: FAQs and Resources</a> (version 7/2025)</li>
     </ul>
   </div>
 </div>

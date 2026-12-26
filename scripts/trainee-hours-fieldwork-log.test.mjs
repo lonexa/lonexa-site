@@ -175,7 +175,7 @@ it('the questions match the page, there is one Play button, and the app page and
   const faq = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   const section = html.slice(html.indexOf('<section id="faq">'), html.indexOf('</section>'));
   const onPage = [...section.matchAll(/<h3>(.*?)<\/h3>\s*<p>(.*?)<\/p>/g)].map((m) => [plain(m[1]), plain(m[2])]);
-  assert.equal(onPage.length, 5);
+  assert.equal(onPage.length, 6);
   assert.deepEqual(faq.mainEntity.map((q) => [q.name, q.acceptedAnswer.text]), onPage);
   assert.equal(html.match(/href="https:\/\/play\.google\.com/g).length, 1);
   assert.deepEqual([...new Set([...html.matchAll(/US\$([\d.]+\d)/g)].map((m) => m[1]))], ['9.99']);
