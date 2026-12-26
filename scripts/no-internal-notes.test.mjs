@@ -15,6 +15,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const SELF = 'scripts/no-internal-notes.test.mjs';
+/** Documents visitors download. */
+const DOWNLOADS = ['trainee-hours/fieldwork-log/bcba-fieldwork-tracker.xlsx'];
 
 /** Why a path must not be committed here, or null when it is fine. */
 export function pathProblem(path) {
@@ -25,7 +27,7 @@ export function pathProblem(path) {
   if (/^(tasks?|task-?list|todos?|plans?|roadmap|backlog|notes?|outreach|pitch(es)?|decisions|handoff|claude|claude\.local|agents|gemini)\.(md|markdown|txt)$/i.test(base)) return 'a working-notes file';
   if (/^scripts\/search-console\/report-.*\.json$/.test(path)) return 'a search traffic report';
   if (/^\.env/.test(base)) return 'a credentials file';
-  if (/\.(md|markdown|docx?|xlsx?)$/i.test(base) && path !== 'README.md' && !/^content\/[^/]+\/[^/]+\.md$/.test(path)) return 'only README.md and content/<app>/*.md may be documents';
+  if (/\.(md|markdown|docx?|xlsx?)$/i.test(base) && path !== 'README.md' && !DOWNLOADS.includes(path) && !/^content\/[^/]+\/[^/]+\.md$/.test(path)) return 'only README.md, content/<app>/*.md and listed downloads may be documents';
   return null;
 }
 
@@ -67,9 +69,9 @@ test('README.md stays a short public description', () => {
 });
 
 test('the rules catch what was once committed, and allow the site itself', () => {
-  for (const p of ['TASKS.md', 'tasks.md', 'TODO.md', 'docs/screens/nav-2026-12-14/README.md', 'docs/screens/nav-2026-12-14/home-390.png', 'docs/a.png', 'cut-chaser/notes.md', 'CLAUDE.md', 'scripts/search-console/report-2026-12-18.json', '.env.local', 'pitch.docx'])
+  for (const p of ['TASKS.md', 'tasks.md', 'TODO.md', 'docs/screens/nav-2026-12-14/README.md', 'docs/screens/nav-2026-12-14/home-390.png', 'docs/a.png', 'cut-chaser/notes.md', 'CLAUDE.md', 'scripts/search-console/report-2026-12-18.json', '.env.local', 'pitch.docx', 'trainee-hours/fieldwork-log/draft.xlsx'])
     assert.ok(pathProblem(p), `${p} should be refused`);
-  for (const p of ['README.md', 'index.html', 'content/booth-log/privacy-policy.md', '404.html', 'robots.txt', 'scripts/indexnow/submissions.jsonl', 'assets/cut-chaser/1-gap-to-next-cut.png', 'data/cut-chaser/kentucky-2026-27-pdf.txt'])
+  for (const p of ['README.md', 'index.html', 'content/booth-log/privacy-policy.md', '404.html', 'robots.txt', 'scripts/indexnow/submissions.jsonl', 'assets/cut-chaser/1-gap-to-next-cut.png', 'data/cut-chaser/kentucky-2026-27-pdf.txt', 'trainee-hours/fieldwork-log/bcba-fieldwork-tracker.xlsx'])
     assert.equal(pathProblem(p), null, `${p} should be allowed`);
   for (const t of ['see /home/someone/projects/x', '~/projects/x', 'approved\n     by Alex 2026-12-06', 'catalog/market/AB12.json', 'branch overnight/some-work'])
     assert.ok(textProblem(t), `should be refused: ${t}`);
