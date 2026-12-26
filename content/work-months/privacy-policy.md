@@ -1,7 +1,7 @@
 # Privacy Policy — Work Months
 
 **Work Months**
-Last updated: 2026-12-14
+Last updated: 2026-12-26
 
 **Disclaimer:** Work Months is not a government app. It is not affiliated with, endorsed by or acting for the Social Security Administration (SSA) or any government agency, and it sends nothing to SSA. Every result is an estimate; SSA makes the decision.
 
@@ -14,7 +14,7 @@ from, or connected with, the Social Security Administration.
 
 Work Months has no account and no sign-in. What you type into it stays in a
 database on your phone: your paychecks (date paid, month worked, employer,
-gross pay, self-employment hours, notes), the months you mark from an SSA
+gross pay or self-employed net earnings, self-employment hours, notes), the months you mark from an SSA
 letter, your work expenses, and your setup (SSDI, SSI or both; whether SSA
 treats you as blind; the month your benefits started; other monthly income;
 student status; and your name if you choose to add one for the printed chart).
