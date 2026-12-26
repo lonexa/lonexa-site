@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Hand-written page. The sheet adds up with assets/maker-cost/worksheet.js, which
+     runs the app's own cost and fee code (assets/maker-cost/domain/).
+     scripts/maker-cost-worksheet.test.mjs checks every amount marked data-calc. The
+     PDF beside this page is this page printed with nothing typed in. -->
+<title>Handmade pricing worksheet: free printable PDF for crafts | Lonexa</title>
+<meta name="description" content="Free one-page pricing worksheet for handmade items. Print it blank or type into it: materials, your time, fees and shipping, down to what you keep on each sale.">
+<link rel="canonical" href="https://lonexa.ai/maker-cost/pricing-worksheet/">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Handmade pricing worksheet, free and printable">
+<meta property="og:description" content="Free one-page pricing worksheet for handmade items. Print it blank or type into it: materials, your time, fees and shipping, down to what you keep on each sale.">
+<meta property="og:url" content="https://lonexa.ai/maker-cost/pricing-worksheet/">
+<meta property="og:image" content="https://lonexa.ai/assets/maker-cost/worksheet.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/maker-cost/worksheet.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the formula for pricing handmade items?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Materials + your time + machine time + packaging = what it costs you. Divide by how many items that made, then add your markup. The example tumbler costs $17.91 to make, so at 100% markup the price is $35.82. Then take off selling fees and shipping to see what you keep."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I work out the cost when I only used part of a pack?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the pack price by how many are in the pack, then multiply by how many you used. Half a sheet from a $14.99 pack of 12 costs $14.99 ÷ 12 × 0.5, or $0.62. Use the same unit in both boxes: sheets with sheets, feet with feet, grams with grams."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I make a batch?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter the materials and minutes for the whole batch, then write how many items it made. The worksheet divides the total by that number, so a sheet of ten decals gets one tenth of the cost each."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I count a craft fair booth fee?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the fee by the number of items you expect to sell that day. A $60 booth and 30 sales is $2.00 on every item. If you sell fewer, each one carries more, so use a careful guess."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my hourly pay part of the profit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Your pay is in the cost, on line B, so what is left on line M comes after you have been paid for your time. If you put $0 for your pay, line M has to cover your time too."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there an app that does this worksheet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Craft Cost Pricing Calculator is our Android app and uses the same sums. The cost of one item and the suggested price are free, with no limit on products, no ads and no account. Selling fees and what you keep are in Pro, US$6.99 once."
+      }
+    }
+  ]
+}
+</script>
+<script type="module" src="/assets/maker-cost/worksheet.js"></script>
+</head>
+<body>
+
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
+    <nav>
+      <a href="/maker-cost/">Craft Cost Pricing Calculator</a>
+      <a href="#faq">Questions</a>
+    </nav>
+  </header>
+</div>
+
+<div class="shell doc">
+  <div class="doc-inner sheet-page">
+    <a class="backlink" href="/maker-cost/">&larr; Craft Cost Pricing Calculator</a>
+    <h1>Handmade pricing worksheet</h1>
+    <p class="lede">One page that takes you from what you paid for materials to <strong>what you keep on each sale</strong>. Print it blank and use a pencil, or type into it here and it adds up for you.</p>
+    <div class="sheet-actions">
+      <a class="cta" href="/maker-cost/pricing-worksheet/handmade-pricing-worksheet.pdf">Blank worksheet (PDF)</a>
+      <button type="button" data-print data-js hidden>Print what I typed</button>
+    </div>
+    <div class="sheet-fees" data-js hidden>
+      <span id="fees-label">Fill in the usual US fees:</span>
+      <span class="sheet-fee-buttons" role="group" aria-labelledby="fees-label"><button type="button" data-fees="etsy">Etsy</button><button type="button" data-fees="square">Square in person</button><button type="button" data-fees="squareOnline">Square online</button></span>
+      <span class="small" id="sheet-status" role="status"></span>
+    </div>
+
+    <form class="sheet" id="sheet" autocomplete="off">
+      <div class="sheet-top">
+        <p class="sheet-title">Handmade pricing worksheet</p>
+        <label>Item <input type="text" maxlength="34"></label>
+        <label>Date <input type="text" maxlength="12"></label>
+      </div>
+      <table class="t-mat">
+        <thead><tr><th scope="col">1. Materials</th><th scope="col">Price of the pack ($)</th><th scope="col">How many in the pack</th><th scope="col">How many you used</th><th scope="col">Cost ($)<br><small>price &divide; in pack &times; used</small></th></tr></thead>
+        <tbody>
+          <tr class="line" data-row="materials"><td data-label="Material 1"><input type="text" maxlength="40" data-key="materials.0.name" aria-label="Material 1, name"></td><td data-label="Pack ($)"><input type="text" inputmode="decimal" maxlength="9" data-key="materials.0.pack" aria-label="Material 1, price of the pack in dollars"></td><td data-label="In the pack"><input type="text" inputmode="decimal" maxlength="9" data-key="materials.0.units" aria-label="Material 1, how many in the pack"></td><td data-label="You used"><input type="text" inputmode="decimal" maxlength="9" data-key="materials.0.used" aria-label="Material 1, how many you used"></td><td class="out" data-label="Cost ($)"><span data-out="materials.0"></span></td></tr>
+          <tr class="line" data-row="materials"><td data-label="Material 2"><input type="text" maxlength="40" data-key="materials.1.name" aria-label="Material 2, name"></td><td data-label="Pack ($)"><input type="text" inputmode="decimal" maxlength="9" data-key="materials.1.pack" aria-label="Material 2, price of the pack in dollars"></td><td data-label="In the pack"><input type="text" inputmode="decimal" maxlength="9" data-key="materials.1.units" aria-label="Material 2, how many in the pack"></td><td data-label="You used"><input type="text" inputmode="decimal" maxlength="9" data-key="materials.1.used" aria-label="Material 2, how many you used"></td><td class="out" data-label="Cost ($)"><span data-out="materials.1"></span></td></tr>
+          <tr class="line" data-row="materials"><td data-label="Material 3"><input type="text" maxlength="40" data-key="materials.2.name" aria-label="Material 3, name"></td><td data-label="Pack ($)"><input type="text" inputmode="decimal" maxlength="9" data-key="materials.2.pack" aria-label="Material 3, price of the pack in dollars"></td><td data-label="In the pack"><input type="text" inputmode="decimal" maxlength="9" data-key="materials.2.units" aria-label="Material 3, how many in the pack"></td><td data-label="You used"><input type="text" inputmode="decimal" maxlength="9" data-key="materials.2.used" aria-label="Material 3, how many you used"></td><td class="out" data-label="Cost ($)"><span data-out="materials.2"></span></td></tr>
+          <tr class="line" data-row="materials"><td data-label="Material 4"><input type="text" maxlength="40" data-key="materials.3.name" aria-label="Material 4, name"></td><td data-label="Pack ($)"><input type="text" inputmode="decimal" maxlength="9" data-key="materials.3.pack" aria-label="Material 4, price of the pack in dollars"></td><td data-label="In the pack"><input type="text" inputmode="decimal" maxlength="9" data-key="materials.3.units" aria-label="Material 4, how many in the pack"></td><td data-label="You used"><input type="text" inputmode="decimal" maxlength="9" data-key="materials.3.used" aria-label="Material 4, how many you used"></td><td class="out" data-label="Cost ($)"><span data-out="materials.3"></span></td></tr>
+          <tr class="line" data-row="materials"><td data-label="Material 5"><input type="text" maxlength="40" data-key="materials.4.name" aria-label="Material 5, name"></td><td data-label="Pack ($)"><input type="text" inputmode="decimal" maxlength="9" data-key="materials.4.pack" aria-label="Material 5, price of the pack in dollars"></td><td data-label="In the pack"><input type="text" inputmode="decimal" maxlength="9" data-key="materials.4.units" aria-label="Material 5, how many in the pack"></td><td data-label="You used"><input type="text" inputmode="decimal" maxlength="9" data-key="materials.4.used" aria-label="Material 5, how many you used"></td><td class="out" data-label="Cost ($)"><span data-out="materials.4"></span></td></tr>
+          <tr class="line" data-row="materials"><td data-label="Material 6"><input type="text" maxlength="40" data-key="materials.5.name" aria-label="Material 6, name"></td><td data-label="Pack ($)"><input type="text" inputmode="decimal" maxlength="9" data-key="materials.5.pack" aria-label="Material 6, price of the pack in dollars"></td><td data-label="In the pack"><input type="text" inputmode="decimal" maxlength="9" data-key="materials.5.units" aria-label="Material 6, how many in the pack"></td><td data-label="You used"><input type="text" inputmode="decimal" maxlength="9" data-key="materials.5.used" aria-label="Material 6, how many you used"></td><td class="out" data-label="Cost ($)"><span data-out="materials.5"></span></td></tr>
+          <tr class="line" data-row="materials"><td data-label="Material 7"><input type="text" maxlength="40" data-key="materials.6.name" aria-label="Material 7, name"></td><td data-label="Pack ($)"><input type="text" inputmode="decimal" maxlength="9" data-key="materials.6.pack" aria-label="Material 7, price of the pack in dollars"></td><td data-label="In the pack"><input type="text" inputmode="decimal" maxlength="9" data-key="materials.6.units" aria-label="Material 7, how many in the pack"></td><td data-label="You used"><input type="text" inputmode="decimal" maxlength="9" data-key="materials.6.used" aria-label="Material 7, how many you used"></td><td class="out" data-label="Cost ($)"><span data-out="materials.6"></span></td></tr>
+          <tr class="line" data-row="materials"><td data-label="Material 8"><input type="text" maxlength="40" data-key="materials.7.name" aria-label="Material 8, name"></td><td data-label="Pack ($)"><input type="text" inputmode="decimal" maxlength="9" data-key="materials.7.pack" aria-label="Material 8, price of the pack in dollars"></td><td data-label="In the pack"><input type="text" inputmode="decimal" maxlength="9" data-key="materials.7.units" aria-label="Material 8, how many in the pack"></td><td data-label="You used"><input type="text" inputmode="decimal" maxlength="9" data-key="materials.7.used" aria-label="Material 8, how many you used"></td><td class="out" data-label="Cost ($)"><span data-out="materials.7"></span></td></tr>
+          <tr class="sum"><th scope="row" colspan="4">Materials</th><td class="out"><b>A</b><span data-out="A"></span></td></tr>
+        </tbody>
+      </table>
+      <table class="t-time">
+        <thead><tr><th scope="col">2. Your time and other costs</th><th scope="col">Minutes</th><th scope="col">$ per hour</th><th scope="col"></th><th scope="col">Cost ($)</th></tr></thead>
+        <tbody>
+          <tr class="line"><th scope="row">Making, finishing and packing</th><td data-label="Minutes"><input type="text" inputmode="decimal" maxlength="9" data-key="minutes" aria-label="Your time, minutes"></td><td data-label="$ per hour"><input type="text" inputmode="decimal" maxlength="9" data-key="pay" aria-label="Your time, dollars per hour"></td><td class="how">minutes &divide; 60 &times; $</td><td class="out" data-label="Cost ($)"><b>B</b><span data-out="B"></span></td></tr>
+          <tr class="line"><th scope="row">Machine time <small>blades, power, wear</small></th><td data-label="Minutes"><input type="text" inputmode="decimal" maxlength="9" data-key="machineMinutes" aria-label="Machine time, minutes"></td><td data-label="$ per hour"><input type="text" inputmode="decimal" maxlength="9" data-key="machinePay" aria-label="Machine time, dollars per hour"></td><td class="how">minutes &divide; 60 &times; $</td><td class="out" data-label="Cost ($)"><b>C</b><span data-out="C"></span></td></tr>
+          <tr class="sum ask"><th scope="row" colspan="4">Packaging, labels and other costs</th><td class="in"><b>D</b><input type="text" inputmode="decimal" maxlength="9" data-key="other" aria-label="Packaging, labels and other costs in dollars"></td></tr>
+          <tr class="sum"><th scope="row" colspan="4">Cost of everything you made <small>A + B + C + D</small></th><td class="out"><b>E</b><span data-out="E"></span></td></tr>
+          <tr class="sum ask"><th scope="row" colspan="4">How many items that made</th><td class="in"><input type="text" inputmode="decimal" maxlength="9" data-key="makes" aria-label="How many items that made"></td></tr>
+          <tr class="sum"><th scope="row" colspan="4"><strong>Cost of one item</strong> <small>E &divide; how many</small></th><td class="out"><b>F</b><span data-out="F"></span></td></tr>
+        </tbody>
+      </table>
+      <table class="t-price">
+        <thead><tr><th scope="col" colspan="4">3. Price</th><th scope="col">For one item</th></tr></thead>
+        <tbody>
+          <tr class="sum ask"><th scope="row" colspan="4">Markup on cost, % <small>100% doubles the cost</small></th><td class="in"><input type="text" inputmode="decimal" maxlength="9" data-key="markup" aria-label="Markup on cost, percent"></td></tr>
+          <tr class="sum"><th scope="row" colspan="4"><strong>Suggested price</strong> <small>F + (F &times; markup &divide; 100)</small></th><td class="out"><b>G</b><span data-out="G"></span></td></tr>
+          <tr class="sum ask"><th scope="row" colspan="4">Price you&rsquo;ll charge</th><td class="in"><b>H</b><input type="text" inputmode="decimal" maxlength="9" data-key="price" aria-label="Price you will charge in dollars"></td></tr>
+          <tr class="sum ask"><th scope="row" colspan="4">Shipping the buyer pays you</th><td class="in"><b>I</b><input type="text" inputmode="decimal" maxlength="9" data-key="shipCharged" aria-label="Shipping the buyer pays you in dollars"></td></tr>
+          <tr class="sum"><th scope="row" colspan="4">Buyer pays in all <small>H + I</small></th><td class="out"><b>J</b><span data-out="J"></span></td></tr>
+        </tbody>
+      </table>
+      <table class="t-fees">
+        <thead><tr><th scope="col">4. Selling fees on one sale</th><th scope="col">% of J</th><th scope="col">+ $ per sale</th><th scope="col"></th><th scope="col">Fee ($)</th></tr></thead>
+        <tbody>
+          <tr class="line" data-row="fees"><td data-label="Fee 1"><input type="text" maxlength="34" data-key="fees.0.name" aria-label="Fee 1, name"></td><td data-label="% of J"><input type="text" inputmode="decimal" maxlength="6" data-key="fees.0.pct" aria-label="Fee 1, percent of what the buyer pays"></td><td data-label="$ per sale"><input type="text" inputmode="decimal" maxlength="9" data-key="fees.0.fixed" aria-label="Fee 1, dollars per sale"></td><td class="how">J &times; % &divide; 100 + $</td><td class="out" data-label="Fee ($)"><span data-out="fees.0"></span></td></tr>
+          <tr class="line" data-row="fees"><td data-label="Fee 2"><input type="text" maxlength="34" data-key="fees.1.name" aria-label="Fee 2, name"></td><td data-label="% of J"><input type="text" inputmode="decimal" maxlength="6" data-key="fees.1.pct" aria-label="Fee 2, percent of what the buyer pays"></td><td data-label="$ per sale"><input type="text" inputmode="decimal" maxlength="9" data-key="fees.1.fixed" aria-label="Fee 2, dollars per sale"></td><td class="how"></td><td class="out" data-label="Fee ($)"><span data-out="fees.1"></span></td></tr>
+          <tr class="line" data-row="fees"><td data-label="Fee 3"><input type="text" maxlength="34" data-key="fees.2.name" aria-label="Fee 3, name"></td><td data-label="% of J"><input type="text" inputmode="decimal" maxlength="6" data-key="fees.2.pct" aria-label="Fee 3, percent of what the buyer pays"></td><td data-label="$ per sale"><input type="text" inputmode="decimal" maxlength="9" data-key="fees.2.fixed" aria-label="Fee 3, dollars per sale"></td><td class="how"></td><td class="out" data-label="Fee ($)"><span data-out="fees.2"></span></td></tr>
+          <tr class="line" data-row="fees"><td data-label="Fee 4"><input type="text" maxlength="34" data-key="fees.3.name" aria-label="Fee 4, name"></td><td data-label="% of J"><input type="text" inputmode="decimal" maxlength="6" data-key="fees.3.pct" aria-label="Fee 4, percent of what the buyer pays"></td><td data-label="$ per sale"><input type="text" inputmode="decimal" maxlength="9" data-key="fees.3.fixed" aria-label="Fee 4, dollars per sale"></td><td class="how"></td><td class="out" data-label="Fee ($)"><span data-out="fees.3"></span></td></tr>
+          <tr class="line booth"><th scope="row">Booth fee &divide; items you&rsquo;ll sell</th><td data-label="Booth fee ($)"><i aria-hidden="true">fee $</i><input type="text" inputmode="decimal" maxlength="9" data-key="booth" aria-label="Booth or table fee in dollars"></td><td data-label="Items you&rsquo;ll sell"><i aria-hidden="true">items</i><input type="text" inputmode="decimal" maxlength="9" data-key="boothSales" aria-label="Items you expect to sell at the booth"></td><td class="how">fee &divide; items</td><td class="out" data-label="Share ($)"><span data-out="booth"></span></td></tr>
+          <tr class="sum"><th scope="row" colspan="4">All fees</th><td class="out"><b>K</b><span data-out="K"></span></td></tr>
+        </tbody>
+      </table>
+      <table class="t-keep">
+        <thead><tr><th scope="col" colspan="4">5. Profit</th><th scope="col">For one item</th></tr></thead>
+        <tbody>
+          <tr class="sum ask"><th scope="row" colspan="4">What shipping costs you <small>label and box</small></th><td class="in"><b>L</b><input type="text" inputmode="decimal" maxlength="9" data-key="shipCost" aria-label="What shipping costs you in dollars"></td></tr>
+          <tr class="sum"><th scope="row" colspan="4"><strong>You keep</strong> <small>J &minus; K &minus; L &minus; F</small></th><td class="out"><b>M</b><span data-out="M"></span></td></tr>
+          <tr class="sum"><th scope="row" colspan="4">Share of the sale you keep <small>M &divide; J &times; 100</small></th><td class="out"><b>%</b><span data-out="share"></span></td></tr>
+        </tbody>
+      </table>
+      <p class="sheet-foot">Round each line to the cent. Fees change, so check the rates where you sell. Sales tax is left out. Free from lonexa.ai/maker-cost/pricing-worksheet</p>
+    </form>
+    <p class="sheet-more"><button type="button" id="sheet-more" data-js hidden>Show materials 5 to 8</button></p>
+    <ul class="sheet-checks" id="sheet-checks" aria-live="polite"></ul>
+    <noscript><p>The adding up needs JavaScript. The blank PDF works without it.</p></noscript>
+    <p class="small">What you type stays on this page. It isn&rsquo;t sent or saved, so print before you close it. To keep a copy, choose &ldquo;Save as PDF&rdquo; where you&rsquo;d pick the printer. If you leave line H empty, the fees and profit use the suggested price.</p>
+
+    <h2 id="how">How to fill it in</h2>
+    <ol>
+      <li><strong>Materials.</strong> Write what you paid for the whole pack, how many are in it, and how many you used. Half a sheet is 0.5.</li>
+      <li><strong>Your time.</strong> Time one batch properly, including finishing and packing, and pay yourself the least you would accept for an hour. Machine time is optional.</li>
+      <li><strong>Price.</strong> Add a markup to the cost for the suggested price. Then write the price you&rsquo;ll really charge, which may be different.</li>
+      <li><strong>Fees.</strong> Give each fee its own line. Percentages are taken from everything the buyer pays, shipping included.</li>
+      <li><strong>Profit.</strong> Line M is what is left after fees, shipping and the cost of the item. If it is below zero, you lose money on every sale.</li>
+    </ol>
+    <p>Use one worksheet for each product, and do it again when a material goes up in price.</p>
+
+    <h2 id="example">A filled-in example</h2>
+    <p>This is a made-up vinyl tumbler, sold on Etsy for $32. It costs <span class="num" data-calc="F">$17.91</span> to make and leaves <span class="num" data-calc="M">$11.49</span>, which is <span class="num" data-calc="share">29.5%</span> of what the buyer pays.</p>
+    <div class="table-wrap">
+      <table class="example">
+        <thead><tr><th>Line</th><th>What</th><th>How</th><th>Amount</th></tr></thead>
+        <tbody>
+          <tr><td></td><td>Vinyl, half a sheet</td><td>$14.99 &divide; 12 sheets &times; 0.5</td><td class="num" data-calc="m0">$0.62</td></tr>
+          <tr><td></td><td>Tumbler blank, 1</td><td>$59.99 &divide; 6 blanks &times; 1</td><td class="num" data-calc="m1">$10.00</td></tr>
+          <tr><td></td><td>Transfer tape, 1 foot</td><td>$12.99 &divide; 50 feet &times; 1</td><td class="num" data-calc="m2">$0.26</td></tr>
+          <tr><td></td><td>Gift box, 1</td><td>$18.99 &divide; 25 boxes &times; 1</td><td class="num" data-calc="m3">$0.76</td></tr>
+          <tr><td>A</td><td>Materials</td><td>the four lines above</td><td class="num" data-calc="A">$11.64</td></tr>
+          <tr><td>B</td><td>Your time</td><td>20 minutes at $18 an hour</td><td class="num" data-calc="B">$6.00</td></tr>
+          <tr><td>C</td><td>Machine time</td><td>8 minutes at $2 an hour</td><td class="num" data-calc="C">$0.27</td></tr>
+          <tr><td>F</td><td><strong>Cost of one item</strong></td><td>A + B + C, and it made 1</td><td class="num" data-calc="F">$17.91</td></tr>
+          <tr><td>G</td><td>Suggested price</td><td>100% markup</td><td class="num" data-calc="G">$35.82</td></tr>
+          <tr><td>H</td><td>Price you&rsquo;ll charge</td><td>your choice</td><td class="num" data-calc="H">$32.00</td></tr>
+          <tr><td>I</td><td>Shipping the buyer pays</td><td></td><td class="num" data-calc="I">$6.95</td></tr>
+          <tr><td>J</td><td>Buyer pays in all</td><td>H + I</td><td class="num" data-calc="J">$38.95</td></tr>
+          <tr><td></td><td>Etsy listing fee</td><td>$0.20 a sale</td><td class="num" data-calc="f0">$0.20</td></tr>
+          <tr><td></td><td>Etsy transaction fee</td><td>6.5% of J</td><td class="num" data-calc="f1">$2.53</td></tr>
+          <tr><td></td><td>Etsy payment processing</td><td>3% of J, plus $0.25</td><td class="num" data-calc="f2">$1.42</td></tr>
+          <tr><td>K</td><td>All fees</td><td></td><td class="num" data-calc="K">$4.15</td></tr>
+          <tr><td>L</td><td>What shipping costs you</td><td></td><td class="num" data-calc="L">$5.40</td></tr>
+          <tr><td>M</td><td><strong>You keep</strong></td><td>J &minus; K &minus; L &minus; F</td><td class="num" data-calc="M">$11.49</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>If you add up the rounded lines by hand you may be a cent off now and then. When you type, the sheet keeps the fractions and rounds the cost once, at the end.</p>
+
+    <h2 id="fees">Which fees to write down</h2>
+    <p>These are US rates, before any extras. The three buttons above the sheet fill them in.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Where you sell</th><th>% of J</th><th>+ $ per sale</th></tr></thead>
+        <tbody>
+          <tr data-fee="etsy.0"><td>Etsy listing fee</td><td class="num">0</td><td class="num">0.20</td></tr>
+          <tr data-fee="etsy.1"><td>Etsy transaction fee</td><td class="num">6.5</td><td class="num">0.00</td></tr>
+          <tr data-fee="etsy.2"><td>Etsy payment processing</td><td class="num">3</td><td class="num">0.25</td></tr>
+          <tr data-fee="square.0"><td>Square card fee, in person</td><td class="num">2.6</td><td class="num">0.15</td></tr>
+          <tr data-fee="squareOnline.0"><td>Square fee, online</td><td class="num">3.3</td><td class="num">0.30</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Etsy: <a href="https://www.etsy.com/legal/fees">fees policy</a> and <a href="https://www.etsy.com/legal/etsy-payments">payments policy</a>, read 12 December 2026. Square: <a href="https://squareup.com/help/us/en/article/5068-what-are-square-s-fees">what are Square&rsquo;s fees</a>, free plan, read 7 December 2026.</p>
+    <ul>
+      <li><strong>Etsy Offsite Ads</strong> take more when a sale comes from one of their ads. <a href="/maker-cost/etsy-fees-2027/">Every Etsy fee, with worked examples</a>.</li>
+      <li><strong>At a craft fair,</strong> use the booth line, plus the card fee. The sheet charges the card fee on every sale, so cash sales leave you a little more.</li>
+      <li><strong>Anywhere else,</strong> copy the percentage and the fixed amount from that site&rsquo;s fee page.</li>
+    </ul>
+
+    <h2 id="app">If you&rsquo;d rather keep your prices on your phone</h2>
+    <div class="sheet-app">
+      <div>
+        <p><a href="/maker-cost/">Craft Cost Pricing Calculator</a> is our Android app for the same job, with the same sums. Save each material once, build every product from them, and when a pack goes up in price, every product that uses it updates. Once installed, it is called Maker Cost on your phone.</p>
+        <p><strong>Free:</strong> steps 1 and 2 and the suggested price, for as many products as you like. <strong>Pro,</strong> US$6.99 once, adds fees, shipping and what you keep, the lowest price that breaks even, stock counts and price list PDFs. No subscription, no ads and no account.</p>
+        <p><a class="cta" href="https://play.google.com/store/apps/details?id=ai.lonexa.makercost&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3Dmaker-cost-pricing-worksheet">Get it on Google Play &rarr;</a></p>
+        <p>Selling crochet? The <a href="/maker-cost/crochet-pricing-calculator/">crochet pricing calculator</a> works in yards or grams of yarn.</p>
+      </div>
+      <img src="/assets/maker-cost/1-cost-per-item.png" width="1080" height="1920" loading="lazy" decoding="async" alt="The example tumbler in the app: $17.91 to make, $35.82 at 100% markup.">
+    </div>
+
+    <section id="faq">
+      <h2>Questions</h2>
+      <h3>What is the formula for pricing handmade items?</h3>
+      <p>Materials + your time + machine time + packaging = what it costs you. Divide by how many items that made, then add your markup. The example tumbler costs $17.91 to make, so at 100% markup the price is $35.82. Then take off selling fees and shipping to see what you keep.</p>
+      <h3>How do I work out the cost when I only used part of a pack?</h3>
+      <p>Divide the pack price by how many are in the pack, then multiply by how many you used. Half a sheet from a $14.99 pack of 12 costs $14.99 &divide; 12 &times; 0.5, or $0.62. Use the same unit in both boxes: sheets with sheets, feet with feet, grams with grams.</p>
+      <h3>What if I make a batch?</h3>
+      <p>Enter the materials and minutes for the whole batch, then write how many items it made. The worksheet divides the total by that number, so a sheet of ten decals gets one tenth of the cost each.</p>
+      <h3>How do I count a craft fair booth fee?</h3>
+      <p>Divide the fee by the number of items you expect to sell that day. A $60 booth and 30 sales is $2.00 on every item. If you sell fewer, each one carries more, so use a careful guess.</p>
+      <h3>Is my hourly pay part of the profit?</h3>
+      <p>No. Your pay is in the cost, on line B, so what is left on line M comes after you have been paid for your time. If you put $0 for your pay, line M has to cover your time too.</p>
+      <h3>Is there an app that does this worksheet?</h3>
+      <p>Yes. Craft Cost Pricing Calculator is our Android app and uses the same sums. The cost of one item and the suggested price are free, with no limit on products, no ads and no account. Selling fees and what you keep are in Pro, US$6.99 once.</p>
+    </section>
+  </div>
+</div>
+
+<div class="shell">
+  <footer>
+    <span>&copy; 2026 Lonexa LLC. Not affiliated with Etsy, Inc. or Square.</span>
+    <span>
+      <a href="/maker-cost/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
+      <a href="/maker-cost/terms/">Terms</a>
+    </span>
+  </footer>
+</div>
+
+</body>
+</html>
