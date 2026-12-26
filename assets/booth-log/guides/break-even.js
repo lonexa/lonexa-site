@@ -52,7 +52,7 @@ export function itemsToBreakEven(v) {
 /** What the form asks for: name, label, starting value, kind, and whether an empty box means zero. */
 export const FIELDS = [
   ['boothFeeCents', 'Booth fee ($)', '150', 'money', false],
-  ['travelCents', 'Travel: gas, parking, room ($)', '30.40', 'money', true],
+  ['travelCents', 'Travel, all of it ($)', '30.40', 'money', true],
   ['priceCents', 'Average price of an item ($)', '25', 'money', false],
   ['costCents', 'Average cost to make it ($)', '7.50', 'money', false],
   ['cardMilliPct', 'Card fee, % of the sale', '2.6', 'pct', true],
