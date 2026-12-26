@@ -14,7 +14,9 @@
  * app's src/domain/ files (lonexa-booth-log). Do not edit them here; when the
  * app's copy changes, copy it over again and re-run this. The calculator and
  * this generator both go through assets/booth-log/guides/show.js, which only
- * turns typed inputs into the app's inputs and calls the app's functions.
+ * turns typed inputs into the app's inputs and calls the app's functions. The
+ * break-even page has its own form, assets/booth-log/guides/break-even.js, which
+ * adds a card fee and calls the app's breakEven().
  *
  * Each figure on a page is wrapped in an element carrying the calculation and
  * its arguments (data-calc, data-args, data-field), which is what the test
@@ -38,6 +40,7 @@ import {
   settleShow,
   worthIt,
 } from '../assets/booth-log/guides/show.js';
+import { FIELDS as BREAK_EVEN_FIELDS, itemsToBreakEven, readForm as readBreakEven } from '../assets/booth-log/guides/break-even.js';
 
 const ROOT = new URL('../', import.meta.url);
 const DATA = JSON.parse(readFileSync(new URL('data/booth-log-guides.json', ROOT), 'utf8'));
@@ -72,6 +75,7 @@ const stripTags = (html) =>
 /** Every calculation a page may print, by name. The test has its own copy, built on the app's module. */
 export const CALCS = {
   worthIt: (a) => worthIt(a),
+  itemsToBreakEven: (a) => itemsToBreakEven(a),
   maxBoothFee: (a) => maxBoothFee(a.show, a.targetPerHourCents),
   rankByHour: (a) => rankByHour(a),
   settleShow: (a) => settleShow(a.show, a.sales),
@@ -142,6 +146,18 @@ function calculator(preset, lead = '') {
       <noscript><p>The calculator needs JavaScript. The worked examples on this page work without it.</p></noscript>
     </form>
     <script type="module" src="/assets/booth-log/guides/show.js"></script>`;
+}
+
+/** The break-even form: no sales needed, with a cost in dollars and a card fee. */
+function breakEvenCalculator() {
+  return `
+    <h2 id="calculator">Craft fair break-even calculator</h2>
+    <p>Change any box to your own numbers. The card fee starts at 2.6% + 15&cent; as an example: type the rate your card reader charges, or leave both boxes empty if you only take cash. It runs in your browser; nothing you type is sent anywhere or saved.</p>
+    <form class="calc" id="break-even">
+      <noscript><p>The calculator needs JavaScript. The worked example on this page works without it.</p></noscript>
+    </form>
+    <p class="small">Already know your sales? <a href="/${BASE}#calculator">Was this show worth it?</a> gives the profit and what the day paid per hour.</p>
+    <script type="module" src="/assets/booth-log/guides/break-even.js"></script>`;
 }
 
 function boothLogSection(dir) {
@@ -432,6 +448,15 @@ function breakEvenPage() {
     ...BE_PCTS.map((p) => n('worthIt', { ...BE_TRAVEL, boothFeeCents: fee, materialsPct: p }, 'breakEvenSalesCents')),
   ]);
   const w = (f, fmt) => n('worthIt', ex, f, fmt);
+  // The same show in the calculator's terms: its starting values, so the two can't disagree.
+  const start = readBreakEven(Object.fromEntries(BREAK_EVEN_FIELDS.map(([name, , value]) => [name, value]))).values;
+  const c = (f, fmt) => n('itemsToBreakEven', start, f, fmt);
+  if (start.boothFeeCents !== ex.boothFeeCents || start.travelCents !== val('worthIt', ex, 'travelCents') || start.priceCents !== ex.avgPriceCents || start.priceCents - start.costCents !== val('worthIt', ex, 'itemMarginCents'))
+    throw new Error('the calculator no longer starts with the worked example');
+  const feePct = `${start.cardMilliPct / 1000}%`;
+  // A cheap item, where the fixed part of the fee bites.
+  const small = { ...start, priceCents: 500, costCents: 150 };
+  const sm = (f, fmt) => n('itemsToBreakEven', small, f, fmt);
   const faq = [
     {
       q: 'How much do I need to sell at a craft fair to break even?',
@@ -440,6 +465,10 @@ function breakEvenPage() {
     {
       q: 'What is the break-even sales formula in dollars?',
       a: 'Break-even sales = fixed costs ÷ (1 − materials share). For a craft show the fixed costs are the booth fee and travel, and the materials share is what your items cost to make as a share of their price.',
+    },
+    {
+      q: 'Do card fees change the break-even point?',
+      a: `Yes, and most on cheap items, because the fixed part of the fee is the same on every sale. At ${feePct} + ${start.cardFixedCents}¢, a ${money(small.priceCents)} item that costs ${money(small.costCents)} to make loses ${sm('card.feeCents')} to the fee, and covering ${sm('fixedCostsCents')} takes ${sm('card.items', 'count')} card sales instead of ${sm('cash.items', 'count')} cash ones.`,
     },
     {
       q: 'Does Craft Vendor Sales Tracker show break-even during the show?',
@@ -452,6 +481,7 @@ function breakEvenPage() {
   ];
   const body = `
 ${answer(`<strong>Short answer:</strong> break-even sales = (booth fee + travel) &divide; what each $1 of sales keeps after materials. A ${money(ex.boothFeeCents)} booth with ${ex.miles} miles of driving and 30% materials needs <strong>${w('breakEvenSalesCents')}</strong> in sales before the show makes you anything.`)}
+${breakEvenCalculator()}
 
     <h2>Worked example</h2>
     <ol class="working">
@@ -459,24 +489,24 @@ ${answer(`<strong>Short answer:</strong> break-even sales = (booth fee + travel)
       <li>What each $1 of sales keeps: $1 &minus; ${ex.materialsPct}&cent; of materials = ${w('marginPerDollarCents', 'count')}&cent;.</li>
       <li>Break-even sales: ${w('fixedCostsCents')} &divide; ${w('marginPerDollarCents', 'count')}&cent;, rounded up to the next dollar = <strong>${w('breakEvenSalesCents')}</strong>.</li>
       <li>In items: at ${money(ex.avgPriceCents)} an item, each sale keeps ${money(ex.avgPriceCents)} less ${ex.materialsPct}% materials = ${w('itemMarginCents')}, so ${w('fixedCostsCents')} takes <strong>${w('breakEvenItems', 'count')}</strong> sales (rounded up, since half an item does not sell).</li>
+      <li>With a card fee of ${feePct} + ${start.cardFixedCents}&cent;: the fee on a ${money(start.priceCents)} sale is ${c('card.feeCents')}, so each item keeps ${c('card.keepsCents')}, and it takes <strong>${c('card.items', 'count')}</strong> items, or ${c('card.salesCents')} in sales. That is what the calculator starts with.</li>
     </ol>
     <p>That rounding up is Craft Vendor Sales Tracker&rsquo;s own rule: its break-even count always rounds up, because you cannot sell part of an item, and rounding down would leave you short.</p>
 
     <h2>Break-even sales by booth fee</h2>
-    <p>With ${BE_TRAVEL.miles} miles of driving at ${IRS}&cent; a mile (${n('worthIt', BE_TRAVEL, 'travelCents')}), and nothing else. Each column is a different materials share:</p>
+    <p>Before card fees, with ${BE_TRAVEL.miles} miles of driving at ${IRS}&cent; a mile (${n('worthIt', BE_TRAVEL, 'travelCents')}), and nothing else. Each column is a different materials share:</p>
     ${table(['Booth fee', ...BE_PCTS.map((p) => `${p}%`)], rows)}
     <p>Two things stand out. Each $100 on the booth fee needs more than $100 of extra sales, because part of every sale goes on materials. And the higher your materials share, the faster that gap grows.</p>
-    <p class="small">Booth fees in the table are round numbers to show the arithmetic, not typical prices.</p>
-${calculator(ex, 'Starts with the worked example and no sales yet. Type your sales to see how far past break-even you got. ')}`;
+    <p class="small">Booth fees in the table are round numbers to show the arithmetic, not typical prices.</p>`;
   return {
     dir,
-    title: 'Craft fair break-even: how much do you need to sell?',
-    description: 'How much to sell at a craft fair to break even: booth fee plus travel, divided by what each sale keeps after materials. Worked example and a table by booth fee.',
+    title: 'Craft fair break-even calculator: how much to sell',
+    description: 'Free craft fair break-even calculator. Booth fee, travel, average price, cost and card fee in; how many items you need to sell out. No sign-up, nothing saved.',
     h1: 'How much do you need to sell at a craft fair to break even?',
     body,
     faq,
-    linkText: 'Craft fair break-even',
-    blurb: 'the sales it takes to cover the booth fee and travel',
+    linkText: 'Craft fair break-even calculator',
+    blurb: 'how many items it takes to cover the booth fee, travel and card fees',
   };
 }
 

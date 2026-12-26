@@ -26,6 +26,7 @@ import { fileURLToPath } from 'node:url';
 
 import { FORMATS, allPages, browserDomain, get } from './booth-log-guides.mjs';
 import * as calc from '../assets/booth-log/guides/show.js';
+import * as be from '../assets/booth-log/guides/break-even.js';
 
 const ROOT = new URL('../', import.meta.url);
 const APP_DIR = fileURLToPath(new URL('../lonexa-booth-log/', ROOT));
@@ -92,7 +93,25 @@ function isMaxFee(showArgs, target, fee) {
   return per(fee) >= target && per(fee + 1) < target;
 }
 
+/** The break-even calculator's sums, written against the app's module only. */
+function breakEvenReference(v) {
+  const costs = { grossCents: 0, cogsCents: 0, boothFeeCents: v.boothFeeCents, travelCents: v.travelCents };
+  const fixed = v.boothFeeCents + v.travelCents;
+  const side = (feeCents) => {
+    const e = ledgerApp.breakEven(costs, v.priceCents, v.costCents + feeCents);
+    return {
+      feeCents,
+      keepsCents: v.priceCents - v.costCents - feeCents,
+      items: e ? e.unitsRemaining : null,
+      salesCents: e ? e.unitsRemaining * v.priceCents : null,
+      leftOverCents: e ? e.unitsRemaining * e.marginCents - fixed : null,
+    };
+  };
+  return { fixedCostsCents: fixed, card: side(moneyApp.divideCents(v.priceCents * v.cardMilliPct, 100000) + v.cardFixedCents), cash: side(0) };
+}
+
 const REF = {
+  itemsToBreakEven: (a) => breakEvenReference(a),
   worthIt: (a) => reference(a),
   rankByHour: (a) => ledgerApp.rankShows(a.map((s) => reference(s).ledger)).map((l) => l.showName),
   settleShow: (a) => ledgerApp.settleShow(a.show, a.sales),
@@ -176,6 +195,73 @@ describe('the calculator gives the app’s answer', () => {
   });
 });
 
+describe('the break-even calculator', () => {
+  const v = { boothFeeCents: 15000, travelCents: 3040, priceCents: 2500, costCents: 750, cardMilliPct: 2600, cardFixedCents: 15 };
+  const raw = Object.fromEntries(be.FIELDS.map(([name, , value]) => [name, value]));
+
+  it('hand-worked: $180.40 to cover, $25 items at $7.50, 2.6% + 15¢', () => {
+    // Fee 65¢ + 15¢ = 80¢; keeps $16.70; 180.40 / 16.70 = 10.8, so 11 items; 11 x 16.70 - 180.40 = 3.30.
+    assert.deepEqual(be.itemsToBreakEven(v).card, { feeCents: 80, keepsCents: 1670, items: 11, salesCents: 27500, leftOverCents: 330 });
+    assert.deepEqual(be.readForm(raw).values, v, 'the form starts with this show');
+    const d = be.describe(v);
+    assert.equal(d.head + d.tail, '11 items to break even: $275.00 in sales.');
+    assert.match(d.notes[0], /\$3\.30 ahead/);
+  });
+
+  it('hand-worked: a $5 item, where the card fee adds items', () => {
+    // Fee 13¢ + 15¢ = 28¢; keeps $3.22; 180.40 / 3.22 = 56.02, so 57. Cash: 180.40 / 3.50 = 51.5, so 52.
+    const r = be.itemsToBreakEven({ ...v, priceCents: 500, costCents: 150 });
+    assert.equal(r.card.items, 57);
+    assert.equal(r.cash.items, 52);
+  });
+
+  it('equals the app’s breakEven across a grid, and is the first whole item that covers the costs', () => {
+    let n = 0;
+    for (const boothFeeCents of [0, 4000, 17550])
+      for (const travelCents of [0, 3040])
+        for (const priceCents of [300, 1799, 2500, 12000])
+          for (const costCents of [0, 150, 750, 1799])
+            for (const cardMilliPct of [0, 2290, 2600, 3500])
+              for (const cardFixedCents of [0, 9, 30]) {
+                const a = { boothFeeCents, travelCents, priceCents, costCents, cardMilliPct, cardFixedCents };
+                const r = be.itemsToBreakEven(a);
+                assert.deepEqual(r, breakEvenReference(a), JSON.stringify(a));
+                for (const s of [r.card, r.cash]) {
+                  if (s.items === null) { assert.ok(s.keepsCents <= 0); continue; }
+                  assert.ok(s.items * s.keepsCents >= r.fixedCostsCents);
+                  if (s.items > 0) assert.ok((s.items - 1) * s.keepsCents < r.fixedCostsCents);
+                }
+                n++;
+              }
+    assert.equal(n, 1152);
+  });
+
+  it('says so when there is no break-even point, or nothing to cover', () => {
+    assert.equal(be.describe({ ...v, costCents: 2500 }).head, 'No break-even');
+    const onlyCash = be.describe({ ...v, costCents: 2450 });
+    assert.equal(onlyCash.head, 'No break-even');
+    assert.match(onlyCash.notes[0], /cash, it would take 361 items/);
+    assert.equal(be.describe({ ...v, boothFeeCents: 0, travelCents: 0 }).head, 'Nothing to cover');
+  });
+
+  it('refuses a malformed box and reads empty travel and card fee as zero', () => {
+    for (const bad of [{ boothFeeCents: '' }, { boothFeeCents: 'free' }, { priceCents: '0' }, { priceCents: '-5' }, { costCents: '' }, { cardMilliPct: '100' }, { cardMilliPct: 'x' }, { cardMilliPct: '.' }, { cardFixedCents: '0.15' }])
+      assert.ok(be.readForm({ ...raw, ...bad }).error, JSON.stringify(bad));
+    const ok = be.readForm({ ...raw, travelCents: '', cardMilliPct: '', cardFixedCents: '' }).values;
+    assert.deepEqual([ok.travelCents, ok.cardMilliPct, ok.cardFixedCents], [0, 0, 0]);
+    assert.equal(be.readForm({ ...raw, cardMilliPct: '2.29%' }).values.cardMilliPct, 2290);
+    assert.equal(be.readForm({ ...raw, cardFixedCents: '9¢' }).values.cardFixedCents, 9);
+  });
+
+  it('is on the break-even page, and every other guide links to it', () => {
+    const dir = 'booth-log/guides/craft-fair-break-even/';
+    for (const p of pages) {
+      if (p.dir === dir) assert.ok(p.disk.includes('src="/assets/booth-log/guides/break-even.js"') && !p.disk.includes('guides/show.js'));
+      else assert.ok(p.disk.includes(`<a href="/${dir}">Craft fair break-even calculator</a>`), p.dir);
+    }
+  });
+});
+
 describe('every figure on every page is the app’s', () => {
   const MARK = /<span class="num" data-calc="([^"]+)" data-args="([^"]+)" data-field="([^"]*)" data-fmt="([^"]+)">([\s\S]*?)<\/span>/g;
   let total = 0;
@@ -241,8 +327,10 @@ describe('the pages', () => {
   }
 
   it('the calculator script loads nothing from anywhere else and stores nothing', () => {
-    const js = readFileSync(new URL('assets/booth-log/guides/show.js', ROOT), 'utf8');
-    assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|document\.cookie|https?:\/\/(?!www\.irs\.gov)/.test(js));
+    for (const f of ['show.js', 'break-even.js']) {
+      const js = readFileSync(new URL(`assets/booth-log/guides/${f}`, ROOT), 'utf8');
+      assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|document\.cookie|https?:\/\/(?!www\.irs\.gov)/.test(js), f);
+    }
   });
 
   it('/booth-log/ links to every guide', () => {
