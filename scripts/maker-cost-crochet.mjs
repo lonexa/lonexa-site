@@ -1,17 +1,18 @@
 /**
- * Writes assets/maker-cost/domain/{money,cost}.js: the app's own cost code as a
+ * Writes assets/maker-cost/domain/{money,cost,fees}.js: the app's own cost code as a
  * browser loads it, with the type annotations stripped and nothing else changed.
  *
  *   node scripts/maker-cost-crochet.mjs
  *
- * The page itself, /maker-cost/crochet-pricing-calculator/, is hand-written.
+ * The pages that load them, /maker-cost/crochet-pricing-calculator/ and
+ * /maker-cost/pricing-worksheet/, are hand-written.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { stripTypeScriptTypes } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = new URL('../', import.meta.url);
-export const FILES = ['money', 'cost'];
+export const FILES = ['money', 'cost', 'fees'];
 
 export function browserFile(name) {
   const ts = readFileSync(new URL(`scripts/maker-cost/${name}.ts`, ROOT), 'utf8');

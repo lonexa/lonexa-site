@@ -282,7 +282,7 @@ export const PAGES = [
     ],
     sections: [
       ['Which one to pick', `<ul>
-      <li><strong>You price one thing, once:</strong> you don&rsquo;t need an app. Use a free web page such as our <a href="/maker-cost/crochet-pricing-calculator/">crochet pricing calculator</a>.</li>
+      <li><strong>You price one thing, once:</strong> you don&rsquo;t need an app. Use a free web page such as our <a href="/maker-cost/crochet-pricing-calculator/">crochet pricing calculator</a>, or print our <a href="/maker-cost/pricing-worksheet/">pricing worksheet</a>.</li>
       <li><strong>You have dozens of products:</strong> check the free limit first. CraftCost stops at 3; ours has no cap.</li>
       <li><strong>You sell on Etsy:</strong> CraftCost includes fee presets free for its 3 products. Ours puts them in Pro.</li>
       <li><strong>You need invoices and orders:</strong> Krafko. Ours doesn&rsquo;t make invoices.</li>
