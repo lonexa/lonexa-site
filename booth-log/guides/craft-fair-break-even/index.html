@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="generator" content="scripts/booth-log-guides.mjs from data/booth-log-guides.json (checked 2026-12-08)">
-<title>Craft fair break-even: how much do you need to sell?</title>
-<meta name="description" content="How much to sell at a craft fair to break even: booth fee plus travel, divided by what each sale keeps after materials. Worked example and a table by booth fee.">
+<title>Craft fair break-even calculator: how much to sell</title>
+<meta name="description" content="Free craft fair break-even calculator. Booth fee, travel, average price, cost and card fee in; how many items you need to sell out. No sign-up, nothing saved.">
 <link rel="canonical" href="https://lonexa.ai/booth-log/guides/craft-fair-break-even/">
 
 <meta property="og:type" content="article">
-<meta property="og:title" content="Craft fair break-even: how much do you need to sell?">
-<meta property="og:description" content="How much to sell at a craft fair to break even: booth fee plus travel, divided by what each sale keeps after materials. Worked example and a table by booth fee.">
+<meta property="og:title" content="Craft fair break-even calculator: how much to sell">
+<meta property="og:description" content="Free craft fair break-even calculator. Booth fee, travel, average price, cost and card fee in; how many items you need to sell out. No sign-up, nothing saved.">
 <meta property="og:url" content="https://lonexa.ai/booth-log/guides/craft-fair-break-even/">
 <meta property="og:image" content="https://lonexa.ai/assets/booth-log/1-paid-per-hour.png">
 
@@ -39,6 +39,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Break-even sales = fixed costs ÷ (1 − materials share). For a craft show the fixed costs are the booth fee and travel, and the materials share is what your items cost to make as a share of their price."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do card fees change the break-even point?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, and most on cheap items, because the fixed part of the fee is the same on every sale. At 2.6% + 15¢, a $5.00 item that costs $1.50 to make loses $0.28 to the fee, and covering $180.40 takes 57 card sales instead of 52 cash ones."
       }
     },
     {
@@ -84,17 +92,26 @@
       <p><strong>Short answer:</strong> break-even sales = (booth fee + travel) &divide; what each $1 of sales keeps after materials. A $150.00 booth with 40 miles of driving and 30% materials needs <strong><span class="num" data-calc="worthIt" data-args="{&quot;boothFeeCents&quot;:15000,&quot;miles&quot;:40,&quot;centsPerMile&quot;:76,&quot;otherTravelCents&quot;:0,&quot;materialsPct&quot;:30,&quot;minutes&quot;:480,&quot;salesCents&quot;:0,&quot;avgPriceCents&quot;:2500}" data-field="breakEvenSalesCents" data-fmt="cents">$258.00</span></strong> in sales before the show makes you anything.</p>
     </div>
 
+    <h2 id="calculator">Craft fair break-even calculator</h2>
+    <p>Change any box to your own numbers. The card fee starts at 2.6% + 15&cent; as an example: type the rate your card reader charges, or leave both boxes empty if you only take cash. It runs in your browser; nothing you type is sent anywhere or saved.</p>
+    <form class="calc" id="break-even">
+      <noscript><p>The calculator needs JavaScript. The worked example on this page works without it.</p></noscript>
+    </form>
+    <p class="small">Already know your sales? <a href="/booth-log/guides/#calculator">Was this show worth it?</a> gives the profit and what the day paid per hour.</p>
+    <script type="module" src="/assets/booth-log/guides/break-even.js"></script>
+
     <h2>Worked example</h2>
     <ol class="working">
       <li>Fixed costs: <span class="num" data-calc="worthIt" data-args="{&quot;boothFeeCents&quot;:15000,&quot;miles&quot;:40,&quot;centsPerMile&quot;:76,&quot;otherTravelCents&quot;:0,&quot;materialsPct&quot;:30,&quot;minutes&quot;:480,&quot;salesCents&quot;:0,&quot;avgPriceCents&quot;:2500}" data-field="ledger.boothFeeCents" data-fmt="cents">$150.00</span> booth fee + <span class="num" data-calc="worthIt" data-args="{&quot;boothFeeCents&quot;:15000,&quot;miles&quot;:40,&quot;centsPerMile&quot;:76,&quot;otherTravelCents&quot;:0,&quot;materialsPct&quot;:30,&quot;minutes&quot;:480,&quot;salesCents&quot;:0,&quot;avgPriceCents&quot;:2500}" data-field="travelCents" data-fmt="cents">$30.40</span> travel (40 miles &times; 76&cent;) = <span class="num" data-calc="worthIt" data-args="{&quot;boothFeeCents&quot;:15000,&quot;miles&quot;:40,&quot;centsPerMile&quot;:76,&quot;otherTravelCents&quot;:0,&quot;materialsPct&quot;:30,&quot;minutes&quot;:480,&quot;salesCents&quot;:0,&quot;avgPriceCents&quot;:2500}" data-field="fixedCostsCents" data-fmt="cents">$180.40</span>.</li>
       <li>What each $1 of sales keeps: $1 &minus; 30&cent; of materials = <span class="num" data-calc="worthIt" data-args="{&quot;boothFeeCents&quot;:15000,&quot;miles&quot;:40,&quot;centsPerMile&quot;:76,&quot;otherTravelCents&quot;:0,&quot;materialsPct&quot;:30,&quot;minutes&quot;:480,&quot;salesCents&quot;:0,&quot;avgPriceCents&quot;:2500}" data-field="marginPerDollarCents" data-fmt="count">70</span>&cent;.</li>
       <li>Break-even sales: <span class="num" data-calc="worthIt" data-args="{&quot;boothFeeCents&quot;:15000,&quot;miles&quot;:40,&quot;centsPerMile&quot;:76,&quot;otherTravelCents&quot;:0,&quot;materialsPct&quot;:30,&quot;minutes&quot;:480,&quot;salesCents&quot;:0,&quot;avgPriceCents&quot;:2500}" data-field="fixedCostsCents" data-fmt="cents">$180.40</span> &divide; <span class="num" data-calc="worthIt" data-args="{&quot;boothFeeCents&quot;:15000,&quot;miles&quot;:40,&quot;centsPerMile&quot;:76,&quot;otherTravelCents&quot;:0,&quot;materialsPct&quot;:30,&quot;minutes&quot;:480,&quot;salesCents&quot;:0,&quot;avgPriceCents&quot;:2500}" data-field="marginPerDollarCents" data-fmt="count">70</span>&cent;, rounded up to the next dollar = <strong><span class="num" data-calc="worthIt" data-args="{&quot;boothFeeCents&quot;:15000,&quot;miles&quot;:40,&quot;centsPerMile&quot;:76,&quot;otherTravelCents&quot;:0,&quot;materialsPct&quot;:30,&quot;minutes&quot;:480,&quot;salesCents&quot;:0,&quot;avgPriceCents&quot;:2500}" data-field="breakEvenSalesCents" data-fmt="cents">$258.00</span></strong>.</li>
       <li>In items: at $25.00 an item, each sale keeps $25.00 less 30% materials = <span class="num" data-calc="worthIt" data-args="{&quot;boothFeeCents&quot;:15000,&quot;miles&quot;:40,&quot;centsPerMile&quot;:76,&quot;otherTravelCents&quot;:0,&quot;materialsPct&quot;:30,&quot;minutes&quot;:480,&quot;salesCents&quot;:0,&quot;avgPriceCents&quot;:2500}" data-field="itemMarginCents" data-fmt="cents">$17.50</span>, so <span class="num" data-calc="worthIt" data-args="{&quot;boothFeeCents&quot;:15000,&quot;miles&quot;:40,&quot;centsPerMile&quot;:76,&quot;otherTravelCents&quot;:0,&quot;materialsPct&quot;:30,&quot;minutes&quot;:480,&quot;salesCents&quot;:0,&quot;avgPriceCents&quot;:2500}" data-field="fixedCostsCents" data-fmt="cents">$180.40</span> takes <strong><span class="num" data-calc="worthIt" data-args="{&quot;boothFeeCents&quot;:15000,&quot;miles&quot;:40,&quot;centsPerMile&quot;:76,&quot;otherTravelCents&quot;:0,&quot;materialsPct&quot;:30,&quot;minutes&quot;:480,&quot;salesCents&quot;:0,&quot;avgPriceCents&quot;:2500}" data-field="breakEvenItems" data-fmt="count">11</span></strong> sales (rounded up, since half an item does not sell).</li>
+      <li>With a card fee of 2.6% + 15&cent;: the fee on a $25.00 sale is <span class="num" data-calc="itemsToBreakEven" data-args="{&quot;boothFeeCents&quot;:15000,&quot;travelCents&quot;:3040,&quot;priceCents&quot;:2500,&quot;costCents&quot;:750,&quot;cardMilliPct&quot;:2600,&quot;cardFixedCents&quot;:15}" data-field="card.feeCents" data-fmt="cents">$0.80</span>, so each item keeps <span class="num" data-calc="itemsToBreakEven" data-args="{&quot;boothFeeCents&quot;:15000,&quot;travelCents&quot;:3040,&quot;priceCents&quot;:2500,&quot;costCents&quot;:750,&quot;cardMilliPct&quot;:2600,&quot;cardFixedCents&quot;:15}" data-field="card.keepsCents" data-fmt="cents">$16.70</span>, and it takes <strong><span class="num" data-calc="itemsToBreakEven" data-args="{&quot;boothFeeCents&quot;:15000,&quot;travelCents&quot;:3040,&quot;priceCents&quot;:2500,&quot;costCents&quot;:750,&quot;cardMilliPct&quot;:2600,&quot;cardFixedCents&quot;:15}" data-field="card.items" data-fmt="count">11</span></strong> items, or <span class="num" data-calc="itemsToBreakEven" data-args="{&quot;boothFeeCents&quot;:15000,&quot;travelCents&quot;:3040,&quot;priceCents&quot;:2500,&quot;costCents&quot;:750,&quot;cardMilliPct&quot;:2600,&quot;cardFixedCents&quot;:15}" data-field="card.salesCents" data-fmt="cents">$275.00</span> in sales. That is what the calculator starts with.</li>
     </ol>
     <p>That rounding up is Craft Vendor Sales Tracker&rsquo;s own rule: its break-even count always rounds up, because you cannot sell part of an item, and rounding down would leave you short.</p>
 
     <h2>Break-even sales by booth fee</h2>
-    <p>With 40 miles of driving at 76&cent; a mile (<span class="num" data-calc="worthIt" data-args="{&quot;boothFeeCents&quot;:0,&quot;miles&quot;:40,&quot;centsPerMile&quot;:76,&quot;otherTravelCents&quot;:0,&quot;materialsPct&quot;:30,&quot;minutes&quot;:480,&quot;salesCents&quot;:0,&quot;avgPriceCents&quot;:0}" data-field="travelCents" data-fmt="cents">$30.40</span>), and nothing else. Each column is a different materials share:</p>
+    <p>Before card fees, with 40 miles of driving at 76&cent; a mile (<span class="num" data-calc="worthIt" data-args="{&quot;boothFeeCents&quot;:0,&quot;miles&quot;:40,&quot;centsPerMile&quot;:76,&quot;otherTravelCents&quot;:0,&quot;materialsPct&quot;:30,&quot;minutes&quot;:480,&quot;salesCents&quot;:0,&quot;avgPriceCents&quot;:0}" data-field="travelCents" data-fmt="cents">$30.40</span>), and nothing else. Each column is a different materials share:</p>
     
     <div class="table-wrap"><table>
       <thead><tr><th>Booth fee</th><th>20%</th><th>30%</th><th>40%</th></tr></thead>
@@ -108,13 +125,6 @@
     </table></div>
     <p>Two things stand out. Each $100 on the booth fee needs more than $100 of extra sales, because part of every sale goes on materials. And the higher your materials share, the faster that gap grows.</p>
     <p class="small">Booth fees in the table are round numbers to show the arithmetic, not typical prices.</p>
-
-    <h2 id="calculator">Was this show worth it? Calculator</h2>
-    <p>Starts with the worked example and no sales yet. Type your sales to see how far past break-even you got. Change any box. It runs Craft Vendor Sales Tracker&rsquo;s own settle-up code in your browser; nothing you type is sent anywhere or saved. Hours can be typed as 7.5 or 7:30.</p>
-    <form class="calc" id="calc" data-preset="{&quot;salesCents&quot;:&quot;0&quot;,&quot;boothFeeCents&quot;:&quot;150&quot;,&quot;miles&quot;:&quot;40&quot;,&quot;centsPerMile&quot;:&quot;76&quot;,&quot;otherTravelCents&quot;:&quot;0&quot;,&quot;materialsPct&quot;:&quot;30&quot;,&quot;minutes&quot;:&quot;8&quot;,&quot;avgPriceCents&quot;:&quot;25&quot;}">
-      <noscript><p>The calculator needs JavaScript. The worked examples on this page work without it.</p></noscript>
-    </form>
-    <script type="module" src="/assets/booth-log/guides/show.js"></script>
 
     <h2>More guides</h2>
     <ul>
@@ -133,6 +143,8 @@
     <p>Add the booth fee and travel, then divide by what each dollar of sales keeps after materials. With a $150.00 booth, 40 miles of driving and materials at 30% of the price, that is <span class="num" data-calc="worthIt" data-args="{&quot;boothFeeCents&quot;:15000,&quot;miles&quot;:40,&quot;centsPerMile&quot;:76,&quot;otherTravelCents&quot;:0,&quot;materialsPct&quot;:30,&quot;minutes&quot;:480,&quot;salesCents&quot;:0,&quot;avgPriceCents&quot;:2500}" data-field="breakEvenSalesCents" data-fmt="cents">$258.00</span> in sales, or <span class="num" data-calc="worthIt" data-args="{&quot;boothFeeCents&quot;:15000,&quot;miles&quot;:40,&quot;centsPerMile&quot;:76,&quot;otherTravelCents&quot;:0,&quot;materialsPct&quot;:30,&quot;minutes&quot;:480,&quot;salesCents&quot;:0,&quot;avgPriceCents&quot;:2500}" data-field="breakEvenItems" data-fmt="count">11</span> items at $25.00.</p>
     <h3>What is the break-even sales formula in dollars?</h3>
     <p>Break-even sales = fixed costs ÷ (1 − materials share). For a craft show the fixed costs are the booth fee and travel, and the materials share is what your items cost to make as a share of their price.</p>
+    <h3>Do card fees change the break-even point?</h3>
+    <p>Yes, and most on cheap items, because the fixed part of the fee is the same on every sale. At 2.6% + 15¢, a $5.00 item that costs $1.50 to make loses <span class="num" data-calc="itemsToBreakEven" data-args="{&quot;boothFeeCents&quot;:15000,&quot;travelCents&quot;:3040,&quot;priceCents&quot;:500,&quot;costCents&quot;:150,&quot;cardMilliPct&quot;:2600,&quot;cardFixedCents&quot;:15}" data-field="card.feeCents" data-fmt="cents">$0.28</span> to the fee, and covering <span class="num" data-calc="itemsToBreakEven" data-args="{&quot;boothFeeCents&quot;:15000,&quot;travelCents&quot;:3040,&quot;priceCents&quot;:500,&quot;costCents&quot;:150,&quot;cardMilliPct&quot;:2600,&quot;cardFixedCents&quot;:15}" data-field="fixedCostsCents" data-fmt="cents">$180.40</span> takes <span class="num" data-calc="itemsToBreakEven" data-args="{&quot;boothFeeCents&quot;:15000,&quot;travelCents&quot;:3040,&quot;priceCents&quot;:500,&quot;costCents&quot;:150,&quot;cardMilliPct&quot;:2600,&quot;cardFixedCents&quot;:15}" data-field="card.items" data-fmt="count">57</span> card sales instead of <span class="num" data-calc="itemsToBreakEven" data-args="{&quot;boothFeeCents&quot;:15000,&quot;travelCents&quot;:3040,&quot;priceCents&quot;:500,&quot;costCents&quot;:150,&quot;cardMilliPct&quot;:2600,&quot;cardFixedCents&quot;:15}" data-field="cash.items" data-fmt="count">52</span> cash ones.</p>
     <h3>Does Craft Vendor Sales Tracker show break-even during the show?</h3>
     <p>Yes, and it is free. While you sell, it shows how many more of your best-margin item would cover the booth fee, travel and the materials already sold, and switches to "Costs covered" once you are there.</p>
     <h3>Why does break-even ignore my hours?</h3>
