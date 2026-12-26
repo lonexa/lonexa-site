@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Hand-written page. The play:* regions are filled by the build; do not edit
+     inside them. scripts/vest-ledger-tax-software.test.mjs checks the amounts. -->
+<!-- play:robots --><!-- /play:robots -->
+<title>ESPP and RSU cost basis in TurboTax, FreeTaxUSA and H&amp;R Block</title>
+<meta name="description" content="Where to enter the adjusted cost basis for ESPP and RSU sales in TurboTax, FreeTaxUSA and H&amp;R Block, what number to type, and how to check Form 8949 after.">
+<link rel="canonical" href="https://lonexa.ai/vest-ledger/espp-rsu-cost-basis-turbotax/">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="ESPP and RSU cost basis in TurboTax, FreeTaxUSA and H&amp;R Block">
+<meta property="og:description" content="Where to enter the adjusted cost basis for ESPP and RSU sales in TurboTax, FreeTaxUSA and H&amp;R Block, what number to type, and how to check Form 8949 after.">
+<meta property="og:url" content="https://lonexa.ai/vest-ledger/espp-rsu-cost-basis-turbotax/">
+<meta property="og:image" content="https://lonexa.ai/assets/vest-ledger/4-form-8949-fix.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .doc-inner section { padding: 0; }
+  .doc-inner section p { max-width: none; }
+  .cite { display: block; font-size: 0.875rem; color: var(--muted); overflow-wrap: anywhere; }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I just change the cost basis on the 1099-B screen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not if your 1099-B says the basis was reported to the IRS. Enter box 1e as printed, then give the corrected basis on the next screen. That keeps your return matching what the broker sent and puts the difference in column (g)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I already filed without the adjustment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You may have paid tax twice on the same money. You can correct a filed return with Form 1040-X. The IRS page on amended returns explains how and by when."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need the adjustment if the shares were sold the day they vested?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Check box 1e. If it is empty, zero or lower than the value at vest, yes. With the right basis, a same-day sale usually leaves a small gain or loss, often just the fees."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Form 3922 go on my tax return?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Keep it. It has the dates and prices you need to work out the basis when you sell."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="clear-labels">
+
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
+    <nav>
+      <a href="/vest-ledger/">Vest Ledger</a>
+      <a href="#turbotax">TurboTax</a>
+      <a href="#freetaxusa">FreeTaxUSA</a>
+      <a href="#hr-block">H&amp;R Block</a>
+    </nav>
+  </header>
+</div>
+
+<div class="shell doc">
+  <div class="doc-inner">
+    <a class="backlink" href="/vest-ledger/">&larr; Vest Ledger</a>
+    <aside class="gov-disclaimer" role="note" aria-label="Disclaimer">
+      <strong>Disclaimer:</strong> Vest Ledger is not a government app. It is not affiliated with, endorsed by or acting for the Internal Revenue Service (IRS) or any government agency. It is not tax advice: every figure is worked out from what you type, and a tax professional or the IRS has the final word. This page isn&rsquo;t a government site either. <a href="#sources">Sources&nbsp;&darr;</a>
+    </aside>
+    <h1>Where to enter your ESPP or RSU cost basis in TurboTax, FreeTaxUSA and H&amp;R Block</h1>
+    <p class="lede">Enter the 1099-B exactly as printed. Then find the screen that says the basis is <strong>incorrect or missing</strong>, and type the corrected basis there. If you skip that screen, money already taxed as pay can be taxed again.</p>
+
+    <h2>First, get the corrected basis</h2>
+    <p>You need one number for each sale: what you paid, plus what was taxed as pay.</p>
+    <ul>
+      <li><strong>ESPP:</strong> the price you paid for the shares you sold, plus the part of the discount taxed as pay. <span class="cite">Source: <a href="https://www.irs.gov/publications/p525">https://www.irs.gov/publications/p525</a></span></li>
+      <li><strong>RSU:</strong> the value per share on the day they vested, times the shares you sold. <span class="cite">Source: <a href="https://www.irs.gov/publications/p551">https://www.irs.gov/publications/p551</a></span></li>
+    </ul>
+    <p>
+      Look for it in the supplemental statement that came with your 1099-B, or work it out with our free <a href="/vest-ledger/espp-rsu-cost-basis-calculator/">ESPP and RSU cost basis calculator</a>. Form 3922 has the ESPP dates and prices.
+    </p>
+    <p>
+      The example below is made up: 42 ESPP shares bought at $85.00 when they were worth $118.40, sold early at $131.25.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>42 ESPP shares</th><th>Amount</th></tr></thead>
+        <tbody>
+          <tr><td>Proceeds, box 1d</td><td data-calc="proceedsCents">$5,512.50</td></tr>
+          <tr><td>Basis the broker reported, box 1e</td><td data-calc="brokerBasisCents">$3,570.00</td></tr>
+          <tr><td>Discount taxed as pay</td><td data-calc="ordinaryCents">$1,402.80</td></tr>
+          <tr><td><strong>Corrected basis: type this one</strong></td><td><strong data-calc="correctBasisCents">$4,972.80</strong></td></tr>
+          <tr><td>Gain that is left</td><td data-calc="gainCents">$539.70</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section id="turbotax">
+      <h2>TurboTax</h2>
+      <p>From TurboTax&rsquo;s own help page, updated December 9, 2026:</p>
+      <ol>
+        <li>Enter or import your 1099-B.</li>
+        <li>On the screen called <strong>Adjust your cost basis to ensure your best outcome</strong>, choose <strong>I found my adjusted cost basis</strong>.</li>
+        <li>Answer the questions. For RSUs it asks for the shares vested, the shares withheld for tax and the market price on the vesting date. For an ESPP it asks for details from Form 3922.</li>
+      </ol>
+      <p>TurboTax says Fidelity and E*Trade users can import RSUs and ESPPs with the basis filled in. Compare it with your supplemental statement anyway.</p>
+      <p><strong>In the desktop version</strong>, a walkthrough of the 2024 software shows a checkbox instead: <strong>The cost basis is incorrect or missing on my 1099-B</strong>. It warns against typing over box 1e.</p>
+      <span class="cite">Sources: <a href="https://ttlc.intuit.com/turbotax-support/en-us/help-article/investment-income/find-enter-cost-basis-rsu-espp-sale/L01sQQdNW_US_en_US">TurboTax help</a>; <a href="https://thefinancebuff.com/adjust-cost-basis-for-espp-sale-in-turbotax.html">The Finance Buff, TurboTax desktop, tax year 2024</a></span>
+    </section>
+
+    <section id="freetaxusa">
+      <h2>FreeTaxUSA</h2>
+      <ol>
+        <li>Under Income, open <strong>Investments &amp; Savings</strong>, add an investment and choose <strong>Stock Sales (1099-B)</strong>.</li>
+        <li>Choose <strong>One at a time</strong> and copy the boxes from your 1099-B as printed.</li>
+        <li>On the adjustment page, answer <strong>Yes</strong> and tick <strong>The basis shown in Box 1e is incorrect</strong>.</li>
+        <li>Type the corrected basis.</li>
+        <li>To check it, open the three-dot menu on the investments page, choose <strong>Preview Return</strong> and scroll to Form 8949.</li>
+      </ol>
+      <span class="cite">Source: <a href="https://thefinancebuff.com/espp-sales-adjust-cost-basis-freetaxusa.html">The Finance Buff, FreeTaxUSA, tax year 2024</a></span>
+    </section>
+
+    <section id="hr-block">
+      <h2>H&amp;R Block (desktop software)</h2>
+      <ol>
+        <li>Go to <strong>Federal</strong>, then <strong>Income</strong>, and find <strong>Sale of Stocks, Bonds, Mutual Funds, and Other Securities (1099-B)</strong> under Investments.</li>
+        <li>Add each sale separately, not as a group. Copy the 1099-B as printed.</li>
+        <li>Scroll down, tick <strong>The basis was reported to the IRS</strong> if your form says so, and type the corrected basis in the box for it.</li>
+        <li>Click <strong>Forms</strong> and open Form 8949 to check it. The summary screen may still show the larger gain.</li>
+      </ol>
+      <p>We haven&rsquo;t found clear steps for H&amp;R Block Online, so we don&rsquo;t list any.</p>
+      <span class="cite">Source: <a href="https://thefinancebuff.com/adjust-cost-basis-for-espp-sale-in-hr-block-software.html">The Finance Buff, H&amp;R Block desktop, tax year 2024</a></span>
+    </section>
+
+    <h2>Check Form 8949 before you file</h2>
+    <p>Whatever the software calls its screens, the form should come out like this when the 1099-B says the basis was reported to the IRS:</p>
+    <ul>
+      <li><strong>Column (e):</strong> the broker&rsquo;s basis, even though it is too low. In the example, <span data-calc="e">3,570.00</span>.</li>
+      <li><strong>Column (f):</strong> code <strong>B</strong>.</li>
+      <li><strong>Column (g):</strong> the adjustment, in parentheses because it is negative. In the example, <span data-calc="g">(1,402.80)</span>.</li>
+      <li><strong>Column (h):</strong> your real gain or loss. In the example, <span data-calc="h">539.70</span>.</li>
+    </ul>
+    <p>If the basis was <em>not</em> reported to the IRS, the corrected basis goes straight in column (e) and column (g) is 0. <span class="cite">Source: <a href="https://www.irs.gov/instructions/i8949">https://www.irs.gov/instructions/i8949</a></span></p>
+    <p>Column (g) empty? The adjustment didn&rsquo;t go through. Twice the size you expected? You may have added the pay to a basis that already included it.</p>
+
+    <h2>Sold more than once this year?</h2>
+    <p>
+      Every purchase and vest has its own basis, so each needs its own sum. <a href="/vest-ledger/">Vest Ledger</a>, our Android app, keeps the lots on your phone and shows the corrected basis and Form 8949 line for each sale. It is free for one ESPP or RSU plan. Pro is one payment of US$9.99 for more plans, a tax-season PDF and a backup file. No account and no ads. It doesn&rsquo;t file anything or connect to your tax software: you copy the numbers across.
+    </p>
+    <p><!-- play:button --><a class="cta" href="https://play.google.com/store/apps/details?id=ai.lonexa.vestledger&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3Dvest-ledger-espp-rsu-cost-basis-turbotax">Get it on Google Play &rarr;</a><!-- /play:button --></p>
+    <p>Not on Android, or want to see what is about to vest? Here are <a href="/vest-ledger/best-rsu-tracker-app/">five RSU and ESPP trackers compared</a>.</p>
+
+    <section id="faq">
+      <h2>Questions</h2>
+      <h3>Can I just change the cost basis on the 1099-B screen?</h3>
+      <p>Not if your 1099-B says the basis was reported to the IRS. Enter box 1e as printed, then give the corrected basis on the next screen. That keeps your return matching what the broker sent and puts the difference in column (g).</p>
+      <h3>What if I already filed without the adjustment?</h3>
+      <p>You may have paid tax twice on the same money. You can correct a filed return with Form 1040-X. The IRS page on amended returns explains how and by when.</p>
+      <h3>Do I need the adjustment if the shares were sold the day they vested?</h3>
+      <p>Check box 1e. If it is empty, zero or lower than the value at vest, yes. With the right basis, a same-day sale usually leaves a small gain or loss, often just the fees.</p>
+      <h3>Does Form 3922 go on my tax return?</h3>
+      <p>No. Keep it. It has the dates and prices you need to work out the basis when you sell.</p>
+    </section>
+
+    <section id="sources">
+      <h2>Sources</h2>
+      <p>Read on December 25, 2026. TurboTax&rsquo;s steps come from its own help page. The FreeTaxUSA, H&amp;R Block and TurboTax desktop steps come from walkthroughs of the 2024 tax-year software, so a button may be named differently in this year&rsquo;s version. We haven&rsquo;t run a return through each program. The IRS pages are the 2025 editions; check for newer ones before you file.</p>
+      <ul class="source-list">
+        <li>Publication 525, how ESPP shares are taxed: <a href="https://www.irs.gov/publications/p525">https://www.irs.gov/publications/p525</a></li>
+        <li>Publication 551, stock received as pay: <a href="https://www.irs.gov/publications/p551">https://www.irs.gov/publications/p551</a></li>
+        <li>Instructions for Form 8949, code B and column (g): <a href="https://www.irs.gov/instructions/i8949">https://www.irs.gov/instructions/i8949</a></li>
+        <li>Form 3922, what each box shows: <a href="https://www.irs.gov/pub/irs-pdf/f3922.pdf">https://www.irs.gov/pub/irs-pdf/f3922.pdf</a></li>
+        <li>Amending a return that was already filed: <a href="https://www.irs.gov/filing/file-an-amended-return">https://www.irs.gov/filing/file-an-amended-return</a></li>
+        <li>TurboTax help, cost basis for an RSU or ESPP sale: <a href="https://ttlc.intuit.com/turbotax-support/en-us/help-article/investment-income/find-enter-cost-basis-rsu-espp-sale/L01sQQdNW_US_en_US">ttlc.intuit.com</a></li>
+        <li>The Finance Buff walkthroughs: <a href="https://thefinancebuff.com/adjust-cost-basis-for-espp-sale-in-turbotax.html">TurboTax desktop</a>, <a href="https://thefinancebuff.com/espp-sales-adjust-cost-basis-freetaxusa.html">FreeTaxUSA</a>, <a href="https://thefinancebuff.com/adjust-cost-basis-for-espp-sale-in-hr-block-software.html">H&amp;R Block desktop</a></li>
+      </ul>
+      <p>Not affiliated with Intuit, FreeTaxUSA, H&amp;R Block, Fidelity, E*Trade or The Finance Buff. Their names belong to them.</p>
+    </section>
+  </div>
+</div>
+
+<div class="shell">
+  <footer>
+    <span>&copy; 2026 Lonexa LLC. A Kentucky limited liability company.</span>
+    <span>
+      <a href="/vest-ledger/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
+      <a href="/vest-ledger/terms/">Terms</a>
+    </span>
+  </footer>
+</div>
+
+</body>
+</html>

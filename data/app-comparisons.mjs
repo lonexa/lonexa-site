@@ -6,6 +6,8 @@
 import { DISCLAIMER as TW_DISCLAIMER } from '../scripts/thriftworth/sources.ts';
 
 const play = (id) => `https://play.google.com/store/apps/details?id=${id}`;
+/** The app's own disclaimer, as on /vest-ledger/. */
+const VL_DISCLAIMER = "Vest Ledger is not a government app. It is not affiliated with, endorsed by or acting for the Internal Revenue Service (IRS) or any government agency. It is not tax advice: every figure is worked out from what you type, and a tax professional or the IRS has the final word.";
 const CHECKED = '24&nbsp;December&nbsp;2026';
 
 /** In-person fees on the plans with no monthly cost: [percent, cents per sale]. */
@@ -415,5 +417,54 @@ ${[5, 10, 30].map((n) => `          <tr><td>${n} machines</td><td data-label="Ve
     ],
     footer: 'Not affiliated with any company or app compared here.',
     link: 'Vending software for small routes compared',
+  },
+  {
+    slug: 'vest-ledger', topic: 'best-rsu-tracker-app', pkg: 'ai.lonexa.vestledger', appHtml: 'Vest Ledger', checked: '25&nbsp;December&nbsp;2026',
+    title: 'Best RSU tracker apps (2026): RSU and ESPP trackers compared',
+    description: 'Five RSU and ESPP trackers compared on price, vesting schedules, ESPP support and cost basis at tax time: two for iPhone, two for Android and one for desktop.',
+    h1: 'RSU and ESPP tracker apps, compared',
+    lede: '<strong>iPhone, RSUs only:</strong> Vestward does the most for 99 cents. <strong>iPhone with an ESPP too:</strong> RSU Tracker. <strong>Android, to see what is about to vest:</strong> RSU Calculator, free with ads. <strong>Android, to fix the cost basis when you sell:</strong> ours. <strong>Everything beside a retirement plan, on a computer:</strong> GlidePath Money.',
+    stake: 'It came out in December 2026, has no Google Play rating yet, and does <em>not</em> forecast a vesting schedule or look up share prices.',
+    disclaimer: VL_DISCLAIMER,
+    tableTitle: 'Five trackers side by side',
+    rows: [
+      { name: 'Vestward', url: 'https://apps.apple.com/us/app/rsu-tracker-vestward/id6791787914', good: 'Upcoming vests, the gap between tax withheld and tax owed, sales with cost basis, broker CSV import, a tax-season PDF', cost: '$0.99 once', know: 'iPhone, iPad and Mac, on version 26 or later. Its listing doesn&rsquo;t mention ESPP' },
+      { name: 'RSU Tracker: Vesting &amp; Value', url: 'https://apps.apple.com/us/app/rsu-tracker-vesting-value/id6797072605', good: 'RSUs and an ESPP in one place, with prices filled in from the ticker', cost: 'Free for two grants. Pro $4.99 a month, $29.99 a year or $39.99 once', know: 'iPhone and iPad. ESPP sale tax, vest reminders and export are Pro. Its listing doesn&rsquo;t mention Form 8949' },
+      { name: 'RSU Calculator - Tax &amp; Vesting', url: play('com.hadam.rsucalc'), good: 'A vesting timeline with estimated tax for each vest, all 50 states, unlimited grants', cost: 'Free with ads', know: 'Android. RSUs only. Its listing says it uses 2024 tax rates' },
+      { name: 'GlidePath Money', url: 'https://glidepathmoney.com/equity/', good: 'RSUs, stock options and ESPP beside a full retirement plan, kept on your computer', cost: '$129 once, with a year of updates', know: 'Windows, Mac and Linux. Its site says its tax figures don&rsquo;t yet model every part of ESPP and options' },
+      { name: 'Vest Ledger (ours)', good: 'The corrected basis and Form 8949 line for each ESPP or RSU sale, and the day each ESPP lot qualifies', cost: 'Free for one plan with no limit on lots; Pro $9.99 once', know: 'Android, US only. You type in every purchase, vest and price. No stock options. Tax PDF, CSV and backup are Pro' },
+    ],
+    sections: [
+      ['Which one to pick', `<ul>
+      <li><strong>You want to know what vests next and what it&rsquo;s worth:</strong> Vestward on iPhone, RSU Calculator on Android. Ours records shares you already have.</li>
+      <li><strong>You sold shares and the 1099-B looks wrong:</strong> ours, if you use Android. For a single sale you don&rsquo;t need an app: our free <a href="/vest-ledger/espp-rsu-cost-basis-calculator/">cost basis calculator</a> runs in the browser.</li>
+      <li><strong>You hold ESPP shares and want to wait for the lower tax:</strong> ours counts down to the day each lot qualifies. RSU Tracker compares selling now with holding.</li>
+      <li><strong>You have stock options:</strong> not ours. GlidePath lists them.</li>
+      <li><strong>You have one grant and never sell:</strong> your broker&rsquo;s own site is probably enough.</li>
+    </ul>`],
+      ['Why cost basis is the thing to check', `<p>When RSUs vest, their value is taxed as pay and becomes your basis (<a href="https://www.irs.gov/publications/p551">Publication 551</a>). With an ESPP, part of the discount is taxed as pay when you sell (<a href="https://www.irs.gov/publications/p525">Publication 525</a>). The basis on your 1099-B often leaves that amount out, and unless you correct it on <a href="https://www.irs.gov/instructions/i8949">Form 8949</a> it is taxed again as a gain.</p>
+    <p>So before you rely on any tracker, enter one old sale. Check that it asks for the value on the vest or purchase date, and that its basis is what you paid plus what was taxed as pay.</p>
+    <p>Already filing? See <a href="/vest-ledger/espp-rsu-cost-basis-turbotax/">where the corrected basis goes in TurboTax, FreeTaxUSA and H&amp;R Block</a>.</p>`],
+      ['What ours does', `<p>Type each purchase from Form 3922, or each vest from your broker&rsquo;s confirmation. It keeps the lots, counts down to each ESPP qualifying date, and when you record a sale it shows the corrected basis with columns (a) to (h) of Form 8949. Pro adds more than one plan or employer, a Year view, a tax-season PDF, CSV files and a backup file.</p>
+    <p>Nothing connects to a broker and there is no account. That keeps your numbers on your phone, and it also means more typing than an app that imports a file. Without a Pro backup, a lost phone means lost records.</p>`],
+    ],
+    faq: [
+      ['Is there a free RSU tracker app?', 'Yes. RSU Calculator on Android is free with ads. RSU Tracker on iPhone is free for two grants. Vest Ledger on Android is free for one plan with no limit on lots.'],
+      ['Which app tracks both ESPP and RSUs?', 'RSU Tracker on iPhone, GlidePath Money on a computer and Vest Ledger on Android. In Vest Ledger, keeping an ESPP and an RSU plan side by side needs the one-time $9.99 Pro purchase.'],
+      ['Can I track RSUs in a spreadsheet?', 'Yes. Keep the vest date, the value per share that day, the shares you kept and each sale. An app mostly saves you the ESPP date rules and the Form 8949 arithmetic.'],
+    ],
+    sourceNote: 'Each app&rsquo;s own store listing or website, read 25 December 2026. Prices are for the United States. The IRS pages are the 2025 editions of Publication 525 and the Form 8949 instructions and the December 2025 edition of Publication 551. General information, not tax advice.',
+    sources: [
+      ['https://apps.apple.com/us/app/rsu-tracker-vestward/id6791787914', 'Vestward on the App Store'],
+      ['https://apps.apple.com/us/app/rsu-tracker-vesting-value/id6797072605', 'RSU Tracker: Vesting &amp; Value on the App Store'],
+      [play('com.hadam.rsucalc'), 'RSU Calculator - Tax &amp; Vesting on Google Play'],
+      ['https://glidepathmoney.com/equity/', 'GlidePath Money: equity page'],
+      ['https://glidepathmoney.com/pricing/', 'GlidePath Money: pricing'],
+      ['https://www.irs.gov/publications/p551', 'https://www.irs.gov/publications/p551 (basis of stock received as pay)'],
+      ['https://www.irs.gov/publications/p525', 'https://www.irs.gov/publications/p525 (how ESPP shares are taxed)'],
+      ['https://www.irs.gov/instructions/i8949', 'https://www.irs.gov/instructions/i8949 (correcting the basis)'],
+    ],
+    footer: 'Not affiliated with the IRS or any app compared here.',
+    link: 'RSU and ESPP trackers compared',
   },
 ];
