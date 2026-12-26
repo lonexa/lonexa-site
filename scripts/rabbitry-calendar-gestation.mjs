@@ -1,18 +1,18 @@
 /**
- * Writes assets/rabbitry-calendar/domain/{dates,rules,schedule}.js: the app's
- * own date code as a browser loads it, with the type annotations stripped and
+ * Writes assets/rabbitry-calendar/domain/{dates,rules,schedule,weight}.js: the app's
+ * own date and weight code as a browser loads it, with the type annotations stripped and
  * nothing else changed.
  *
  *   node scripts/rabbitry-calendar-gestation.mjs
  *
- * The page itself, /rabbitry-calendar/rabbit-gestation-calculator/, is hand-written.
+ * The pages that use them, rabbit-gestation-calculator/ and rabbit-pedigree-template/, are hand-written.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { stripTypeScriptTypes } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = new URL('../', import.meta.url);
-export const FILES = ['dates', 'rules', 'schedule'];
+export const FILES = ['dates', 'rules', 'schedule', 'weight'];
 
 export function browserFile(name) {
   const ts = readFileSync(new URL(`scripts/rabbitry-calendar/${name}.ts`, ROOT), 'utf8');

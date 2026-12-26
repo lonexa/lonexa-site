@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Hand-written page. The sheets are built by assets/rabbitry-calendar/pedigree-sheet.js
+     and the forms by pedigree-template.js. scripts/rabbitry-calendar-pedigree.test.mjs checks
+     them. The two PDFs beside this page are its blank sheets, printed. -->
+<title>Rabbit pedigree template: free, printable, 3 generations | Lonexa</title>
+<meta name="description" content="Free printable rabbit pedigree template: three generations on one page. Print it blank or type in names, ear numbers, varieties and weights. Rabbit cage cards too.">
+<link rel="canonical" href="https://lonexa.ai/rabbitry-calendar/rabbit-pedigree-template/">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Rabbit pedigree template and cage cards, free and printable">
+<meta property="og:description" content="Free printable rabbit pedigree template: three generations on one page. Print it blank or type in names, ear numbers, varieties and weights. Rabbit cage cards too.">
+<meta property="og:url" content="https://lonexa.ai/rabbitry-calendar/rabbit-pedigree-template/">
+<meta property="og:image" content="https://lonexa.ai/assets/rabbitry-calendar/pedigree-example.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/rabbitry-calendar/pedigree-template.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What goes on a rabbit pedigree?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The rabbit, then its parents, grandparents and great-grandparents: 14 ancestors in all. The American Rabbit Breeders Association (ARBA) asks for the complete name, ear number, variety and weight of every animal before it will register a rabbit, and they must all be the same breed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this an official ARBA form?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It’s our own layout, and ARBA hasn’t reviewed it. ARBA’s instructions say a typed pedigree can be attached to a registration application, but a handwritten one can’t replace filling out the application’s own pedigree section. Ask your registrar before you rely on it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a Word, Excel or Google Docs version?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, only this page and the blank PDFs. To keep a typed pedigree as a file, press Print and choose Save as PDF."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I write on a rabbit cage card?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Name or ear number, breed, variety, sex and birth date. For a bred doe, add the day she was bred and the day she’s due, so whoever is feeding knows when to look for a litter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the due date worked out?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It’s 31 days after the day she was bred, the same count as our gestation calculator. WabbitWiki gives 30 to 32 days as the usual range. If you count differently, type your own date over it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there an app that makes rabbit pedigrees?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Rabbit Breeding & Pedigree is our Android app. Link each rabbit to its sire and dam once, and it fills in the three-generation pedigree for you. Viewing pedigrees in the app is free. Saving one as a PDF is part of Pro, which costs US$9.99 once."
+      }
+    }
+  ]
+}
+</script>
+<script type="module" src="/assets/rabbitry-calendar/pedigree-template.js"></script>
+</head>
+<body class="clear-labels">
+
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
+    <nav>
+      <a href="#fill-in">Pedigree</a>
+      <a href="#cage-cards">Cage cards</a>
+      <a href="#faq">Questions</a>
+    </nav>
+  </header>
+</div>
+
+<div class="shell doc">
+  <div class="doc-inner maker">
+    <a class="backlink" href="/rabbitry-calendar/">&larr; Rabbit Breeding &amp; Pedigree</a>
+    <h1>Rabbit pedigree template</h1>
+    <p class="lede"><strong>A free printable rabbit pedigree, three generations on one US Letter page.</strong> Print it blank, or type in the rabbits first. There are <a href="#cage-cards">rabbit cage cards</a> too, eight to a page.</p>
+    <p>Everything runs in your browser. There&rsquo;s no account, and nothing you type is sent anywhere.</p>
+    <p class="actions">
+      <button type="button" class="needs-js" data-print="pedigree" data-blank>Print it blank</button>
+      <a href="/rabbitry-calendar/rabbit-pedigree-template/rabbit-pedigree-template.pdf">Blank pedigree (PDF)</a>
+      <a class="needs-js" href="#fill-in">Type it in</a>
+    </p>
+    <noscript><p>Typing it in needs JavaScript. The blank PDFs work without it.</p></noscript>
+    <div class="wide preview needs-js"><div class="paper" id="ped-preview" role="img" aria-label="Preview of the printed pedigree: the rabbit on the left, then parents, grandparents and great-grandparents, sires above dams."></div></div>
+
+    <form class="wide needs-js" id="ped-form" autocomplete="off">
+      <h2 id="fill-in">Fill in the pedigree</h2>
+      <p>Fill in what you know. An empty box prints with lines to write on. A weight typed as 8 4 or 8.25 prints as 8 lb 4 oz.</p>
+      <div id="ped-fields"></div>
+      <label class="switch needs-js"><input type="checkbox" data-made checked> Print &ldquo;Made free at lonexa.ai/rabbitry-calendar&rdquo; at the bottom of the page</label>
+      <p class="actions">
+        <button type="button" data-print="pedigree">Print the pedigree</button>
+        <button type="button" class="plain" data-clear="pedigree">Clear the pedigree</button>
+        <button type="button" class="plain" data-undo="pedigree" hidden>Undo clear</button>
+      </p>
+      <p>What you type stays in this browser, on this device, until you press Clear. On a shared computer, clear it when you&rsquo;re done.</p>
+    </form>
+
+    <h2 id="cage-cards">Rabbit cage cards</h2>
+    <p>Eight cards to a page, each 3.5 by 2.5 inches, about the size of a trading card. Print at 100% scale and cut along the dashed lines. Cards you don&rsquo;t fill in print blank, so you have spares.</p>
+    <p class="actions">
+      <button type="button" class="needs-js" data-print="cards" data-blank>Print blank cards</button>
+      <a href="/rabbitry-calendar/rabbit-pedigree-template/rabbit-cage-cards.pdf">Blank cage cards (PDF)</a>
+    </p>
+    <form class="wide needs-js" id="card-form" autocomplete="off">
+      <p>Enter the day a doe was bred and her due date fills in, <span data-day="due">31</span> days later. That&rsquo;s the count our <a href="/rabbitry-calendar/rabbit-gestation-calculator/">rabbit gestation calculator</a> uses, from <a href="https://www.wabbitwiki.com/wiki/Pregnant">WabbitWiki</a>. You can change it.</p>
+      <div class="sets" id="card-fields"></div>
+      <p class="actions"><button type="button" class="plain" id="card-add">Add another card</button></p>
+      <label class="switch needs-js"><input type="checkbox" data-made checked> Print &ldquo;Made free at lonexa.ai/rabbitry-calendar&rdquo; at the bottom of the page</label>
+      <p class="actions">
+        <button type="button" data-print="cards">Print the cards</button>
+        <button type="button" class="plain" data-clear="cards">Clear the cards</button>
+        <button type="button" class="plain" data-undo="cards" hidden>Undo clear</button>
+      </p>
+      <div class="preview upright"><div class="paper" id="card-preview" role="img" aria-label="Preview of the printed page of eight cage cards."></div></div>
+    </form>
+
+    <h2>If you have a whole herd</h2>
+    <p>This page makes one pedigree at a time and doesn&rsquo;t save a herd. For the next rabbit, you type its ancestors again.</p>
+    <p>Rabbit Breeding &amp; Pedigree, our Android app, keeps every rabbit. It fills in the pedigree lines from the sires and dams you&rsquo;ve recorded, and it can remind you when a nest box is due, even with no signal in the barn. Records are free, and so are calendars and reminders for three does. The pedigree PDF is part of Pro, a one-time US$9.99 purchase that also covers every doe. Once installed, it&rsquo;s called Rabbitry Calendar on your phone.</p>
+    <p><a class="cta" href="https://play.google.com/store/apps/details?id=ai.lonexa.rabbitrycalendar&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3Drabbitry-calendar-rabbit-pedigree-template">Get it on Google Play &rarr;</a></p>
+
+    <h2>Example of a filled-in rabbit pedigree</h2>
+    <p>These rabbits are made up. Sires go above dams all the way across.</p>
+    <img class="wide" style="width:100%;height:auto;border:1px solid var(--rule)" src="/assets/rabbitry-calendar/pedigree-example.png" width="1650" height="1275" loading="lazy" decoding="async" alt="A filled-in three-generation pedigree for a Rex doe named Clover, with ear number, name, variety and weight for all 14 ancestors.">
+
+    <section id="faq">
+      <h2>Questions</h2>
+      <h3>What goes on a rabbit pedigree?</h3>
+      <p>The rabbit, then its parents, grandparents and great-grandparents: 14 ancestors in all. The American Rabbit Breeders Association (ARBA) asks for the <a href="https://arba.net/wp-content/uploads/2023/07/HOW-TO-REGISTER-A-RABBIT-or-CAVY-rev-7-17-23.pdf">complete name, ear number, variety and weight</a> of every animal before it will register a rabbit, and they must all be the same breed.</p>
+      <h3>Is this an official ARBA form?</h3>
+      <p>No. It&rsquo;s our own layout, and ARBA hasn&rsquo;t reviewed it. ARBA&rsquo;s instructions say a typed pedigree can be attached to a registration application, but a handwritten one can&rsquo;t replace filling out the application&rsquo;s own pedigree section. Ask your registrar before you rely on it.</p>
+      <h3>Is there a Word, Excel or Google Docs version?</h3>
+      <p>No, only this page and the blank PDFs. To keep a typed pedigree as a file, press Print and choose Save as PDF.</p>
+      <h3>What should I write on a rabbit cage card?</h3>
+      <p>Name or ear number, breed, variety, sex and birth date. For a bred doe, add the day she was bred and the day she&rsquo;s due, so whoever is feeding knows when to look for a litter.</p>
+      <h3>How is the due date worked out?</h3>
+      <p>It&rsquo;s <span data-day="due">31</span> days after the day she was bred, the same count as our gestation calculator. <a href="https://www.wabbitwiki.com/wiki/Pregnant">WabbitWiki</a> gives 30 to 32 days as the usual range. If you count differently, type your own date over it.</p>
+      <h3>Is there an app that makes rabbit pedigrees?</h3>
+      <p>Rabbit Breeding &amp; Pedigree is our Android app. Link each rabbit to its sire and dam once, and it fills in the three-generation pedigree for you. Viewing pedigrees in the app is free. Saving one as a PDF is part of Pro, which costs US$9.99 once.</p>
+    </section>
+  </div>
+</div>
+
+<div class="shell">
+  <footer>
+    <span>&copy; 2026 Lonexa LLC. Not affiliated with the American Rabbit Breeders Association or WabbitWiki.</span>
+    <span>
+      <a href="/rabbitry-calendar/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
+      <a href="/rabbitry-calendar/terms/">Terms</a>
+    </span>
+  </footer>
+</div>
+
+<div class="paper" id="print-root" aria-hidden="true"></div>
+</body>
+</html>
