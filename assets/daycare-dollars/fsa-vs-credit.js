@@ -179,7 +179,7 @@ export function verdict(r) {
   if (r.kind === 'credit') {
     return {
       answer: `The credit saves more: about ${whole(best.total)}, with nothing in the FSA.`,
-      why: `The credit gives back ${c.creditPct}% of ${whole(c.creditable)} of care${r.fsaPct ? `, while each FSA dollar would save about ${percent(r.fsaPct)} and use up a dollar of the credit’s ${whole(c.cap)} cap` : ''}.`,
+      why: `The credit gives back ${c.creditPct}% of ${whole(c.creditable)} of care${r.fsaPct ? `, while FSA money would save about ${percent(r.fsaPct)}, and each tax-free FSA dollar uses up a dollar of the credit’s ${whole(c.cap)} cap` : ''}.`,
     };
   }
   const higher = r.fsaPct >= c.creditPct;

@@ -28,7 +28,7 @@ export const SOURCE_URLS = {
   irsCreditChanges: 'https://www.irs.gov/newsroom/working-families-tax-cuts',
   /** Public Law 119-21 on govinfo.gov, sections 70404 (FSA limit) and 70405 (credit rate steps). */
   law: 'https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm',
-  /** IRS Publication 503: qualifying child under 13, what care counts, FSA money lowers the credit caps, earned income limit, joint return. */
+  /** IRS Publication 503: qualifying child under 13, what care counts, tax-free FSA money lowers the credit caps, earned income limit, joint return. */
   pub503: 'https://www.irs.gov/publications/p503',
   /** Instructions for Form 2441: provider name, address and identifying number; box 10; Part III. */
   form2441: 'https://www.irs.gov/instructions/i2441',
@@ -106,7 +106,7 @@ export const SOURCES: Source[] = [
     id: 'credit-caps',
     label: 'Child and dependent care credit: expense caps',
     value: '$3,000 for one child, $6,000 for two or more',
-    plain: 'Every dollar that came out of a dependent care FSA lowers this cap by a dollar. Put $6,000 or more in the FSA and there is nothing left for the credit.',
+    plain: 'Every tax-free dollar from a dependent care FSA lowers this cap by a dollar. FSA money that ends up taxed doesn’t. Once the tax-free part reaches the cap, there is nothing left for the credit.',
     url: SOURCE_URLS.pub503,
   },
   {
