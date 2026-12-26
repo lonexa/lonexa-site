@@ -1,0 +1,63 @@
+/* /nanny-payday/household-employer-w2-checklist/: the checklist on a phone, on a
+   laptop and on paper (US Letter, black on white, without the questions). */
+
+.w2-page > section { padding-block: 0; }
+.w2-page h1 { max-width: 22ch; }
+.w2-page > .lede { margin-bottom: 0; }
+.w2-first { border-left: 3px solid var(--brass); background: var(--surface); padding: 0.75rem 1rem; }
+
+.who-table .keep { white-space: nowrap; }
+
+.w2-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin-block: 1.25rem; }
+.w2-actions[hidden] { display: none; }
+.w2-actions button {
+  font: 600 1rem var(--display); min-height: 2.75rem; padding: 0.5rem 1.25rem; cursor: pointer;
+  border: 1px solid var(--ink); border-radius: 2px; background: var(--ink); color: #fff;
+}
+.w2-actions button.quiet { background: var(--surface); color: var(--ink); }
+#w2-count { font-family: var(--mono); font-size: 0.875rem; color: var(--muted); }
+
+.doc .w2-steps { list-style: none; padding: 0; margin: 1rem 0 1.5rem; counter-reset: step; }
+.doc .w2-steps > li {
+  display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); gap: 0 0.75rem;
+  margin: 0; padding-block: 1.25rem; border-top: 1px solid var(--rule); counter-increment: step;
+  scroll-margin-top: 1rem;
+}
+.w2-steps input { width: 1.5rem; height: 1.5rem; margin: 0.1rem 0 0; accent-color: var(--ink); cursor: pointer; }
+.w2-steps label { display: block; font: 600 1.125rem/1.35 var(--display); cursor: pointer; }
+.w2-steps label::before { content: counter(step) ". "; }
+.w2-steps p, .w2-steps ul { margin: 0.5rem 0 0; }
+.doc .w2-steps .w2-when { margin-top: 0.2rem; font: 600 0.9375rem/1.4 var(--display); color: #80591D; }
+.doc .w2-src { font-size: 0.875rem; color: var(--muted); }
+.w2-address { padding-left: 1rem; }
+
+.w2-page .box-table td:first-child { width: 27%; }
+.w2-page .example-table td.num { font-variant-numeric: tabular-nums; }
+.source-list .read { white-space: nowrap; color: var(--muted); }
+
+@media print {
+  @page { size: letter; margin: 0.6in; }
+  body { font-size: 10pt; line-height: 1.4; }
+  .doc { padding-block: 0; }
+  .doc-inner.w2-page { max-width: none; }
+  .shell { max-width: none; padding-inline: 0; }
+  .masthead, .backlink, footer, .w2-actions, .w2-note, .w2-calc, #faq { display: none; }
+  .gov-disclaimer, .lede { max-width: none; }
+  .doc .gov-disclaimer { margin: 0 0 1rem; font-size: 9pt; padding: 0.5rem 0.75rem; }
+  .doc h1 { font-size: 20pt; max-width: none; margin-bottom: 0.5rem; }
+  .doc h2 { font-size: 14pt; margin-top: 1.1rem; padding-top: 0.6rem; break-after: avoid; }
+  #boxes { break-before: page; }
+  .doc h3 { break-after: avoid; margin-top: 1rem; }
+  .lede { font-size: 11.5pt; }
+  .doc p, .doc li, .lede, .doc .w2-src, .doc .w2-steps .w2-when, .source-list .read { color: #000; }
+  .doc p { max-width: none; margin-block: 0.4rem; }
+  .doc table { margin-block: 0.6rem; font-size: 9.5pt; }
+  .doc th, .doc td, .clear-labels .table-wrap th { padding-block: 0.3rem; color: #000; }
+  .doc tr, .doc .w2-steps > li, .source-list li { break-inside: avoid; }
+  .doc .w2-steps > li { padding-block: 0.6rem; }
+  .w2-steps input { width: 1.1rem; height: 1.1rem; }
+  .w2-steps label { font-size: 11.5pt; }
+  .w2-steps p, .w2-steps ul { margin-top: 0.25rem; }
+  .source-list { font-size: 8pt; line-height: 1.3; }
+  .doc .source-list li { margin-block: 0.15rem; }
+}
