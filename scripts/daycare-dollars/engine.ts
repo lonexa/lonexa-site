@@ -424,7 +424,7 @@ export interface CreditEstimate {
   /** FSA money that comes in tax free. */
   fsaExcludedCents: number;
   capCents: number;
-  /** Cap minus FSA money: the room left for the credit. */
+  /** Cap minus tax-free FSA money: the room left for the credit. */
   roomCents: number;
   /** Expenses the credit can use: the lowest of room, expenses not paid by the FSA, and the lower income. */
   creditableCents: number;
