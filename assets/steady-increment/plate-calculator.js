@@ -101,7 +101,7 @@ export function pairBoxes(unit) {
     .join('');
 }
 
-if (typeof document !== 'undefined') {
+if (typeof document !== 'undefined' && document.getElementById('plates')) {
   const form = document.getElementById('plates');
   const $ = (id) => document.getElementById(id);
   const target = weightBox(EXAMPLES);
