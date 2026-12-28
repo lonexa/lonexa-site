@@ -12,6 +12,8 @@
  *   generators  scripts to run, in order, after a copy changes
  *   builds      browser files made straight from the app, with no copy kept:
  *               the generator exports browserFile(name)
+ *   made        [path in the app, path here] of files a copy imports that are
+ *               not copied: a generator makes them from a file in `files`
  */
 const domain = (dir, ...names) => names.map((n) => [`src/domain/${n}.ts`, `scripts/${dir}/${n}.ts`]);
 
@@ -19,8 +21,9 @@ export const APP_CODE = [
   { repo: 'lonexa-booth-log', branch: 'main', files: domain('booth-log', 'money', 'time', 'ledger', 'types'),
     generators: ['scripts/booth-log-guides.mjs', 'scripts/booth-log-craft-fairs.mjs'] },
   { repo: 'lonexa-cut-chaser', branch: 'main',
-    files: [...domain('cut-chaser', 'time', 'age', 'events', 'cuts'), ['rules/standards-citations.csv', 'data/cut-chaser/standards-citations.csv']],
-    generators: ['scripts/cut-chaser-times.mjs', 'scripts/cut-chaser-kentucky.mjs', 'scripts/cut-chaser-converter.mjs'] },
+    files: [...domain('cut-chaser', 'time', 'age', 'events', 'cuts', 'standards'), ['rules/standards-citations.csv', 'data/cut-chaser/standards-citations.csv']],
+    made: [['src/domain/standards.data.ts', 'scripts/cut-chaser/standards.data.ts']],
+    generators: ['scripts/cut-chaser-times.mjs', 'scripts/cut-chaser-kentucky.mjs', 'scripts/cut-chaser-converter.mjs', 'scripts/cut-chaser-cut-card.mjs'] },
   { repo: 'lonexa-daycare-dollars', branch: 'main', files: domain('daycare-dollars', 'rules', 'money', 'dates', 'engine'),
     generators: ['scripts/daycare-dollars-fsa-vs-credit.mjs'] },
   { repo: 'lonexa-hanging-weight', branch: 'main', files: domain('hanging-weight', 'numbers', 'shares', 'bill', 'species'),
@@ -31,7 +34,9 @@ export const APP_CODE = [
     generators: ['scripts/nanny-payday-calculator.mjs'] },
   { repo: 'lonexa-rabbitry-calendar', branch: 'main', files: domain('rabbitry-calendar', 'dates', 'rules', 'schedule', 'weight', 'pedigreeHtml'),
     generators: ['scripts/rabbitry-calendar-gestation.mjs'] },
-  { repo: 'lonexa-tallyvend', branch: 'main', files: domain('tallyvend', 'money', 'ledger'),
+  // The contract's Word file (scripts/tallyvend-contract.mjs) is made from the page's words and needs pandoc, so it
+  // isn't run here. Its test still fails if statement.ts changes what the page shows.
+  { repo: 'lonexa-tallyvend', branch: 'main', files: domain('tallyvend', 'money', 'ledger', 'statement'),
     generators: ['scripts/tallyvend-profit-calculator.mjs'] },
   { repo: 'lonexa-thriftworth', branch: 'release/1.1.0-production', files: domain('thriftworth', 'sources', 'guide', 'rules', 'money'),
     generators: ['scripts/thriftworth-goodwill-receipts.mjs'] },
@@ -45,5 +50,5 @@ export const APP_CODE = [
     generators: ['scripts/vest-ledger-basis.mjs'] },
   { repo: 'lonexa-work-months', branch: 'main', files: domain('work-months', 'rules'), generators: [] },
   { repo: 'exerciseapp', branch: 'master', files: [], generators: ['scripts/steady-increment-calculators.mjs'],
-    builds: ['types', 'rm', 'plates'].map((n) => ({ from: `mobile/src/engine/${n}.ts`, to: `assets/steady-increment/engine/${n}.js`, by: 'scripts/steady-increment-calculators.mjs', name: n })) },
+    builds: ['types', 'rm', 'plates', 'increments', 'machine', 'autoregulation', 'stall', 'startingWeight', 'progression'].map((n) => ({ from: `mobile/src/engine/${n}.ts`, to: `assets/steady-increment/engine/${n}.js`, by: 'scripts/steady-increment-calculators.mjs', name: n })) },
 ];

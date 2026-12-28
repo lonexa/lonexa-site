@@ -55,7 +55,7 @@ export function unlisted(app, from, to, source) {
   return importsOf(source, from).filter((spec) => {
     if (!spec.startsWith('.')) return true;
     const there = posix.join(posix.dirname(from), spec), here = posix.join(posix.dirname(to), spec);
-    const pairs = [...app.files, ...(app.builds ?? []).map((b) => [b.from, b.to.replace(/\.js$/, '.ts')])];
+    const pairs = [...app.files, ...(app.made ?? []), ...(app.builds ?? []).map((b) => [b.from, b.to.replace(/\.js$/, '.ts')])];
     return !pairs.some(([f, t]) => ['', '.ts', '/index.ts'].some((end) => f === there + end && t === here + end));
   });
 }

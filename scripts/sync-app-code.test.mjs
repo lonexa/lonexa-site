@@ -165,8 +165,8 @@ describe('the list is complete', () => {
   });
 
   it('every script that reads a copy is one of that app’s generators', () => {
-    // The spreadsheet needs a zip library this site doesn't have: see the note in scripts/app-code.mjs.
-    const byHand = /^trainee-hours-excel(-check)?\.mjs$/;
+    // The spreadsheet needs a zip library and the Word file needs pandoc: see the notes in scripts/app-code.mjs.
+    const byHand = /^(trainee-hours-excel(-check)?|tallyvend-contract)\.mjs$/;
     const missing = [];
     for (const f of scripts.filter((x) => x.endsWith('.mjs') && !x.endsWith('.test.mjs') && !byHand.test(x) && !/^(app-code|sync-app-code)\.mjs$/.test(x))) {
       const text = readFileSync(join(ROOT, 'scripts', f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
@@ -225,6 +225,8 @@ syncBuiltinESMExports();
       const all = fromApps();
       assert.ok(all.length > 30, `only ${all.length} reads were noticed`);
       const listed = new Set(APP_CODE.flatMap((a) => [...a.files.map(([from]) => from), ...(a.builds ?? []).map((b) => b.from)].flatMap((from) => [`origin/${a.branch}`, FOLDER].map((ref) => `${a.repo} ${ref}:${from}`))));
+      // A `made` file is checked against what a generator writes, not copied.
+      for (const a of APP_CODE) for (const [from] of a.made ?? []) listed.add(`${a.repo} ${FOLDER}:${from}`);
       assert.deepEqual([...new Set(all.map((r) => `${r.repo} ${r.ref}:${r.path}`))].filter((k) => !listed.has(k)), [], 'add these to scripts/app-code.mjs');
     });
 
