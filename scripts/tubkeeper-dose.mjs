@@ -11,8 +11,8 @@
  *   node scripts/tubkeeper-dose.mjs && node build.mjs && node --test scripts/tubkeeper-dose.test.mjs
  *
  * **Every dose on these pages is worked out by Tubkeeper's own code.**
- * scripts/tubkeeper/chemistry.ts and ranges.ts are byte-for-byte copies of the
- * app's src/domain/chemistry.ts and ranges.ts (lonexa-tubkeeper). Do not edit
+ * scripts/tubkeeper/{chemistry,units,ranges}.ts are byte-for-byte copies of the
+ * app's src/domain files (lonexa-tubkeeper). Do not edit
  * them here. When the app's copy changes, copy it over again and re-run this.
  * scripts/tubkeeper-dose.test.mjs fails if the copies drift from the app, or if
  * any number on any page differs from what the app's function returns.
@@ -730,10 +730,11 @@ export function allPages() {
   ];
 }
 
-/** The calculator's copy of the app's chemistry: types stripped, nothing else changed. */
-export function browserChemistry() {
-  const ts = readFileSync(new URL('scripts/tubkeeper/chemistry.ts', ROOT), 'utf8');
-  return `// Tubkeeper src/domain/chemistry.ts with type annotations stripped by\n// scripts/tubkeeper-dose.mjs. Do not edit; edit the app and re-run it.\n${stripTypeScriptTypes(ts, { mode: 'strip' })}`;
+/** The calculator's copy of the app's code: types stripped, imports pointed at the .js files, nothing else changed. */
+export function browserChemistry(name = 'chemistry') {
+  const ts = readFileSync(new URL(`scripts/tubkeeper/${name}.ts`, ROOT), 'utf8');
+  const js = stripTypeScriptTypes(ts, { mode: 'strip' }).replace(/from '\.\/(\w+)\.ts'/g, "from './$1.js'").replace(/[ \t]+$/gm, '');
+  return `// Tubkeeper src/domain/${name}.ts with type annotations stripped by\n// scripts/tubkeeper-dose.mjs. Do not edit; edit the app and re-run it.\n${js}`;
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
@@ -746,5 +747,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     writeFileSync(new URL(`${dir}index.html`, ROOT), html);
   }
   writeFileSync(new URL('assets/tubkeeper/chemistry.js', ROOT), browserChemistry());
+  writeFileSync(new URL('assets/tubkeeper/units.js', ROOT), browserChemistry('units')); // chemistry.js imports it
   console.log(`tubkeeper/dose/  ${pages.length} pages (hub + ${JOB_ORDER.length} jobs + ${pages.length - 1 - JOB_ORDER.length} sizes)`);
 }
