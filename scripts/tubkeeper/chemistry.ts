@@ -21,7 +21,9 @@
  * screen tells the owner to add it, run the jets, and test again.
  */
 
-export const LITRES_PER_GALLON = 3.785411784;
+import { LITRES_PER_GALLON, toCelsius, type Units } from './units.ts';
+
+export { LITRES_PER_GALLON };
 export const GRAMS_PER_OUNCE = 28.349523125;
 
 /** mg/L of CaCO3 that one milliequivalent per litre of alkalinity reads as. */
@@ -254,7 +256,18 @@ function finish(
 }
 
 const pct = (s: number) => `${round(s * 100, 1)}%`;
-const fmtL = (gallons: number) => `${Math.round(gallons)} gal = ${round(litres(gallons), 0)} L`;
+/** The volume line of the working. Litres are what the sum uses, so metric starts there. */
+const fmtL = (gallons: number, units: Units) =>
+  units === 'metric' ? `${round(litres(gallons), 0)} L` : `${Math.round(gallons)} gal = ${round(litres(gallons), 0)} L`;
+const fmtT = (tempF: number, units: Units) => (units === 'metric' ? `${toCelsius(tempF)}°C` : `${Math.round(tempF)}°F`);
+
+/**
+ * How a dose words its working. `units` never touches an amount: the sum runs
+ * on the stored gallons and °F either way.
+ */
+interface Wording {
+  units?: Units;
+}
 
 /**
  * Chlorine granules to bring free chlorine (or, in a bromine tub, bromine)
@@ -266,8 +279,8 @@ export function sanitiserDose(args: {
   current: number;
   target: number;
   strength: number;
-}): Dose | null {
-  const { gallons, sanitiser, current, target, strength } = args;
+} & Wording): Dose | null {
+  const { gallons, sanitiser, current, target, strength, units = 'us' } = args;
   if (target <= current || strength <= 0) return null;
   const L = litres(gallons);
   const rise = target - current;
@@ -275,7 +288,7 @@ export function sanitiserDose(args: {
   const chlorineGrams = (chlorinePpm * L) / 1000;
   const grams = chlorineGrams / strength;
   const working = [
-    `${fmtL(gallons)}`,
+    `${fmtL(gallons, units)}`,
     sanitiser === 'bromine'
       ? `Raise bromine ${round(rise)} ppm. Chlorine turns bromide into bromine, 1 ppm into ${round(BROMINE_PER_CHLORINE, 2)} ppm, so ${round(chlorinePpm, 2)} ppm of chlorine`
       : `Raise free chlorine ${round(rise)} ppm`,
@@ -288,8 +301,8 @@ export function sanitiserDose(args: {
   ]);
 }
 
-export function phDownDose(args: Water & { gallons: number; target: number; strength: number }): Dose | null {
-  const { gallons, target, strength, ...water } = args;
+export function phDownDose(args: Water & Wording & { gallons: number; target: number; strength: number }): Dose | null {
+  const { gallons, target, strength, units = 'us', ...water } = args;
   if (target >= water.ph || strength <= 0) return null;
   const to = Math.max(target, water.ph - CAPS.phStep);
   const eq = acidDemand(water, to);
@@ -303,7 +316,7 @@ export function phDownDose(args: Water & { gallons: number; target: number; stre
     round(to, 2),
     to > target,
     [
-      `${fmtL(gallons)}, at ${Math.round(water.tempF)}°F, alkalinity ${water.ta} ppm${water.cya ? `, cyanuric acid ${water.cya} ppm` : ''}`,
+      `${fmtL(gallons, units)}, at ${fmtT(water.tempF, units)}, alkalinity ${water.ta} ppm${water.cya ? `, cyanuric acid ${water.cya} ppm` : ''}`,
       `pH ${water.ph} → ${round(to, 2)} takes ${round(eq * 1e6, 0)} µmol of acid per litre`,
       `× ${round(L, 0)} L × ${MOLAR.NaHSO4} g/mol = ${round(eq * L * MOLAR.NaHSO4, 1)} g of sodium bisulfate`,
       `÷ ${pct(strength)} on the label = ${round(grams, 1)} g`,
@@ -312,8 +325,8 @@ export function phDownDose(args: Water & { gallons: number; target: number; stre
   );
 }
 
-export function phUpDose(args: Water & { gallons: number; target: number; strength: number }): Dose | null {
-  const { gallons, target, strength, ...water } = args;
+export function phUpDose(args: Water & Wording & { gallons: number; target: number; strength: number }): Dose | null {
+  const { gallons, target, strength, units = 'us', ...water } = args;
   if (target <= water.ph || strength <= 0) return null;
   const to = Math.min(target, water.ph + CAPS.phStep);
   const mol = sodaAshDemand(water, to);
@@ -327,7 +340,7 @@ export function phUpDose(args: Water & { gallons: number; target: number; streng
     round(to, 2),
     to < target,
     [
-      `${fmtL(gallons)}, at ${Math.round(water.tempF)}°F, alkalinity ${water.ta} ppm${water.cya ? `, cyanuric acid ${water.cya} ppm` : ''}`,
+      `${fmtL(gallons, units)}, at ${fmtT(water.tempF, units)}, alkalinity ${water.ta} ppm${water.cya ? `, cyanuric acid ${water.cya} ppm` : ''}`,
       `pH ${water.ph} → ${round(to, 2)} takes ${round(mol * 1e6, 0)} µmol of sodium carbonate per litre`,
       `× ${round(L, 0)} L × ${MOLAR.Na2CO3} g/mol = ${round(mol * L * MOLAR.Na2CO3, 1)} g`,
       `÷ ${pct(strength)} on the label = ${round(grams, 1)} g`,
@@ -336,38 +349,38 @@ export function phUpDose(args: Water & { gallons: number; target: number; streng
   );
 }
 
-export function alkalinityUpDose(args: { gallons: number; current: number; target: number; strength: number }): Dose | null {
-  const { gallons, current, target, strength } = args;
+export function alkalinityUpDose(args: Wording & { gallons: number; current: number; target: number; strength: number }): Dose | null {
+  const { gallons, current, target, strength, units = 'us' } = args;
   if (target <= current || strength <= 0) return null;
   const to = Math.min(target, current + CAPS.taUp);
   const meq = (to - current) / CACO3_PER_MEQ;
   const L = litres(gallons);
   const grams = (meq * L * MOLAR.NaHCO3) / 1000 / strength;
   return finish('bicarb', grams, current, to, to < target, [
-    `${fmtL(gallons)}`,
+    `${fmtL(gallons, units)}`,
     `Raise alkalinity ${round(to - current, 0)} ppm = ${round(meq, 3)} meq/L`,
     `× ${round(L, 0)} L × ${MOLAR.NaHCO3} mg/mmol = ${round((meq * L * MOLAR.NaHCO3) / 1000, 1)} g of sodium bicarbonate`,
     strength === 1 ? 'Pure bicarbonate, nothing to adjust' : `÷ ${pct(strength)} on the label = ${round(grams, 1)} g`,
   ], ['Nudges pH up a little too']);
 }
 
-export function alkalinityDownDose(args: { gallons: number; current: number; target: number; strength: number }): Dose | null {
-  const { gallons, current, target, strength } = args;
+export function alkalinityDownDose(args: Wording & { gallons: number; current: number; target: number; strength: number }): Dose | null {
+  const { gallons, current, target, strength, units = 'us' } = args;
   if (target >= current || strength <= 0) return null;
   const to = Math.max(target, current - CAPS.taDown);
   const meq = (current - to) / CACO3_PER_MEQ;
   const L = litres(gallons);
   const grams = (meq * L * MOLAR.NaHSO4) / 1000 / strength;
   return finish('dryAcid', grams, current, to, to > target, [
-    `${fmtL(gallons)}`,
+    `${fmtL(gallons, units)}`,
     `Lower alkalinity ${round(current - to, 0)} ppm = ${round(meq, 3)} meq/L of acid`,
     `× ${round(L, 0)} L × ${MOLAR.NaHSO4} mg/mmol = ${round((meq * L * MOLAR.NaHSO4) / 1000, 1)} g of sodium bisulfate`,
     `÷ ${pct(strength)} on the label = ${round(grams, 1)} g`,
   ], ['pH will drop too. Run the jets with the cover open to bring it back up, then test again']);
 }
 
-export function hardnessUpDose(args: { gallons: number; current: number; target: number; strength: number }): Dose | null {
-  const { gallons, current, target, strength } = args;
+export function hardnessUpDose(args: Wording & { gallons: number; current: number; target: number; strength: number }): Dose | null {
+  const { gallons, current, target, strength, units = 'us' } = args;
   if (target <= current || strength <= 0) return null;
   const to = Math.min(target, current + CAPS.chUp);
   // Hardness reads as CaCO3 (100.09 g/mol); calcium chloride brings one Ca.
@@ -375,7 +388,7 @@ export function hardnessUpDose(args: { gallons: number; current: number; target:
   const L = litres(gallons);
   const grams = (mmol * L * MOLAR.CaCl2) / 1000 / strength;
   return finish('calciumChloride', grams, current, to, to < target, [
-    `${fmtL(gallons)}`,
+    `${fmtL(gallons, units)}`,
     `Raise hardness ${round(to - current, 0)} ppm as CaCO3 = ${round(mmol, 3)} mmol/L of calcium`,
     `× ${round(L, 0)} L × ${MOLAR.CaCl2} mg/mmol = ${round((mmol * L * MOLAR.CaCl2) / 1000, 1)} g of calcium chloride`,
     `÷ ${pct(strength)} on the label = ${round(grams, 1)} g`,
