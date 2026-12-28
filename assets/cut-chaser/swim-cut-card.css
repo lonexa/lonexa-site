@@ -1,0 +1,23 @@
+/* /cut-chaser/swim-cut-card/: the size choice, the picture and the save button. */
+.card-sizes { border: 0; margin: 1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+.card-sizes legend { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); padding: 0; margin-bottom: 0.25rem; }
+.calc .card-sizes label { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; font-family: var(--body); font-size: 1rem; color: var(--ink); }
+.calc .card-sizes input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--ink); }
+#card-img { display: block; height: auto; margin: 1rem 0; }
+#card-img[hidden] { display: none; }
+#card-img.square { width: min(100%, 26rem); }
+#card-img.tall { width: min(100%, 17rem); }
+#card-save {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1rem;
+  min-height: 2.75rem;
+  padding: 0.625rem 1.5rem;
+  border: 0;
+  border-radius: 2px;
+  background: var(--ink);
+  color: #fff;
+  cursor: pointer;
+}
+#card-save:hover { background: #2C343A; }
+#card-save:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
