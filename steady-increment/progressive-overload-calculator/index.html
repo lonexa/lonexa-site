@@ -81,17 +81,17 @@
     <form class="calc" id="po" autocomplete="off">
       <noscript><p><strong>This calculator needs JavaScript, so the boxes won&rsquo;t work.</strong> The <a href="#rule">rule</a> and <a href="#example">example</a> below work by hand.</p></noscript>
       <div class="calc-fields">
-        <div class="calc-field"><label for="po-kind">Equipment</label><select id="po-kind"><option value="barbell" selected>Barbell</option><option value="dumbbell">Dumbbells</option><option value="machine">Machine or cable</option><option value="smith machine">Smith machine</option></select></div>
+        <div class="calc-field bar-pick"><label for="po-kind">Equipment</label><select id="po-kind"><option value="barbell" selected>Barbell</option><option value="dumbbell">Dumbbells</option><option value="machine">Machine or cable</option><option value="smith machine">Smith machine</option></select></div>
         <fieldset><legend>Unit</legend><div class="units">
           <label><input type="radio" name="unit" value="lb" checked><span>lb</span></label><label><input type="radio" name="unit" value="kg"><span>kg</span></label>
         </div></fieldset>
         <div class="calc-field"><label for="po-weight">Weight with bar</label><input id="po-weight" type="text" inputmode="decimal" value="185"></div>
         <div class="calc-field"><label for="po-jump">Smallest plate</label><input id="po-jump" type="text" inputmode="decimal" value="2.5"></div>
+        <div class="calc-field"><label for="po-low">Bar weight</label><input id="po-low" type="text" inputmode="decimal" value="45"></div>
         <div class="calc-field"><label for="po-min">Target reps, low</label><input id="po-min" type="text" inputmode="numeric" value="8"></div>
         <div class="calc-field"><label for="po-max">Target reps, high</label><input id="po-max" type="text" inputmode="numeric" value="10"></div>
         <div class="calc-field"><label for="po-sets">Sets you did</label><select id="po-sets"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
         <div class="calc-field"><label for="po-left">Reps left at end</label><select id="po-left"><option value="" selected>Not sure</option><option value="0">None</option><option value="1">1</option><option value="2">2</option><option value="3">3 or more</option></select></div>
-        <div class="calc-field"><label for="po-low">Bar weight</label><input id="po-low" type="text" inputmode="decimal" value="45"></div>
         <div class="calc-field bar-pick" hidden><label for="po-size">Type of lift</label><select id="po-size"><option value="medium" selected>Press, row, pulldown</option><option value="small">Curl, raise, leg extension</option><option value="large">Hack squat, belt squat</option></select></div>
       </div>
       <fieldset class="plates-owned"><legend>Reps you did in each set</legend>
