@@ -1,12 +1,12 @@
 /**
- * Writes assets/steady-increment/engine/*.js: Steady Increment's own rep-max and
- * plate-loading code as a browser loads it, with types and comments taken out
+ * Writes assets/steady-increment/engine/*.js: Steady Increment's own rep-max,
+ * plate-loading and next-session code as a browser loads it, with types and comments taken out
  * and nothing else changed.
  *
  *   node scripts/steady-increment-calculators.mjs
  *
- * It reads the app's repository, checked out beside this one. The two pages,
- * /steady-increment/one-rep-max-calculator/ and /steady-increment/plate-calculator/,
+ * It reads the app's repository, checked out beside this one. The pages
+ * that use them, /steady-increment/{one-rep-max,plate,progressive-overload}-calculator/,
  * are hand-written.
  */
 import { execFileSync } from 'node:child_process';
@@ -16,7 +16,11 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = new URL('../', import.meta.url);
 const APP = fileURLToPath(new URL('../exerciseapp/', ROOT));
-export const FILES = ['types', 'rm', 'plates'];
+export const FILES = [
+  'types', 'rm', 'plates',
+  // progression.ts, which picks the next weight and reps, and what it imports.
+  'increments', 'machine', 'autoregulation', 'stall', 'startingWeight', 'progression',
+];
 export const appIsHere = existsSync(APP);
 
 export function browserFile(name) {
