@@ -42,7 +42,7 @@ const text = (html) => unescape(html.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, 
 const pages = allPages().map((p) => ({ ...p, disk: readFileSync(new URL(`${p.dir}index.html`, ROOT), 'utf8') }));
 
 describe('the copies are the app’s code', () => {
-  for (const file of ['chemistry.ts', 'ranges.ts']) {
+  for (const file of ['chemistry.ts', 'units.ts', 'ranges.ts']) {
     it(`${file} matches lonexa-tubkeeper origin/main byte for byte`, { skip: !HAVE_APP && 'app repo not checked out' }, () => {
       const theirs = execFileSync('git', ['-C', APP_DIR, 'show', `origin/main:src/domain/${file}`], { encoding: 'utf8' });
       const ours = readFileSync(new URL(`scripts/tubkeeper/${file}`, ROOT), 'utf8');
@@ -52,6 +52,7 @@ describe('the copies are the app’s code', () => {
 
   it('the calculator’s chemistry.js is chemistry.ts with only the types stripped', () => {
     assert.equal(readFileSync(new URL('assets/tubkeeper/chemistry.js', ROOT), 'utf8'), browserChemistry());
+    assert.equal(readFileSync(new URL('assets/tubkeeper/units.js', ROOT), 'utf8'), browserChemistry('units'));
   });
 
   it('the copy still agrees with the rules of thumb in the app’s chemistry.test.ts', () => {
