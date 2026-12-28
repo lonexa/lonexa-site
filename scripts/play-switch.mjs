@@ -47,12 +47,15 @@ export const SWITCHED = {
   },
   tallyvend: {
     pkg: 'ai.lonexa.tallyvend',
-    pages: ['tallyvend/', 'tallyvend/collection-sheet/'],
+    pages: ['tallyvend/', 'tallyvend/collection-sheet/', 'tallyvend/vending-machine-profit-calculator/'],
     card: `A vending route log for small operators: type the cash, the card sales
         and what you loaded at each stop, and see what every machine really made
         after product, card fees and the site owner&rsquo;s commission. There is
         no account; the route stays on the phone.`,
-    links: [['/tallyvend/collection-sheet/', 'Printable collection sheet']],
+    links: [
+      ['/tallyvend/vending-machine-profit-calculator/', 'Profit calculator'],
+      ['/tallyvend/collection-sheet/', 'Printable collection sheet'],
+    ],
   },
   'vest-ledger': {
     pkg: 'ai.lonexa.vestledger',

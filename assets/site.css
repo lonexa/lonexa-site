@@ -523,6 +523,7 @@ a { transition: color 120ms ease; }
 }
 .calc-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.75rem 1rem; }
 .calc-field { display: flex; flex-direction: column; gap: 0.25rem; }
+.calc-field[hidden] { display: none; }
 .calc-wide { margin-bottom: 0.75rem; }
 .calc label { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
 .calc input, .calc select {
