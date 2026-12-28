@@ -1,0 +1,71 @@
+/* /thriftworth/goodwill-donation-receipt/: the state finder and the blank list. */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.receipt-page [hidden] { display: none !important; }
+
+.gw-picker label { display: block; margin-bottom: 0.35rem; font-size: 0.875rem; color: var(--ink); }
+.gw-picker select, .gw-picker button, .gw-print button { min-height: 2.75rem; }
+.gw-picker button, .gw-print button {
+  font: inherit; font-size: 1rem; padding: 0.4rem 1rem; margin-top: 0.75rem;
+  border: 1px solid var(--muted); border-radius: 2px; background: var(--bg); color: var(--ink); cursor: pointer;
+}
+.gw-picker button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+.gw-picker #gw-count { margin: 0.6rem 0 0; }
+.gw-picker #gw-count:empty { display: none; }
+.gw-print button { margin-top: 0; }
+
+.gw-jump { display: flex; flex-wrap: wrap; gap: 0.15rem 1rem; margin-block: 1.5rem; }
+.gw-jump a { padding-block: 0.3rem; }
+
+.gw-key { margin-block: 1rem 1.5rem; }
+.gw-key summary { cursor: pointer; padding-block: 0.6rem; }
+
+.gw-state { scroll-margin-top: 1rem; }
+.gw-state h3 { margin-top: 2rem; }
+.doc .gw-state ul { list-style: none; margin: 0; padding: 0; }
+.doc .gw-state li.gw { background: var(--surface); border: 1px solid var(--rule); padding: 1rem; margin: 0 0 0.75rem; }
+.gw h4 { margin: 0 0 0.25rem; font-family: var(--display); font-size: 1.0625rem; line-height: 1.3; }
+.gw p { margin: 0.35rem 0 0; }
+.gw p:last-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; }
+.gw p a { padding-block: 0.35rem; font-weight: 600; }
+.gw-area, .gw-checked { font-size: 0.9375rem; color: var(--muted); }
+.gw-status { display: inline-block; padding: 0.05rem 0.5rem; margin-right: 0.35rem; border-radius: 2px; border: 1px solid; font-size: 0.875rem; font-weight: 600; }
+.gw-digital { background: #E3F0E6; color: #1C5230; }
+.gw-paper { background: #F6ECD9; color: #664410; }
+.gw-not-stated, .gw-not-confirmed { background: var(--bg); color: #47505A; }
+.gw-not-confirmed { border-style: dashed; }
+
+.blank-list { background: #fff; color: #000; border: 1px solid var(--rule); padding: 1rem; margin-block: 1.25rem; }
+.blank-list p { margin: 0; }
+.blank-title { font-family: var(--display); font-weight: 700; font-size: 1.25rem; }
+.blank-name { display: flex; gap: 1rem; padding-top: 1.25rem; }
+.blank-name span { flex: 1; border-bottom: 1px solid #000; }
+.blank-name span:last-child { flex: 0 0 35%; }
+.doc .blank-list table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 1rem 0 0.75rem; }
+.doc .blank-list th, .doc .blank-list td { border: 1px solid #555; padding: 0.3rem; height: 2rem; color: #000; }
+.doc .blank-list th { font-family: var(--body); font-size: 0.8125rem; letter-spacing: 0; text-transform: none; font-weight: 600; text-align: left; }
+.doc .blank-list tfoot th { text-align: right; }
+.blank-list th:nth-child(1) { width: 15%; }
+.blank-list thead th:nth-child(2) { width: 23%; }
+.blank-list thead th:nth-child(4) { width: 19%; }
+.blank-list thead th:nth-child(5) { width: 16%; }
+.blank-foot { font-size: 0.8125rem; overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .blank-list { padding: 0.75rem 0.6rem; }
+  .doc .blank-list th { font-size: 0.75rem; padding: 0.25rem 0.15rem; }
+}
+@media screen { .blank-list .print-only { display: none; } }
+
+/* Printing the page prints the blank list alone, on one US Letter page. */
+@media print {
+  @page { size: letter portrait; margin: 0.5in; }
+  .masthead, footer, .receipt-page > :not(.blank-list) { display: none !important; }
+  .shell, .doc, .doc-inner { padding: 0; margin: 0; max-width: none; }
+  .blank-list { border: 0; padding: 0; margin: 0; break-inside: avoid; }
+  .blank-title { font-size: 16pt; }
+  .blank-label { font-size: 11pt; }
+  .blank-name { padding-top: 0.2in; font-size: 11pt; }
+  .doc .blank-list table { margin: 0.18in 0 0.1in; }
+  .doc .blank-list th { font-size: 10pt; height: 0.3in; }
+  .doc .blank-list td { height: 0.365in; }
+  .blank-foot { font-size: 9pt; }
+}
