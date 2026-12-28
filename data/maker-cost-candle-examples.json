@@ -1,0 +1,7 @@
+{
+  "base": { "waxPrice": "24.99", "waxPack": "160", "wax": "6.5", "load": "6", "oilPrice": "18.00", "oilPack": "16", "jar": "2.25", "wick": "0.15", "label": "0.85", "makes": "12", "hours": "2", "rate": "15", "markup": "150", "market": "20" },
+  "small": { "makes": "6", "hours": "1.5" },
+  "big": { "makes": "24", "hours": "3" },
+  "strong": { "load": "10" },
+  "jar": { "jar": "3.75" }
+}
