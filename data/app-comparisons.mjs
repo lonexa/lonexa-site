@@ -367,7 +367,7 @@ ${[['square', 'Square'], ['sumup', 'SumUp'], ['paypal', 'PayPal POS'], ['venmo',
     link: 'POS and card readers for craft fairs compared',
   },
   {
-    slug: 'tallyvend', topic: 'vending-machine-management-software', pkg: 'ai.lonexa.tallyvend', appHtml: 'Tallyvend', checked: CHECKED,
+    slug: 'tallyvend', topic: 'vending-machine-management-software', pkg: 'ai.lonexa.tallyvend', appHtml: 'Vending Machine Profit Tracker', navLabel: 'Profit tracker', checked: CHECKED,
     title: 'Vending machine management software for small routes (2026)',
     description: 'VendSoft, Roundkeep and three phone apps compared for routes of 1 to 30 machines: monthly cost, free limits, inventory, card readers and commissions.',
     h1: 'Vending machine management software for small routes',
@@ -379,34 +379,34 @@ ${[['square', 'Square'], ['sumup', 'SumUp'], ['paypal', 'PayPal POS'], ['venmo',
       { name: 'Roundkeep', url: 'https://roundkeep.io/pricing', good: 'Cash counts, expenses, and matching card-reader exports to machines. Made by a working operator', cost: '$19 a month up to 25 machines, $49 up to 100. 30-day trial', know: 'New, and has no free plan. Runs in the browser, on a phone too' },
       { name: 'Vending Route: Inventory &amp; DEX', url: play('com.adelyons.vendingroute'), good: 'Pick lists, DEX files, spoilage dates, and visits recorded with no signal', cost: 'Free for 3 machines and one route; Pro by subscription', know: 'Commission statements, Nayax and imports are Pro' },
       { name: 'CoilRoute', url: play('com.appfactory.coilroute'), good: 'Counting each coil and working out the refill, offline and with no account', cost: 'Free for 3 machines and 30 products; Premium in the app', know: 'Its listing says it does no accounting' },
-      { name: 'Tallyvend (ours)', good: 'Profit per machine after product, card fees and the site&rsquo;s commission', cost: 'Free for any number of machines, no ads; Pro $9.99 once', know: 'No stock counts, pick lists, card-reader connection or driver accounts. Statement PDFs and backup are Pro. Android only' },
+      { name: 'Vending Machine Profit Tracker (ours)', good: 'Profit per machine after product, card fees and the site&rsquo;s commission', cost: 'Free for any number of machines, no ads; Pro $9.99 once', know: 'No stock counts, pick lists, card-reader connection or driver accounts. Statement PDFs and backup are Pro. Android only' },
     ],
     sections: [
       ['What a year costs', `<p>List prices, paid monthly, after any trial.</p>
     <div class="table-wrap">
       <table class="compare">
-        <thead><tr><th>Machines</th><th>VendSoft</th><th>Roundkeep</th><th>Tallyvend</th></tr></thead>
+        <thead><tr><th>Machines</th><th>VendSoft</th><th>Roundkeep</th><th>Vending Machine Profit Tracker</th></tr></thead>
         <tbody>
-${[5, 10, 30].map((n) => `          <tr><td>${n} machines</td><td data-label="VendSoft">${usd(vendsoftMonthly(n) * 12)}</td><td data-label="Roundkeep">${usd(roundkeepMonthly(n) * 12)}</td><td data-label="Tallyvend">Free, or $9.99 once</td></tr>`).join('\n')}
+${[5, 10, 30].map((n) => `          <tr><td>${n} machines</td><td data-label="VendSoft">${usd(vendsoftMonthly(n) * 12)}</td><td data-label="Roundkeep">${usd(roundkeepMonthly(n) * 12)}</td><td data-label="Vending Machine Profit Tracker">Free, or $9.99 once</td></tr>`).join('\n')}
         </tbody>
       </table>
     </div>
     <p>VendSoft&rsquo;s figure uses whichever plan is cheaper at that size. Paying Roundkeep yearly saves two months. The monthly systems do more. The question is whether you&rsquo;d use what you pay for.</p>`],
       ['Which one fits your route', `<ul>
       <li><strong>One to three machines:</strong> a free app or a sheet of paper is enough. Our <a href="/tallyvend/collection-sheet/">printable collection sheet</a> needs no app at all.</li>
-      <li><strong>You keep running out of the good sellers:</strong> you need stock counts and pick lists. Choose VendSoft or Vending Route. Tallyvend won&rsquo;t fix that.</li>
+      <li><strong>You keep running out of the good sellers:</strong> you need stock counts and pick lists. Choose VendSoft or Vending Route. Ours won&rsquo;t fix that.</li>
       <li><strong>Your machines have Nayax or Cantaloupe readers:</strong> VendSoft connects to both, and Roundkeep reads their exports. In ours you type the card total yourself.</li>
       <li><strong>Someone else fills the machines:</strong> choose one with driver accounts, such as VendSoft or Vending Route Pro.</li>
       <li><strong>You fill them yourself and want to know which ones pay:</strong> that is what ours is for.</li>
     </ul>`],
       ['What to check in a trial', `<p>Put one real machine in for one real month. Enter the cash, the card sales, the card fees, what you paid for the product and what the site owner gets. If the software can&rsquo;t show you the profit on that machine, it&rsquo;s tracking stock, not your business. Also export your data before the trial ends, so you know you can leave.</p>`],
-      ['What ours does', `<p>At each stop, type the cash you counted, the card sales and what you loaded. It takes off the product cost, the card fees and the site&rsquo;s commission, whether that is a percent of gross, a percent after card fees or a flat rent, and shows profit per machine and per site. Your route stays on your phone with no account, so a lost phone means lost records unless you save a backup, which is part of Pro.</p>`],
+      ['What ours does', `<p>On the phone the app is called Tallyvend. At each stop, type the cash you counted, the card sales and what you loaded. It takes off the product cost, the card fees and the site&rsquo;s commission, whether that is a percent of gross, a percent after card fees or a flat rent, and shows profit per machine and per site. Your route stays on your phone with no account, so a lost phone means lost records unless you save a backup, which is part of Pro.</p>`],
     ],
     faq: [
-      ['Is there free vending machine management software?', 'Yes, with limits. Vending Route and CoilRoute are free for up to 3 machines. Tallyvend is free for any number, but it tracks money, not stock. VendSoft and Roundkeep offer trials and then start at $19 a month.'],
-      ['What is a cheaper alternative to VendSoft?', 'Roundkeep costs less from 6 to 25 machines, at a flat $19 a month. If you only need profit and commissions, Tallyvend is free. None of the cheaper ones matches VendSoft’s warehouse stock tracking and list of card-reader connections.'],
+      ['Is there free vending machine management software?', 'Yes, with limits. Vending Route and CoilRoute are free for up to 3 machines. Vending Machine Profit Tracker is free for any number, but it tracks money, not stock. VendSoft and Roundkeep offer trials and then start at $19 a month.'],
+      ['What is a cheaper alternative to VendSoft?', 'Roundkeep costs less from 6 to 25 machines, at a flat $19 a month. If you only need profit and commissions, Vending Machine Profit Tracker is free. None of the cheaper ones matches VendSoft’s warehouse stock tracking and list of card-reader connections.'],
       ['Do I need software for one vending machine?', 'No. Write down cash, card sales, product cost and commission after each visit. Software starts to help when you can’t remember which machine earned what.'],
-      ['Does Tallyvend track inventory?', 'No. It records what you load at each stop so it can work out product cost and estimate what sells. It doesn’t keep a stock count of your machines or storage.'],
+      ['Does Vending Machine Profit Tracker track inventory?', 'No. It records what you load at each stop so it can work out product cost and estimate what sells. It doesn’t keep a stock count of your machines or storage.'],
     ],
     sourceNote: 'Each product&rsquo;s own pricing page or Google Play listing, read 24 December 2026. Prices are in US dollars.',
     sources: [
@@ -419,12 +419,12 @@ ${[5, 10, 30].map((n) => `          <tr><td>${n} machines</td><td data-label="Ve
     link: 'Vending software for small routes compared',
   },
   {
-    slug: 'vest-ledger', topic: 'best-rsu-tracker-app', pkg: 'ai.lonexa.vestledger', appHtml: 'Vest Ledger', checked: '25&nbsp;December&nbsp;2026',
+    slug: 'vest-ledger', topic: 'best-rsu-tracker-app', pkg: 'ai.lonexa.vestledger', appHtml: 'ESPP, RSU Tax Basis Calculator', navLabel: 'Tax basis app', checked: '25&nbsp;December&nbsp;2026',
     title: 'Best RSU tracker apps (2026): RSU and ESPP trackers compared',
     description: 'Five RSU and ESPP trackers compared on price, vesting schedules, ESPP support and cost basis at tax time: two for iPhone, two for Android and one for desktop.',
     h1: 'RSU and ESPP tracker apps, compared',
     lede: '<strong>iPhone, RSUs only:</strong> Vestward does the most for 99 cents. <strong>iPhone with an ESPP too:</strong> RSU Tracker. <strong>Android, to see what is about to vest:</strong> RSU Calculator, free with ads. <strong>Android, to fix the cost basis when you sell:</strong> ours. <strong>Everything beside a retirement plan, on a computer:</strong> GlidePath Money.',
-    stake: 'It came out in December 2026, has no Google Play rating yet, and does <em>not</em> forecast a vesting schedule or look up share prices.',
+    stake: 'On your phone it is called Vest Ledger. It came out in December 2026, has no Google Play rating yet, and does <em>not</em> forecast a vesting schedule or look up share prices.',
     disclaimer: VL_DISCLAIMER,
     tableTitle: 'Five trackers side by side',
     rows: [
@@ -432,7 +432,7 @@ ${[5, 10, 30].map((n) => `          <tr><td>${n} machines</td><td data-label="Ve
       { name: 'RSU Tracker: Vesting &amp; Value', url: 'https://apps.apple.com/us/app/rsu-tracker-vesting-value/id6797072605', good: 'RSUs and an ESPP in one place, with prices filled in from the ticker', cost: 'Free for two grants. Pro $4.99 a month, $29.99 a year or $39.99 once', know: 'iPhone and iPad. ESPP sale tax, vest reminders and export are Pro. Its listing doesn&rsquo;t mention Form 8949' },
       { name: 'RSU Calculator - Tax &amp; Vesting', url: play('com.hadam.rsucalc'), good: 'A vesting timeline with estimated tax for each vest, all 50 states, unlimited grants', cost: 'Free with ads', know: 'Android. RSUs only. Its listing says it uses 2024 tax rates' },
       { name: 'GlidePath Money', url: 'https://glidepathmoney.com/equity/', good: 'RSUs, stock options and ESPP beside a full retirement plan, kept on your computer', cost: '$129 once, with a year of updates', know: 'Windows, Mac and Linux. Its site says its tax figures don&rsquo;t yet model every part of ESPP and options' },
-      { name: 'Vest Ledger (ours)', good: 'The corrected basis and Form 8949 line for each ESPP or RSU sale, and the day each ESPP lot qualifies', cost: 'Free for one plan with no limit on lots; Pro $9.99 once', know: 'Android, US only. You type in every purchase, vest and price. No stock options. Tax PDF, CSV and backup are Pro' },
+      { name: 'ESPP, RSU Tax Basis Calculator (ours)', good: 'The corrected basis and Form 8949 line for each ESPP or RSU sale, and the day each ESPP lot qualifies', cost: 'Free for one plan with no limit on lots; Pro $9.99 once', know: 'Android, US only. You type in every purchase, vest and price. No stock options. Tax PDF, CSV and backup are Pro' },
     ],
     sections: [
       ['Which one to pick', `<ul>
@@ -449,8 +449,8 @@ ${[5, 10, 30].map((n) => `          <tr><td>${n} machines</td><td data-label="Ve
     <p>Nothing connects to a broker and there is no account. That keeps your numbers on your phone, and it also means more typing than an app that imports a file. Without a Pro backup, a lost phone means lost records.</p>`],
     ],
     faq: [
-      ['Is there a free RSU tracker app?', 'Yes. RSU Calculator on Android is free with ads. RSU Tracker on iPhone is free for two grants. Vest Ledger on Android is free for one plan with no limit on lots.'],
-      ['Which app tracks both ESPP and RSUs?', 'RSU Tracker on iPhone, GlidePath Money on a computer and Vest Ledger on Android. In Vest Ledger, keeping an ESPP and an RSU plan side by side needs the one-time $9.99 Pro purchase.'],
+      ['Is there a free RSU tracker app?', 'Yes. RSU Calculator on Android is free with ads. RSU Tracker on iPhone is free for two grants. Ours on Android, ESPP, RSU Tax Basis Calculator, is free for one plan with no limit on lots.'],
+      ['Which app tracks both ESPP and RSUs?', 'RSU Tracker on iPhone, GlidePath Money on a computer, and our app on Android. In ours, keeping an ESPP and an RSU plan side by side needs the one-time $9.99 Pro purchase.'],
       ['Can I track RSUs in a spreadsheet?', 'Yes. Keep the vest date, the value per share that day, the shares you kept and each sale. An app mostly saves you the ESPP date rules and the Form 8949 arithmetic.'],
     ],
     sourceNote: 'Each app&rsquo;s own store listing or website, read 25 December 2026. Prices are for the United States. The IRS pages are the 2025 editions of Publication 525 and the Form 8949 instructions and the December 2025 edition of Publication 551. General information, not tax advice.',

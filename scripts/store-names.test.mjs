@@ -56,4 +56,26 @@ describe('Google Play names', () => {
     assert.ok(page.includes(installed), 'installed name');
     assert.ok(!page.replace(installed, '').includes(name), `still says ${name}`);
   });
+
+  // What the page says once about the installed name; anything else must be the app's own disclaimer.
+  for (const [slug, topic, installed] of [
+    ['vest-ledger', '', 'Once installed, the app is called Vest Ledger on your phone.'],
+    ['vest-ledger', 'espp-rsu-cost-basis-calculator/', 'Once installed, it is called Vest Ledger on your phone.'],
+    ['vest-ledger', 'espp-rsu-cost-basis-turbotax/', 'Once installed, it is called Vest Ledger on your phone.'],
+    ['vest-ledger', 'best-rsu-tracker-app/', 'On your phone it is called Vest Ledger.'],
+    ['tallyvend', 'vending-machine-management-software/', 'On the phone the app is called Tallyvend.'],
+  ]) {
+    it(`/${slug}/${topic} leads with the Google Play name and gives the installed name once`, () => {
+      const { name, storeName } = apps.find((a) => a.slug === slug);
+      const page = read(`${slug}/${topic}index.html`);
+      if (topic) assert.ok(page.includes(`<a class="backlink" href="/${slug}/">&larr; ${esc(storeName)}</a>`), 'link to the app');
+      if (/^(best-|vending-)/.test(topic)) assert.ok(page.includes(`<strong>${esc(storeName)} (ours)</strong>`), 'comparison table');
+      assert.equal(page.split(installed).length, 2, 'installed name, once');
+      const left = page
+        .replace(installed, '')
+        .replace(`"alternateName": "${name}"`, '')
+        .replace(`<strong>Disclaimer:</strong> ${name} is not a government app.`, '');
+      assert.ok(!left.includes(name), `still says ${name}`);
+    });
+  }
 });
