@@ -31,10 +31,11 @@ export function pathProblem(path) {
   return null;
 }
 
-/** Text that only appears in working notes, or null. Case matters: "/Home/" is part of a real source URL. */
+/** Text that only appears in working notes, or null. Case matters: "/Home/" is part of a real source URL,
+ * and so is a "/home/" straight after a web address's domain. */
 export function textProblem(text) {
   const rules = [
-    [/\/home\/[a-z][\w-]*\//, 'a path on a private computer'],
+    [/(?<!https?:\/\/[\w-]+(?:\.[\w-]+)+)\/home\/[a-z][\w-]*\//, 'a path on a private computer'],
     [/~\/(projects|\.local|\.config|\.claude)\b/, 'a path on a private computer'],
     [/\bapproved\s+by\s+(?!the\b)[A-Z][a-z]+\s+(\d{4}-\d{2}-\d{2}|and\b|on\b)/, 'an approval note'],
     [/\bcatalog\/market\//, 'a market research reference'],
@@ -73,8 +74,8 @@ test('the rules catch what was once committed, and allow the site itself', () =>
     assert.ok(pathProblem(p), `${p} should be refused`);
   for (const p of ['README.md', 'index.html', 'content/booth-log/privacy-policy.md', '404.html', 'robots.txt', 'scripts/indexnow/submissions.jsonl', 'assets/cut-chaser/1-gap-to-next-cut.png', 'data/cut-chaser/kentucky-2026-27-pdf.txt', 'trainee-hours/fieldwork-log/bcba-fieldwork-tracker.xlsx'])
     assert.equal(pathProblem(p), null, `${p} should be allowed`);
-  for (const t of ['see /home/someone/projects/x', '~/projects/x', 'approved\n     by Alex 2026-12-06', 'catalog/market/AB12.json', 'branch overnight/some-work'])
+  for (const t of ['see /home/someone/projects/x', 'file:///home/someone/x/', 'https://example.org/ /home/someone/x/', '~/projects/x', 'approved\n     by Alex 2026-12-06', 'catalog/market/AB12.json', 'branch overnight/some-work'])
     assert.ok(textProblem(t), `should be refused: ${t}`);
-  for (const t of ['https://satruck.org/Home/DonationValueGuide', 'not approved by the Social Security Administration', 'an overnight camp'])
+  for (const t of ['https://satruck.org/Home/DonationValueGuide', 'https://goodwillep.org/home/donate/', 'not approved by the Social Security Administration', 'an overnight camp'])
     assert.equal(textProblem(t), null, `should be allowed: ${t}`);
 });

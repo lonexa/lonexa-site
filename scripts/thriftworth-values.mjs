@@ -419,6 +419,7 @@ ${rows}
     </p>
     <p>
       Have a whole bag? <a href="/thriftworth/bag-of-clothes-donation-value/">Add up a bag of clothes</a>.
+      Gave to Goodwill? <a href="/thriftworth/goodwill-donation-receipt/">Find your receipt page</a>.
     </p>
     <p>
       Jump to:

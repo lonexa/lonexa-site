@@ -171,6 +171,7 @@ const APPS = [
     slug: 'vest-ledger',
     play: 'live',
     name: 'Vest Ledger',
+    storeName: 'ESPP, RSU Tax Basis Calculator',
     docs: ['privacy', 'terms'],
   },
   {
