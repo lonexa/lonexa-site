@@ -9,6 +9,12 @@ npm run build   # regenerates the legal pages, sitemap.xml and robots.txt
 npm test        # builds, runs the tests and checks every internal link
 ```
 
+## App code
+
+Some calculators run the same code as our apps. Those files are copies, listed in
+`scripts/app-code.mjs`. `node scripts/sync-app-code.mjs --check` says which are out
+of date; without `--check` it updates them.
+
 ## Play links
 
 Every Google Play link carries an install referrer naming the page it is on. The

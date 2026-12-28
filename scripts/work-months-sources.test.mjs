@@ -10,7 +10,7 @@
  * must say the same thing as the app and its store listing.
  *
  * 1. scripts/work-months/rules.ts is byte-for-byte the app's
- *    src/domain/rules.ts, when that repository sits next to this one.
+ *    src/domain/rules.ts (origin/main), when that repository sits next to this one.
  *    When the app's file changes, copy it here and fix the pages.
  * 2. Each Work Months page (product page, 2027 limits page, privacy, terms)
  *    shows DISCLAIMER word for word near the top and links every SOURCE_LIST URL.
@@ -49,7 +49,6 @@ import { SOURCES as TH_SOURCES } from './trainee-hours/rules.ts';
 
 const ROOT = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, ROOT), 'utf8');
-const APP_RULES = fileURLToPath(new URL('../lonexa-work-months/src/domain/rules.ts', ROOT));
 
 const PAGES = [
   'work-months/index.html',
@@ -79,8 +78,9 @@ describe('Work Months sources and disclaimer', () => {
     for (const s of SOURCE_LIST) assert.match(s.url, /^https:\/\/(www|secure|choosework)\.ssa\.gov\//, s.url);
   });
 
-  it('the vendored rules.ts matches the app', { skip: !existsSync(APP_RULES) && 'lonexa-work-months not next to this repo' }, () => {
-    assert.equal(read('scripts/work-months/rules.ts'), readFileSync(APP_RULES, 'utf8'),
+  const theirs = appFile('lonexa-work-months', 'origin/main', 'src/domain/rules.ts');
+  it('the vendored rules.ts matches the app', { skip: theirs === null && 'lonexa-work-months not next to this repo' }, () => {
+    assert.equal(read('scripts/work-months/rules.ts'), theirs,
       'scripts/work-months/rules.ts differs from lonexa-work-months/src/domain/rules.ts: copy it over and update the pages');
   });
 
