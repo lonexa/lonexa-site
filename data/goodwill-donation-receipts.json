@@ -1,0 +1,1369 @@
+{
+  "about": "Each row was read on that Goodwill’s own website on its checked date. See scripts/thriftworth-goodwill-receipts.mjs.",
+  "irsRead": "2026-12-26",
+  "locator": "https://www.goodwill.org/locator/",
+  "states": {
+    "AL": "Alabama",
+    "AK": "Alaska",
+    "AZ": "Arizona",
+    "AR": "Arkansas",
+    "CA": "California",
+    "CO": "Colorado",
+    "CT": "Connecticut",
+    "DE": "Delaware",
+    "DC": "District of Columbia",
+    "FL": "Florida",
+    "GA": "Georgia",
+    "HI": "Hawaii",
+    "ID": "Idaho",
+    "IL": "Illinois",
+    "IN": "Indiana",
+    "IA": "Iowa",
+    "KS": "Kansas",
+    "KY": "Kentucky",
+    "LA": "Louisiana",
+    "ME": "Maine",
+    "MD": "Maryland",
+    "MA": "Massachusetts",
+    "MI": "Michigan",
+    "MN": "Minnesota",
+    "MS": "Mississippi",
+    "MO": "Missouri",
+    "MT": "Montana",
+    "NE": "Nebraska",
+    "NV": "Nevada",
+    "NH": "New Hampshire",
+    "NJ": "New Jersey",
+    "NM": "New Mexico",
+    "NY": "New York",
+    "NC": "North Carolina",
+    "ND": "North Dakota",
+    "OH": "Ohio",
+    "OK": "Oklahoma",
+    "OR": "Oregon",
+    "PA": "Pennsylvania",
+    "RI": "Rhode Island",
+    "SC": "South Carolina",
+    "SD": "South Dakota",
+    "TN": "Tennessee",
+    "TX": "Texas",
+    "UT": "Utah",
+    "VT": "Vermont",
+    "VA": "Virginia",
+    "WA": "Washington",
+    "WV": "West Virginia",
+    "WI": "Wisconsin",
+    "WY": "Wyoming"
+  },
+  "noWebsite": [
+    "Newark, Ohio",
+    "Lufkin, Texas",
+    "Lawton, Oklahoma",
+    "Bakersfield, California"
+  ],
+  "lost": [
+    {
+      "kind": "no",
+      "name": "Goodwill Industries of San Joaquin Valley",
+      "says": "No copies. “Goodwill does not keep copies of donation tax receipts.”",
+      "url": "https://www.goodwill-sjv.org/About-Us/FAQs"
+    },
+    {
+      "kind": "no",
+      "name": "Goodwill of Southern New England",
+      "says": "It “cannot provide duplicate receipts for past drop-offs if your original is lost.”",
+      "url": "https://www.goodwillsne.org/faq/"
+    },
+    {
+      "kind": "no",
+      "name": "Goodwill Industries of the Chesapeake",
+      "says": "“we are unable to provide replacement donation receipts.”",
+      "url": "https://goodwillches.org/about-us/faqs/"
+    },
+    {
+      "kind": "no",
+      "name": "Goodwill Industries of Middle Tennessee",
+      "says": "It keeps no donor records and “will be unable to replace a lost receipt.”",
+      "url": "https://giveit2goodwill.org/faq/"
+    },
+    {
+      "kind": "limited",
+      "name": "Goodwill Gulf Coast",
+      "says": "Contact the location where you gave “within 24 hours to receive a replacement donation receipt.”",
+      "url": "https://www.goodwillgulfcoast.org/donors/frequently-asked-questions-donors/"
+    },
+    {
+      "kind": "limited",
+      "name": "Goodwill Industries of Southern New Jersey and Philadelphia",
+      "says": "You can print a duplicate online, but only if you entered your contact details at its kiosk when you donated.",
+      "url": "https://goodwillnj.org/donation-tracker/"
+    },
+    {
+      "kind": "limited",
+      "name": "Goodwill Houston",
+      "says": "It keeps no donor records, but a donation you registered in its online system stays there.",
+      "url": "https://www.goodwillhouston.org/about/who-we-are/faq/"
+    },
+    {
+      "kind": "limited",
+      "name": "Goodwill of Western and Northern Connecticut",
+      "says": "It no longer gives paper receipts, and says to print one from its website.",
+      "url": "https://www.gwct.org/donate/donate-items/donation-values"
+    },
+    {
+      "kind": "no-copy",
+      "name": "Goodwill Industries of Central Florida",
+      "says": "“We do not retain copies of your donation receipts.”",
+      "url": "https://www.goodwillcfl.org/donate/tax-deductions-and-your-donations/"
+    },
+    {
+      "kind": "no-copy",
+      "name": "Goodwill South Florida",
+      "says": "“We do not retain copies.”",
+      "url": "https://goodwillsouthflorida.org/goodwill-giving/donate-goods/"
+    },
+    {
+      "kind": "no-copy",
+      "name": "Goodwill Easterseals Miami Valley",
+      "says": "Its stores and donation centers do not keep a copy.",
+      "url": "https://gesmv.org/How-and-What-to-Donate"
+    },
+    {
+      "kind": "no-copy",
+      "name": "Goodwill of South Central Wisconsin",
+      "says": "It “does not retain a copy.”",
+      "url": "https://goodwillscwi.org/donate/receipt/"
+    },
+    {
+      "kind": "no-copy",
+      "name": "Goodwill Southeast Georgia",
+      "says": "It does not keep receipt records for clothing and household items.",
+      "url": "https://goodwillsega.org/donate/donate-goods/donation-calculator/"
+    }
+  ],
+  "goodwills": [
+    {
+      "states": ["AL", "FL"],
+      "name": "Goodwill Gulf Coast",
+      "area": "10 counties: seven in southwest Alabama and three in the Florida Panhandle",
+      "url": "https://www.goodwillgulfcoast.org/donors/frequently-asked-questions-donors/",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "The attendant gives you one."
+    },
+    {
+      "states": ["AL"],
+      "name": "Alabama Goodwill Industries",
+      "area": "38 counties in north Alabama",
+      "url": "https://alabamagoodwill.org/make-a-donation/",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "Ask when you drop off during open hours."
+    },
+    {
+      "states": ["AZ"],
+      "name": "Goodwill of Central and Northern Arizona",
+      "area": "Central and northern Arizona",
+      "url": "https://www.goodwillaz.org/donation-receipt/",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "Emailed to you. Paper is also available when you donate."
+    },
+    {
+      "states": ["AZ"],
+      "name": "Goodwill Industries of Southern Arizona",
+      "area": "Southern Arizona",
+      "url": "https://goodwillsouthernaz.org/donate/",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "The attendant offers one."
+    },
+    {
+      "states": ["AR"],
+      "name": "Goodwill Industries of Arkansas",
+      "area": "Arkansas",
+      "url": "https://www.goodwillar.org/items-to-donate/",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "A blank form to download (PDF)."
+    },
+    {
+      "states": ["CA"],
+      "name": "Goodwill Southern California",
+      "area": "Southern California",
+      "url": "https://www.goodwillsocal.org/donation-receipt/",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "Create an e-receipt online."
+    },
+    {
+      "states": ["CA"],
+      "name": "Goodwill of Orange County",
+      "area": "Orange County",
+      "url": "https://www.ocgoodwill.org/donate-goods/",
+      "status": "not-stated",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["CA"],
+      "name": "Goodwill Industries of San Diego County",
+      "area": null,
+      "url": "https://sdgoodwill.org/",
+      "status": "not-confirmed",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["CA"],
+      "name": "Goodwill Industries of Ventura and Santa Barbara Counties",
+      "area": null,
+      "url": "https://gwvsb.org/",
+      "status": "not-confirmed",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["CA"],
+      "name": "Goodwill Central Coast",
+      "area": "Monterey, Santa Cruz and San Luis Obispo counties",
+      "url": "https://www.ccgoodwill.org/donate/tax-deductions/",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "Given only on the day you donate."
+    },
+    {
+      "states": ["CA"],
+      "name": "Goodwill of Silicon Valley",
+      "area": "Santa Clara and San Benito counties",
+      "url": "https://goodwillsv.org/donation-receipt/",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "Fill in a form and a PDF is emailed."
+    },
+    {
+      "states": ["CA"],
+      "name": "Goodwill of the San Francisco Bay",
+      "area": "The San Francisco Bay Area",
+      "url": "https://sfgoodwill.org/donate/get-a-donation-receipt/",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "Fill in a form to receive one."
+    },
+    {
+      "states": ["CA"],
+      "name": "Goodwill Industries of the Redwood Empire",
+      "area": null,
+      "url": "https://gire.org/",
+      "status": "not-confirmed",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["CA", "NV"],
+      "name": "Goodwill Industries of Sacramento Valley and Northern Nevada",
+      "area": null,
+      "url": "https://goodwillsacto.org/",
+      "status": "not-confirmed",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["CA"],
+      "name": "Goodwill Industries of San Joaquin Valley",
+      "area": "Alpine, Amador, Calaveras, Fresno, Inyo, Madera, Mariposa, Merced, Mono, San Joaquin, Stanislaus, north Tulare and Tuolumne counties",
+      "url": "https://www.goodwill-sjv.org/About-Us/FAQs",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "Issued at drop-off centers and stores."
+    },
+    {
+      "states": ["CA"],
+      "name": "Goodwill Southern Los Angeles County",
+      "area": "22 cities in southern Los Angeles County",
+      "url": "https://thinkgood.org/donate/",
+      "status": "not-stated",
+      "checked": "2026-12-26",
+      "how": "It says it issues receipts, but not how."
+    },
+    {
+      "states": ["CO"],
+      "name": "Goodwill of Colorado",
+      "area": "Colorado",
+      "url": "https://goodwillcolorado.org/material-donations/",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "A blank form to download (PDF)."
+    },
+    {
+      "states": ["CT", "RI"],
+      "name": "Goodwill of Southern New England",
+      "area": "South-central and eastern Connecticut, and Rhode Island",
+      "url": "https://www.goodwillsne.org/donate/donationreceipt/",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "Fill in a form, then download it. Attendants also give them."
+    },
+    {
+      "states": ["CT"],
+      "name": "Goodwill of Western and Northern Connecticut",
+      "area": "Western and northern Connecticut",
+      "url": "https://www.gwct.org/donate/feedback",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "Print one from the site. Paper ones are no longer given."
+    },
+    {
+      "states": ["DE", "PA"],
+      "name": "Goodwill of Delaware and Delaware County",
+      "area": "Delaware, and Delaware County in Pennsylvania",
+      "url": "https://www.goodwillde.org/give-to-goodwill/",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "Available when you donate."
+    },
+    {
+      "states": ["DC", "MD", "VA"],
+      "name": "Goodwill of Greater Washington",
+      "area": "Washington, DC, northern Virginia and nearby parts of Maryland",
+      "url": "https://dcgoodwill.org/donations/types-of-donations/",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "You get one when you drop off."
+    },
+    {
+      "states": ["FL"],
+      "name": "Goodwill Industries of Southwest Florida",
+      "area": "Charlotte, Collier, Glades, Hendry and Lee counties",
+      "url": "https://goodwillswfl.org/tax-deductions/",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "Register each donation online. It suggests doing so within 45 days."
+    },
+    {
+      "states": ["FL"],
+      "name": "Goodwill Manasota",
+      "area": "Manatee, Sarasota, DeSoto and Hardee counties, parts of Lee and Charlotte, plus Palm Beach, Martin, St. Lucie, Okeechobee and Indian River",
+      "url": "https://www.experiencegoodwill.org/faqs/",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "You get one when you donate."
+    },
+    {
+      "states": ["FL"],
+      "name": "Goodwill Industries-Suncoast",
+      "area": "10 counties in west central Florida",
+      "url": "https://goodwill-suncoast.org/value-your-donations/",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "A blank form to download (PDF)."
+    },
+    {
+      "states": ["FL"],
+      "name": "Goodwill Industries of Central Florida",
+      "area": "Six counties in central Florida",
+      "url": "https://www.goodwillcfl.org/faqs/",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "You get one when you drop off."
+    },
+    {
+      "states": ["FL"],
+      "name": "Goodwill Industries of North Florida",
+      "area": "Duval, Clay, St. Johns, Nassau, Putnam, Flagler, Baker, Union, Bradford, Alachua, Columbia, Hamilton, Gilchrist and Suwannee counties",
+      "url": "https://goodwillnorthfl.org/donation-of-gently-used-items/",
+      "status": "digital",
+      "checked": "2026-12-27",
+      "how": "Enter your Receipt ID in its online Donation Tracker."
+    },
+    {
+      "states": ["FL"],
+      "name": "Goodwill South Florida",
+      "area": "Miami-Dade and Broward counties",
+      "url": "https://goodwillsouthflorida.org/goodwill-giving/donate-goods/",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "Ask the attendant for one."
+    },
+    {
+      "states": ["FL", "GA"],
+      "name": "Goodwill Big Bend",
+      "area": "22 counties, from Perry to Destin, including four in south Georgia",
+      "url": "https://www.goodwillbigbend.org/donation-calculator-and-tax-guide/",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "The attendant gives you one."
+    },
+    {
+      "states": ["GA"],
+      "name": "Goodwill of North Georgia",
+      "area": "45 counties in north Georgia",
+      "url": "https://goodwillng.org/ways-to-support/donate-goods/donation-tracker/",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "Its Donation Tracker emails you one."
+    },
+    {
+      "states": ["GA", "SC"],
+      "name": "Goodwill Industries of Middle Georgia and the CSRA",
+      "area": "31 counties in Georgia and four in South Carolina",
+      "url": "https://www.goodwillworks.org/donation-receipt/",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "Its Digital Donation Receipt creates one online."
+    },
+    {
+      "states": ["GA", "AL"],
+      "name": "Goodwill Industries of the Southern Rivers",
+      "area": "50 counties in west Georgia and east Alabama",
+      "url": "https://www.goodwillsr.org/donate-stuff",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "A checklist receipt to download and fill in."
+    },
+    {
+      "states": ["GA"],
+      "name": "Goodwill Southeast Georgia",
+      "area": "Southeast Georgia",
+      "url": "https://goodwillsega.org/donate/donate-goods/donation-calculator/",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "A form to download (PDF). Attended sites also give one."
+    },
+    {
+      "states": ["HI"],
+      "name": "Goodwill Hawaii",
+      "area": "Hawaii",
+      "url": "https://www.goodwillhawaii.org/about-goodwill/faqs/",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "You get one when you donate."
+    },
+    {
+      "states": ["ID", "MT", "UT", "WY"],
+      "name": "Easterseals-Goodwill Northern Rocky Mountain",
+      "area": "Montana, Idaho, Wyoming and Utah, with stores in Montana, southern Idaho and Utah",
+      "url": "https://www.esgw.org/goodwill-faq/",
+      "status": "not-stated",
+      "checked": "2026-12-26",
+      "how": "It says to save your receipt, but not how you get it."
+    },
+    {
+      "states": ["IL"],
+      "name": "Goodwill Industries of Central Illinois",
+      "area": "21 counties in central Illinois",
+      "url": "https://www.goodwillpeo.org/donations/donation-guidelines/",
+      "status": "not-stated",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["IL", "IN"],
+      "name": "Land of Lincoln Goodwill",
+      "area": "33 counties in central Illinois and four in western Indiana",
+      "url": "https://www.llgi.org/donate/",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "Emailed if you ask. Attendants also give them."
+    },
+    {
+      "states": ["IL", "WI"],
+      "name": "Goodwill Industries of Northern Illinois",
+      "area": "Northern Illinois and southern Wisconsin",
+      "url": "https://goodwillni.org/donations/donations-from-individuals/",
+      "status": "not-stated",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["IA", "IL"],
+      "name": "Goodwill of the Heartland",
+      "area": "Southeastern Iowa and west-central Illinois",
+      "url": "https://www.goodwillheartland.org/donate/",
+      "status": "not-stated",
+      "checked": "2026-12-26",
+      "how": "For home pickups, donors get one. It does not say how at a drop-off."
+    },
+    {
+      "states": ["MO", "IL"],
+      "name": "MERS Goodwill",
+      "area": "Parts of Missouri and Illinois",
+      "url": "https://mersgoodwill.org/donate/",
+      "status": "not-stated",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["WI", "IL"],
+      "name": "Goodwill Greater Milwaukee and Chicago",
+      "area": null,
+      "url": "https://goodwillgreatermc.org/",
+      "status": "not-confirmed",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["IN"],
+      "name": "Goodwill of Central and Southern Indiana",
+      "area": null,
+      "url": "https://www.goodwillindy.org/",
+      "status": "not-confirmed",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["IN", "MI", "IL"],
+      "name": "Goodwill Industries of Michiana",
+      "area": "Northern Indiana, southwest Michigan and southeast Chicagoland",
+      "url": "https://goodwill-ni.org/faqs/",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "The attendant gives you one."
+    },
+    {
+      "states": ["IN"],
+      "name": "Goodwill Industries of Northeast Indiana",
+      "area": "Northeast Indiana",
+      "url": "https://www.fwgoodwill.org/donate/",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "Download a form (PDF), email them, or ask at a store."
+    },
+    {
+      "states": ["IN", "IL", "KY"],
+      "name": "Evansville Goodwill Industries",
+      "area": "28 counties in southern Indiana, southeastern Illinois and western Kentucky",
+      "url": "https://evvgoodwill.org/donate",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "Ask the attendant when you drop off."
+    },
+    {
+      "states": ["IN", "IL"],
+      "name": "Wabash Valley Goodwill",
+      "area": "12 counties in west-central Indiana and east-central Illinois",
+      "url": "https://www.wvgoodwill.org/donate",
+      "status": "not-stated",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["IA"],
+      "name": "Goodwill of Central Iowa",
+      "area": "Central Iowa",
+      "url": "https://www.dmgoodwill.org/digital-donation-receipt/",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "Fill in a form and a copy is emailed."
+    },
+    {
+      "states": ["IA"],
+      "name": "Goodwill Industries of Northeast Iowa",
+      "area": "20 counties in northeast Iowa",
+      "url": "https://visitgoodwill.com/about/",
+      "status": "not-stated",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["NE", "IA"],
+      "name": "Goodwill Omaha",
+      "area": "Eastern Nebraska and southwest Iowa",
+      "url": "https://goodwillomaha.org/donation-receipt/",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "An online receipt form."
+    },
+    {
+      "states": ["SD", "IA", "MN", "NE"],
+      "name": "Goodwill of the Great Plains",
+      "area": "All of South Dakota, and parts of Iowa, Minnesota and Nebraska",
+      "url": "https://goodwillgreatplains.org/about-us/faq/",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "The attendant gives you one."
+    },
+    {
+      "states": ["MO", "KS"],
+      "name": "Goodwill of Western Missouri and Eastern Kansas",
+      "area": "more than 80 counties in western Missouri and eastern Kansas",
+      "url": "https://www.mokangoodwill.org/faqs",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "You get one when you donate."
+    },
+    {
+      "states": ["KS"],
+      "name": "Goodwill Industries of Kansas",
+      "area": null,
+      "url": "https://goodwillks.org/",
+      "status": "not-confirmed",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["KY"],
+      "name": "Goodwill Industries of Kentucky",
+      "area": "103 Kentucky counties",
+      "url": "https://goodwillky.org/support-us/",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "Available when you donate."
+    },
+    {
+      "states": ["OH", "KY"],
+      "name": "Ohio Valley Goodwill Industries",
+      "area": "Greater Cincinnati",
+      "url": "https://www.cincinnatigoodwill.org/donate/",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "A form to download (PDF)."
+    },
+    {
+      "states": ["WV", "KY"],
+      "name": "Goodwill Industries of KYOWVA Area",
+      "area": null,
+      "url": "https://www.goodwillhunting.org/",
+      "status": "not-confirmed",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["LA"],
+      "name": "Goodwill Industries of Southeastern Louisiana",
+      "area": "Southeastern Louisiana, including New Orleans and Baton Rouge",
+      "url": "https://goodwillno.org/about-us/questions/",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "Take one from the attendant."
+    },
+    {
+      "states": ["LA"],
+      "name": "Goodwill Industries of Acadiana",
+      "area": null,
+      "url": "https://www.lagoodwill.com/",
+      "status": "not-confirmed",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["LA"],
+      "name": "Goodwill Industries of North Louisiana",
+      "area": "North Louisiana",
+      "url": "https://goodwillnla.org/faq/",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "You get one when you drop off."
+    },
+    {
+      "states": ["TX", "LA"],
+      "name": "Goodwill Industries of Southeast Texas and Southwest Louisiana",
+      "area": null,
+      "url": "https://www.goodwillbmt.org/",
+      "status": "not-confirmed",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["ME", "NH", "VT"],
+      "name": "Goodwill Northern New England",
+      "area": "Maine, New Hampshire and northern Vermont",
+      "url": "https://goodwillnne.org/donate/request-donation-receipt/",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "Request one online. Stores also have the form."
+    },
+    {
+      "states": ["MD"],
+      "name": "Goodwill Industries of the Chesapeake",
+      "area": "Baltimore City, and Anne Arundel, Baltimore, Caroline, Cecil, Harford, Howard, Talbot and Wicomico counties",
+      "url": "https://goodwillches.org/about-us/faqs/",
+      "status": "not-stated",
+      "checked": "2026-12-26",
+      "how": "Its FAQ covers lost receipts, but we did not find how you get one."
+    },
+    {
+      "states": ["MD"],
+      "name": "Goodwill Industries of Monocacy Valley",
+      "area": "Frederick and Carroll counties",
+      "url": "https://www.gimv.org/about-us/faqs/",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "You get one when you donate."
+    },
+    {
+      "states": ["MD", "PA", "VA", "WV"],
+      "name": "Horizon Goodwill Industries",
+      "area": "17 counties across Maryland, Pennsylvania, Virginia and West Virginia",
+      "url": "https://horizongoodwill.org/donate/donation-receipt/",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "Fill in an online form. Paper is also given at drop-off."
+    },
+    {
+      "states": ["MA"],
+      "name": "Morgan Memorial Goodwill Industries",
+      "area": "Massachusetts, including Boston",
+      "url": "https://goodwillmass.org/tax-receipt/",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "Emailed. It says to complete the form when you donate."
+    },
+    {
+      "states": ["MA", "VT"],
+      "name": "Goodwill Industries of the Berkshires and Southern Vermont",
+      "area": "Berkshire County, Massachusetts, and southern Vermont",
+      "url": "https://goodwill-berkshires.org/what-to-donate/",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "On request at any attended location."
+    },
+    {
+      "states": ["MI"],
+      "name": "Goodwill of Greater Grand Rapids",
+      "area": "Kent, Ionia, Montcalm, Mecosta, Isabella, Osceola, Clare and Gladwin counties, and part of Ottawa",
+      "url": "https://www.goodwillgr.org/tax-info/",
+      "status": "not-stated",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["MI"],
+      "name": "Goodwill Industries of Greater Detroit",
+      "area": "Wayne, Oakland, Macomb, Livingston and Washtenaw counties",
+      "url": "https://www.goodwilldetroit.org/get-involved/donate-goods/",
+      "status": "not-stated",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["MI"],
+      "name": "Goodwill Industries of Mid-Michigan",
+      "area": "Iosco, Bay, Midland, Saginaw, Shiawassee, Genesee, Oakland, Tuscola, Lapeer and Huron counties",
+      "url": "https://www.goodwillmidmichigan.org/what-you-can-do",
+      "status": "not-stated",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["MI"],
+      "name": "Goodwill Northern Michigan",
+      "area": "Northern Michigan, from Benzie to Alcona and Wexford to Cheboygan counties",
+      "url": "https://www.goodwillnmi.org/faqs",
+      "status": "not-stated",
+      "checked": "2026-12-26",
+      "how": "Home pickups by ReSupply get one by email. It does not say for drop-offs."
+    },
+    {
+      "states": ["MI"],
+      "name": "Goodwill Industries of West Michigan",
+      "area": null,
+      "url": "https://goodwillwm.org/",
+      "status": "not-confirmed",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["MI"],
+      "name": "Goodwill Industries of Southwestern Michigan",
+      "area": "Southwestern Michigan, including Kalamazoo and Benton Harbor",
+      "url": "https://goodwillswmi.org/501c3-nonprofit/donate-used-goods/",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "The attendant gives you one if you want it."
+    },
+    {
+      "states": ["MI"],
+      "name": "Goodwill Industries of Central Michigan’s Heartland",
+      "area": "Eight Michigan counties and parts of two others, including Battle Creek",
+      "url": "https://goodwillcmh.org/donate/",
+      "status": "not-stated",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["MI"],
+      "name": "Goodwill Industries of Southeastern Michigan",
+      "area": "Southeastern Michigan",
+      "url": "https://www.goodwillsemi.org/faqs/",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "You get one when you leave your donation."
+    },
+    {
+      "states": ["MI", "WI"],
+      "name": "Goodwill Industries of Northern Wisconsin and Upper Michigan",
+      "area": "Michigan’s Upper Peninsula and the seven Wisconsin counties that border it",
+      "url": "https://gwnwup.org/donate-and-shop/",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "A form to download (PDF)."
+    },
+    {
+      "states": ["MN"],
+      "name": "Goodwill-Easter Seals Minnesota",
+      "area": "Minnesota",
+      "url": "https://www.goodwilleasterseals.org/donate/how-donate-items",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "Get one from the store."
+    },
+    {
+      "states": ["MN", "WI"],
+      "name": "True North Goodwill",
+      "area": "Northern Minnesota and north central Wisconsin",
+      "url": "https://truenorthgoodwill.org/donate/donor-faqs/",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "On request at every donation center."
+    },
+    {
+      "states": ["MS"],
+      "name": "Goodwill Industries of Mississippi",
+      "area": "59 counties in central Mississippi",
+      "url": "https://www.goodwillms.org/donations",
+      "status": "not-stated",
+      "checked": "2026-12-26",
+      "how": "It points donors to an online Donor Portal, but does not say it gives a receipt."
+    },
+    {
+      "states": ["MS"],
+      "name": "Goodwill Industries of South Mississippi",
+      "area": "Six counties in south Mississippi",
+      "url": "https://www.goodwillsms.org/donate",
+      "status": "not-stated",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["TN", "MS"],
+      "name": "Memphis Goodwill",
+      "area": "The Memphis area and north Mississippi",
+      "url": "https://www.goodwillmemphis.org/donation-faqs",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "A tax receipt card is offered at each drop-off."
+    },
+    {
+      "states": ["NE"],
+      "name": "Goodwill Industries Serving Southeast Nebraska",
+      "area": null,
+      "url": "https://lincolngoodwill.org/",
+      "status": "not-confirmed",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["NE"],
+      "name": "Goodwill Industries of Greater Nebraska",
+      "area": "55 counties in central and western Nebraska",
+      "url": "https://goodwillne.org/Ways-to-Support/Donate",
+      "status": "not-stated",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["NV"],
+      "name": "Goodwill of Southern Nevada",
+      "area": "Southern Nevada",
+      "url": "https://www.goodwillvegas.org/why-donate",
+      "status": "not-stated",
+      "checked": "2026-12-26",
+      "how": "It says it offers tax receipts, but not how."
+    },
+    {
+      "states": ["NY", "NJ"],
+      "name": "Goodwill Industries of Greater New York and Northern New Jersey",
+      "area": "New York and northern New Jersey",
+      "url": "https://www.goodwillnynj.org/faq/",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "Ask the attendant when you drop off."
+    },
+    {
+      "states": ["NJ", "PA"],
+      "name": "Goodwill Industries of Southern New Jersey and Philadelphia",
+      "area": "Southern and central New Jersey, and Philadelphia",
+      "url": "https://goodwillnj.org/donation-tracker/",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "A kiosk gives you one. Look it up online later if you entered your details."
+    },
+    {
+      "states": ["NM"],
+      "name": "Goodwill Industries of New Mexico",
+      "area": "New Mexico",
+      "url": "https://www.goodwillnm.org/donate-stuff/",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "A blank form to download (PDF)."
+    },
+    {
+      "states": ["NY"],
+      "name": "Goodwill of Western New York",
+      "area": "Western New York",
+      "url": "https://www.goodwillwny.org/donate-stuff",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "Ask when you drop off."
+    },
+    {
+      "states": ["NY"],
+      "name": "Goodwill of the Finger Lakes",
+      "area": "The Rochester and Syracuse areas",
+      "url": "https://www.goodwillfingerlakes.org/stores/faqs",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "The attendant gives you one."
+    },
+    {
+      "states": ["NC", "SC"],
+      "name": "Goodwill Industries of the Southern Piedmont",
+      "area": "18 counties around Charlotte: 13 in North Carolina and five in South Carolina",
+      "url": "https://goodwillsp.org/donate/",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "Offered every time you donate."
+    },
+    {
+      "states": ["NC"],
+      "name": "Triad Goodwill",
+      "area": "Five counties in the Triad",
+      "url": "https://www.triadgoodwill.org/donate/what-to-donate/",
+      "status": "not-stated",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["NC"],
+      "name": "Goodwill of Northwest North Carolina",
+      "area": "31 counties in northwest North Carolina",
+      "url": "https://www.goodwillnwnc.org/donation-of-goods/",
+      "status": "not-stated",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["NC"],
+      "name": "Goodwill Industries of Eastern North Carolina",
+      "area": "51 counties, including the Triangle and Sandhills",
+      "url": "https://www.gienc.org/donate-items",
+      "status": "not-stated",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["ND"],
+      "name": "Easterseals Goodwill North Dakota",
+      "area": "North Dakota, with stores in Bismarck, Minot, Jamestown, Grand Forks and Fargo",
+      "url": "https://www.esgwnd.org/shop/how-donate",
+      "status": "not-stated",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["OH"],
+      "name": "Goodwill Industries of Akron",
+      "area": "Summit, Portage, Medina, Ashland and Richland counties",
+      "url": "https://goodwillakron.org/donate/donation-resources/",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "You can get one when you drop off."
+    },
+    {
+      "states": ["OH", "WV"],
+      "name": "Goodwill Industries of Greater Cleveland and East Central Ohio",
+      "area": "Cuyahoga, Geauga, part of Lake, Stark, Tuscarawas, Carroll, Harrison and Jefferson counties in Ohio, and Brooke and Hancock in West Virginia",
+      "url": "https://goodwillgoodskills.org/home/donate/material-donations",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "A form to download (PDF)."
+    },
+    {
+      "states": ["OH"],
+      "name": "Goodwill Columbus",
+      "area": "Central Ohio, with donation sites across Franklin County",
+      "url": "https://www.goodwillcolumbus.org/donate/clothing-and-goods/",
+      "status": "not-stated",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["OH"],
+      "name": "Goodwill Easterseals Miami Valley",
+      "area": "The Miami Valley, Ohio",
+      "url": "https://gesmv.org/How-and-What-to-Donate",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "The attendant gives you one."
+    },
+    {
+      "states": ["OH"],
+      "name": "Goodwill Industries of Northwest Ohio",
+      "area": "Northwest Ohio",
+      "url": "https://www.goodwillnwohio.com/shop-donate/",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "A form to download (PDF). You also get one when you donate."
+    },
+    {
+      "states": ["OH"],
+      "name": "Marion Goodwill Industries",
+      "area": null,
+      "url": "https://www.mariongoodwill.org/",
+      "status": "not-confirmed",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["OH"],
+      "name": "Goodwill Industries of Wayne and Holmes Counties",
+      "area": "Wayne and Holmes counties",
+      "url": "https://www.goodwillconnect.org/material-donations",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "Staff give you one."
+    },
+    {
+      "states": ["OH", "PA"],
+      "name": "Youngstown Area Goodwill Industries",
+      "area": "Mahoning, Trumbull and Columbiana counties in Ohio, and Mercer and Lawrence in Pennsylvania",
+      "url": "https://www.goodwillyoungstown.org/donation-receipt",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "A form to download (PDF). Each donation center also has them."
+    },
+    {
+      "states": ["OH"],
+      "name": "Goodwill Industries of South Central Ohio",
+      "area": null,
+      "url": "https://gwisco.org/",
+      "status": "not-confirmed",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["OH", "WV"],
+      "name": "Zanesville Welfare Organization and Goodwill Industries",
+      "area": "Coshocton, Guernsey, Perry, Muskingum, Belmont, Washington, Noble, Morgan and Monroe counties in Ohio, and ten in West Virginia",
+      "url": "https://ohwvagoodwill.org/donate",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "Given at stores and attended donation centers."
+    },
+    {
+      "states": ["OH"],
+      "name": "Goodwill Industries of Erie, Huron, Ottawa and Sandusky Counties",
+      "area": "Erie, Huron, Ottawa and Sandusky counties",
+      "url": "https://www.goodwillsandusky.org/donate/tax-tips/",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "The attendant offers one."
+    },
+    {
+      "states": ["OH"],
+      "name": "Goodwill Industries of Lorain County",
+      "area": "Lorain County and the eastern parts of Huron and Erie counties",
+      "url": "https://gwlco.org/donate/",
+      "status": "not-stated",
+      "checked": "2026-12-27"
+    },
+    {
+      "states": ["OK"],
+      "name": "Goodwill Industries of Central Oklahoma",
+      "area": "Central Oklahoma",
+      "url": "https://okgoodwill.org/donate/",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "A 2026 form to download (PDF)."
+    },
+    {
+      "states": ["OK", "MO"],
+      "name": "Goodwill Industries of Tulsa",
+      "area": "25 counties in eastern Oklahoma and two in southwest Missouri",
+      "url": "https://www.goodwilltulsa.org/stores-donations",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "A form to download (PDF)."
+    },
+    {
+      "states": ["OR", "WA"],
+      "name": "Goodwill Industries of the Columbia Willamette",
+      "area": "Northwest Oregon and southwest Washington",
+      "url": "https://meetgoodwill.org/faq/",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "A form to download (PDF), linked from its FAQ."
+    },
+    {
+      "states": ["OR"],
+      "name": "Goodwill Industries of Lane and South Coast Counties",
+      "area": null,
+      "url": "https://www.goodwill-oregon.org/",
+      "status": "not-confirmed",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["OR", "CA"],
+      "name": "Southern Oregon Goodwill",
+      "area": "Jackson, Klamath, Douglas and Josephine counties in Oregon, and Siskiyou in California",
+      "url": "https://www.sogoodwill.org/receipt/",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "Fill in a form and it is emailed."
+    },
+    {
+      "states": ["PA", "WV"],
+      "name": "Goodwill of Southwestern Pennsylvania",
+      "area": "Allegheny, Armstrong, Beaver, Butler, Fayette, Greene, Washington and Westmoreland counties, and the Morgantown, West Virginia, area",
+      "url": "https://www.goodwillswpa.org/donate/goods/donation-receipt/",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "Fill in an online form."
+    },
+    {
+      "states": ["PA"],
+      "name": "Goodwill Keystone Area",
+      "area": null,
+      "url": "https://www.yourgoodwill.org/donate/tax-deduction-information",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "A blank form to download. Staff also give them."
+    },
+    {
+      "states": ["PA"],
+      "name": "Goodwill Industries of Northeastern Pennsylvania",
+      "area": "11 counties in northeastern Pennsylvania",
+      "url": "https://goodwillnepa.org/shopping-donating-faqs/",
+      "status": "not-stated",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["PA", "NY"],
+      "name": "Goodwill Industries of North Central Pennsylvania",
+      "area": "15 Pennsylvania counties and Cattaraugus County, New York",
+      "url": "https://goodwillinc.org/donation/",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "Fill in a form and a copy is emailed."
+    },
+    {
+      "states": ["PA"],
+      "name": "Goodwill of the Southern Alleghenies",
+      "area": null,
+      "url": "https://gogoodwill.org/",
+      "status": "not-confirmed",
+      "checked": "2026-12-27"
+    },
+    {
+      "states": ["SC"],
+      "name": "Palmetto Goodwill",
+      "area": "The Lowcountry, including the Charleston area, Horry and Georgetown counties",
+      "url": "https://www.palmettogoodwill.org/donate/donation-criteria-faqs/",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "Ask when you drop off."
+    },
+    {
+      "states": ["SC"],
+      "name": "Goodwill Industries of Upstate/Midlands South Carolina",
+      "area": "16 Upstate and Midlands counties",
+      "url": "https://www.goodwillsc.org/donate/goods/",
+      "status": "not-stated",
+      "checked": "2026-12-26",
+      "how": "It mentions a donation receipt, but not how you get it."
+    },
+    {
+      "states": ["TN"],
+      "name": "Goodwill Industries of Middle Tennessee",
+      "area": "48 counties in middle Tennessee",
+      "url": "https://giveit2goodwill.org/donation-receipt/",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "A form to download, fill in and print (PDF)."
+    },
+    {
+      "states": ["TN", "GA"],
+      "name": "Goodwill Industries of the Greater Chattanooga Area",
+      "area": "23 counties in southeast Tennessee and northwest Georgia",
+      "url": "https://www.goodwillchatt.org/donation-faqs",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "You get one when you donate."
+    },
+    {
+      "states": ["TN"],
+      "name": "Goodwill Industries of Knoxville",
+      "area": "Anderson, Blount, Campbell, Claiborne, Cocke, Grainger, Hamblen, Jefferson, Knox, Loudon, Morgan, Roane, Scott, Sevier and Union counties",
+      "url": "https://www.gwiktn.org/donate",
+      "status": "not-stated",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["TN", "VA"],
+      "name": "Goodwill Industries of Tenneva",
+      "area": "17 counties in northeast Tennessee and southwest Virginia",
+      "url": "https://www.goodwilltnva.org/tax-receipt/",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "A form to download and print (PDF)."
+    },
+    {
+      "states": ["TX"],
+      "name": "Goodwill Houston",
+      "area": "The greater Houston area",
+      "url": "https://www.goodwillhouston.org/about/who-we-are/faq/",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "Register your donation in its online receipt system."
+    },
+    {
+      "states": ["TX"],
+      "name": "Goodwill Industries of Dallas",
+      "area": "The Dallas area of North Texas",
+      "url": "https://www.goodwilldallas.org/donation-faqs/",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "Scan the QR code sign at the drop-off before you leave."
+    },
+    {
+      "states": ["TX"],
+      "name": "Goodwill Central Texas",
+      "area": "Central Texas",
+      "url": "https://www.goodwillcentraltexas.org/donate/donate-goods/",
+      "status": "not-stated",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["TX"],
+      "name": "Goodwill Industries of San Antonio",
+      "area": null,
+      "url": "https://www.goodwillsa.org/",
+      "status": "not-confirmed",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["TX"],
+      "name": "Goodwill North Central Texas",
+      "area": null,
+      "url": "https://goodwillnorthcentraltexas.org/",
+      "status": "not-confirmed",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["TX"],
+      "name": "Goodwill Industries of East Texas",
+      "area": "Anderson, Cherokee, Gregg, Harrison, Henderson, Marion, Panola, Rusk, Shelby, Smith, Upshur, Van Zandt and Wood counties",
+      "url": "https://goodwilleasttexas.org/donate/donate-in-store/",
+      "status": "not-stated",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["TX"],
+      "name": "Goodwill West Texas",
+      "area": "35 counties in west Texas",
+      "url": "https://www.goodwillwesttexas.org/locations",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "You get one when you donate."
+    },
+    {
+      "states": ["TX"],
+      "name": "Goodwill Industries of Northwest Texas",
+      "area": "The Panhandle and South Plains",
+      "url": "https://goodwillnwtexas.org/pathways-and-donate/what-to-donate/",
+      "status": "not-stated",
+      "checked": "2026-12-27"
+    },
+    {
+      "states": ["TX"],
+      "name": "Goodwill Industries of South Texas",
+      "area": null,
+      "url": "https://goodwillsouthtexas.com/",
+      "status": "not-confirmed",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["TX", "NM"],
+      "name": "Goodwill Industries of El Paso",
+      "area": "Far west Texas and southwest New Mexico",
+      "url": "https://goodwillep.org/home/donate/",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "Provided when you bring your donation."
+    },
+    {
+      "states": ["TX"],
+      "name": "Heart of Texas Goodwill Industries",
+      "area": null,
+      "url": "https://hotgoodwill.org/",
+      "status": "not-confirmed",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["VA"],
+      "name": "Goodwill of Central and Coastal Virginia",
+      "area": "Central and coastal Virginia",
+      "url": "https://goodwillvirginia.org/donate/personal-donations/how-do-i-claim-a-deduction/",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "A form to download (PDF). Attendants also give one."
+    },
+    {
+      "states": ["VA"],
+      "name": "Goodwill Industries of the Valleys",
+      "area": "35 counties and 14 cities in central, southwest and southside Virginia",
+      "url": "https://www.goodwillvalleys.com/donate-goods/",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "Given at any attended donation center."
+    },
+    {
+      "states": ["VA"],
+      "name": "Rappahannock Goodwill Industries",
+      "area": "The Fredericksburg region",
+      "url": "https://fredgoodwill.org/donate/",
+      "status": "paper",
+      "checked": "2026-12-26",
+      "how": "Ask when you drop off. It is the only record."
+    },
+    {
+      "states": ["WA"],
+      "name": "Evergreen Goodwill",
+      "area": "Five counties, including King and Kitsap",
+      "url": "https://evergreengoodwill.org/donate-goods/",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "A form to download."
+    },
+    {
+      "states": ["WA"],
+      "name": "Goodwill of the Olympics and Rainier Region",
+      "area": "The Olympics and Rainier region, including Tacoma",
+      "url": "https://goodwillwa.org/donate/taxreceipt/",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "An online form, or a PDF to fill in."
+    },
+    {
+      "states": ["WA", "ID"],
+      "name": "Goodwill Industries of the Inland Northwest",
+      "area": "Eastern Washington and north Idaho",
+      "url": "https://discovergoodwill.org/i-want-to-donate/",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "Enter your email and store, and it is sent to you."
+    },
+    {
+      "states": ["WA"],
+      "name": "Goodwill Industries of the Columbia",
+      "area": null,
+      "url": "https://goodwillotc.org/donate/",
+      "status": "not-stated",
+      "checked": "2026-12-27"
+    },
+    {
+      "states": ["WV"],
+      "name": "Goodwill Industries of the Summit",
+      "area": "20 counties in West Virginia",
+      "url": "https://www.goodwillsummit.com/",
+      "status": "not-stated",
+      "checked": "2026-12-26"
+    },
+    {
+      "states": ["WI"],
+      "name": "Goodwill North Central Wisconsin",
+      "area": "35 counties in north central Wisconsin",
+      "url": "https://goodwillncw.org/donate/",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "A form to download (PDF)."
+    },
+    {
+      "states": ["WI"],
+      "name": "Goodwill of South Central Wisconsin",
+      "area": "14 counties in south central Wisconsin",
+      "url": "https://goodwillscwi.org/donate/receipt/",
+      "status": "digital",
+      "checked": "2026-12-26",
+      "how": "Fill in a form that makes a PDF."
+    },
+    {
+      "states": ["WY"],
+      "name": "Goodwill Industries of Wyoming",
+      "area": "Wyoming",
+      "url": "https://www.goodwillwy.org/donate.html",
+      "status": "not-stated",
+      "checked": "2026-12-26"
+    }
+  ]
+}

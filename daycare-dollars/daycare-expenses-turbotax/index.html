@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Hand-written page; build.mjs never touches it. The disclaimer is the app's, word for word.
+     scripts/daycare-dollars-tax-software.test.mjs checks the amounts, the sources and the questions. -->
+<title>Where to enter daycare expenses and FSA in TurboTax (Form 2441)</title>
+<meta name="description" content="Where daycare costs and dependent care FSA money go in TurboTax, FreeTaxUSA and TaxAct, why the FSA can show up as taxable income, and how to check Form 2441.">
+<link rel="canonical" href="https://lonexa.ai/daycare-dollars/daycare-expenses-turbotax/">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Where to enter daycare expenses and FSA in TurboTax (Form 2441)">
+<meta property="og:description" content="Where daycare costs and dependent care FSA money go in TurboTax, FreeTaxUSA and TaxAct, why the FSA can show up as taxable income, and how to check Form 2441.">
+<meta property="og:url" content="https://lonexa.ai/daycare-dollars/daycare-expenses-turbotax/">
+<meta property="og:image" content="https://lonexa.ai/assets/daycare-dollars/5-providers.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .doc-inner section { padding: 0; }
+  .doc-inner section p { max-width: none; }
+  .cite { display: block; font-size: 0.875rem; color: var(--muted); overflow-wrap: anywhere; }
+  .source-list a { overflow-wrap: anywhere; }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do I enter the full amount or what the FSA didn’t cover?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The full amount you paid, FSA money included. The program takes the FSA out itself using box 10. If you subtract it first, it gets counted twice."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "My FSA isn’t in box 10. What do I do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ask your employer. The IRS says dependent care benefits you got as an employee should be shown in box 10, so the W-2 may need correcting."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I didn’t use all the FSA money?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Look for a question about money you forfeited or carried forward. That amount goes on line 14 of Form 2441, and it isn’t taxed as a benefit you received."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "The daycare won’t give me its tax ID. Can I still file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Fill in what you know. The IRS says to enter “See Attached Statement” on the lines you can’t complete and attach a note saying the provider didn’t give you the information. If your software won’t accept that, ask its support how to attach the note."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "We’re married filing separately. Do we still fill this in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If you had a dependent care FSA, yes: Form 2441 works out how much of it is tax-free. Most people who file separately can’t take the credit, with an exception for some parents who live apart."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="clear-labels">
+
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
+    <nav>
+      <a href="/daycare-dollars/">Daycare Dollars</a>
+      <a href="#turbotax">TurboTax</a>
+      <a href="#freetaxusa">FreeTaxUSA</a>
+      <a href="#taxact">TaxAct</a>
+    </nav>
+  </header>
+</div>
+
+<div class="shell doc">
+  <div class="doc-inner">
+    <a class="backlink" href="/daycare-dollars/">&larr; Daycare Dollars</a>
+    <aside class="gov-disclaimer" role="note" aria-label="Disclaimer">
+      <strong>Disclaimer:</strong> Daycare Dollars is not a government app. It has no affiliation with the IRS, the U.S. Treasury or any government agency, or with any FSA administrator or employer. It files nothing for you, and its credit figures are estimates, not tax advice. This page isn&rsquo;t a government site either. <a href="#sources">Sources&nbsp;&darr;</a>
+    </aside>
+    <h1>Where to enter daycare expenses and a dependent care FSA in TurboTax, FreeTaxUSA and TaxAct</h1>
+    <p class="lede">It takes two entries. Copy <strong>box 10</strong> when you enter your W-2. Then open the <strong>child and dependent care credit</strong> section and enter everything you paid for care. Do the second part even if you don&rsquo;t expect a credit: without it, your FSA money can be taxed.</p>
+
+    <h2>What to have ready</h2>
+    <ul>
+      <li><strong>Your W-2.</strong> Box 10 shows dependent care benefits from work, usually your FSA money. If it&rsquo;s empty and you had no FSA, skip that part.</li>
+      <li><strong>Each provider&rsquo;s name, address and tax ID.</strong> That is an EIN for a daycare center, or a Social Security number or ITIN for a sitter. For a tax-exempt provider, such as some church daycares, the form takes &ldquo;Tax-Exempt&rdquo; instead.</li>
+      <li><strong>What you paid each provider in 2026,</strong> not reduced by what the FSA paid back.</li>
+      <li><strong>What you paid for each child.</strong> Leave out care that won&rsquo;t happen until 2027, even if you already paid for it.</li>
+    </ul>
+    <span class="cite">Source: <a href="https://www.irs.gov/instructions/i2441">https://www.irs.gov/instructions/i2441</a></span>
+    <p>Missing something? Send your provider our free <a href="/daycare-dollars/provider-statement/">year-end daycare statement</a> to fill in.</p>
+
+    <section id="turbotax">
+      <h2>TurboTax</h2>
+      <p><strong>TurboTax Online.</strong> Steps 2 to 5 are from its help page, updated December 17, 2026:</p>
+      <ol>
+        <li>When you enter your W-2, copy the box 10 amount.</li>
+        <li>In the Federal section, under <strong>Deductions &amp; credits</strong>, find <strong>You and Your Family</strong>. Choose <strong>Start</strong> or <strong>Revisit</strong> next to <strong>Dependent Care Credit</strong>.</li>
+        <li>Answer <strong>Yes</strong> when it asks if you paid for care, then pick the child.</li>
+        <li>Enter the total you paid for that child&rsquo;s care. Choose <strong>Add Expenses for Another</strong> for the next child, or <strong>Done</strong>.</li>
+        <li>On <strong>Let&rsquo;s get some info about your care provider</strong>, enter the provider&rsquo;s details.</li>
+      </ol>
+      <p><strong>TurboTax Desktop:</strong> open <strong>Federal Taxes</strong> (<strong>Personal</strong> in Home &amp; Business), then <strong>Deductions &amp; Credits</strong>, then <strong>I&rsquo;ll choose what I work on</strong>. Under You and Your Family, choose Start or Update next to <strong>Child and Dependent Care Credit</strong>. The screens after that are much the same.</p>
+      <p><strong>It asks for the amount twice, and that&rsquo;s fine.</strong> One screen is the cost for each child. The other is what each provider was paid. An expert in TurboTax&rsquo;s forum explained in February 2026 that the two totals should match. If TurboTax flags the amount paid to a provider, compare those two screens first.</p>
+      <span class="cite">Sources: <a href="https://ttlc.intuit.com/turbotax-support/en-us/help-article/tax-credits-deductions/get-child-dependent-care-credit-turbotax/L6feenCKi_US_en_US">TurboTax Online help</a>; <a href="https://ttlc.intuit.com/turbotax-support/en-us/help-article/family-tax-credits-and-deductions/child-dependent-care-credit-turbotax-desktop">TurboTax Desktop help</a>, updated November 18, 2026; TurboTax forum answers on <a href="https://ttlc.intuit.com/community/deductions-credits-9/your-dependent-care-expenses-or-your-expenses-for-care-providers-screen-for-daycare-803667">the two amounts</a> (2026) and <a href="https://ttlc.intuit.com/community/tax-credits-deductions/discussion/where-do-i-input-dependent-care-fsa-info/00/356454">box 10</a> (2019)</span>
+    </section>
+
+    <section id="freetaxusa">
+      <h2>FreeTaxUSA</h2>
+      <ol>
+        <li>When you enter your W-2, include the dependent care benefits from box 10.</li>
+        <li>Go to <strong>Deductions &amp; Credits</strong>, then <strong>Child Care Credit</strong>.</li>
+        <li>Enter the provider&rsquo;s details and the full amount you paid. FreeTaxUSA subtracts the box 10 money for you.</li>
+      </ol>
+      <p><strong>Seeing &ldquo;Dependent Care Benefits Added to Income&rdquo;?</strong> FreeTaxUSA says this can happen when no child care expenses have been entered. Don&rsquo;t change your wages to fix it. Fill in the Child Care Credit screens and check again.</p>
+      <span class="cite">Sources: FreeTaxUSA staff answers in its forum, <a href="https://community.freetaxusa.com/discussion/606/can-i-use-both-dependent-care-fsa-and-child-care-credit-how-to-in-freetaxusa">January 2025</a> and <a href="https://community.freetaxusa.com/discussion/comment/7650">April 2026</a></span>
+    </section>
+
+    <section id="taxact">
+      <h2>TaxAct</h2>
+      <ol>
+        <li>Enter your W-2, including box 10.</li>
+        <li>Online: open <strong>Deductions &amp; Credits</strong>, then the <strong>You &amp; Your Family</strong> drop-down, and click <strong>Add</strong> beside <strong>Dependent Care Credit</strong>. In the older &ldquo;Classic&rdquo; view and in the desktop program, open <strong>Federal</strong>, then <strong>Child and Dependent Care</strong>.</li>
+        <li>Answer the rest of the questions. If you don&rsquo;t get the credit, TaxAct shows the reason at the end.</li>
+      </ol>
+      <span class="cite">Source: <a href="https://support.taxact.com/support/1451/form-2441-entering-child-and-dependent-care-expenses-in-program">TaxAct help</a></span>
+    </section>
+
+    <p><strong>H&amp;R Block:</strong> we couldn&rsquo;t find public steps for its software, so we don&rsquo;t list any. The two entries are the same, and so is the check below.</p>
+
+    <h2>Check Form 2441 before you file</h2>
+    <p>Preview the form in your software. If you had an FSA, look at Part III on page 2. This made-up couple files jointly, has two children in daycare, and has an income of about $115,000. They paid $14,000 for care, and $5,000 of it came from an FSA.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Line on the 2026 form</th><th>Both entries made</th><th>Care costs left out</th></tr></thead>
+        <tbody>
+          <tr><td>12: FSA money, from box 10</td><td data-calc="done.12">$5,000</td><td data-calc="skipped.12">$5,000</td></tr>
+          <tr><td>16: cost of care in 2026</td><td data-calc="done.16">$14,000</td><td data-calc="skipped.16">$0</td></tr>
+          <tr><td>25: FSA money that is tax-free</td><td data-calc="done.25">$5,000</td><td data-calc="skipped.25">$0</td></tr>
+          <tr><td><strong>26: FSA money that is taxed</strong></td><td><strong data-calc="done.26">$0</strong></td><td><strong data-calc="skipped.26">$5,000</strong></td></tr>
+          <tr><td>31: costs that count for the credit</td><td data-calc="done.31">$1,000</td><td data-calc="skipped.31">$0</td></tr>
+          <tr><td>11: the credit</td><td data-calc="done.11">$350</td><td data-calc="skipped.11">$0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Line 26 is the one to check.</strong> Zero means none of your FSA money is taxed. If it isn&rsquo;t zero, look for a missing care cost first. It can also be right: for example, if one parent earned very little, or if you were paid back more than your care cost.</p>
+    <span class="cite">Source: <a href="https://www.irs.gov/pub/irs-pdf/f2441.pdf">https://www.irs.gov/pub/irs-pdf/f2441.pdf</a></span>
+
+    <h2>Why your credit may be $0</h2>
+    <p>The credit only counts up to $3,000 of care for one child, or $6,000 for two or more. Tax-free FSA money comes off that first. So with one child and $3,000 or more in the FSA, nothing is left for the credit, however much you paid. That isn&rsquo;t a mistake in the software: you already got the tax break through your paycheck.</p>
+    <p>To see which one saves you more next year, try our <a href="/daycare-dollars/fsa-vs-child-care-credit/">FSA or credit calculator</a>.</p>
+
+    <h2>Make next year&rsquo;s taxes quicker</h2>
+    <p>The slow part is adding up a year of payments and chasing tax IDs. <a href="/daycare-dollars/">Daycare Dollars</a>, our Android app, keeps each payment, receipt photo and provider&rsquo;s details on your phone and totals them by year for Form 2441. It is free for one child and one provider, with no account and no ads. Pro is one US$5.99 payment, not a subscription, for more children and providers and a PDF of the totals. It doesn&rsquo;t connect to your tax software: you copy the numbers across.</p>
+    <p><a class="cta" href="https://play.google.com/store/apps/details?id=ai.lonexa.daycaredollars&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3Ddaycare-dollars-daycare-expenses-turbotax">Get it on Google Play &rarr;</a></p>
+
+    <section id="faq">
+      <h2>Questions</h2>
+      <h3>Do I enter the full amount or what the FSA didn&rsquo;t cover?</h3>
+      <p>The full amount you paid, FSA money included. The program takes the FSA out itself using box 10. If you subtract it first, it gets counted twice.</p>
+      <h3>My FSA isn&rsquo;t in box 10. What do I do?</h3>
+      <p>Ask your employer. The IRS says dependent care benefits you got as an employee should be shown in box 10, so the W-2 may need correcting.</p>
+      <h3>What if I didn&rsquo;t use all the FSA money?</h3>
+      <p>Look for a question about money you forfeited or carried forward. That amount goes on line 14 of Form 2441, and it isn&rsquo;t taxed as a benefit you received.</p>
+      <h3>The daycare won&rsquo;t give me its tax ID. Can I still file?</h3>
+      <p>Yes. Fill in what you know. The IRS says to enter &ldquo;See Attached Statement&rdquo; on the lines you can&rsquo;t complete and attach a note saying the provider didn&rsquo;t give you the information. If your software won&rsquo;t accept that, ask its support how to attach the note.</p>
+      <h3>We&rsquo;re married filing separately. Do we still fill this in?</h3>
+      <p>If you had a dependent care FSA, yes: Form 2441 works out how much of it is tax-free. Most people who file separately can&rsquo;t take the credit, with an exception for some parents who live apart.</p>
+    </section>
+
+    <section id="sources">
+      <h2>Sources</h2>
+      <p>Read on December 26, 2026. The steps come from each company&rsquo;s own help pages and forum. Some of those answers are from earlier years, and screens change during the season, so a button may have a different name. We haven&rsquo;t run a return through each program.</p>
+      <ul class="source-list">
+        <li>Form 2441 for 2026: <a href="https://www.irs.gov/pub/irs-pdf/f2441.pdf">https://www.irs.gov/pub/irs-pdf/f2441.pdf</a></li>
+        <li>Instructions for Form 2441 (2026), what goes on each line: <a href="https://www.irs.gov/instructions/i2441">https://www.irs.gov/instructions/i2441</a></li>
+        <li>TurboTax: <a href="https://ttlc.intuit.com/turbotax-support/en-us/help-article/tax-credits-deductions/get-child-dependent-care-credit-turbotax/L6feenCKi_US_en_US">Online steps</a>, <a href="https://ttlc.intuit.com/turbotax-support/en-us/help-article/family-tax-credits-and-deductions/child-dependent-care-credit-turbotax-desktop">Desktop steps</a>, forum answers on <a href="https://ttlc.intuit.com/community/deductions-credits-9/your-dependent-care-expenses-or-your-expenses-for-care-providers-screen-for-daycare-803667">the two amounts</a> and <a href="https://ttlc.intuit.com/community/tax-credits-deductions/discussion/where-do-i-input-dependent-care-fsa-info/00/356454">box 10</a></li>
+        <li>FreeTaxUSA forum: <a href="https://community.freetaxusa.com/discussion/606/can-i-use-both-dependent-care-fsa-and-child-care-credit-how-to-in-freetaxusa">using the FSA and the credit</a>, <a href="https://community.freetaxusa.com/discussion/comment/7650">benefits added to income</a></li>
+        <li>TaxAct: <a href="https://support.taxact.com/support/1451/form-2441-entering-child-and-dependent-care-expenses-in-program">entering child and dependent care expenses</a></li>
+      </ul>
+      <p>Not affiliated with Intuit, FreeTaxUSA, TaxAct or H&amp;R Block. Their names belong to them.</p>
+    </section>
+  </div>
+</div>
+
+<div class="shell">
+  <footer>
+    <span>&copy; 2026 Lonexa LLC. A Kentucky limited liability company.</span>
+    <span>
+      <a href="/daycare-dollars/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
+      <a href="/daycare-dollars/terms/">Terms</a>
+    </span>
+  </footer>
+</div>
+
+</body>
+</html>
