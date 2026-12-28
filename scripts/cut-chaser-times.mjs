@@ -165,6 +165,11 @@ ${extra.map((x) => `      <li>${x}</li>`).join('\n')}
     </ul>`;
 }
 
+/** The link to the hand-written card maker, opened on this page's age group where it has one. */
+const cardLine = (g, ag) =>
+  `
+    <p>Got a new time? <a href="/cut-chaser/swim-cut-card/${ag ? `?age=${ag}&amp;gender=${g}` : ''}">Make a swim cut card</a>: type the time, see the cut it makes, and save a picture of it.</p>`;
+
 function appBlock(dir, line) {
   return `
     <h2>Track it in Cut Chaser</h2>
@@ -387,7 +392,7 @@ ${ladder.join('\n')}
         </tbody>
       </table>
     </div>
-    <p>A 10-year-old girl who swims ${time(exampleSwim)} has made ${madeSpan(exampleSwim, ...ex)} and is ${gap(exampleSwim, [...ex, 'A'])} off the A of ${cut(...ex, 'A')}. That gap, to the hundredth, is what Cut Chaser shows after every swim.</p>
+    <p>A 10-year-old girl who swims ${time(exampleSwim)} has made ${madeSpan(exampleSwim, ...ex)} and is ${gap(exampleSwim, [...ex, 'A'])} off the A of ${cut(...ex, 'A')}. That gap, to the hundredth, is what Cut Chaser shows after every swim.</p>${cardLine()}
 
     <h2>The full tables</h2>
     <p>Every event, B to AAAA, short course yards and long course meters on one page per age group:</p>
@@ -493,7 +498,7 @@ function tablePage(g, ag) {
       <li>${ageLine}</li>
       <li>The ${gl(other).toLowerCase()}&rsquo; A cut in the ${ev(focus)} (SCY) at this age is ${cut('scy', ag, other, focus, 'A')}, ${gap(F('scy', 'A'), ['scy', ag, other, focus, 'A'])} ${refCs(['scy', ag, other, focus, 'A']) < refCs(F('scy', 'A')) ? 'faster' : 'slower'} than the ${gl(g).toLowerCase()}&rsquo; ${cut(...F('scy', 'A'))} (<a href="/${tableDir(other, ag)}">${tableName(other, ag)} table</a>).</li>
       <li>${eventDiff('scy', ag, g)} ${eventDiff('lcm', ag, g)}</li>
-    </ul>
+    </ul>${cardLine(g, ag)}
 
     <h2>Short course yards (SCY)</h2>
 ${standardsTable('scy', ag, g)}
@@ -611,7 +616,7 @@ ${stepRows.join('\n')}
     <h2>Related</h2>
     <ul>
 ${below ? `      <li><a href="/${BASE}${LEVEL_PAGES[below].slug}/">What is ${article(below)} ${below} time?</a></li>\n` : ''}${above ? `      <li><a href="/${BASE}${LEVEL_PAGES[above].slug}/">What is ${article(above)} ${above} time?</a></li>\n` : ''}      <li><a href="/${BASE}">B to AAAA in plain words, and every table</a></li>
-    </ul>
+    </ul>${cardLine()}
 ${appBlock(dir, `It shows ${lvl === 'AAAA' ? 'when a swim makes AAAA, and how far every other event is from it' : `the cut each swim makes and exactly how far it is to the next one, so the road to ${above ?? lvl} is a number, not a guess`}.`)}
 ${sources({ pages: `pages ${coursePages('scy')} (short course yards)` })}`;
 
@@ -689,7 +694,7 @@ function ageUpPage() {
       <li>The swimmer&rsquo;s current age group decides what to chase next.</li>
       <li>When a birthday that changes age group is within about four months, the home screen shows a heads-up with the new group&rsquo;s cuts, so the next season&rsquo;s targets are no surprise.</li>
       <li>After 18 there are no age-group motivational times, and the app shows no national cut.</li>
-    </ul>
+    </ul>${cardLine()}
 ${appBlock(dir, 'Enter the birthday once and it works out the age group for every swim and every meet date.')}
 ${sources({
   pages: 'for the cuts quoted on this page',
@@ -767,7 +772,7 @@ ${both
 ${rows.join('\n')}
 
     <h2>Can you convert a yards time to meters?</h2>
-    <p>Only roughly. Our <a href="/cut-chaser/swim-time-converter/">swim time converter</a> gives an estimate and shows the published formula, but USA Swimming&rsquo;s motivational standards are published as separate tables, not as one table and a conversion factor. Cut Chaser never converts: a yards swim is checked only against yards cuts, and a meters swim against meters cuts. If a meet accepts converted times for entry, its meet announcement says so and says how.</p>
+    <p>Only roughly. Our <a href="/cut-chaser/swim-time-converter/">swim time converter</a> gives an estimate and shows the published formula, but USA Swimming&rsquo;s motivational standards are published as separate tables, not as one table and a conversion factor. Cut Chaser never converts: a yards swim is checked only against yards cuts, and a meters swim against meters cuts. If a meet accepts converted times for entry, its meet announcement says so and says how.</p>${cardLine()}
 ${appBlock(dir, 'Each swim is logged with its course, so yards and meters times sit side by side without ever being mixed up, each with its own cut and gap.')}
 ${sources({ pages: `pages ${pageOf('scy', ag, 'F')} (short course yards) and ${pageOf('lcm', ag, 'F')} (long course meters) for the 11&ndash;12 rows` })}`;
 
