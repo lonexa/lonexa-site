@@ -47,7 +47,7 @@ export const SWITCHED = {
   },
   tallyvend: {
     pkg: 'ai.lonexa.tallyvend',
-    pages: ['tallyvend/', 'tallyvend/collection-sheet/', 'tallyvend/vending-machine-profit-calculator/'],
+    pages: ['tallyvend/', 'tallyvend/collection-sheet/', 'tallyvend/vending-machine-profit-calculator/', 'tallyvend/vending-machine-contract-template/', 'tallyvend/where-to-put-a-vending-machine/'],
     card: `A vending route log for small operators: type the cash, the card sales
         and what you loaded at each stop, and see what every machine really made
         after product, card fees and the site owner&rsquo;s commission. There is
@@ -59,7 +59,7 @@ export const SWITCHED = {
   },
   'vest-ledger': {
     pkg: 'ai.lonexa.vestledger',
-    pages: ['vest-ledger/', 'vest-ledger/espp-rsu-cost-basis-calculator/', 'vest-ledger/espp-rsu-cost-basis-turbotax/', 'vest-ledger/adjusted-cost-basis-etrade-fidelity-schwab/'],
+    pages: ['vest-ledger/', 'vest-ledger/espp-rsu-cost-basis-calculator/', 'vest-ledger/espp-rsu-cost-basis-turbotax/', 'vest-ledger/adjusted-cost-basis-etrade-fidelity-schwab/', 'vest-ledger/form-3922/'],
     card: `A cost basis tracker for ESPP and RSU shares: type each purchase or vest
         and see the corrected basis, the Form 8949 line for a sale, and the day
         each ESPP lot qualifies. It is not a government app and not tax advice;
@@ -94,9 +94,12 @@ export const SWITCHED = {
 
 export const storeUrl = (pkg) => `https://play.google.com/store/apps/details?id=${pkg}`;
 
+/** Pages whose campaign name isn't simply their path. */
+const CAMPAIGNS = { 'tallyvend/where-to-put-a-vending-machine/': 'tallyvend-locations' };
+export const campaign = (dir) => CAMPAIGNS[dir] ?? (dir.replace(/\/$/, '').split('/').join('-') || 'home');
+
 /** The install referrer naming the page a Play link is on. `dir` is '' or 'a/b/'. */
-export const playReferrer = (dir) =>
-  `&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3D${dir.replace(/\/$/, '').split('/').join('-') || 'home'}`;
+export const playReferrer = (dir) => `&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3D${campaign(dir)}`;
 
 const button = (pkg, dir) =>
   `<a class="cta" href="${storeUrl(pkg)}${playReferrer(dir)}">Get it on Google Play &rarr;</a>`;

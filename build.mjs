@@ -162,7 +162,7 @@ const APPS = [
     // Local profile: no account and no server, so no /delete/. /sources/ is the
     // full list of official pages its Play description links to.
     slug: 'repair-count',
-    play: 'not live',
+    play: 'live',
     name: 'Repair Count',
     docs: ['privacy', 'terms', 'sources'],
   },

@@ -4,7 +4,7 @@
  * the way the app's screens do, and draws the answer. Nothing is sent or stored.
  */
 import { isIsoDate, longDate } from './domain/dates.js';
-import { dispose, qualifyingDate } from './domain/engine.js';
+import { NEEDS_BOX_1E, dispose, qualifyingDate } from './domain/engine.js';
 import { formMoney, money, parseBps, parseCents, parseE4 } from './domain/units.js';
 
 const blank = (s) => (s ?? '').trim() === '';
@@ -14,7 +14,8 @@ const MAX_DISCOUNT_BPS = 1500;
 
 /**
  * Takes what was typed. Returns { missing } (labels of the empty boxes),
- * { errors }, or { result, qualifiesOn, brokerAssumed }.
+ * { errors }, or { result, qualifiesOn, brokerAssumed, needsBox1e }. An RSU sale
+ * with box 1e empty has no adjustment: brokers differ, so none is guessed.
  */
 export function correctBasis(f) {
   const espp = f.kind !== 'rsu';
@@ -66,12 +67,14 @@ export function correctBasis(f) {
   return {
     result: dispose({ lot, sharesE4, saleDate, salePriceE4, feesCents, brokerBasisCents }),
     qualifiesOn: qualifyingDate(lot),
-    brokerAssumed: brokerBasisCents === null,
+    brokerAssumed: espp && brokerBasisCents === null,
+    needsBox1e: !espp && brokerBasisCents === null,
   };
 }
 
-/** The Form 8949 line when the 1099-B says its basis was reported to the IRS (box 12 checked). */
+/** The Form 8949 line when the 1099-B says its basis was reported to the IRS (box 12 checked). Null until an RSU's box 1e is typed. */
 export function form8949(d) {
+  if (d.adjustmentCents === null) return null;
   const fix = d.adjustmentCents !== 0;
   return {
     d: formMoney(d.proceedsCents),
@@ -86,6 +89,7 @@ export function form8949(d) {
 export const EXAMPLES = {
   espp: { kind: 'espp', offeringDate: '2025-12-01', offeringFmv: '100', purchaseDate: '2026-05-31', purchaseFmv: '118.40', paid: '85', discount: '15', shares: '42', saleDate: '2026-12-15', salePrice: '131.25', fees: '', brokerBasis: '3570' },
   rsu: { kind: 'rsu', vestDate: '2026-03-16', vestFmv: '112.74', shares: '25', saleDate: '2026-10-07', salePrice: '127.15', fees: '', brokerBasis: '0' },
+  rsuFull: { kind: 'rsu', vestDate: '2026-03-16', vestFmv: '112.74', shares: '25', saleDate: '2026-10-07', salePrice: '127.15', fees: '', brokerBasis: '2818.50' },
 };
 
 if (typeof document !== 'undefined') {
@@ -130,17 +134,23 @@ if (typeof document !== 'undefined') {
       : `Disqualifying ESPP sale, ${term}. The first qualifying day is ${longDate(r.qualifiesOn)}.`, 'calc-note'));
     const rows = [
       ['Proceeds after fees', money(d.proceedsCents)],
-      [r.brokerAssumed ? 'Broker-reported basis (assumed)' : 'Broker-reported basis', money(d.brokerBasisCents)],
+      [r.brokerAssumed ? 'Broker-reported basis (assumed)' : 'Broker-reported basis', r.needsBox1e ? NEEDS_BOX_1E : money(d.brokerBasisCents)],
     ];
     if (d.kind !== 'rsu') rows.push(['Taxed as pay because of this sale', money(d.ordinaryCents)]);
     rows.push(
       ['Corrected basis', money(d.correctBasisCents), true],
-      ['Adjustment', d.adjustmentCents === 0 ? 'none needed' : money(d.adjustmentCents)],
+      ['Adjustment', r.needsBox1e ? NEEDS_BOX_1E : d.adjustmentCents === 0 ? 'none needed' : money(d.adjustmentCents)],
       [d.gainCents < 0 ? 'Capital loss' : 'Capital gain', money(d.gainCents), true],
     );
     out.appendChild(table(rows));
-    if (r.brokerAssumed) out.appendChild(el('p', d.kind === 'rsu' ? 'You left box 1e empty, so this assumes $0. Type the figure from your 1099-B if it shows one.' : 'You left box 1e empty, so this assumes the price you paid. Type the figure from your 1099-B if it shows a different one.', 'calc-note'));
+    if (r.brokerAssumed) out.appendChild(el('p', 'You left box 1e empty, so this assumes the price you paid. Type the figure from your 1099-B if it shows a different one.', 'calc-note'));
     if (d.ordinaryCents > 0) out.appendChild(el('p', `Check that box 1 of your W-2 includes the ${money(d.ordinaryCents)}.`, 'calc-note'));
+
+    if (r.needsBox1e) {
+      out.appendChild(el('p', 'Copy box 1e from your 1099-B to see whether this sale needs an adjustment. Brokers differ: some already include the value taxed at vest, others don’t. Type 0 only if the form shows 0.', 'calc-note'));
+      out.appendChild(el('p', `If box 1e is blank on the form itself, column (e) of Form 8949 is the corrected basis, ${formMoney(d.correctBasisCents)}, with no adjustment for it.`, 'calc-note'));
+      return;
+    }
 
     const line = form8949(d);
     out.appendChild(el('p', `Form 8949, ${d.term === 'long' ? 'Part II (long term)' : 'Part I (short term)'}, if box 12 on your 1099-B is checked:`));

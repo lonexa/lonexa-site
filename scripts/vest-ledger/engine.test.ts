@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { activeYears, dispose, disposeSale, fifo, keptShares, longTermDate, outlook, qualifyingDate, remainingByLot, splitFees, suggestedPrice, yearSummary, type LotIn, type PlanIn, type SaleIn } from './engine.ts';
+import { activeYears, defaultBrokerBasis, dispose, disposeSale, fifo, keptShares, longTermDate, outlook, qualifyingDate, remainingByLot, splitFees, suggestedPrice, totalAdjustment, yearSummary, type LotIn, type PlanIn, type SaleIn } from './engine.ts';
 import { addYears, daysBetween, isIsoDate, spanText } from './dates.ts';
 import { formMoney, money, parseBps, parseCents, parseE4, price, shares, valueCents } from './units.ts';
 
@@ -144,17 +144,42 @@ test('disqualifying sale below the purchase value: full spread is still wages, t
 
 // --------------------------------------------------------------------- RSU
 
-test('RSU: basis is value at vest x shares sold, nothing more is wages, broker 0 by default', () => {
+test('RSU: basis is value at vest x shares sold, nothing more is wages', () => {
   const lot: LotIn = { ...esppLot(), id: 'r1', planId: 'p2', kind: 'rsu', offeringDate: null, offeringFmvE4: null, acquiredFmvE4: $(152.37), pricePaidE4: 0, sharesE4: sh(40), withheldE4: sh(13) };
   assert.equal(keptShares(lot), sh(27));
   const d = dispose({ lot, sharesE4: sh(27), saleDate: '2026-12-01', salePriceE4: $(160) });
   assert.equal(d.kind, 'rsu');
   assert.equal(d.ordinaryCents, 0);
   assert.equal(d.correctBasisCents, 411_399); // 152.37 x 27 = 4,113.99
-  assert.equal(d.brokerBasisCents, 0);
-  assert.equal(d.adjustmentCents, -411_399);
+  assert.equal(d.gainCents, 20_601);
   // A broker that already reports the vest value needs no fix.
   assert.equal(dispose({ lot, sharesE4: sh(27), saleDate: '2026-12-01', salePriceE4: $(160), brokerBasisCents: 411_399 }).adjustmentCents, 0);
+});
+
+test('RSU: a blank box 1e gives no adjustment, a typed 0 a full one, a typed full basis none', () => {
+  const lot: LotIn = { ...esppLot(), id: 'r1', planId: 'p2', kind: 'rsu', offeringDate: null, offeringFmvE4: null, acquiredFmvE4: $(152.37), pricePaidE4: 0, sharesE4: sh(27) };
+  const sell = (brokerBasisCents?: number | null) => dispose({ lot, sharesE4: sh(27), saleDate: '2026-12-01', salePriceE4: $(160), brokerBasisCents });
+  for (const blank of [sell(), sell(null)]) {
+    assert.equal(blank.brokerBasisCents, null);
+    assert.equal(blank.adjustmentCents, null);
+    assert.equal(blank.correctBasisCents, 411_399);
+    assert.equal(blank.gainCents, 20_601);
+  }
+  const zero = sell(0);
+  assert.deepEqual([zero.brokerBasisCents, zero.adjustmentCents, zero.correctBasisCents, zero.gainCents], [0, -411_399, 411_399, 20_601]);
+  const full = sell(411_399);
+  assert.deepEqual([full.brokerBasisCents, full.adjustmentCents, full.correctBasisCents, full.gainCents], [411_399, 0, 411_399, 20_601]);
+  assert.equal(defaultBrokerBasis(lot, sh(27)), null);
+  assert.equal(totalAdjustment([zero, full]), -411_399);
+  assert.equal(totalAdjustment([zero, sell(null)]), null);
+  assert.equal(outlook(lot, undefined, sh(27), '2026-12-17', $(160)).brokerBasisCents, null);
+});
+
+test('ESPP: a blank box 1e is still the price paid, and a typed 0 is still 0', () => {
+  const sell = (brokerBasisCents: number | null) => dispose({ lot: esppLot(), plan: espp, sharesE4: sh(42), saleDate: '2026-12-17', salePriceE4: $(120), brokerBasisCents });
+  assert.deepEqual([sell(null).brokerBasisCents, sell(null).adjustmentCents], [357_000, -140_280]);
+  assert.deepEqual([sell(0).brokerBasisCents, sell(0).adjustmentCents], [0, -497_280]);
+  assert.equal(defaultBrokerBasis(esppLot(), sh(42)), 357_000);
 });
 
 // ----------------------------------------------------------- fees and FIFO
@@ -258,6 +283,22 @@ test('year: wages from sales, 8949 totals and the RSU withholding gap', () => {
   assert.equal(y.rsuTaxAtMarginalCents, 525_000);
   assert.equal(y.rsuGapCents, 195_000);
   assert.deepEqual(activeYears([l1, r1, r0], sales, '2026'), ['2026', '2025']);
+});
+
+test('year: RSU lines with a blank box 1e are counted as waiting, not as a 0 basis', () => {
+  const rsu: LotIn = { ...esppLot(), id: 'r1', planId: 'p2', kind: 'rsu', offeringDate: null, offeringFmvE4: null, acquiredDate: '2026-03-15', acquiredFmvE4: $(150), pricePaidE4: 0, sharesE4: sh(100) };
+  const sale = (id: string, lotId: string, brokerBasisCents: number | null): SaleIn => ({ id, saleDate: '2026-12-01', priceE4: $(160), feesCents: 0, lots: [{ lotId, sharesE4: sh(10), brokerBasisCents }] });
+  const year = (...sales: SaleIn[]) => yearSummary('2026', [esppLot(), rsu], [espp, rsuPlan], sales, 3200);
+  const only = year(sale('a', 'r1', null));
+  assert.deepEqual([only.needsBox1e, only.brokerBasisCents, only.adjustmentCents, only.brokerGainCents], [1, 0, 0, 0]);
+  assert.deepEqual([only.proceedsCents, only.correctBasisCents, only.shortGainCents], [160_000, 150_000, 10_000]);
+  const mixed = year(sale('a', 'r1', null), sale('b', 'r1', 0), sale('c', 'l1', null));
+  assert.equal(mixed.needsBox1e, 1);
+  assert.equal(mixed.brokerBasisCents, 85_000);
+  assert.equal(mixed.adjustmentCents, -(150_000 + 33_400));
+  assert.equal(mixed.brokerGainCents, 160_000 + 160_000 - 85_000);
+  assert.equal(mixed.correctBasisCents, 150_000 * 2 + 118_400);
+  assert.equal(year(sale('b', 'r1', 0)).needsBox1e, 0);
 });
 
 test('sale across two lots gives one disposition each, fees shared', () => {
