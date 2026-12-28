@@ -43,3 +43,14 @@
 }
 .calc-page td { font-variant-numeric: tabular-nums; }
 @media (max-width: 480px) { .calc-page .table-wrap th, .calc-page .table-wrap td { padding-block: 0.45rem; } }
+
+/* The bar weight pages (tables filled by scripts/steady-increment-bar-weights.mjs). */
+.calc-page table.bw td:first-child { width: 100%; overflow-wrap: anywhere; }
+.bw-note { display: block; color: var(--muted); font-size: 0.8125rem; line-height: 1.4; }
+.calc-page table.bw .bw-group th { font-family: var(--display); font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink); padding-top: 1.5rem; }
+.calc-page [hidden] { display: none; }
+.calc-page .bar-modes { margin-block: 1.1rem 1rem; }
+.bar-modes .units span { font-size: 0.9375rem; }
+#mode-target .plates-owned, #mode-add .calc-fields, #mode-target > .calc-field { margin-top: 0.9rem; }
+.calc-page .calc select { min-width: 0; text-overflow: ellipsis; }
+.bar-pick { grid-column: 1 / -1; min-width: 0; }
