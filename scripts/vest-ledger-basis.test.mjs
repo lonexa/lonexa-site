@@ -60,8 +60,8 @@ const CASES = [
   ['qualifying sale, small gain: pay stops at the gain', { ...old, salePrice: '90' }, { kind: 'qualifying', ordinaryCents: 5000, correctBasisCents: 90000, gainCents: 0 }],
   ['qualifying sale at a loss: nothing is pay and nothing to adjust', { ...old, salePrice: '70' }, { kind: 'qualifying', ordinaryCents: 0, correctBasisCents: 85000, adjustmentCents: 0, gainCents: -15000 }],
   ['a smaller plan discount', { ...old, salePrice: '200', discount: '10' }, { ordinaryCents: 10000 }],
-  ['RSU, box 1e left empty', rsu, { kind: 'rsu', ordinaryCents: 0, correctBasisCents: 411399, brokerBasisCents: 0, adjustmentCents: -411399, gainCents: 20601 }],
-  ['RSU, broker typed as zero', { ...rsu, brokerBasis: '0' }, { brokerBasisCents: 0, adjustmentCents: -411399 }],
+  ['RSU, box 1e left empty: the basis and gain, and no adjustment', rsu, { kind: 'rsu', ordinaryCents: 0, correctBasisCents: 411399, brokerBasisCents: null, adjustmentCents: null, gainCents: 20601 }],
+  ['RSU, broker typed as zero', { ...rsu, brokerBasis: '0' }, { brokerBasisCents: 0, adjustmentCents: -411399, correctBasisCents: 411399, gainCents: 20601 }],
   ['RSU, broker already right', { ...rsu, brokerBasis: '4,113.99' }, { adjustmentCents: 0, gainCents: 20601 }],
   ['RSU sold at a loss', { ...rsu, salePrice: '150' }, { gainCents: 405000 - 411399 }],
   ['fees come off the proceeds, not the basis', { ...brief, fees: '4.95' }, { proceedsCents: 503505, correctBasisCents: 497280 }],
@@ -72,7 +72,8 @@ describe('typed numbers give the app’s answers', () => {
     it(name, () => {
       const { result } = correctBasis(fields);
       for (const [k, v] of Object.entries(want)) assert.equal(result[k], v, k);
-      assert.equal(result.proceedsCents - result.brokerBasisCents + result.adjustmentCents, result.gainCents, 'column (h) is the gain');
+      if (result.brokerBasisCents === null) assert.equal(form8949(result), null);
+      else assert.equal(result.proceedsCents - result.brokerBasisCents + result.adjustmentCents, result.gainCents, 'column (h) is the gain');
     });
   }
 
@@ -109,6 +110,9 @@ describe('typed numbers give the app’s answers', () => {
     for (const k of Object.keys(brief)) if (k !== 'kind') assert.equal(correctBasis({ ...brief, [k]: ' ' }).missing?.length, 1, k);
     assert.ok(correctBasis(brief).brokerAssumed);
     assert.ok(!correctBasis({ ...brief, brokerBasis: '0' }).brokerAssumed);
+    const waits = (f) => { const r = correctBasis({ ...rsu, ...f }); return [r.needsBox1e, r.brokerAssumed]; };
+    assert.deepEqual([waits({}), waits({ brokerBasis: ' ' }), waits({ brokerBasis: '0' })], [[true, false], [true, false], [false, false]]);
+    assert.ok(!correctBasis(brief).needsBox1e);
   });
 
   it('zeros and bad input are refused where the app refuses them', () => {
@@ -122,9 +126,9 @@ describe('typed numbers give the app’s answers', () => {
 });
 
 describe('the page', () => {
-  const LOTS = { early: EXAMPLES.espp, late: { ...EXAMPLES.espp, saleDate: '2027-12-02' }, rsu: EXAMPLES.rsu };
+  const LOTS = { early: EXAMPLES.espp, late: { ...EXAMPLES.espp, saleDate: '2027-12-02' }, rsu: EXAMPLES.rsu, rsuFull: EXAMPLES.rsuFull };
   const marks = [...page.matchAll(/data-calc="(\w+)\.(\w+)">([^<]*)</g)];
-  it('marks every example amount', () => assert.equal(marks.length, 20));
+  it('marks every example amount', () => assert.equal(marks.length, 26));
   for (const [, lot, key, shown] of marks) {
     it(`${lot}.${key} = ${shown}`, () => {
       const { result } = correctBasis(LOTS[lot]);

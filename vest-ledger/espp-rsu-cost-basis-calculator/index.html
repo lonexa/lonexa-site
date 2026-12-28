@@ -42,7 +42,15 @@
       "name": "Does a too-low basis on my 1099-B mean my broker made a mistake?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Usually not. IRS instructions tell brokers not to add income from stock compensation granted after 2013 to the basis they report. Correcting it on Form 8949 is your job."
+        "text": "Usually not. For shares you bought through an ESPP, IRS instructions tell brokers not to add the income taxed as pay to the basis they report. Correcting it on Form 8949 is your job."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the basis on my 1099-B always need fixing for RSU shares?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Compare box 1e with the value of the shares on the day they vested. If it already shows about that much, there is nothing to adjust. If it shows $0 or a lower figure, the difference is the adjustment. If the box is blank, the corrected basis goes in column (e) of Form 8949."
       }
     },
     {
@@ -96,7 +104,7 @@
     <h1>ESPP and RSU cost basis calculator</h1>
 
     <p class="lede">
-      Your broker&rsquo;s 1099-B often shows a basis that leaves out what you already paid tax on as pay. Enter one sale to see <strong>the corrected basis, the Form 8949 adjustment and your real gain or loss</strong>.
+      Your broker&rsquo;s 1099-B often shows a basis that leaves out what you already paid tax on as pay. For ESPP shares that is the usual case; for RSUs it depends on the broker. Enter one sale to see <strong>the corrected basis, the Form 8949 adjustment and your real gain or loss</strong>.
     </p>
 
     <form class="calc" id="basis-calc" autocomplete="off">
@@ -126,7 +134,7 @@
           <div class="calc-field"><label for="b-saleDate">Sale date</label><input id="b-saleDate" name="saleDate" type="date" aria-describedby="h-saleDate"><small id="h-saleDate">1099-B, box 1c, or the trade confirmation</small></div>
           <div class="calc-field"><label for="b-salePrice">Sale price per share ($)</label><input id="b-salePrice" name="salePrice" type="text" inputmode="decimal" maxlength="14" aria-describedby="h-salePrice"><small id="h-salePrice">Trade confirmation</small></div>
           <div class="calc-field"><label for="b-fees">Selling fees ($, optional)</label><input id="b-fees" name="fees" type="text" inputmode="decimal" maxlength="14" aria-describedby="h-fees"><small id="h-fees">Trade confirmation. After fees, your proceeds should match 1099-B box 1d.</small></div>
-          <div class="calc-field"><label for="b-brokerBasis">Basis your broker reported ($)</label><input id="b-brokerBasis" name="brokerBasis" type="text" inputmode="decimal" maxlength="14" aria-describedby="h-brokerBasis"><small id="h-brokerBasis">1099-B, box 1e, for these shares. Empty counts as the price you paid (ESPP) or $0 (RSU).</small></div>
+          <div class="calc-field"><label for="b-brokerBasis">Basis your broker reported ($)</label><input id="b-brokerBasis" name="brokerBasis" type="text" inputmode="decimal" maxlength="14" aria-describedby="h-brokerBasis"><small id="h-brokerBasis">1099-B, box 1e, for these shares. ESPP: empty counts as the price you paid. RSU: brokers differ, so copy what the form shows, and type 0 only if it shows 0.</small></div>
       </div>
       <p class="calc-buttons"><button type="button" id="basis-example">Try an example</button> <button type="button" id="basis-clear">Clear</button></p>
       <div class="calc-out" id="basis-out" aria-live="polite"></div>
@@ -136,10 +144,23 @@
 
     <h2>Why the 1099-B basis can be too low</h2>
     <p>
-      The discount on ESPP shares, and the value of RSU shares when they vest, are taxed as pay. That amount is part of your basis. But for stock compensation granted after 2013, the IRS tells brokers they can&rsquo;t add it to the basis they report. <span class="cite">Source: <a href="https://www.irs.gov/pub/irs-prior/i1099b--2026.pdf">https://www.irs.gov/pub/irs-prior/i1099b--2026.pdf</a></span>
+      The discount on ESPP shares, and the value of RSU shares when they vest, are taxed as pay. That amount is part of your basis. But when you paid cash for the shares, as in an ESPP, the IRS tells brokers they can&rsquo;t add it to the basis they report (for stock compensation granted after 2013). <span class="cite">Source: <a href="https://www.irs.gov/pub/irs-prior/i1099b--2026.pdf">https://www.irs.gov/pub/irs-prior/i1099b--2026.pdf</a></span>
     </p>
     <p>
       The form&rsquo;s own instructions say the same about shares bought through an employee option: the basis hasn&rsquo;t been adjusted for amounts already reported on your W-2. File it unchanged and that money is taxed again as a gain. <span class="cite">Source: <a href="https://www.irs.gov/pub/irs-prior/f1099b--2026.pdf">https://www.irs.gov/pub/irs-prior/f1099b--2026.pdf</a></span>
+    </p>
+
+    <h3>RSUs: check box 1e first</h3>
+    <p>
+      You usually pay nothing for RSU shares, and brokers report their basis differently:
+    </p>
+    <ul>
+      <li><strong>E*TRADE:</strong> starting with 2025 forms, if you paid nothing for the RSUs, the basis already includes the income taxed at vest. <span class="cite">Source: <a href="https://content.etrade.com/etrade/mssb/pdf/customer/msawtaxguide.pdf">E*TRADE tax guide</a>, pages 4 and 19</span></li>
+      <li><strong>Fidelity:</strong> the 1099-B shows the purchase price only. The income is on a separate Supplemental Information form. <span class="cite">Source: <a href="https://www.fidelity.com/stock-plan-services/faqs-taxes">Fidelity stock plan tax questions</a></span></li>
+      <li><strong>Schwab:</strong> says RSUs won&rsquo;t need a basis adjustment, but also says to review the figure on the form. <span class="cite">Sources: <a href="https://eac.schwab.com/equity101/cost-basis">Schwab Equity Award Center</a>; <a href="https://www.schwab.com/learn/story/rsu-taxes-and-psu-taxes">Schwab on RSU taxes</a></span></li>
+    </ul>
+    <p>
+      If box 1e already shows the value at vest, adding it again counts the same money twice. So for RSUs the calculator gives no adjustment until you type box 1e.
     </p>
 
     <h2>How the corrected basis is worked out</h2>
@@ -150,20 +171,20 @@
       <li><strong>RSU:</strong> the amount taxed as pay becomes your basis, so basis = value per share on the vest date &times; shares sold. <span class="cite">Source: <a href="https://www.irs.gov/publications/p551">https://www.irs.gov/publications/p551</a></span></li>
     </ul>
 
-    <h3>Three examples</h3>
+    <h3>Examples</h3>
     <p>
-      The company and its prices are made up. The ESPP lot is 42 shares bought at $85.00 when they were worth $118.40, offered at $100.00, sold at $131.25. The RSU sale is 25 shares worth $112.74 at vest, sold at $127.15.
+      The company and its prices are made up. The ESPP lot is 42 shares bought at $85.00 when they were worth $118.40, offered at $100.00, sold at $131.25. The RSU sale is 25 shares worth $112.74 at vest, sold at $127.15, shown twice: once with a 1099-B that says $0, and once with one that already includes the value at vest. The gain is the same.
     </p>
     <div class="table-wrap">
       <table>
-        <thead><tr><th></th><th>ESPP, sold early</th><th>ESPP, qualifying</th><th>RSU</th></tr></thead>
+        <thead><tr><th></th><th>ESPP, sold early</th><th>ESPP, qualifying</th><th>RSU, box 1e shows $0</th><th>RSU, box 1e shows the vest value</th></tr></thead>
         <tbody>
-          <tr><td>Proceeds</td><td><span class="num" data-calc="early.proceedsCents">$5,512.50</span></td><td><span class="num" data-calc="late.proceedsCents">$5,512.50</span></td><td><span class="num" data-calc="rsu.proceedsCents">$3,178.75</span></td></tr>
-          <tr><td>Broker-reported basis</td><td><span class="num" data-calc="early.brokerBasisCents">$3,570.00</span></td><td><span class="num" data-calc="late.brokerBasisCents">$3,570.00</span></td><td><span class="num" data-calc="rsu.brokerBasisCents">$0.00</span></td></tr>
-          <tr><td>Taxed as pay by the sale</td><td><span class="num" data-calc="early.ordinaryCents">$1,402.80</span></td><td><span class="num" data-calc="late.ordinaryCents">$630.00</span></td><td><span class="num" data-calc="rsu.ordinaryCents">$0.00</span></td></tr>
-          <tr><td>Corrected basis</td><td><span class="num" data-calc="early.correctBasisCents">$4,972.80</span></td><td><span class="num" data-calc="late.correctBasisCents">$4,200.00</span></td><td><span class="num" data-calc="rsu.correctBasisCents">$2,818.50</span></td></tr>
-          <tr><td>Adjustment</td><td><span class="num" data-calc="early.adjustmentCents">-$1,402.80</span></td><td><span class="num" data-calc="late.adjustmentCents">-$630.00</span></td><td><span class="num" data-calc="rsu.adjustmentCents">-$2,818.50</span></td></tr>
-          <tr><td>Capital gain</td><td><span class="num" data-calc="early.gainCents">$539.70</span></td><td><span class="num" data-calc="late.gainCents">$1,312.50</span></td><td><span class="num" data-calc="rsu.gainCents">$360.25</span></td></tr>
+          <tr><td>Proceeds</td><td><span class="num" data-calc="early.proceedsCents">$5,512.50</span></td><td><span class="num" data-calc="late.proceedsCents">$5,512.50</span></td><td><span class="num" data-calc="rsu.proceedsCents">$3,178.75</span></td><td><span class="num" data-calc="rsuFull.proceedsCents">$3,178.75</span></td></tr>
+          <tr><td>Broker-reported basis</td><td><span class="num" data-calc="early.brokerBasisCents">$3,570.00</span></td><td><span class="num" data-calc="late.brokerBasisCents">$3,570.00</span></td><td><span class="num" data-calc="rsu.brokerBasisCents">$0.00</span></td><td><span class="num" data-calc="rsuFull.brokerBasisCents">$2,818.50</span></td></tr>
+          <tr><td>Taxed as pay by the sale</td><td><span class="num" data-calc="early.ordinaryCents">$1,402.80</span></td><td><span class="num" data-calc="late.ordinaryCents">$630.00</span></td><td><span class="num" data-calc="rsu.ordinaryCents">$0.00</span></td><td><span class="num" data-calc="rsuFull.ordinaryCents">$0.00</span></td></tr>
+          <tr><td>Corrected basis</td><td><span class="num" data-calc="early.correctBasisCents">$4,972.80</span></td><td><span class="num" data-calc="late.correctBasisCents">$4,200.00</span></td><td><span class="num" data-calc="rsu.correctBasisCents">$2,818.50</span></td><td><span class="num" data-calc="rsuFull.correctBasisCents">$2,818.50</span></td></tr>
+          <tr><td>Adjustment</td><td><span class="num" data-calc="early.adjustmentCents">-$1,402.80</span></td><td><span class="num" data-calc="late.adjustmentCents">-$630.00</span></td><td><span class="num" data-calc="rsu.adjustmentCents">-$2,818.50</span></td><td><span class="num" data-calc="rsuFull.adjustmentCents">$0.00</span></td></tr>
+          <tr><td>Capital gain</td><td><span class="num" data-calc="early.gainCents">$539.70</span></td><td><span class="num" data-calc="late.gainCents">$1,312.50</span></td><td><span class="num" data-calc="rsu.gainCents">$360.25</span></td><td><span class="num" data-calc="rsuFull.gainCents">$360.25</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -172,7 +193,7 @@
     <p>Look at box 12 on your 1099-B, &ldquo;basis reported to IRS&rdquo;.</p>
     <ul>
       <li><strong>Checked:</strong> put the broker&rsquo;s basis in column (e) even though it is wrong, code B in column (f), and the adjustment in column (g). When the reported basis is too low, the adjustment is negative and goes in parentheses.</li>
-      <li><strong>Not checked:</strong> put the corrected basis in column (e) and 0 in column (g). If the 1099-B showed a wrong basis, code B still goes in column (f).</li>
+      <li><strong>Not checked:</strong> put the corrected basis in column (e) and 0 in column (g). If the 1099-B showed a wrong basis, code B still goes in column (f). If box 1e was blank, there is nothing to correct: just use the corrected basis.</li>
       <li><strong>Part I or Part II:</strong> held one year or less is short term, Part I. More than one year is long term, Part II. Start counting the day after you got the shares and include the day you sold.</li>
     </ul>
     <p>
@@ -200,7 +221,9 @@
     <section id="faq">
       <h2>Questions</h2>
       <h3>Does a too-low basis on my 1099-B mean my broker made a mistake?</h3>
-      <p>Usually not. IRS instructions tell brokers not to add income from stock compensation granted after 2013 to the basis they report. Correcting it on Form 8949 is your job.</p>
+      <p>Usually not. For shares you bought through an ESPP, IRS instructions tell brokers not to add the income taxed as pay to the basis they report. Correcting it on Form 8949 is your job.</p>
+      <h3>Does the basis on my 1099-B always need fixing for RSU shares?</h3>
+      <p>No. Compare box 1e with the value of the shares on the day they vested. If it already shows about that much, there is nothing to adjust. If it shows $0 or a lower figure, the difference is the adjustment. If the box is blank, the corrected basis goes in column (e) of Form 8949.</p>
       <h3>Do I need the adjustment if I sold ESPP shares at a loss?</h3>
       <p>Sometimes. In a disqualifying sale, the discount at purchase is still taxed as pay, so your basis goes up and your capital loss is bigger. In a qualifying sale at a loss, nothing is taxed as pay and the price you paid is your basis.</p>
       <h3>What if my W-2 doesn&rsquo;t include the ESPP income?</h3>
@@ -219,6 +242,12 @@
         <li>Form 3922 (April 2025), what each box shows: <a href="https://www.irs.gov/pub/irs-pdf/f3922.pdf">https://www.irs.gov/pub/irs-pdf/f3922.pdf</a></li>
         <li>Form 1099-B (2026), boxes 1c, 1d, 1e and 12: <a href="https://www.irs.gov/pub/irs-prior/f1099b--2026.pdf">https://www.irs.gov/pub/irs-prior/f1099b--2026.pdf</a></li>
         <li>Instructions for Form 1099-B (2026), what brokers may include in basis: <a href="https://www.irs.gov/pub/irs-prior/i1099b--2026.pdf">https://www.irs.gov/pub/irs-prior/i1099b--2026.pdf</a></li>
+      </ul>
+      <p>What the brokers say about their own 1099-B, read on December 28, 2026:</p>
+      <ul class="source-list">
+        <li>E*TRADE: <a href="https://content.etrade.com/etrade/mssb/pdf/customer/msawtaxguide.pdf">tax guide for stock plans (December 2026, PDF)</a></li>
+        <li>Fidelity: <a href="https://www.fidelity.com/stock-plan-services/faqs-taxes">stock plan tax questions</a></li>
+        <li>Schwab: <a href="https://eac.schwab.com/equity101/cost-basis">Equity Award Center, cost basis</a>, <a href="https://www.schwab.com/learn/story/rsu-taxes-and-psu-taxes">RSU taxes</a></li>
       </ul>
     </section>
   </div>
