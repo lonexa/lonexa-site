@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progressive Overload Calculator: What to Lift Next Session</title>
+<meta name="description" content="Enter your last weight, sets and reps to see what to lift next session and why. Works in pounds or kilograms, with the plates you have. Free, no sign-up.">
+<link rel="canonical" href="https://lonexa.ai/steady-increment/progressive-overload-calculator/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Progressive Overload Calculator: What to Lift Next Session">
+<meta property="og:description" content="Enter your last weight, sets and reps to see what to lift next session and why. Works in pounds or kilograms, with the plates you have. Free, no sign-up.">
+<meta property="og:url" content="https://lonexa.ai/steady-increment/progressive-overload-calculator/">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/steady-increment/calculators.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much weight should I add for progressive overload?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually the smallest step your equipment has. The American College of Sports Medicine’s 2009 guidance was to add 2 to 10% once you can do one or two reps more than planned. On 185 lb, a 5 lb step is about 3%. On a 40 lb machine, a 10 lb step is 25%, so this page has you add reps first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often should I increase the weight?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When your reps earn it, not on a set day. Here that means every set reaches the top of your range. That could be the next session or several weeks away."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I add reps or weight first?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Reps first, then weight, is how this calculator works. Either can work: in an 8-week study of 43 trained people, adding reps and adding weight gave similar gains in muscle and strength."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I have to train to failure?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The American College of Sports Medicine’s 2026 review says going to failure isn’t required for the best results. If you tell this page you had no reps left, it holds the weight until you can finish with one to spare."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="clear-labels">
+
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
+    <nav>
+      <a href="/steady-increment/">The app</a>
+      <a href="/steady-increment/plate-calculator/">Plate calculator</a>
+    </nav>
+  </header>
+</div>
+
+<div class="shell doc calc-page">
+  <div class="doc-inner">
+    <a class="backlink" href="/steady-increment/">&larr; Steady Increment</a>
+    <h1>Progressive overload calculator</h1>
+    <p>Enter your last session of one exercise and get the weight and reps for the next one.</p>
+
+    <form class="calc" id="po" autocomplete="off">
+      <noscript><p><strong>This calculator needs JavaScript, so the boxes won&rsquo;t work.</strong> The <a href="#rule">rule</a> and <a href="#example">example</a> below work by hand.</p></noscript>
+      <div class="calc-fields">
+        <div class="calc-field"><label for="po-kind">Equipment</label><select id="po-kind"><option value="barbell" selected>Barbell</option><option value="dumbbell">Dumbbells</option><option value="machine">Machine or cable</option><option value="smith machine">Smith machine</option></select></div>
+        <fieldset><legend>Unit</legend><div class="units">
+          <label><input type="radio" name="unit" value="lb" checked><span>lb</span></label><label><input type="radio" name="unit" value="kg"><span>kg</span></label>
+        </div></fieldset>
+        <div class="calc-field"><label for="po-weight">Weight with bar</label><input id="po-weight" type="text" inputmode="decimal" value="185"></div>
+        <div class="calc-field"><label for="po-jump">Smallest plate</label><input id="po-jump" type="text" inputmode="decimal" value="2.5"></div>
+        <div class="calc-field"><label for="po-min">Target reps, low</label><input id="po-min" type="text" inputmode="numeric" value="8"></div>
+        <div class="calc-field"><label for="po-max">Target reps, high</label><input id="po-max" type="text" inputmode="numeric" value="10"></div>
+        <div class="calc-field"><label for="po-sets">Sets you did</label><select id="po-sets"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+        <div class="calc-field"><label for="po-left">Reps left at end</label><select id="po-left"><option value="" selected>Not sure</option><option value="0">None</option><option value="1">1</option><option value="2">2</option><option value="3">3 or more</option></select></div>
+        <div class="calc-field"><label for="po-low">Bar weight</label><input id="po-low" type="text" inputmode="decimal" value="45"></div>
+        <div class="calc-field bar-pick" hidden><label for="po-size">Type of lift</label><select id="po-size"><option value="medium" selected>Press, row, pulldown</option><option value="small">Curl, raise, leg extension</option><option value="large">Hack squat, belt squat</option></select></div>
+      </div>
+      <fieldset class="plates-owned"><legend>Reps you did in each set</legend>
+        <div class="pair-list"><div class="calc-field"><label for="po-set-1">Set 1</label><input id="po-set-1" data-set="1" type="text" inputmode="numeric" value="10"></div><div class="calc-field"><label for="po-set-2">Set 2</label><input id="po-set-2" data-set="2" type="text" inputmode="numeric" value="10"></div><div class="calc-field"><label for="po-set-3">Set 3</label><input id="po-set-3" data-set="3" type="text" inputmode="numeric" value="10"></div><div class="calc-field" hidden><label for="po-set-4">Set 4</label><input id="po-set-4" data-set="4" type="text" inputmode="numeric" value=""></div><div class="calc-field" hidden><label for="po-set-5">Set 5</label><input id="po-set-5" data-set="5" type="text" inputmode="numeric" value=""></div><div class="calc-field" hidden><label for="po-set-6">Set 6</label><input id="po-set-6" data-set="6" type="text" inputmode="numeric" value=""></div><div class="calc-field" hidden><label for="po-set-7">Set 7</label><input id="po-set-7" data-set="7" type="text" inputmode="numeric" value=""></div><div class="calc-field" hidden><label for="po-set-8">Set 8</label><input id="po-set-8" data-set="8" type="text" inputmode="numeric" value=""></div></div>
+      </fieldset>
+      <div class="calc-out" id="po-out" aria-live="polite"><p class="near-label">Next session</p><p class="big"><strong>190 lb &times; 8</strong> <span class="also">reps, 3 sets</span></p><p>Every set reached 10 reps, so go up to 190 lb and start again at 8 reps.</p><p class="calc-note"><strong>If you miss reps:</strong> One short of 8 is fine: stay at 190 lb. If any set falls to 6 or lower, drop to 185 lb the time after.</p><p class="calc-note"><strong>If you skip it:</strong> Do this same session when you&rsquo;re back: 190 lb for 8 reps. Away for weeks? <a href="#missed">Read this first</a>.</p></div>
+    </form>
+    <p>Leave out warm-ups, and enter sets done at the same weight. &ldquo;Reps left at end&rdquo; means how many more you could have done on your last set. Nothing you type leaves this page. This is general training math, not medical advice.</p>
+
+    <h2 id="rule">How it decides</h2>
+    <p>Progressive overload means asking a little more of your muscles over time. This page adds reps first and weight second, which lifters call double progression.</p>
+    <ul>
+      <li><strong>Every set reached the top of your range:</strong> go up to the next weight and start again at the bottom of the range.</li>
+      <li><strong>Any set fell short of the top:</strong> keep the weight and aim for one more rep than your lowest set, or the bottom of your range if that is higher.</li>
+      <li><strong>Any set was two or more reps under the range:</strong> drop to the next weight down.</li>
+      <li><strong>You had no reps left on the last set:</strong> don&rsquo;t add weight yet, even if you hit the top.</li>
+    </ul>
+    <p>Barbell plates go on in pairs, so the smallest step is two of your smallest plate. With 2.5 lb plates, that is 5 lb.</p>
+    <p>Machines, cables and Smith machines get one extra check. If the next weight is a big jump, you add a few reps past the top of your range before taking it. A big jump is more than <span data-jump="small">6%</span> for curls and raises, <span data-jump="medium">10%</span> for presses and rows, and <span data-jump="large">12%</span> for hack and belt squats.</p>
+
+    <h2 id="example">A worked example</h2>
+    <p>Three sets on a barbell, aiming for 8 to 10 reps, with 2.5 lb plates. The weights and reps are made up.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>You did</th><th>Next session</th></tr></thead>
+        <tbody>
+          <tr data-calc="1"><td>185 lb: <span class="num">10, 9, 8</span></td><td><strong class="num">185 lb &times; 9</strong> <span class="bw-note">Your lowest set was 8 reps. Keep the weight and aim for 9 in every set.</span></td></tr>
+          <tr data-calc="2"><td>185 lb: <span class="num">10, 10, 9</span></td><td><strong class="num">185 lb &times; 10</strong> <span class="bw-note">Your lowest set was 9 reps. Keep the weight and aim for 10 in every set.</span></td></tr>
+          <tr data-calc="3"><td>185 lb: <span class="num">10, 10, 10</span></td><td><strong class="num">190 lb &times; 8</strong> <span class="bw-note">Every set reached 10 reps, so go up to 190 lb and start again at 8 reps.</span></td></tr>
+          <tr data-calc="4"><td>190 lb: <span class="num">8, 7, 5</span></td><td><strong class="num">185 lb &times; 8</strong> <span class="bw-note">Your lowest set was 5 reps, more than one short of 8, so drop to 185 lb and build back up.</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>To see what goes on each side of the bar, use the <a href="/steady-increment/plate-calculator/">plate calculator</a>. If you&rsquo;re new to a lift and need a first weight, the <a href="/steady-increment/one-rep-max-calculator/">one rep max calculator</a> turns any hard set into working weights.</p>
+
+    <h2 id="missed">If you miss a session</h2>
+    <p><strong>A few days or a week late:</strong> do the session you had planned. The rule looks at what you lifted, not how long ago it was, and you don&rsquo;t need to make up the lost workout.</p>
+    <p><strong>More than about three weeks off:</strong> start lighter than this page says, then enter that lighter session here. A 2013 review of elite rugby and American football players found that strength can hold for up to three weeks without training, then fades faster. Your own limit may be different. This is our suggestion and isn&rsquo;t part of the app&rsquo;s rule.</p>
+
+    <h2>What the app adds</h2>
+    <p>
+      <a href="/steady-increment/">Steady Increment</a> is our free workout log for Android. This page runs the app&rsquo;s own rule on one session. The app has your whole history, so its answer can differ:
+    </p>
+    <ul>
+      <li>After five sessions without a new best, it can call for a lighter day, then build you back up.</li>
+      <li>If you do its check-in before training, it can ease the weight for poor sleep, soreness or stress.</li>
+      <li>If you track reps left, it moves the weight when your sets keep being easier or harder than planned.</li>
+      <li>It lightens the weight in your plan&rsquo;s easy weeks, and knows when a machine has no more weight to add.</li>
+    </ul>
+    <p>Every feature is free, with no ads and no account needed.</p>
+    <p style="margin-top:1.5rem">
+      <a class="cta" href="https://play.google.com/store/apps/details?id=ai.lonexa.steadyincrement&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3Dsteady-increment-progressive-overload-calculator">Get it on Google Play &rarr;</a>
+    </p>
+
+    <section id="faq" style="padding-block:0">
+    <h2>Questions</h2>
+    <h3>How much weight should I add for progressive overload?</h3>
+    <p>Usually the smallest step your equipment has. The American College of Sports Medicine&rsquo;s 2009 guidance was to add 2 to 10% once you can do one or two reps more than planned. On 185 lb, a 5 lb step is about 3%. On a 40 lb machine, a 10 lb step is 25%, so this page has you add reps first.</p>
+    <h3>How often should I increase the weight?</h3>
+    <p>When your reps earn it, not on a set day. Here that means every set reaches the top of your range. That could be the next session or several weeks away.</p>
+    <h3>Should I add reps or weight first?</h3>
+    <p>Reps first, then weight, is how this calculator works. Either can work: in an 8-week study of 43 trained people, adding reps and adding weight gave similar gains in muscle and strength.</p>
+    <h3>Do I have to train to failure?</h3>
+    <p>No. The American College of Sports Medicine&rsquo;s 2026 review says going to failure isn&rsquo;t required for the best results. If you tell this page you had no reps left, it holds the weight until you can finish with one to spare.</p>
+    </section>
+
+    <h2 id="sources">Sources</h2>
+    <ul class="source-list">
+      <li>American College of Sports Medicine (2009). <a href="https://pubmed.ncbi.nlm.nih.gov/19204579/">Progression models in resistance training for healthy adults</a>. <em>Medicine &amp; Science in Sports &amp; Exercise</em>, 41(3), 687&ndash;708. The 2 to 10% guidance.</li>
+      <li>Currier, B. S. and others (2026). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823/">Resistance training prescription for muscle function, hypertrophy, and physical performance in healthy adults</a>. <em>Medicine &amp; Science in Sports &amp; Exercise</em>, 58(4), 851&ndash;872. The College&rsquo;s update of the 2009 paper.</li>
+      <li>Plotkin, D. and others (2022). <a href="https://pubmed.ncbi.nlm.nih.gov/36199287/">Progressive overload without progressing load?</a> <em>PeerJ</em>, 10, e14142. Adding reps against adding weight.</li>
+      <li>McMaster, D. T. and others (2013). <a href="https://pubmed.ncbi.nlm.nih.gov/23529287/">The development, retention and decay rates of strength and power in elite rugby union, rugby league and American football</a>. <em>Sports Medicine</em>, 43(5), 367&ndash;384. Strength after time off.</li>
+    </ul>
+    <p>More about the app: <a href="/steady-increment/progressive-overload-app/">how it sets your next weight</a>, <a href="/steady-increment/switch/">bringing your history from another app</a>, and how it compares with <a href="/steady-increment/vs-hevy/">Hevy</a> and <a href="/steady-increment/vs-alpha-progression/">Alpha Progression</a>.</p>
+  </div>
+</div>
+
+<div class="shell">
+  <footer>
+    <span>&copy; 2026 Lonexa LLC. A Kentucky limited liability company.</span>
+    <span>
+      <a href="/steady-increment/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
+      <a href="/steady-increment/terms/">Terms</a>
+    </span>
+  </footer>
+</div>
+
+<script type="module" src="/assets/steady-increment/progressive-overload.js"></script>
+</body>
+</html>
