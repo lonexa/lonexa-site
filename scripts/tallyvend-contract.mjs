@@ -14,15 +14,17 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { profit, readForm } from '../assets/tallyvend/profit-calculator.js';
+import { locationLedger } from './tallyvend/ledger.ts';
+import { statementHtml, statementTotal } from './tallyvend/statement.ts';
 
 const DIR = new URL('../tallyvend/vending-machine-contract-template/', import.meta.url);
 export const DOCX = new URL('vending-machine-contract-template.docx', DIR);
 export const PDF = new URL('vending-machine-contract-template.pdf', DIR);
 
-/** What is inside the page's contract article. */
+/** What is inside the page's contract article, without the notes that explain each part (they don't print). */
 export function contractHtml(page) {
   const start = page.indexOf('>', page.indexOf('<article class="contract"')) + 1;
-  return page.slice(start, page.indexOf('</article>'));
+  return page.slice(start, page.indexOf('</article>')).replace(/ *<p class="why">.*?<\/p>\n/g, '');
 }
 
 /** The made-up month in the commission table: the profit calculator's own starting numbers. */
@@ -40,6 +42,24 @@ const DEALS = {
 };
 const usd = (cents) => '$' + (cents / 100).toFixed(2);
 
+/** The worked example: one made-up month at a gym with two machines, 10%, 6% card fee. */
+const GYM = { snack: { cashCents: 21000, cardCents: 19000 }, drink: { cashCents: 13000, cardCents: 12000 } };
+
+/** That month through the app's own ledger, and the statement the app would print from it. */
+export function gymStatement(kind) {
+  const terms = { kind, bps: 1000, flatCents: 0, cardFeeBps: 600 };
+  const ids = Object.keys(GYM);
+  const machines = ids.map((id, i) => ({ id, locationId: 'gym', label: id, routeOrder: i, meterStartCents: null, addedOn: '2026-11-01' }));
+  const visits = ids.map((id) => ({ id, machineId: id, on: '2026-11-15', ...GYM[id], meterCents: null, lines: [] }));
+  const rows = locationLedger({ id: 'gym', name: 'Gym', terms }, machines, visits, '2026-11');
+  const labels = new Map(ids.map((id) => [id, id === 'snack' ? 'Snack machine' : 'Drink machine']));
+  const html = statementHtml({
+    businessName: null, locationName: 'Gym', address: null, month: '2026-11', terms, rows, labels,
+    paidOn: null, paidCents: 0, money: usd, generatedOn: '2026-12-01',
+  });
+  return { rows, html };
+}
+
 /** Every amount marked data-calc on the page. */
 export function figures() {
   const out = {};
@@ -47,6 +67,12 @@ export function figures() {
   for (const [key, deal] of Object.entries(DEALS)) {
     months[key] = profit(readForm({ ...MONTH, ...deal }).values);
     for (const f of ['sales', 'card', 'product', 'location', 'appProfit']) out[key + '.' + f] = usd(months[key][f]);
+  }
+  for (const [name, kind] of [['gross', 'pct_gross'], ['net', 'pct_net']]) {
+    const { rows } = gymStatement(kind);
+    const total = (f) => rows.reduce((t, r) => t + r[f], 0);
+    const lines = [...rows, { machineId: 'total', cashCents: total('cashCents'), cardCents: total('cardCents'), basisCents: total('basisCents'), commissionCents: statementTotal(rows) }];
+    for (const r of lines) for (const f of ['cash', 'card', 'basis', 'commission']) out[`statement.${name}.${r.machineId}.${f}`] = usd(r[f + 'Cents']);
   }
   const { gross10: low, gross20: high } = months;
   out['diff.location'] = usd(high.location - low.location);
@@ -79,7 +105,7 @@ function referenceDoc(dir) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const dir = mkdtempSync(join(tmpdir(), 'contract-'));
-  const html = contractHtml(readFileSync(new URL('index.html', DIR), 'utf8')).replace(/<\/?span[^>]*>/g, '');
+  const html = contractHtml(readFileSync(new URL('index.html', DIR), 'utf8')).replace(/<\/?(span|label)[^>]*>/g, '');
   const args = ['-f', 'html', '-t', 'docx', '--reference-doc', referenceDoc(dir), '-o', fileURLToPath(DOCX)];
   execFileSync('pandoc', args, { input: html, env: { ...process.env, SOURCE_DATE_EPOCH: '1798329600' } });
 
