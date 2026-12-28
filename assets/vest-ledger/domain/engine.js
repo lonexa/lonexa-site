@@ -52,7 +52,11 @@ import { valueCents } from './units.js';
                             
                 
                    
-                                                                                                              
+     
+                                                                                
+                                                                                
+                                                         
+     
                                   
  
 
@@ -111,17 +115,35 @@ export function isQualifying(lot       , saleDate        )          {
                         
                                                                             
                             
+                                                                                    
+                                  
+                                                                                                                                           
                                  
-                           
-                                                                                                               
-                          
                                                                 
                     
  
 
-/** The broker's usual 1099-B basis when none is typed: the price paid (0 for an RSU). */
-export function defaultBrokerBasis(lot       , sharesE4        )         {
-  return valueCents(lot.pricePaidE4, sharesE4);
+/** Shown wherever an RSU sale has no 1099-B figure, so no adjustment can be worked out. */
+export const NEEDS_BOX_1E = 'needs box 1e';
+
+/**
+ * The broker's usual 1099-B basis when none is typed. ESPP: the price paid.
+ * RSU: null, because brokers differ. From the 2025 Form 1099-B, E*TRADE's basis
+ * for RSUs with no purchase price already includes the income taxed at vest;
+ * Fidelity's shows the purchase price only (both read 2026-12-28).
+ */
+export function defaultBrokerBasis(lot       , sharesE4        )                {
+  return lot.kind === 'rsu' ? null : valueCents(lot.pricePaidE4, sharesE4);
+}
+
+/** The column (g) total of a sale, or null while any of its lines still needs box 1e. */
+export function totalAdjustment(ds                                                 )                {
+  let total = 0;
+  for (const d of ds) {
+    if (d.adjustmentCents === null) return null;
+    total += d.adjustmentCents;
+  }
+  return total;
 }
 
 /**
@@ -183,7 +205,7 @@ export function dispose(a             )              {
     ordinaryCents: ordinary,
     correctBasisCents: basis,
     brokerBasisCents: broker,
-    adjustmentCents: broker - basis,
+    adjustmentCents: broker === null ? null : broker - basis,
     gainCents: proceeds - basis,
   };
 }
@@ -264,7 +286,8 @@ export function fifo(lots                  , remaining                     , wan
                  
                                                                                                                  
                      
-                           
+                                         
+                                  
                             
                               
                                   
@@ -318,6 +341,8 @@ export function suggestedPrice(plan                                          , o
                                   
                                      
                         
+                                                                                                                                          
+                     
                            
                             
                           
@@ -370,7 +395,8 @@ export function yearSummary(
   const atMarginal = Math.round((rsuIncome * marginalBps) / 10_000);
 
   const proceeds = sum((d) => d.proceedsCents);
-  const broker = sum((d) => d.brokerBasisCents);
+  const reported = (d             ) => d.brokerBasisCents !== null;
+  const broker = sum((d) => d.brokerBasisCents ?? 0);
   return {
     year,
     dispositions,
@@ -378,12 +404,13 @@ export function yearSummary(
     qualifyingOrdinaryCents: sum((d) => d.ordinaryCents, (d) => d.kind === 'qualifying'),
     disqualifyingOrdinaryCents: sum((d) => d.ordinaryCents, (d) => d.kind === 'disqualifying'),
     proceedsCents: proceeds,
+    needsBox1e: dispositions.filter((d) => !reported(d)).length,
     brokerBasisCents: broker,
     correctBasisCents: sum((d) => d.correctBasisCents),
-    adjustmentCents: sum((d) => d.adjustmentCents),
+    adjustmentCents: sum((d) => d.adjustmentCents ?? 0),
     shortGainCents: sum((d) => d.gainCents, (d) => d.term === 'short'),
     longGainCents: sum((d) => d.gainCents, (d) => d.term === 'long'),
-    brokerGainCents: proceeds - broker,
+    brokerGainCents: sum((d) => d.proceedsCents, reported) - broker,
     vests,
     rsuIncomeCents: rsuIncome,
     rsuSharesWithheldCents: vests.reduce((t, v) => t + v.withheldValueCents, 0),
