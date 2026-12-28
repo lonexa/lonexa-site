@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://lonexa.ai/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://lonexa.ai/booth-log/</loc>
@@ -315,6 +315,10 @@
   <url>
     <loc>https://lonexa.ai/rabbitry-calendar/terms/</loc>
     <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://lonexa.ai/repair-count/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://lonexa.ai/repair-count/privacy/</loc>
