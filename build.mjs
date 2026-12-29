@@ -205,6 +205,12 @@ const APPS = [
     name: 'Nanny Payday',
     docs: ['privacy', 'terms'],
   },
+  {
+    // Local profile for children and families: no account, no server, nothing to delete.
+    slug: 'lives-aloud',
+    name: 'Lives Aloud',
+    docs: ['privacy', 'terms'],
+  },
 ];
 
 /** What each document is called, and where it comes from. */
