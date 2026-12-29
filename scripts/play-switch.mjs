@@ -95,7 +95,10 @@ export const SWITCHED = {
 export const storeUrl = (pkg) => `https://play.google.com/store/apps/details?id=${pkg}`;
 
 /** Pages whose campaign name isn't simply their path. */
-const CAMPAIGNS = { 'tallyvend/where-to-put-a-vending-machine/': 'tallyvend-locations' };
+const CAMPAIGNS = {
+  'tallyvend/where-to-put-a-vending-machine/': 'tallyvend-locations',
+  'daycare-dollars/is-daycare-tax-deductible/': 'daycare-dollars-deductible',
+};
 export const campaign = (dir) => CAMPAIGNS[dir] ?? (dir.replace(/\/$/, '').split('/').join('-') || 'home');
 
 /** The install referrer naming the page a Play link is on. `dir` is '' or 'a/b/'. */
