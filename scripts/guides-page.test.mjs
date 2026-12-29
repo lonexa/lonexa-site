@@ -128,6 +128,22 @@ describe('the footer link and the sitemap dates', () => {
     assert.deepEqual(contentDates(dir, ['a/index.html']), { 'a/index.html': localDate() });
   });
 
+  it('a page two branches edited is not taken for uncommitted after the merge', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'lonexa-dates-'));
+    temps.push(dir);
+    const git = (date, ...args) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.com', ...args], { cwd: dir, stdio: 'ignore', env: { ...process.env, GIT_COMMITTER_DATE: date, GIT_AUTHOR_DATE: date } });
+    const save = (date, top, end) => { writeFileSync(join(dir, 'a/index.html'), `${top}\n1\n2\n3\n4\n5\n${end}\n`); git(date, 'add', '.'); git(date, 'commit', '-m', 'x'); };
+    git('2026-01-01T12:00:00Z', 'init', '-b', 'main');
+    mkdirSync(join(dir, 'a'));
+    save('2026-01-02T12:00:00Z', 'top', 'end');
+    git('2026-01-02T12:00:00Z', 'checkout', '-b', 'side');
+    save('2026-01-03T12:00:00Z', 'new top', 'end');
+    git('2026-01-03T12:00:00Z', 'checkout', 'main');
+    save('2026-01-04T12:00:00Z', 'top', 'new end');
+    git('2026-01-05T12:00:00Z', 'merge', '--no-edit', 'side');
+    assert.deepEqual(contentDates(dir, ['a/index.html']), { 'a/index.html': '2026-01-04' });
+  });
+
   it('dates are this computer’s day, not UTC’s', () => {
     assert.equal(localDate(new Date(2026, 11, 28, 22, 30)), '2026-12-28');
   });

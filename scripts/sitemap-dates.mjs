@@ -20,7 +20,9 @@ export function localDate(d = new Date()) {
 export function contentDates(root, files) {
   const git = (args, input) => execFileSync('git', args, { cwd: root, input, maxBuffer: 1 << 30, stdio: ['pipe', 'pipe', 'ignore'] });
   let log;
+  let tree;
   try {
+    tree = git(['ls-tree', '-r', '-z', 'HEAD']).toString('utf8');
     log = git(['log', '--no-renames', '--raw', '--no-abbrev', '--format=@%cs', '--', '*index.html']).toString('utf8');
   } catch {
     return null;
@@ -35,8 +37,15 @@ export function contentDates(root, files) {
     if (m && history.has(m[3])) history.get(m[3]).push({ date, before: m[1], after: m[2] });
   }
 
+  // The committed version, which a merge can make without any one commit above having written it.
+  const head = new Map();
+  for (const entry of tree.split('\0')) {
+    const m = entry.match(/^\d+ blob ([0-9a-f]+)\t(.+)$/);
+    if (m && history.has(m[2])) head.set(m[2], m[1]);
+  }
+
   const NONE = /^0+$/;
-  const ids = [...new Set([...history.values()].flat().flatMap((c) => [c.before, c.after]))].filter((id) => !NONE.test(id));
+  const ids = [...new Set([...head.values(), ...[...history.values()].flat().flatMap((c) => [c.before, c.after])])].filter((id) => !NONE.test(id));
   const text = new Map();
   const out = ids.length ? git(['cat-file', '--batch'], ids.join('\n') + '\n') : Buffer.alloc(0);
   for (let at = 0; at < out.length; ) {
@@ -49,7 +58,7 @@ export function contentDates(root, files) {
   const dates = {};
   for (const [file, commits] of history) {
     const now = withoutFooter(readFileSync(join(root, file), 'utf8'));
-    if (!commits.length || now !== text.get(commits[0].after)) dates[file] = localDate();
+    if (!commits.length || now !== text.get(head.get(file))) dates[file] = localDate();
     else dates[file] = (commits.find((c) => text.get(c.before) !== text.get(c.after)) ?? commits.at(-1)).date;
   }
   return dates;
