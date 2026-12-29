@@ -57,8 +57,46 @@ function positive(n: number): number | null {
   return Number.isFinite(n) && n > 0 && n <= 640 ? n : null;
 }
 
-/** Average kit weight from a litter weighing. */
-export function perKit(totalOz: number, kits: number): number | null {
-  if (!(kits > 0) || !(totalOz > 0)) return null;
-  return Math.round((totalOz / kits) * 10) / 10;
+/**
+ * An average, to a tenth of an ounce when it isn't whole: "2.5 oz", "2 oz",
+ * "1 lb 2.5 oz". Only for averages: a weight someone entered goes through
+ * `formatOz`, which the pedigree, the CSV files and the edit forms share.
+ */
+export function formatAverageOz(oz: number | null | undefined): string {
+  if (oz === null || oz === undefined || !Number.isFinite(oz) || oz <= 0) return '';
+  // Whole tenths first, so 15.97 oz carries into "1 lb" and never prints "16.0 oz".
+  const tenths = Math.round(oz * 10);
+  if (tenths === 0) return 'under 0.1 oz';
+  const lb = Math.floor(tenths / 160);
+  const rest = (tenths % 160) / 10;
+  const ounces = Number.isInteger(rest) ? `${rest} oz` : `${rest.toFixed(1)} oz`;
+  if (lb === 0) return ounces;
+  return rest === 0 ? `${lb} lb` : `${lb} lb ${ounces}`;
+}
+
+/** Parts with a dot between, no part ever split over two lines ("1 lb" / "2.5 oz each"). */
+function dotted(parts: string[]): string {
+  return parts.filter(Boolean).map((p) => p.replaceAll(' ', '\u00a0')).join(' · ');
+}
+
+/** "1 lb 2.5 oz" the way a screen reader should say it. */
+function spoken(weight: string): string {
+  return weight
+    .replace(/(\S+) lb/, (_m, n: string) => `${n} ${n === '1' ? 'pound' : 'pounds'}`)
+    .replace(/(\S+) oz/, (_m, n: string) => `${n} ${n === '1' ? 'ounce' : 'ounces'}`);
+}
+
+/**
+ * One litter weighing in words: "8 kits · 1 lb 4 oz · 2.5 oz each", and the
+ * same for a screen reader. One kit's weight is its average, so it is said once.
+ */
+export function describeWeighing(kits: number, totalOz: number): { text: string; spoken: string } {
+  const count = `${kits} ${kits === 1 ? 'kit' : 'kits'}`;
+  const average = formatAverageOz(kits > 0 ? totalOz / kits : null);
+  if (kits === 1) return { text: dotted([count, average]), spoken: [count, spoken(average)].filter(Boolean).join(', ') };
+  const total = formatOz(totalOz);
+  return {
+    text: dotted([count, total, average && `${average} each`]),
+    spoken: [count, total && `${spoken(total)} in total`, average && `${spoken(average)} each`].filter(Boolean).join(', '),
+  };
 }
