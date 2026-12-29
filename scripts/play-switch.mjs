@@ -69,7 +69,7 @@ export const SWITCHED = {
   },
   'repair-count': {
     pkg: 'ai.lonexa.repaircount',
-    pages: ['repair-count/'],
+    pages: ['repair-count/', 'repair-count/dealership-has-had-my-car-for-a-month/'],
     card: `A repair log for a car that keeps going back to the dealer: count repair
         visits for each defect and days in the shop beside your state&rsquo;s lemon
         law numbers. It is not a government app and not legal advice; it counts
@@ -95,7 +95,10 @@ export const SWITCHED = {
 export const storeUrl = (pkg) => `https://play.google.com/store/apps/details?id=${pkg}`;
 
 /** Pages whose campaign name isn't simply their path. */
-const CAMPAIGNS = { 'tallyvend/where-to-put-a-vending-machine/': 'tallyvend-locations' };
+const CAMPAIGNS = {
+  'tallyvend/where-to-put-a-vending-machine/': 'tallyvend-locations',
+  'daycare-dollars/is-daycare-tax-deductible/': 'daycare-dollars-deductible',
+};
 export const campaign = (dir) => CAMPAIGNS[dir] ?? (dir.replace(/\/$/, '').split('/').join('-') || 'home');
 
 /** The install referrer naming the page a Play link is on. `dir` is '' or 'a/b/'. */

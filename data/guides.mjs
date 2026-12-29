@@ -117,6 +117,7 @@ export const TOPICS = [
     items: [
       ['/daycare-dollars/fsa-vs-child-care-credit/', 'Dependent care FSA or child care credit?', 'Compare what each saves you in 2026 and 2027.'],
       ['/daycare-dollars/fsa-receipt/', 'Daycare receipt for an FSA claim', 'What it must show, with a template to print.'],
+      ['/daycare-dollars/is-daycare-tax-deductible/', 'Is daycare tax deductible?', 'Five questions, and what the credit and a dependent care FSA each cover.'],
       ['/daycare-dollars/provider-statement/', 'Year-end daycare statement', 'A printable form for a provider to give parents.'],
       ['/daycare-dollars/daycare-expenses-turbotax/', 'Where to enter daycare costs in TurboTax', 'Also FreeTaxUSA and TaxAct, and how to check Form 2441.'],
     ],
