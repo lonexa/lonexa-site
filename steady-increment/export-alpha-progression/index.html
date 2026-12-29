@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Export Your Data From Alpha Progression (CSV Guide)</title>
+<meta name="description" content="Where the export is in Alpha Progression, what is in the CSV file, how to open it in Excel or Google Sheets, and how to move your history to another app.">
+<link rel="canonical" href="https://lonexa.ai/steady-increment/export-alpha-progression/">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Export Your Data From Alpha Progression (CSV Guide)">
+<meta property="og:description" content="Where the export is in Alpha Progression, what is in the CSV file, how to open it in Excel or Google Sheets, and how to move your history to another app.">
+<meta property="og:url" content="https://lonexa.ai/steady-increment/export-alpha-progression/">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I export my data from Alpha Progression?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open Profile, then Settings, Account and Export data. Pick your workouts, plans, custom exercises or measurements and save the CSV file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the export free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Alpha Progression’s guide says CSV export is part of the free version, so you don’t need Pro."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is everything in one column in Excel?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Excel split the file on commas, but the values are separated by semicolons. Import it with Data > From Text/CSV and set the delimiter to Semicolon."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I import the file back into Alpha Progression?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Alpha Progression’s guide says it doesn’t have an import feature. Keep the file as a copy for yourself or for another app."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can another app read the file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if it supports Alpha Progression’s layout, which isn’t a normal table. Otherwise, turn it into one row per set first, then check which columns the other app wants."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="clear-labels">
+
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
+    <nav>
+      <a href="/steady-increment/">Steady Increment</a>
+      <a href="/steady-increment/switch/">Switch</a>
+    </nav>
+  </header>
+</div>
+
+<div class="shell doc">
+  <div class="doc-inner">
+    <a class="backlink" href="/steady-increment/">&larr; Steady Increment</a>
+    <h1>How to export your data from Alpha Progression</h1>
+    <p class="updated">Alpha Progression&rsquo;s own pages read 29&nbsp;December&nbsp;2026.</p>
+
+    <p class="lede">
+      In Alpha Progression, open <strong>Profile &gt; Settings &gt; Account &gt; Export data</strong>.
+      Choose what you want and save the CSV file. The export is free, and your full workout history is in it.
+    </p>
+    <p>
+      We make Steady Increment, a workout app that can read this file. We aren&rsquo;t affiliated with
+      Alpha Progression. Most of this page is useful whether or not you try our app.
+    </p>
+
+    <h2 id="export">Export the file</h2>
+    <ol>
+      <li><strong>Open Profile, then Settings, then Account.</strong> Alpha Progression&rsquo;s <a href="https://alphaprogression.com/en/support">support page</a> gives this path for its account options.</li>
+      <li><strong>Tap Export data.</strong> We saw it there in the Android app in August 2026. Its website doesn&rsquo;t say where the export is, so if your version looks different, look for the words &ldquo;Export data&rdquo; in Settings.</li>
+      <li><strong>Choose what to export.</strong> The <a href="https://alphaprogression.com/en/blog/alpha-progression-guide">official guide</a> lists plans, your full workout history, custom exercises and body measurements. For your training log, choose workouts.</li>
+      <li><strong>If it asks for a delimiter, choose semicolon.</strong> <a href="https://aitoolsbakery.com/blog/alpha-progression-review/">One reviewer</a> found this choice in 2026. The files described below use semicolons.</li>
+      <li><strong>Save it.</strong> You can download the .csv, copy it to the clipboard or have it emailed, according to the release notes on its <a href="https://apps.apple.com/us/app/alpha-progression-gym-tracker/id1462277793">App Store page</a>.</li>
+    </ol>
+    <p>Export before you delete your account or uninstall. If you use a guest account, your data is only on that phone, according to the support page.</p>
+
+    <h2 id="file">What&rsquo;s in the workout file</h2>
+    <p>
+      It isn&rsquo;t a normal table. Each workout is a block: one line for the workout, one for each exercise, then its sets.
+      This made-up sample has the same layout as the Android export we tested, from August 2026:
+    </p>
+    <pre id="sample" tabindex="0" style="overflow-x:auto;padding:1rem;border:1px solid var(--rule);font-size:0.8125rem;line-height:1.55"><code>"Push A · Day 1 · Week 3 · Example Plan";"2026-03-02 6:05 pm";"52 min"
+"1. Bench Press · Barbell · 8 reps"
+#;LB;REPS
+1;135;8
+2;135;7
+"2. Dips · Bodyweight · 10 reps"
+#;LB;REPS
+1;+25;10
+2;+0;9
+"3. Pull-Ups · Bodyweight · 8 reps"
+#;REPS
+1;8
+
+"Legs · Standalone workout";"2026-03-04 7:10 am";"1:05 hr"
+"1. Leg Press · Machine · 10 reps"
+#;LB;REPS
+1;270;10</code></pre>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Part</th><th>What it means</th></tr></thead>
+        <tbody>
+          <tr><td>Workout line, first value</td><td>Workout name, day number, week number and plan name. A workout that wasn&rsquo;t part of a plan says &ldquo;Standalone workout&rdquo;.</td></tr>
+          <tr><td>Workout line, second value</td><td>Date and start time</td></tr>
+          <tr><td>Workout line, third value</td><td>How long it took: <code>52 min</code>, or <code>1:05 hr</code> for 1 hour 5 minutes</td></tr>
+          <tr><td>Exercise line</td><td>Order in the workout, exercise name, equipment and target reps</td></tr>
+          <tr><td><code>#</code></td><td>Set number. It starts again at 1 for each exercise.</td></tr>
+          <tr><td><code>LB</code> or <code>KG</code></td><td>Weight. <code>+25</code> means 25 added to your bodyweight, <code>+0</code> means nothing added, and <code>-</code> means not recorded. The column is missing when an exercise has only reps.</td></tr>
+          <tr><td><code>REPS</code></td><td>Reps you did. <code>-</code> means not recorded.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:1.5rem">
+      The file we tested had no estimated 1RM or 10RM, reps in reserve, notes, or marks for warm-ups, dropsets and supersets.
+      Yours could differ if you use features that one didn&rsquo;t.
+    </p>
+
+    <h3>The plans file is separate</h3>
+    <p>It holds each plan&rsquo;s name and date, then its days, with target sets and reps for each exercise. Another made-up sample:</p>
+    <pre id="plan-sample" tabindex="0" style="overflow-x:auto;padding:1rem;border:1px solid var(--rule);font-size:0.8125rem;line-height:1.55"><code>"Example Plan";2026-02-02
+"Day 1 · Push A"
+"1. Bench Press · Barbell";"3 sets";"8 reps"
+"2. Dips · Bodyweight";"2 sets";"10 reps"</code></pre>
+    <p>We haven&rsquo;t tested the custom exercise or body measurement files, so we can&rsquo;t say how those are laid out.</p>
+
+    <h2 id="spreadsheet">Open it in Excel or Google Sheets</h2>
+    <p>Import the file instead of double-clicking it, so you can choose the semicolon and keep the plus signs.</p>
+    <ul>
+      <li><strong>Excel:</strong> go to <a href="https://support.microsoft.com/en-us/excel/get-started/import-or-export-text-txt-or-csv-files">Data &gt; From Text/CSV</a> and pick the file. Set the delimiter to Semicolon and data type detection to &ldquo;Do not detect data types&rdquo;, then load it.</li>
+      <li><strong>Google Sheets:</strong> go to <a href="https://support.google.com/docs/answer/40608?hl=en">File &gt; Import</a> and upload the file. Under separator, choose Custom and type <code>;</code>. Turn off the option that converts text to numbers, dates and formulas. Then add an empty row at the top.</li>
+    </ul>
+
+    <h3>Turn it into one row per set</h3>
+    <p>With the file in columns A to C and its first line in row 2, put these in row 2 and fill them down to the end:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Cell</th><th>Formula</th></tr></thead>
+        <tbody>
+          <tr><td>D2, date</td><td><code data-f="D" style="overflow-wrap:anywhere">=IF(MID(B2,5,1)="-",LEFT(B2,10),D1)</code></td></tr>
+          <tr><td>E2, exercise</td><td><code data-f="E" style="overflow-wrap:anywhere">=IF(MID(B2,5,1)="-","",IF(ISNUMBER(FIND(" · ",A2)),A2,E1))</code></td></tr>
+          <tr><td>F2, row type</td><td><code data-f="F" style="overflow-wrap:anywhere">=IF(OR(A2="",A2="#",ISNUMBER(FIND(" · ",A2))),"","set")</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:1.5rem">
+      Filter column F to &ldquo;set&rdquo;. Each row now has the set number, weight, reps, date and exercise.
+      For exercises with only reps, the reps are in column B. The numbers are stored as text, so use <code>VALUE()</code> before adding them up.
+      Some regions use semicolons instead of commas inside formulas.
+    </p>
+
+    <h2 id="move">Move to another app</h2>
+    <p>
+      Look for Alpha Progression in the new app&rsquo;s import options. If it isn&rsquo;t there, the app probably can&rsquo;t read this layout,
+      and you&rsquo;ll need the one-row-per-set version above. Check which column names it expects.
+    </p>
+    <p>
+      Also check how it counts dumbbells. In Alpha Progression, some exercises use the weight of one dumbbell and others use both together.
+      Its support page says the exercise&rsquo;s instructions tell you which.
+    </p>
+
+    <h2 id="import">Bring it into Steady Increment</h2>
+    <p>
+      <a href="/steady-increment/">Steady Increment</a> is our free workout log for Android, with an optional tip.
+      It reads the workout file and the plans file as they are, with no spreadsheet work. You don&rsquo;t need an account.
+    </p>
+    <ol>
+      <li><strong>Used kilograms? Set the app to kilograms first.</strong> <a href="#units">Here&rsquo;s how</a>.</li>
+      <li><strong>Open Profile &gt; Import history</strong> and tap &ldquo;Choose a file&rdquo;. On first launch, the button is &ldquo;Bring my history&rdquo;.</li>
+      <li><strong>Check the preview.</strong> It shows the number of workouts, sets and exercises, the dates, and any rows it will skip. Nothing is saved yet.</li>
+      <li><strong>Answer &ldquo;exercises need a decision&rdquo;, if you see it.</strong> It lists names the app couldn&rsquo;t match with confidence. For each one, pick a suggestion, create a custom exercise or tap &ldquo;Skip this exercise&rdquo;. Any you leave unanswered are skipped.</li>
+      <li><strong>Tap Import.</strong> The app reads the saved sets back and checks them against the file. If something looks wrong, tap &ldquo;Undo this import&rdquo;.</li>
+    </ol>
+
+    <h3>Your plans</h3>
+    <p>
+      Import the plans file the same way, before or after your workouts. The app recognizes which file it is and links past workouts to
+      the right plan day when the plan name matches. Imported plans start inactive, so open Profile &gt; Plans and tap the one you want to use.
+    </p>
+
+    <h3>What doesn&rsquo;t come across</h3>
+    <ul>
+      <li>Sets with no reps recorded, including exercises with no reps column.</li>
+      <li>Week numbers, and the target reps in the workout file. Targets in the plans file do come across.</li>
+      <li>Reps in reserve and marks for warm-ups, dropsets or supersets. The importer doesn&rsquo;t look for them in this file.</li>
+      <li>Custom exercise and body measurement files. A custom exercise you&rsquo;ve logged is still in your workout file, and the app can create it during the import.</li>
+    </ul>
+
+    <h2 id="problems">Common problems</h2>
+    <h3 id="units">Kilograms and pounds</h3>
+    <p>
+      Steady Increment doesn&rsquo;t convert the weights in an Alpha Progression file. An 80 stays 80, so a kilogram file will look like pounds
+      if the app is set to pounds. Before you import a kilogram file:
+    </p>
+    <ul>
+      <li>In Profile &gt; Settings, set Units to Kilograms.</li>
+      <li>In Profile &gt; Gyms and equipment, add a gym with Kilograms, then open it and tap &ldquo;Make this the active gym&rdquo;. The gym the app starts with uses pounds.</li>
+    </ul>
+    <p>If your file has both <code>LB</code> and <code>KG</code> headings, convert one of them in the file first. The importer treats both the same.</p>
+
+    <h3>Weights with a decimal comma</h3>
+    <p>The importer needs a decimal point. It reads <code>82.5</code>, but <code>82,5</code> comes in with the reps and no weight. Replace the commas in the weight column before importing.</p>
+
+    <h3>Exercises with the same name</h3>
+    <p>Lateral Raises on a machine and Lateral Raises with dumbbells are different exercises. The importer uses the name and the equipment together, so they stay apart. If you build your own spreadsheet, keep the equipment too.</p>
+
+    <h3>Importing the same file twice</h3>
+    <p>
+      A second import skips any workout with the same date and name as one already in the app, so a newer export adds only the new ones.
+      That has two side effects:
+    </p>
+    <ul>
+      <li>Two workouts with the same name on the same day become one.</li>
+      <li>If you skipped an exercise the first time, importing again won&rsquo;t add it to those workouts. Undo the first import, then import again and match it.</li>
+    </ul>
+    <p>Plans are different: importing the plans file twice makes a second copy of each plan. You can delete the extras in Profile &gt; Plans.</p>
+
+    <h3>&ldquo;Could not read this file&rdquo;</h3>
+    <p>
+      The importer looks for the heading lines <code>#;LB;REPS</code>, <code>#;KG;REPS</code> or <code>#;REPS</code> near the top of the file.
+      Commas in place of semicolons, headings in another language or an extra column can stop it. Export again with semicolons and
+      Alpha Progression set to English, then check those lines.
+    </p>
+
+    <p style="margin-top:2rem">
+      <a class="cta" href="https://play.google.com/store/apps/details?id=ai.lonexa.steadyincrement&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3Dsteady-increment-export-alpha-progression">Steady Increment on Google Play &rarr;</a>
+    </p>
+    <p>
+      If you&rsquo;re happy with Alpha Progression, exporting a copy now and then is still a good habit. To compare the two apps, see
+      <a href="/steady-increment/vs-alpha-progression/">Steady Increment and Alpha Progression</a>. Coming from Strong or Hevy?
+      See <a href="/steady-increment/switch/">how switching works</a>.
+    </p>
+
+    <section id="faq" style="padding-block:0">
+    <h2>Questions</h2>
+    <h3>How do I export my data from Alpha Progression?</h3>
+    <p>Open Profile, then Settings, Account and Export data. Pick your workouts, plans, custom exercises or measurements and save the CSV file.</p>
+    <h3>Is the export free?</h3>
+    <p>Yes. Alpha Progression&rsquo;s guide says CSV export is part of the free version, so you don&rsquo;t need Pro.</p>
+    <h3>Why is everything in one column in Excel?</h3>
+    <p>Excel split the file on commas, but the values are separated by semicolons. Import it with Data &gt; From Text/CSV and set the delimiter to Semicolon.</p>
+    <h3>Can I import the file back into Alpha Progression?</h3>
+    <p>No. Alpha Progression&rsquo;s guide says it doesn&rsquo;t have an import feature. Keep the file as a copy for yourself or for another app.</p>
+    <h3>Can another app read the file?</h3>
+    <p>Only if it supports Alpha Progression&rsquo;s layout, which isn&rsquo;t a normal table. Otherwise, turn it into one row per set first, then check which columns the other app wants.</p>
+    </section>
+
+    <h2 id="sources">Sources</h2>
+    <p>All read 29&nbsp;December&nbsp;2026.</p>
+    <ul class="source-list">
+      <li>Alpha Progression, <a href="https://alphaprogression.com/en/blog/alpha-progression-guide">The Complete Alpha Progression Guide</a>: what you can export, that it&rsquo;s free, and that there is no import.</li>
+      <li>Alpha Progression, <a href="https://alphaprogression.com/en/support">Support</a>: the path to Account, guest accounts and dumbbell weights.</li>
+      <li>Alpha Progression on the <a href="https://apps.apple.com/us/app/alpha-progression-gym-tracker/id1462277793">App Store</a>: the ways to save the file. Its <a href="https://play.google.com/store/apps/details?id=com.alphaprogression.alphaprogression&amp;hl=en">Google Play page</a> says the same.</li>
+      <li>AI Tools Bakery, <a href="https://aitoolsbakery.com/blog/alpha-progression-review/">Alpha Progression review</a>: the choice of delimiter. This is a third-party review.</li>
+      <li>Microsoft, <a href="https://support.microsoft.com/en-us/excel/get-started/import-or-export-text-txt-or-csv-files">Import or export text (.txt or .csv) files</a>.</li>
+      <li>Google, <a href="https://support.google.com/docs/answer/40608?hl=en">Import data sets &amp; spreadsheets</a>.</li>
+    </ul>
+    <p>The file layout comes from a real export and the code of our importer. Every row shown here is made up.</p>
+  </div>
+</div>
+
+<div class="shell">
+  <footer>
+    <span>&copy; 2026 Lonexa LLC. Alpha Progression is a trademark of its owner; this page is not affiliated with it.</span>
+    <span>
+      <a href="/steady-increment/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
+      <a href="/steady-increment/terms/">Terms</a>
+    </span>
+  </footer>
+</div>
+
+</body>
+</html>

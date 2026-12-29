@@ -242,15 +242,15 @@
   </url>
   <url>
     <loc>https://lonexa.ai/legal/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://lonexa.ai/lives-aloud/privacy/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://lonexa.ai/lives-aloud/terms/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://lonexa.ai/maker-cost/</loc>
@@ -358,11 +358,15 @@
   </url>
   <url>
     <loc>https://lonexa.ai/steady-increment/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://lonexa.ai/steady-increment/bar-weights/</loc>
     <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://lonexa.ai/steady-increment/export-alpha-progression/</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://lonexa.ai/steady-increment/one-rep-max-calculator/</loc>
@@ -390,7 +394,7 @@
   </url>
   <url>
     <loc>https://lonexa.ai/steady-increment/switch/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://lonexa.ai/steady-increment/terms/</loc>
@@ -398,7 +402,7 @@
   </url>
   <url>
     <loc>https://lonexa.ai/steady-increment/vs-alpha-progression/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://lonexa.ai/steady-increment/vs-hevy/</loc>
