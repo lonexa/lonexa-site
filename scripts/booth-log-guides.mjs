@@ -201,6 +201,9 @@ const EXAMPLE_NOTE = `<p class="small">The shows on this page are made-up exampl
 
 function related(dir) {
   const items = PAGES.filter((p) => p.dir !== dir).map((p) => `      <li><a href="/${p.dir}">${p.linkText}</a></li>`);
+  // The guides outside /booth-log/guides/. The hub links the first one in its text already.
+  if (dir !== BASE) items.push('      <li><a href="/booth-log/how-much-change-for-a-craft-fair/">How much change to bring to a craft fair</a></li>');
+  items.push('      <li><a href="/booth-log/best-pos-for-craft-fairs/">Card readers for craft fairs compared</a></li>');
   return `
     <h2>More guides</h2>
     <ul>
@@ -264,6 +267,7 @@ ${boothLogSection(dir)}
   <footer>
     <span>&copy; 2026 Lonexa LLC. No ads, no affiliate links. Not affiliated with, endorsed by or sponsored by any craft fair, market organizer, payment company or marketplace. Not tax advice.</span>
     <span>
+      <a href="/guides/">All guides</a> &nbsp;&middot;&nbsp;
       <a href="/booth-log/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
       <a href="/booth-log/terms/">Terms</a>
     </span>

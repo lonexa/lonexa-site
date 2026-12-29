@@ -203,6 +203,7 @@ ${body}
   <footer>
     <span>&copy; 2026 Lonexa LLC. Not affiliated with, endorsed by or sponsored by The Salvation Army or Goodwill Industries.</span>
     <span>
+      <a href="/guides/">All guides</a> &nbsp;&middot;&nbsp;
       <a href="/thriftworth/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
       <a href="/thriftworth/terms/">Terms</a>
     </span>
@@ -420,6 +421,8 @@ ${rows}
     <p>
       Have a whole bag? <a href="/thriftworth/bag-of-clothes-donation-value/">Add up a bag of clothes</a>.
       Gave to Goodwill? <a href="/thriftworth/goodwill-donation-receipt/">Find your receipt page</a>.
+      Want a list to keep? Print our <a href="/thriftworth/donation-record-sheet/">donation record sheet</a>.
+      Used ItsDeductible? See <a href="/thriftworth/itsdeductible-alternative/">what can replace it</a>.
     </p>
     <p>
       Jump to:

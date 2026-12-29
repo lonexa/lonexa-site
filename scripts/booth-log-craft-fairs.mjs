@@ -325,6 +325,7 @@ ${faq.map(({ q, a }) => `    <h3>${typo(q)}</h3>\n    <p>${typo(a)}</p>`).join('
   <footer>
     <span>&copy; 2026 Lonexa LLC. No ads, no affiliate links. Not affiliated with, endorsed by or sponsored by any craft fair, market organizer, payment company or marketplace. Not tax advice.</span>
     <span>
+      <a href="/guides/">All guides</a> &nbsp;&middot;&nbsp;
       <a href="/booth-log/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
       <a href="/booth-log/terms/">Terms</a>
     </span>

@@ -254,6 +254,7 @@ ${faqHtml(faq)}
   <footer>
     <span>&copy; 2026 Lonexa LLC. No ads, no affiliate links. Cut Chaser is not affiliated with or endorsed by USA Swimming.</span>
     <span>
+      <a href="/guides/">All guides</a> &nbsp;&middot;&nbsp;
       <a href="/cut-chaser/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
       <a href="/cut-chaser/terms/">Terms</a>
     </span>
@@ -409,6 +410,8 @@ ${tableGrid()}
       <li><a href="/${BASE}what-is-an-a-time/">What is an A time?</a> &middot; <a href="/${BASE}what-is-an-aa-time/">AA</a> &middot; <a href="/${BASE}what-is-an-aaa-time/">AAA</a> &middot; <a href="/${BASE}what-is-an-aaaa-time/">AAAA</a></li>
       <li><a href="/${BASE}age-up-rules/">Age-up rules: which age group counts on meet day</a></li>
       <li><a href="/${BASE}scy-vs-lcm/">SCY vs LCM: why there are two sets of cuts</a></li>
+      <li><a href="/cut-chaser/find-swim-times/">How to look up your swimmer&rsquo;s times</a></li>
+      <li><a href="/cut-chaser/swim-time-converter/">Convert a time between yards and meters</a></li>
     </ul>
 ${appBlock(dir, 'Type a time off the results sheet and it shows the cut the swim makes and how far it is to the next one, judged by the swimmer&rsquo;s age on the day of the swim.')}
 ${sources({ pages: `pages ${coursePages('scy')} (short course yards) and ${coursePages('lcm')} (long course meters)` })}`;

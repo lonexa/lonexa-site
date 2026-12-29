@@ -643,3 +643,7 @@ table.fairs tr:target { background: #FFF8E6; }
   .compare td:first-child { font-weight: 600; }
   .compare td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); }
 }
+
+/* ---------- /guides/: jump list to each topic ---------- */
+.doc .jump { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+.doc .jump li { margin: 0; }

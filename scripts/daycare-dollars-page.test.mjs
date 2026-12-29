@@ -175,8 +175,8 @@ describe(PAGE, () => {
     }
   });
 
-  it('links only to its own pages and in-page anchors on lonexa.ai', () => {
+  it('links only to its own pages, /guides/ and in-page anchors on lonexa.ai', () => {
     const internal = [...hrefs].filter((h) => h.startsWith('/') || h.startsWith('#'));
-    for (const h of internal) assert.match(h, /^(\/|\/daycare-dollars\/(privacy|terms|fsa-receipt|provider-statement|fsa-vs-child-care-credit|daycare-expenses-turbotax|is-daycare-tax-deductible)\/|#[a-z0-9-]+)$/, h);
+    for (const h of internal) assert.match(h, /^(\/|\/guides\/|\/daycare-dollars\/(privacy|terms|fsa-receipt|provider-statement|fsa-vs-child-care-credit|daycare-expenses-turbotax|is-daycare-tax-deductible)\/|#[a-z0-9-]+)$/, h);
   });
 });

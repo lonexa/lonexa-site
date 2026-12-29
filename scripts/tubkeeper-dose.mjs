@@ -364,6 +364,7 @@ ${body}
   <footer>
     <span>&copy; 2026 Lonexa LLC. No ads, no affiliate links. Not affiliated with, endorsed by or sponsored by Marquis Spas or any chemical brand.</span>
     <span>
+      <a href="/guides/">All guides</a> &nbsp;&middot;&nbsp;
       <a href="/tubkeeper/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
       <a href="/tubkeeper/terms/">Terms</a>
     </span>
@@ -676,6 +677,7 @@ function hubPage() {
 ${JOB_ORDER.map((k) => `      <li><a href="/${dirOfJob(k)}">${typo(JOBS[k].h1)}</a></li>`).join('\n')}
     </ul>
     <p>Do them in that order: alkalinity, pH, calcium, then chlorine. ${SAFETY}</p>
+    <p>Water past fixing? See <a href="/tubkeeper/how-often-to-change-hot-tub-water/">how often to change hot tub water</a>, by gallons and use.</p>
 
     <h2>Chart by tub size</h2>
     <p>Grams of each product for one small step, at Tubkeeper&rsquo;s starting label strengths. pH columns assume alkalinity 100&nbsp;ppm and water at ${TEMP_F}&deg;F. Tap an amount for that size&rsquo;s page.</p>
