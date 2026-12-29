@@ -34,6 +34,8 @@ export const APP_CODE = [
     generators: ['scripts/nanny-payday-calculator.mjs'] },
   { repo: 'lonexa-rabbitry-calendar', branch: 'main', files: domain('rabbitry-calendar', 'dates', 'rules', 'schedule', 'weight', 'pedigreeHtml'),
     generators: ['scripts/rabbitry-calendar-gestation.mjs'] },
+  { repo: 'lonexa-repair-count', branch: 'main', files: domain('repair-count', 'dates', 'numbers', 'states', 'engine'),
+    generators: ['scripts/repair-count-days.mjs'] },
   // The contract's Word file (scripts/tallyvend-contract.mjs) is made from the page's words and needs pandoc, so it
   // isn't run here. Its test still fails if statement.ts changes what the page shows.
   { repo: 'lonexa-tallyvend', branch: 'main', files: domain('tallyvend', 'money', 'ledger', 'statement'),

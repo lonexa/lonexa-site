@@ -69,7 +69,7 @@ export const SWITCHED = {
   },
   'repair-count': {
     pkg: 'ai.lonexa.repaircount',
-    pages: ['repair-count/'],
+    pages: ['repair-count/', 'repair-count/dealership-has-had-my-car-for-a-month/'],
     card: `A repair log for a car that keeps going back to the dealer: count repair
         visits for each defect and days in the shop beside your state&rsquo;s lemon
         law numbers. It is not a government app and not legal advice; it counts
