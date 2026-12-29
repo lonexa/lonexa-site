@@ -45,7 +45,7 @@
 
     <h2>Three steps</h2>
     <ol>
-      <li><strong>Export from your current app.</strong> Alpha Progression, Strong and Hevy all export CSV; the option is in each app&rsquo;s own settings. (Hevy documents theirs in their <a href="https://help.hevyapp.com/hc/en-us/articles/35687878672663-Tutorial-Log-Previous-Workouts-and-Import-CSV">help centre</a>.)</li>
+      <li><strong>Export from your current app.</strong> Alpha Progression, Strong and Hevy all export CSV; the option is in each app&rsquo;s own settings. (Hevy documents theirs in their <a href="https://help.hevyapp.com/hc/en-us/articles/35687878672663-Tutorial-Log-Previous-Workouts-and-Import-CSV">help centre</a>.) For Alpha Progression, see <a href="/steady-increment/export-alpha-progression/">where the export is and what is in the file</a>.</li>
       <li><strong>Open Steady Increment and go to Import.</strong> Pick the file.</li>
       <li><strong>Answer any questions it asks</strong> &mdash; usually none, sometimes a handful. Then it is done.</li>
     </ol>
@@ -106,8 +106,10 @@
 
     <h3>Kilograms stay kilograms</h3>
     <p>
-      A metric export is converted rather than read as pounds. So are
-      kilometres. This sounds obvious and is exactly the kind of thing that goes
+      A Strong or Hevy export with a kilogram column is converted if you use
+      pounds. So are kilometres. An Alpha Progression file is not converted: its
+      numbers come in as written, so <a href="/steady-increment/export-alpha-progression/#units">set
+      the app to kilograms first</a> if that is what you used. This sounds obvious and is exactly the kind of thing that goes
       wrong quietly &mdash; a 2.2&times; error across an entire history looks
       plausible on every individual screen.
     </p>
@@ -120,15 +122,12 @@
       guess. Worth knowing before you look at your first chart.
     </p>
 
-    <h2>The Alpha Progression import checks its own work</h2>
+    <h2>The import checks its own work</h2>
     <p>
-      Alpha Progression&rsquo;s displayed 10RM is raw Epley:
-      <code>weight &times; (1 + reps/30) &times; 0.75</code>. The export carries
-      those figures alongside the raw sets, so an imported set can be checked
-      against the number Alpha Progression itself reported. If a row were
-      mis-read, the arithmetic would disagree. The import verifies itself against
-      the app it came from &mdash; which is not something the other two formats
-      make possible, because they do not publish a derived number to check.
+      After an import, the app reads the saved sets back and compares the weights
+      and reps with the file. If they disagree, it tells you, and you can undo the
+      import. The Alpha Progression export has no 10RM column, so this checks the
+      weights and reps rather than its 10RM figures.
     </p>
 
     <h2>You can leave again</h2>
