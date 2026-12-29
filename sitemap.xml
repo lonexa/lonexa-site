@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://lonexa.ai/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://lonexa.ai/booth-log/</loc>
@@ -334,11 +334,15 @@
   </url>
   <url>
     <loc>https://lonexa.ai/repair-count/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://lonexa.ai/repair-count/dealership-has-had-my-car-for-a-month/</loc>
     <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://lonexa.ai/repair-count/lemon-law-by-state/</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://lonexa.ai/repair-count/privacy/</loc>
