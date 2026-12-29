@@ -15,11 +15,13 @@
  *   node build.mjs
  */
 
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+import { notListed, renderGuides } from './scripts/guides-page.mjs';
 import { SWITCHED, applyToHome, applyToPage, checkState, playReferrer } from './scripts/play-switch.mjs';
+import { withGuidesLink } from './scripts/site-footer.mjs';
+import { contentDates } from './scripts/sitemap-dates.mjs';
 
 /**
  * Each document is emitted as `<dir>/index.html` so it serves at a clean
@@ -572,9 +574,9 @@ ${rows}
  *    something to rank;
  *  - 404.html (not an index.html, so never picked up).
  *
- * <lastmod> is the date of the last commit that touched the file. A file with
- * uncommitted changes (or not yet committed at all) gets today's date, since
- * that is when it will go live once committed.
+ * <lastmod> is the day the page's own content last changed (scripts/sitemap-dates.mjs):
+ * a change to the shared footer alone doesn't count. A page with uncommitted
+ * content gets today's date, since that is when it will go live once committed.
  */
 const ORIGIN = 'https://lonexa.ai';
 const ROOT = fileURLToPath(new URL('./', import.meta.url));
@@ -594,22 +596,6 @@ function findPages(dir = '') {
   return found;
 }
 
-function git(...args) {
-  try {
-    return execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
-  } catch {
-    return null;
-  }
-}
-
-const today = new Date().toISOString().slice(0, 10);
-function lastmod(file) {
-  const dirty = git('status', '--porcelain', '--', file);
-  if (dirty === null) return null; // no git: omit <lastmod> rather than guess
-  if (dirty) return today;
-  return git('log', '-1', '--format=%cs', '--', file) || today;
-}
-
 /**
  * Every Play link to one of our apps (ai.lonexa.*; other companies' apps on the
  * comparison pages are linked plainly) carries an install referrer naming the page it came from,
@@ -619,8 +605,29 @@ function lastmod(file) {
  */
 const PLAY_HREF = /href="(https:\/\/play\.google\.com\/store\/apps\/details\?id=ai\.lonexa\.[^"]*)"/g;
 
+/** /guides/: every free guide and calculator by topic, from data/guides.mjs. */
+{
+  const hidden = new Set(APPS.filter((app) => app.play === 'not live').map((app) => app.slug));
+  const { html, missing } = renderGuides({ hidden, exists: (path) => existsSync(`${ROOT}${path.slice(1)}index.html`) });
+  mkdirSync(new URL('guides/', import.meta.url), { recursive: true });
+  writeFileSync(new URL('guides/index.html', import.meta.url), html);
+  console.log('built guides/index.html');
+  for (const path of missing) console.log(`  not on disk yet, left out: ${path}`);
+}
+
+const pages = findPages().sort();
+
+// The shared footer's "All guides" link. Sample pages under demos/ are not part of the site.
+for (const file of pages) {
+  if (file.startsWith('demos/')) continue;
+  const before = readFileSync(ROOT + file, 'utf8');
+  const after = withGuidesLink(before);
+  if (after !== before) writeFileSync(ROOT + file, after);
+}
+
+const dates = contentDates(ROOT, pages); // null without git: omit <lastmod> rather than guess
 const urls = [];
-for (const file of findPages().sort()) {
+for (const file of pages) {
   const html = readFileSync(ROOT + file, 'utf8');
   const dir = file.replace(/index\.html$/, '');
 
@@ -634,7 +641,7 @@ for (const file of findPages().sort()) {
 
   if (/<meta\s+name="robots"\s+content="[^"]*noindex/i.test(html)) continue;
   if (/(^|\/)delete\/$/.test(dir)) continue;
-  urls.push({ loc: `${ORIGIN}/${dir}`, lastmod: lastmod(file) });
+  urls.push({ loc: `${ORIGIN}/${dir}`, lastmod: dates?.[file] });
 }
 // Home first; the rest alphabetical, which groups each app's pages together.
 urls.sort((a, b) => (a.loc === `${ORIGIN}/` ? -1 : b.loc === `${ORIGIN}/` ? 1 : a.loc.localeCompare(b.loc)));
@@ -648,6 +655,7 @@ ${urls
 `;
 writeFileSync(ROOT + 'sitemap.xml', sitemap);
 console.log(`sitemap.xml          ${urls.length} URLs`);
+for (const path of notListed(urls.map((u) => u.loc.slice(ORIGIN.length)))) console.log(`  not on /guides/ (add it to data/guides.mjs): ${path}`);
 
 // /demos/ holds sample pages (each also noindex); keep crawlers out.
 writeFileSync(ROOT + 'robots.txt', `User-agent: *\nAllow: /\nDisallow: /demos/\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);

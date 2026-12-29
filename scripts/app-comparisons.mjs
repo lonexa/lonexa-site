@@ -109,6 +109,7 @@ ${p.sources.map(([u, label]) => `      <li><a href="${u}">${label}</a></li>`).jo
   <footer>
     <span>&copy; 2026 Lonexa LLC. No ads, no affiliate links. ${p.footer}</span>
     <span>
+      <a href="/guides/">All guides</a> &nbsp;&middot;&nbsp;
       <a href="/${p.slug}/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
       <a href="/${p.slug}/terms/">Terms</a>
     </span>

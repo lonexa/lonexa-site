@@ -227,6 +227,7 @@ ${faq.map(([q, a]) => `    <h3>${esc(q)}</h3>\n    <p>${esc(a)}</p>`).join('\n')
   <footer>
     <span>&copy; 2026 Lonexa LLC. Not affiliated with, endorsed by or sponsored by Goodwill Industries or The Salvation Army.</span>
     <span>
+      <a href="/guides/">All guides</a> &nbsp;&middot;&nbsp;
       <a href="/thriftworth/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
       <a href="/thriftworth/terms/">Terms</a>
     </span>

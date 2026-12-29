@@ -43,7 +43,7 @@ export const SWITCHED = {
         in a barn with no signal. It checks a pair for shared ancestors and keeps
         three-generation pedigrees. There is no account; the herd book stays on
         the phone.`,
-    links: [],
+    links: [['/rabbitry-calendar/rabbit-gestation-calculator/', 'Rabbit gestation calculator']],
   },
   tallyvend: {
     pkg: 'ai.lonexa.tallyvend',
@@ -65,7 +65,7 @@ export const SWITCHED = {
         each ESPP lot qualifies. It is not a government app and not tax advice;
         every figure is an estimate from what you type. There is no account; your
         lots stay on the phone.`,
-    links: [],
+    links: [['/vest-ledger/espp-rsu-cost-basis-calculator/', 'Cost basis calculator']],
   },
   'repair-count': {
     pkg: 'ai.lonexa.repaircount',
