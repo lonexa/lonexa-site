@@ -195,6 +195,12 @@ const APPS = [
     docs: ['privacy', 'terms'],
   },
   {
+    // A game like the last one: one save on the phone, nothing on a server.
+    slug: 'packmole',
+    name: 'Packmole',
+    docs: ['privacy', 'terms'],
+  },
+  {
     // A game with one save on the phone and nothing on a server.
     slug: 'late-bloomers',
     name: 'Late Bloomers',
