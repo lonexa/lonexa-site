@@ -427,3 +427,14 @@ export function activeYears(lots                  , sales                   , cu
   for (const l of lots) if (l.kind === 'rsu') ys.add(l.acquiredDate.slice(0, 4));
   return [...ys].sort().reverse();
 }
+
+/**
+ * The year the Year screen opens on, until one is picked, from the years it
+ * shows (newest first): the newest with a sale. With nothing sold, the newest
+ * with a vest that has happened, so in January the RSUs that vested last year
+ * are there and not an empty new year.
+ */
+export function openingYear(years                   , lots                  , sales                   , current        )         {
+  const sold = years.find((y) => sales.some((s) => s.saleDate.startsWith(y)));
+  return sold ?? years.find((y) => y <= current && lots.some((l) => l.kind === 'rsu' && l.acquiredDate.startsWith(y))) ?? current;
+}
