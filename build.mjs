@@ -195,6 +195,12 @@ const APPS = [
     docs: ['privacy', 'terms'],
   },
   {
+    // A game like the last one: one save on the phone, nothing on a server.
+    slug: 'packmole',
+    name: 'Packmole',
+    docs: ['privacy', 'terms'],
+  },
+  {
     // Local profile: no account and no server, so no /delete/.
     slug: 'hanging-weight',
     name: 'Hanging Weight',
