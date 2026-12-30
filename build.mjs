@@ -195,6 +195,12 @@ const APPS = [
     docs: ['privacy', 'terms'],
   },
   {
+    // A game with one save on the phone and nothing on a server.
+    slug: 'late-bloomers',
+    name: 'Late Bloomers',
+    docs: ['privacy', 'terms'],
+  },
+  {
     // Local profile: no account and no server, so no /delete/.
     slug: 'hanging-weight',
     name: 'Hanging Weight',
