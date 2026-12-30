@@ -44,6 +44,17 @@ describe('the export guide', () => {
     assert.match(text(page), /We aren’t affiliated with\s+Alpha Progression/);
   });
 
+  it('says kilogram files are converted, here and on the two pages that repeat it', () => {
+    const [sw, vs] = ['switch', 'vs-alpha-progression'].map((p) => read(`steady-increment/${p}/index.html`));
+    for (const p of [page, sw, vs]) {
+      assert.doesNotMatch(text(p).replace(/\s+/g, ' '), /doesn’t convert the weights|file is not converted|to kilograms first|come in as (the numbers|written)|note on kilograms|importing again won’t/i);
+      if (p !== page) assert.ok(p.includes(`href="/steady-increment/${SLUG}/#units"`));
+    }
+    const units = text(page.slice(page.indexOf('<h3 id="units">'), page.indexOf('<h3>Weights with a decimal comma'))).replace(/\s+/g, ' ');
+    assert.match(units, /converts the weights to the unit set in Profile > Settings/);
+    assert.match(units, /Imported before December 29, 2026\?.*undo it, then import the file again/);
+  });
+
   it('is linked from the app, comparison and switch pages, and is in the sitemap', () => {
     for (const p of ['', 'vs-alpha-progression/', 'switch/']) assert.ok(read(`steady-increment/${p}index.html`).includes(`href="/steady-increment/${SLUG}/"`), p);
     assert.ok(read('sitemap.xml').includes(`<loc>https://lonexa.ai/steady-increment/${SLUG}/</loc>`));

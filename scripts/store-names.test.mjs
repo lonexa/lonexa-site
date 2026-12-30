@@ -62,6 +62,7 @@ describe('Google Play names', () => {
     ['vest-ledger', '', 'Once installed, the app is called Vest Ledger on your phone.'],
     ['vest-ledger', 'espp-rsu-cost-basis-calculator/', 'Once installed, it is called Vest Ledger on your phone.'],
     ['vest-ledger', 'espp-rsu-cost-basis-turbotax/', 'Once installed, it is called Vest Ledger on your phone.'],
+    ['vest-ledger', 'adjusted-cost-basis-etrade-fidelity-schwab/', 'Once installed, it is called Vest Ledger on your phone.'],
     ['vest-ledger', 'form-3922/', 'Once installed, it is called Vest Ledger on your phone.'],
     ['vest-ledger', 'best-rsu-tracker-app/', 'On your phone it is called Vest Ledger.'],
     ['tallyvend', 'vending-machine-management-software/', 'On the phone the app is called Tallyvend.'],

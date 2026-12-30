@@ -194,9 +194,8 @@
       It reads the workout file and the plans file as they are, with no spreadsheet work. You don&rsquo;t need an account.
     </p>
     <ol>
-      <li><strong>Used kilograms? Set the app to kilograms first.</strong> <a href="#units">Here&rsquo;s how</a>.</li>
       <li><strong>Open Profile &gt; Import history</strong> and tap &ldquo;Choose a file&rdquo;. On first launch, the button is &ldquo;Bring my history&rdquo;.</li>
-      <li><strong>Check the preview.</strong> It shows the number of workouts, sets and exercises, the dates, and any rows it will skip. Nothing is saved yet.</li>
+      <li><strong>Check the preview.</strong> It shows the number of workouts, sets and exercises, the dates, whether the weights are in <a href="#units">kilograms or pounds</a>, and any rows it will skip. Nothing is saved yet.</li>
       <li><strong>Answer &ldquo;exercises need a decision&rdquo;, if you see it.</strong> It lists names the app couldn&rsquo;t match with confidence. For each one, pick a suggestion, create a custom exercise or tap &ldquo;Skip this exercise&rdquo;. Any you leave unanswered are skipped.</li>
       <li><strong>Tap Import.</strong> The app reads the saved sets back and checks them against the file. If something looks wrong, tap &ldquo;Undo this import&rdquo;.</li>
     </ol>
@@ -218,29 +217,34 @@
     <h2 id="problems">Common problems</h2>
     <h3 id="units">Kilograms and pounds</h3>
     <p>
-      Steady Increment doesn&rsquo;t convert the weights in an Alpha Progression file. An 80 stays 80, so a kilogram file will look like pounds
-      if the app is set to pounds. Before you import a kilogram file:
+      Steady Increment reads the <code>KG</code> or <code>LB</code> heading above each exercise and converts the weights to the unit set in
+      Profile &gt; Settings. The preview says which unit it found. A file with both headings works too.
     </p>
-    <ul>
-      <li>In Profile &gt; Settings, set Units to Kilograms.</li>
-      <li>In Profile &gt; Gyms and equipment, add a gym with Kilograms, then open it and tap &ldquo;Make this the active gym&rdquo;. The gym the app starts with uses pounds.</li>
-    </ul>
-    <p>If your file has both <code>LB</code> and <code>KG</code> headings, convert one of them in the file first. The importer treats both the same.</p>
+    <p>
+      Set the unit you want before you import, because changing it later doesn&rsquo;t convert sets you&rsquo;ve already saved.
+      If the preview doesn&rsquo;t name a unit, the app hasn&rsquo;t updated yet: tap Cancel, close the app, open it again and choose the file once more.
+    </p>
+    <p>
+      <strong>Imported before December 29, 2026?</strong> The app didn&rsquo;t convert these files then, so your weights may be in the wrong unit.
+      Choose the same file again, and the preview will warn you if they are. It won&rsquo;t change them. To fix them, tap that import
+      under &ldquo;Previous imports&rdquo; to undo it, then import the file again. Undoing also removes any changes you made to those workouts.
+    </p>
 
     <h3>Weights with a decimal comma</h3>
-    <p>The importer needs a decimal point. It reads <code>82.5</code>, but <code>82,5</code> comes in with the reps and no weight. Replace the commas in the weight column before importing.</p>
+    <p>The importer reads <code>82,5</code> as 82.5. A weight like <code>1,250</code> could mean 1250 or 1.25, so that set is skipped and counted in the preview. To bring it in, take the comma out of the file first.</p>
 
     <h3>Exercises with the same name</h3>
     <p>Lateral Raises on a machine and Lateral Raises with dumbbells are different exercises. The importer uses the name and the equipment together, so they stay apart. If you build your own spreadsheet, keep the equipment too.</p>
 
     <h3>Importing the same file twice</h3>
     <p>
-      A second import skips any workout with the same date and name as one already in the app, so a newer export adds only the new ones.
-      That has two side effects:
+      A second import doesn&rsquo;t duplicate workouts. It matches them by date and name, so a newer export adds only what&rsquo;s missing.
+      Three things to know:
     </p>
     <ul>
       <li>Two workouts with the same name on the same day become one.</li>
-      <li>If you skipped an exercise the first time, importing again won&rsquo;t add it to those workouts. Undo the first import, then import again and match it.</li>
+      <li>If you skipped an exercise the first time, import the same file again and match it. Its sets are added to the workouts from your first import.</li>
+      <li>If you&rsquo;ve changed those workouts since, the app may leave some sets out, and the preview says how many. To bring everything in, undo the first import and import the file again. That also removes your changes.</li>
     </ul>
     <p>Plans are different: importing the plans file twice makes a second copy of each plan. You can delete the extras in Profile &gt; Plans.</p>
 
