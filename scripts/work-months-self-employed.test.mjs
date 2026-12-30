@@ -30,3 +30,17 @@ it('2027 limits page: says how SGA and SSI treat self-employment, with each sour
 it('privacy policy names both kinds of amount', () => {
   assert.match(read('work-months/privacy/index.html').replace(/\s+/g, ' '), /gross pay or self-employed net earnings/);
 });
+
+it('app page: every trial work month rule names net self-employment earnings, in the text and the FAQ markup', () => {
+  const app = read('work-months/index.html');
+  assert.doesNotMatch(plain(app), /gross earnings|gross pay over|hours (of|in) self-employment/);
+  const faq = [...app.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).find((x) => x['@type'] === 'FAQPage');
+  const { name, acceptedAnswer } = faq.mainEntity.find((q) => /trial work month/.test(q.name));
+  const shown = plain(app.slice(app.indexOf(`<h3>${name}</h3>`)).match(/<p>([\s\S]*?)<\/p>/)[1]);
+  const rule = /if your gross pay from a job, or your net earnings from self-employment \(after business expenses\), is over \$1,270 in 2027 \(\$1,210 in 2026\), or if you work more than 80 hours in your business\./;
+  for (const text of [acceptedAnswer.text, shown]) assert.match(text, rule);
+  const body = plain(app.slice(app.indexOf('<body')));
+  assert.match(body, /gross pay from a job \(or net self-employment earnings\) over \$1,270/);
+  assert.match(body, /gross pay from a job, or net self-employment earnings, over that year’s trial work amount, or more than 80 hours in your business/);
+  assert.ok(app.includes('href="https://secure.ssa.gov/poms.nsf/lnx/0413010060"'));
+});

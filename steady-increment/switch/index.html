@@ -35,7 +35,7 @@
   <div class="doc-inner">
     <a class="backlink" href="/steady-increment/">&larr; Steady Increment</a>
     <h1>Switch without losing your history</h1>
-    <p class="updated">Import behaviour verified against real exports, 8&nbsp;September&nbsp;2026.</p>
+    <p class="updated">Import behaviour verified against real exports, 8&nbsp;September&nbsp;2026. Units and repeat imports updated 29&nbsp;December&nbsp;2026.</p>
 
     <p class="lede">
       The reason people do not change training apps is not the price. It is the
@@ -104,14 +104,19 @@
       invisibly. This one keys on name <em>and</em> equipment.
     </p>
 
-    <h3>Kilograms stay kilograms</h3>
+    <h3>Kilogram files are converted</h3>
     <p>
       A Strong or Hevy export with a kilogram column is converted if you use
-      pounds. So are kilometres. An Alpha Progression file is not converted: its
-      numbers come in as written, so <a href="/steady-increment/export-alpha-progression/#units">set
-      the app to kilograms first</a> if that is what you used. This sounds obvious and is exactly the kind of thing that goes
+      pounds. So are kilometres. An Alpha Progression file is converted to the
+      unit you use, whichever unit it is in, and the preview tells you which
+      it found. This sounds obvious and is exactly the kind of thing that goes
       wrong quietly &mdash; a 2.2&times; error across an entire history looks
       plausible on every individual screen.
+    </p>
+    <p>
+      Alpha Progression files imported before 29 December 2026 were not
+      converted. If your weights look wrong, <a href="/steady-increment/export-alpha-progression/#units">undo
+      that import and bring the file in again</a>.
     </p>
 
     <h3>Warm-ups do not become working sets</h3>
@@ -143,7 +148,9 @@
       Alpha Progression exports your whole history every time, so importing a
       July file and then an August one would otherwise duplicate everything
       before July. It does not: sessions are matched on the day and the workout
-      name, so an overlapping export adds only what is new.
+      name, so an overlapping export adds only what is new. If you skipped an exercise
+      the first time, import the file again and match it: its sets are added to
+      the workouts that import created.
     </p>
 
     <p style="margin-top:2.5rem">
