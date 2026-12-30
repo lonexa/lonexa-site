@@ -117,3 +117,23 @@ export function seasonsWithShows(days                , current        )         
   seasons.add(current);
   return [...seasons].sort((a, b) => b - a);
 }
+
+/** The last day of filing season, `MM-DD`. Until then last season is the one being added up. */
+const FILING_ENDS = '04-15';
+
+/**
+ * The season to open on, until one is picked.
+ *
+ * This one, with two exceptions at the turn of the year. A show that started
+ * last season and is still running stays in front of the vendor standing at it.
+ * And through 15 April a new season with nothing in it gives way to last
+ * season's shows, which are what January is for. The first show booked in the
+ * new season ends that.
+ */
+export function openingSeason(shows                                           , now     )         {
+  const current = seasonOf(now);
+  const last = shows.filter((s) => seasonOf(s.startsOn) === current - 1);
+  if (last.some((s) => s.endsOn >= now)) return current - 1;
+  const started = shows.some((s) => seasonOf(s.startsOn) === current);
+  return now.slice(5) <= FILING_ENDS && !started && last.length > 0 ? current - 1 : current;
+}
