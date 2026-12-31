@@ -52,5 +52,5 @@ export const APP_CODE = [
     generators: ['scripts/vest-ledger-basis.mjs'] },
   { repo: 'lonexa-work-months', branch: 'main', files: domain('work-months', 'rules'), generators: [] },
   { repo: 'exerciseapp', branch: 'master', files: [], generators: ['scripts/steady-increment-calculators.mjs'],
-    builds: ['types', 'rm', 'plates', 'increments', 'machine', 'autoregulation', 'stall', 'startingWeight', 'progression'].map((n) => ({ from: `mobile/src/engine/${n}.ts`, to: `assets/steady-increment/engine/${n}.js`, by: 'scripts/steady-increment-calculators.mjs', name: n })) },
+    builds: ['types', 'rm', 'plates', 'increments', 'machine', 'autoregulation', 'stall', 'startingWeight', 'progression', 'warmup'].map((n) => ({ from: `mobile/src/engine/${n}.ts`, to: `assets/steady-increment/engine/${n}.js`, by: 'scripts/steady-increment-calculators.mjs', name: n })) },
 ];

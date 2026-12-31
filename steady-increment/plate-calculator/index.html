@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Barbell Plate Calculator: Tick the Plates You Own (lb, kg)</title>
-<meta name="description" content="Enter a target weight and bar weight to see the plates for each side. Tick the plates you own, and if the exact weight can’t be made you get the nearest loads below and above.">
+<title>Barbell Plate Calculator and Warm-Up Sets (lb, kg)</title>
+<meta name="description" content="Enter a weight to see the plates for each side, using only the plates you own. Then plan your Warm-Up Sets, with weight, reps and plates for each. lb or kg.">
 <link rel="canonical" href="https://lonexa.ai/steady-increment/plate-calculator/">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Barbell Plate Calculator: Tick the Plates You Own (lb, kg)">
-<meta property="og:description" content="Enter a target weight and bar weight to see the plates for each side. Tick the plates you own, and if the exact weight can’t be made you get the nearest loads below and above.">
+<meta property="og:title" content="Barbell Plate Calculator and Warm-Up Sets (lb, kg)">
+<meta property="og:description" content="Enter a weight to see the plates for each side, using only the plates you own. Then plan your Warm-Up Sets, with weight, reps and plates for each. lb or kg.">
 <meta property="og:url" content="https://lonexa.ai/steady-increment/plate-calculator/">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -90,6 +90,34 @@
     </form>
     <p>Total weight includes the bar. Both sides get the same plates, and collars aren&rsquo;t counted. Nothing you type leaves this page.</p>
 
+    <h2 id="warm-up-sets">Warm-up sets</h2>
+    <p>Enter the weight you&rsquo;re working up to. These boxes and the ones above are the same, so changing one changes both.</p>
+    <form class="calc" id="warm-up" autocomplete="off">
+      <div class="calc-fields">
+        <div class="calc-field"><label for="warm-target">Working weight</label><input id="warm-target" type="text" inputmode="decimal" value="225"></div>
+        <fieldset><legend>Unit</legend><div class="units">
+          <label><input type="radio" name="unit" value="lb" checked><span>lb</span></label><label><input type="radio" name="unit" value="kg"><span>kg</span></label>
+        </div></fieldset>
+        <div class="calc-field"><label for="warm-bar">Bar weight</label><input id="warm-bar" type="text" inputmode="decimal" value="45"></div>
+        <div class="calc-field"><label for="warm-sets">Sets after the bar</label><select id="warm-sets"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+      </div>
+      <fieldset class="plates-owned"><legend>Plates you own (tap to change)</legend>
+        <div class="plate-list" id="warm-plates"><label class="plate"><input type="checkbox" name="plate" value="55"><span>55</span></label><label class="plate"><input type="checkbox" name="plate" value="45" checked><span>45</span></label><label class="plate"><input type="checkbox" name="plate" value="35" checked><span>35</span></label><label class="plate"><input type="checkbox" name="plate" value="25" checked><span>25</span></label><label class="plate"><input type="checkbox" name="plate" value="10" checked><span>10</span></label><label class="plate"><input type="checkbox" name="plate" value="5" checked><span>5</span></label><label class="plate"><input type="checkbox" name="plate" value="2.5" checked><span>2.5</span></label><label class="plate"><input type="checkbox" name="plate" value="1.25"><span>1.25</span></label><label class="plate"><input type="checkbox" name="plate" value="1"><span>1</span></label><label class="plate"><input type="checkbox" name="plate" value="0.5"><span>0.5</span></label></div>
+      </fieldset>
+      <div class="calc-out"><p class="calc-answer" id="warm-summary" aria-live="polite"><strong>4 warm-up sets</strong> before 225 lb.</p><div class="table-wrap" id="warm-rows"><table><thead><tr><th>Weight</th><th>Reps</th><th>Each side</th></tr></thead><tbody><tr><td class="num"><strong>45 lb</strong></td><td class="num">10</td><td>Empty bar</td></tr><tr><td class="num"><strong>90 lb</strong></td><td class="num">8</td><td>10 / 10 / 2.5</td></tr><tr><td class="num"><strong>135 lb</strong></td><td class="num">5</td><td>45</td></tr><tr><td class="num"><strong>180 lb</strong></td><td class="num">3</td><td>45 / 10 / 10 / 2.5</td></tr></tbody></table></div></div>
+      <noscript><p>The boxes need JavaScript. The examples below don&rsquo;t.</p></noscript>
+    </form>
+    <h3>How the sets are picked</h3>
+    <p>If your working weight is more than one and a half times the bar, the first set is the empty bar for 10 reps. With 3 sets after the bar, those are about 40%, 60% and 80% of your working weight, for 8, 5 and 3 reps. Each is rounded to a weight your plates can make, and any that would only repeat the one before is left out.</p>
+    <h3>Examples: 135, 225 and 315 lb</h3>
+    <p>With a 45 lb bar and standard plates. Each set is weight &times; reps, then the plates on each side.</p>
+    <ul id="warm-examples">
+      <li><strong>135 lb:</strong> 45 &times; 10 (empty bar), 55 &times; 8 (5), 80 &times; 5 (10 / 5 / 2.5), 110 &times; 3 (25 / 5 / 2.5).</li>
+      <li><strong>225 lb:</strong> 45 &times; 10 (empty bar), 90 &times; 8 (10 / 10 / 2.5), 135 &times; 5 (45), 180 &times; 3 (45 / 10 / 10 / 2.5).</li>
+      <li><strong>315 lb:</strong> 45 &times; 10 (empty bar), 125 &times; 8 (35 / 5), 190 &times; 5 (45 / 25 / 2.5), 250 &times; 3 (45 / 45 / 10 / 2.5).</li>
+    </ul>
+    <p>Our free Android app, <a href="https://play.google.com/store/apps/details?id=ai.lonexa.steadyincrement&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3Dsteady-increment-plate-calculator">Steady Increment</a>, plans the same sets from your working weight and logs them in one tap.</p>
+
     <h2>Doing it by hand</h2>
     <p>Take the bar off the total and halve what&rsquo;s left. That is the weight for each side. For 225 lb on a 45 lb bar: 225 &minus; 45 = 180, and half of 180 is 90, so two 45s a side.</p>
     <p>Starting with the biggest plate that fits works when you have a full set. With a few sizes missing it can stop short. With only 45s and 25s, 200 lb needs 77.5 a side. A 45 and a 25 make 185 lb in total, but three 25s make <strong>195 lb</strong>. This page tries every combination, so it finds the 195.</p>
@@ -149,5 +177,6 @@
 </div>
 
 <script type="module" src="/assets/steady-increment/plate-calculator.js"></script>
+<script type="module" src="/assets/steady-increment/warm-up.js"></script>
 </body>
 </html>

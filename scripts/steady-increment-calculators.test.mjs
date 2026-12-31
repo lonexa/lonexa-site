@@ -3,13 +3,19 @@
  * the sums, agreement with the app, odd input, and what the pages say.
  */
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { stripTypeScriptTypes } from 'node:module';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, it } from 'node:test';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { bestE1rm, e1rm } from '../assets/steady-increment/engine/rm.js';
 import { calculatePlates, defaultInventory, formatPlateLoad, inventoryFrom } from '../assets/steady-increment/engine/plates.js';
 import * as orm from '../assets/steady-increment/one-rep-max.js';
 import * as pl from '../assets/steady-increment/plate-calculator.js';
+import * as wu from '../assets/steady-increment/warm-up.js';
 import { convert, parseNumber, weightBox } from '../assets/steady-increment/units.js';
 import { FILES, appIsHere, browserFile } from './steady-increment-calculators.mjs';
 
@@ -142,6 +148,90 @@ describe('plates', () => {
   });
 });
 
+describe('warm-up sets', () => {
+  const plan = (target, more = {}) => wu.warmupPlan({ target, bar: '45', plates: pl.USUAL.lb, unit: 'lb', ...more });
+  const kg = { bar: '20', plates: pl.USUAL.kg, unit: 'kg' };
+  const sets = (p) => p.rows.map((r) => [r.weight, r.reps, formatPlateLoad(r.load)]);
+
+  it('gives the hand-worked sets', () => {
+    // 40%, 60% and 80% of 225 are 90, 135 and 180.
+    assert.deepEqual(sets(plan('225')), [[45, 10, 'bar only'], [90, 8, '10 / 10 / 2.5'], [135, 5, '45'], [180, 3, '45 / 10 / 10 / 2.5']]);
+    assert.deepEqual(sets(plan('100', kg)), [[20, 10, 'bar only'], [40, 8, '10'], [60, 5, '20'], [80, 3, '25 / 5']]);
+    assert.deepEqual(sets(plan('60')), [[50, 3, '2.5']], 'a light weight needs almost no warm-up');
+    assert.equal(wu.summaryHtml(plan('60')), '<strong>1 warm-up set</strong> before 60 lb.');
+  });
+
+  it('says so when there is nothing to plan', () => {
+    assert.match(wu.summaryHtml(plan('30')), /lighter than the empty bar/);
+    for (const t of ['45', '50']) assert.match(wu.summaryHtml(plan(t)), /No warm-up sets for/);
+    for (const t of ['', '0', '-5', 'abc', undefined, '99999']) assert.ok(plan(t).problem, `target ${t}`);
+    for (const bar of ['', '0', 'x']) assert.ok(plan('225', { bar }).problem, `bar ${bar}`);
+    assert.match(plan('225', { plates: [] }).problem, /Tick the plates/);
+    assert.ok(plan('225', { pairs: { 45: 'x' } }).problem);
+    for (const t of ['30', '45', '']) assert.equal(wu.setsHtml(plan(t)), '');
+  });
+
+  it('matches the app’s own source for every weight, set count and unit', { skip: !appIsHere && 'app repo not checked out' }, async () => {
+    const app = fileURLToPath(new URL('../../exerciseapp/', import.meta.url));
+    const dir = mkdtempSync(join(tmpdir(), 'warm-up-'));
+    try {
+      for (const f of ['types', 'increments', 'plates', 'warmup']) {
+        const ts = execFileSync('git', ['-C', app, 'show', `origin/master:mobile/src/engine/${f}.ts`], { encoding: 'utf8' });
+        writeFileSync(join(dir, `${f}.mjs`), stripTypeScriptTypes(ts).replace(/from '\.\/(\w+)'/g, "from './$1.mjs'"));
+      }
+      const from = (f) => import(pathToFileURL(join(dir, `${f}.mjs`)));
+      const [{ generateWarmup }, { defaultIncrementFor }, plates] = await Promise.all([from('warmup'), from('increments'), from('plates')]);
+      const compare = (unit, target, count) => {
+        const p = plan(String(target), { sets: String(count), ...(unit === 'kg' ? kg : {}) });
+        const rack = plates.defaultInventory(unit);
+        const want = generateWarmup({ workingWeight: target, increment: defaultIncrementFor('barbell', unit), count })
+          .map((s) => [s.weight, s.reps, plates.formatPlateLoad(plates.calculatePlates(s.weight, rack))]);
+        assert.deepEqual(p.rows ? sets(p) : [], want, `${target} ${unit}, ${count} sets`);
+        return want.length;
+      };
+      for (const [unit, target, n] of [['lb', 30, 0], ['lb', 45, 0], ['lb', 60, 1], ['lb', 95, 3], ['lb', 135, 4], ['lb', 225, 4], ['lb', 315, 4], ['kg', 60, 4], ['kg', 100, 4]]) {
+        assert.equal(compare(unit, target, wu.SETS), n, `${target} ${unit}`);
+      }
+      for (let count = 1; count <= wu.MOST_SETS; count++) {
+        for (let t = 5; t <= 700; t += 2.5) compare('lb', t, count);
+        for (let t = 5; t <= 320; t += 1.25) compare('kg', t, count);
+      }
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('with few plates, every set can be loaded, gets heavier and stays under the working weight', () => {
+    for (const [plates, pairs] of [[[45, 25], {}], [[45, 25, 10, 5, 2.5], { 45: '1', 25: '1', 10: '1', 5: '1', 2.5: '1' }], [[45, 10, 0.5], { 0.5: '2' }], [[45], { 45: '0' }]]) {
+      const counts = Object.fromEntries(Object.entries(pairs).map(([k, v]) => [k, Number(v)]));
+      for (let t = 45; t <= 400; t += 5) for (const n of ['1', '3', '5']) {
+        const p = plan(String(t), { plates, pairs, sets: n });
+        let last = 0;
+        for (const r of p.rows) {
+          assert.equal(calculatePlates(r.weight, inventoryFrom(45, plates, counts)).shortfall, 0);
+          assert.ok(r.weight > last && r.weight < t, `${t}: ${r.weight} after ${last}`);
+          last = r.weight;
+        }
+      }
+    }
+    assert.match(wu.summaryHtml(plan('225', { pairs: { 2.5: '0', 10: '0', 5: '1' } })), /only a few/);
+  });
+
+  it('the page starts on the code’s answer, shows its examples, and is linked from the other two calculators', () => {
+    const page = read('steady-increment/plate-calculator/index.html');
+    for (const part of [wu.summaryHtml(plan('225')), wu.setsHtml(plan('225'))]) assert.ok(page.includes(part));
+    for (const t of ['135', '225', '315']) assert.ok(page.includes(`<li>${wu.exampleHtml(plan(t))}</li>`), t);
+    assert.ok(page.includes(`<option selected>${wu.SETS}</option>`));
+    assert.ok(page.indexOf('id="plates"') < page.indexOf('id="warm-up-sets"'), 'the plate calculator comes first');
+    const title = page.match(/<title>(.*?)<\/title>/)[1];
+    assert.ok(title.length < 60 && title.includes('Warm-Up Sets'));
+    assert.match(page, /<meta name="description" content="[^"]*Warm-Up Sets/);
+    const part = page.split('id="warm-up-sets"')[1].split('<h2>')[0];
+    assert.equal(part.match(/Steady Increment/g).length, 1);
+    for (const s of ['progressive-overload', 'one-rep-max']) assert.ok(read(`steady-increment/${s}-calculator/index.html`).includes('href="/steady-increment/plate-calculator/#warm-up-sets"'), s);
+  });
+});
+
 describe('units', () => {
   it('reads what people type', () => {
     assert.deepEqual(['225', ' 102,5 ', '1,000', '2.5', '.5'].map(parseNumber), [225, 102.5, 1000, 2.5, 0.5]);
@@ -184,8 +274,10 @@ describe('the pages', () => {
   for (const [slug, page] of Object.entries(pages)) {
     it(`${slug}: one tagged Play button, free, linked, nothing sent or stored`, () => {
       const links = page.match(/href="https:\/\/play\.google\.com[^"]*"/g);
-      assert.equal(links.length, 1);
-      assert.ok(links[0].endsWith(`steady-increment-${slug}"`));
+      // The plate calculator's warm-up part also names the app once, in a sentence.
+      assert.equal(links.length, slug === 'plate-calculator' ? 2 : 1);
+      assert.equal(page.match(/class="cta"/g).length, 1);
+      for (const l of links) assert.ok(l.endsWith(`steady-increment-${slug}"`));
       assert.match(page, /Every feature is free/);
       const other = Object.keys(pages).find((s) => s !== slug);
       for (const to of [`${other}/`, '', 'progressive-overload-app/', 'switch/', 'vs-hevy/', 'vs-alpha-progression/']) assert.ok(page.includes(`href="/steady-increment/${to}"`), to);
@@ -202,6 +294,6 @@ describe('the pages', () => {
   }
 
   it('the scripts send and store nothing', () => {
-    for (const f of ['one-rep-max', 'plate-calculator', 'units']) assert.doesNotMatch(read(`assets/steady-increment/${f}.js`), /fetch|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|cookie/);
+    for (const f of ['one-rep-max', 'plate-calculator', 'warm-up', 'units']) assert.doesNotMatch(read(`assets/steady-increment/${f}.js`), /fetch|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|cookie/);
   });
 });
