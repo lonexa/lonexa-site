@@ -119,6 +119,7 @@ export const TOPICS = [
       ['/daycare-dollars/fsa-receipt/', 'Daycare receipt for an FSA claim', 'What it must show, with a template to print.'],
       ['/daycare-dollars/is-daycare-tax-deductible/', 'Is daycare tax deductible?', 'Five questions, and what the credit and a dependent care FSA each cover.'],
       ['/daycare-dollars/provider-statement/', 'Year-end daycare statement', 'A printable form for a provider to give parents.'],
+      ['/daycare-dollars/form-w-10/', 'Form W-10: get your daycare’s tax ID', 'A note to ask with, and what to do if the provider won’t answer.'],
       ['/daycare-dollars/daycare-expenses-turbotax/', 'Where to enter daycare costs in TurboTax', 'Also FreeTaxUSA and TaxAct, and how to check Form 2441.'],
     ],
   },

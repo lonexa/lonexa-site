@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Hand-written page. Every tax fact comes from the irs.gov pages in the Sources section.
+     The disclaimer is the app's, word for word, plus one line.
+     scripts/daycare-dollars-form-w-10.test.mjs checks it. -->
+<title>Form W-10: how parents get a daycare&rsquo;s tax ID</title>
+<meta name="description" content="What IRS Form W-10 is for, who fills in which part, a free note to ask your daycare for its tax ID, and what to do if the provider won&rsquo;t give it. Not an IRS site.">
+<link rel="canonical" href="https://lonexa.ai/daycare-dollars/form-w-10/">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Form W-10: how parents get a daycare&rsquo;s tax ID">
+<meta property="og:description" content="Who fills in which part, a note to send your provider, and what to do if they don&rsquo;t answer.">
+<meta property="og:url" content="https://lonexa.ai/daycare-dollars/form-w-10/">
+<meta property="og:image" content="https://lonexa.ai/assets/daycare-dollars/5-providers.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .request h3 { margin-top: 0; }
+  .request .calc-fields { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+  .doc .note ol { padding-left: 1.75rem; }
+  .doc .note li::marker { font-family: inherit; color: inherit; }
+  .note { background: #fff; border: 1px solid var(--rule); margin-top: 1rem; padding: 1rem 1.125rem; overflow-wrap: anywhere; }
+  .note p, .note ol { margin: 0 0 0.75rem; }
+  .note .fill:empty { display: inline-block; width: 9rem; max-width: 100%; border-bottom: 1px solid var(--ink); }
+  .note .fill.short:empty { width: 4rem; }
+  .note .private { font-size: 0.875rem; margin: 0; }
+  .request-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+  .request-actions button { font: inherit; padding: 0.625rem 1.125rem; border: 1px solid var(--ink); border-radius: 2px; background: var(--ink); color: #fff; cursor: pointer; }
+  .request-actions button.second { background: transparent; color: var(--ink); }
+  .sign { display: none; }
+  @media print {
+    @page { size: letter portrait; margin: 0.8in; }
+    .masthead, footer, .doc-inner > :not(.request), .request > :not(.note) { display: none; }
+    .shell, .doc, .doc-inner { padding: 0; margin: 0; max-width: none; }
+    .request, .note { border: 0; background: #fff; margin: 0; padding: 0; }
+    .note .sign { display: block; border-top: 1px solid #000; margin: 3rem 0 1.5rem; padding-top: 0.25rem; font-size: 0.875rem; }
+  }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Form W-10: how parents get a daycare's tax ID",
+  "datePublished": "2027-01-05",
+  "url": "https://lonexa.ai/daycare-dollars/form-w-10/",
+  "image": "https://lonexa.ai/assets/daycare-dollars/5-providers.png",
+  "author": { "@type": "Organization", "name": "Lonexa LLC", "url": "https://lonexa.ai" },
+  "publisher": { "@type": "Organization", "name": "Lonexa LLC", "url": "https://lonexa.ai" }
+}
+</script>
+</head>
+<body class="clear-labels">
+
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
+    <nav>
+      <a href="/daycare-dollars/">Daycare Dollars</a>
+      <a href="#request">Request note</a>
+      <a href="/daycare-dollars/privacy/">Privacy</a>
+    </nav>
+  </header>
+</div>
+
+<div class="shell doc">
+  <div class="doc-inner">
+    <a class="backlink" href="/daycare-dollars/">&larr; Daycare Dollars</a>
+    <aside class="gov-disclaimer" role="note" aria-label="Disclaimer">
+      <strong>Disclaimer:</strong> Daycare Dollars is not a government app. It has no affiliation with the IRS, the U.S. Treasury or any government agency, or with any FSA administrator or employer. It files nothing for you, and its credit figures are estimates, not tax advice. This page is not a government site, is not affiliated with the IRS and is not tax advice. <a href="#sources">Sources&nbsp;&darr;</a>
+    </aside>
+    <h1>Form W-10: how to get your daycare&rsquo;s tax ID</h1>
+
+    <p class="lede" data-answer>Form W-10 is the IRS form a parent can use to get a care provider&rsquo;s correct name, address and taxpayer ID, which Form 2441 asks for. <strong>The provider fills in and signs Part I, you fill in Part II only if you leave the form with them to return later, and you keep the finished form</strong> instead of sending it in with your tax return.</p>
+
+    <p><a class="cta" href="https://www.irs.gov/pub/irs-pdf/fw10.pdf">Open Form W-10 on irs.gov (PDF) &rarr;</a></p>
+    <p class="small">The current version is one page, marked &ldquo;Rev. October 2020.&rdquo; We checked on December 30, 2026.</p>
+
+    <h2>When you need it</h2>
+    <p>You need each provider&rsquo;s details if you plan to claim the child and dependent care credit, or if you get benefits from a dependent care plan at work. W-10 is one way to get them, not the only one: see <a href="#proof">what else the IRS accepts</a>.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Paper</th><th>Who fills it in</th><th>Where it goes</th></tr></thead>
+        <tbody>
+          <tr><td>Form W-10</td><td>The provider, plus Part II by you if you leave it with them</td><td>Your records</td></tr>
+          <tr><td><a href="https://www.irs.gov/forms-pubs/about-form-2441">Form 2441</a></td><td>You</td><td>The IRS, with your tax return</td></tr>
+          <tr><td><a href="/daycare-dollars/provider-statement/">Year-end statement</a> (not an IRS form)</td><td>The provider</td><td>Your records. It shows the amount you paid, which W-10 has no space for.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>A note to ask your provider</h2>
+    <p>Fill in the four boxes, then copy or print the note. What you type stays on this page: it isn&rsquo;t sent or saved.</p>
+    <p><strong>Never send a Social Security number by plain text or email,</strong> and ask your provider not to either. For a sitter or anyone else who works as a sole proprietor, that number is the tax ID W-10 asks for, so the note asks for the form by hand or in a sealed envelope.</p>
+    <form class="calc request" id="request" autocomplete="off">
+      <h3>Request note</h3>
+      <div class="calc-fields">
+        <div class="calc-field"><label for="q-provider">Provider&rsquo;s name</label><input id="q-provider" type="text"></div>
+        <div class="calc-field"><label for="q-child">Child&rsquo;s name</label><input id="q-child" type="text"></div>
+        <div class="calc-field"><label for="q-year">Year of care</label><input id="q-year" type="text" inputmode="numeric" maxlength="4"></div>
+        <div class="calc-field"><label for="q-date">Reply by</label><input id="q-date" type="date"></div>
+      </div>
+      <div class="note" id="note">
+        <p>To: <span class="fill" data-fill="provider"></span></p>
+        <p>I need your details for my tax return, for the care you gave <span class="fill" data-fill="child"></span> in <span class="fill short" data-fill="year"></span>. IRS Form 2441 asks me for them. Please give me these by <span class="fill" data-fill="date"></span>:</p>
+        <ol>
+          <li>Your name or business name</li>
+          <li>Your address</li>
+          <li>Your taxpayer ID: a Social Security number or ITIN for an individual or sole proprietor, or an EIN for any other business</li>
+        </ol>
+        <p>You can do this by filling in and signing Part I of IRS Form W-10: https://www.irs.gov/pub/irs-pdf/fw10.pdf</p>
+        <p>If you are a tax-exempt 501(c)(3) organization, write &ldquo;tax-exempt&rdquo; in place of the number.</p>
+        <p>Please give me the form in person or in a sealed envelope. Please don&rsquo;t send a Social Security number by text or email.</p>
+        <p>Thank you</p>
+        <p class="sign">Parent or guardian&rsquo;s name and date</p>
+        <p class="private">This is a private request from a parent. It is not from the IRS and is not an IRS form.</p>
+      </div>
+    </form>
+    <p class="request-actions"><button type="button" id="q-copy">Copy the note</button> <button type="button" class="second" id="q-print">Print the note</button> <span id="q-status" role="status"></span></p>
+
+    <h2 id="proof">What else the IRS accepts as proof</h2>
+    <p>If a name, address or number on your Form 2441 is wrong, you can lose the credit, and the tax break on benefits from work, unless you can show the IRS you used &ldquo;due diligence&rdquo; to get it right. Getting and keeping <strong>any one</strong> of these shows it:</p>
+    <ul>
+      <li>a Form W-10 properly completed by the provider</li>
+      <li>a copy of the provider&rsquo;s Social Security card</li>
+      <li>a recently printed letterhead or printed invoice showing the provider&rsquo;s name, address and taxpayer ID</li>
+      <li>if the provider is your employer&rsquo;s dependent care plan, a copy of the statement your employer gave you under the plan</li>
+      <li>if the provider is your household employee and gave you a completed Form W-4 to have income tax withheld, a copy of that W-4</li>
+    </ul>
+    <p>So if your daycare&rsquo;s recently printed invoice already shows all three details, keep that. You don&rsquo;t need a W-10 as well.</p>
+
+    <h2 id="refuses">If the provider refuses or doesn&rsquo;t answer</h2>
+    <ol>
+      <li><strong>Ask for something else on that list.</strong> A printed invoice may be easier for them than a form.</li>
+      <li><strong>Tell them the rule.</strong> The W-10 instructions say a provider has to give you a valid number even if they don&rsquo;t have to file a return. One who doesn&rsquo;t can be charged a penalty, unless there is reasonable cause.</li>
+      <li><strong>Fill in what you have.</strong> Put what you know on Form 2441, such as the provider&rsquo;s name and address. Don&rsquo;t guess a number.</li>
+      <li><strong>Write &ldquo;See Attached Statement&rdquo;</strong> on any line you can&rsquo;t complete.</li>
+      <li><strong>Attach a statement to your return</strong> explaining that you asked and the provider didn&rsquo;t give you the information.</li>
+    </ol>
+    <p>Our own tip, not an IRS rule: keep a dated copy of your request note, so you can show when you asked.</p>
+
+    <h2 id="tax-exempt">If the provider is tax-exempt</h2>
+    <p>Some daycares are run by a church, a school or a charity. A tax-exempt 501(c)(3) organization doesn&rsquo;t have to give you its number, and the penalty doesn&rsquo;t apply to it.</p>
+    <ul>
+      <li><strong>On Form W-10,</strong> it still fills in its name and address, and writes &ldquo;tax-exempt&rdquo; in the space for the number.</li>
+      <li><strong>On Form 2441,</strong> you enter its name and address, and &ldquo;Tax-Exempt&rdquo; on line 1c.</li>
+    </ul>
+
+    <h2>Once you have the details</h2>
+    <p>Put the form with your tax records. Next, see <a href="/daycare-dollars/daycare-expenses-turbotax/">where the numbers go in TurboTax, FreeTaxUSA and TaxAct</a>. If you claim from a dependent care FSA, that takes a <a href="/daycare-dollars/fsa-receipt/">receipt with the dates of care</a> as well.</p>
+    <p>Do you run the daycare? Our <a href="/daycare-dollars/provider-statement/">year-end statement for providers</a> gives each family your details and the total they paid on one page.</p>
+    <p>To keep the year&rsquo;s payments, receipt photos and provider details together for next January, there is <a href="/daycare-dollars/">Daycare Dollars</a>, our Android app. It is free for one child and one provider, with no ads and no account. Pro is one US$5.99 payment, not a subscription.</p>
+    <p><a class="cta" href="https://play.google.com/store/apps/details?id=ai.lonexa.daycaredollars&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3Ddaycare-dollars-form-w-10">Get it on Google Play &rarr;</a></p>
+
+    <section id="sources">
+      <h2>Sources</h2>
+      <p>All from the IRS, read on December 30, 2026:</p>
+      <ul class="source-list">
+        <li>About Form W-10, what it is for and the current revision: <a href="https://www.irs.gov/forms-pubs/about-form-w-10">https://www.irs.gov/forms-pubs/about-form-w-10</a></li>
+        <li>Form W-10 (Rev. October 2020) and its instructions, who fills in each part, the penalty, accepted proof, tax-exempt providers: <a href="https://www.irs.gov/pub/irs-pdf/fw10.pdf">https://www.irs.gov/pub/irs-pdf/fw10.pdf</a></li>
+        <li>Instructions for Form 2441 (2026), lines 1a to 1e and a provider who doesn&rsquo;t give the information: <a href="https://www.irs.gov/instructions/i2441">https://www.irs.gov/instructions/i2441</a></li>
+        <li>About Form 2441: <a href="https://www.irs.gov/forms-pubs/about-form-2441">https://www.irs.gov/forms-pubs/about-form-2441</a></li>
+        <li>Publication 503 (2025 edition, the newest on that date), a provider who refuses, and churches and schools as tax-exempt providers: <a href="https://www.irs.gov/publications/p503">https://www.irs.gov/publications/p503</a></li>
+      </ul>
+    </section>
+  </div>
+</div>
+
+<div class="shell">
+  <footer>
+    <span>&copy; 2026 Lonexa LLC. A Kentucky limited liability company.</span>
+    <span>
+      <a href="/guides/">All guides</a> &nbsp;&middot;&nbsp;
+      <a href="/daycare-dollars/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
+      <a href="/daycare-dollars/terms/">Terms</a>
+    </span>
+  </footer>
+</div>
+
+<script type="module" src="/assets/daycare-dollars/form-w-10.js"></script>
+</body>
+</html>
