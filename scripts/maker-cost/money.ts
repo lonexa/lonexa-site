@@ -10,8 +10,16 @@
  * Pure: no React, no React Native. Tested with node --test.
  */
 
+import { commaDecimals, firstCurrency, language, locale } from '../i18n/index.ts';
+
 /** A short list for the picker. Any ISO 4217 code typed in Settings also works. */
 export const COMMON_CURRENCIES = ['USD', 'CAD', 'GBP', 'EUR', 'AUD', 'NZD'] as const;
+
+/** The currencies on the picker: the phone's own come first in Portuguese. */
+export function currencyChoices(): readonly string[] {
+  if (language() !== 'pt') return COMMON_CURRENCIES;
+  return firstCurrency() === 'EUR' ? ['EUR', 'BRL', 'USD'] : ['BRL', 'EUR', 'USD'];
+}
 
 /** Round half away from zero to a whole cent. */
 export function roundCents(cents: number): number {
@@ -33,11 +41,12 @@ export function isCurrencyCode(code: string): boolean {
 const formatters = new Map<string, Intl.NumberFormat | null>();
 
 function formatterFor(currency: string, maximumFractionDigits: number): Intl.NumberFormat | null {
-  const key = `${currency}/${maximumFractionDigits}`;
+  const words = language() === 'pt' ? locale() : undefined; // English follows the phone, as before
+  const key = `${words ?? ''}/${currency}/${maximumFractionDigits}`;
   let f = formatters.get(key);
   if (f === undefined) {
     try {
-      f = new Intl.NumberFormat(undefined, { style: 'currency', currency, minimumFractionDigits: 2, maximumFractionDigits });
+      f = new Intl.NumberFormat(words, { style: 'currency', currency, minimumFractionDigits: 2, maximumFractionDigits });
     } catch {
       f = null;
     }
@@ -80,7 +89,10 @@ export function formatUnitCost(cents: number, currency = 'USD'): string {
  */
 export function parseMoney(input: string): number | null {
   // Drop spaces and currency symbols; any letter left over means it is not a number.
-  const s = input.trim().replace(/[^\p{L}\d.,-]/gu, '');
+  const s = input
+    .trim()
+    .replace(/^[A-Z]{1,2}\$/i, '') // "R$ 12,50", "US$ 12.50"
+    .replace(/[^\p{L}\d.,-]/gu, '');
   if (s === '') return null;
   if (/\p{L}/u.test(s)) return Number.NaN;
   const n = parseDecimal(s);
@@ -88,26 +100,63 @@ export function parseMoney(input: string): number | null {
   return roundCents(n * 100);
 }
 
-/** "2.5", "2,5", "1,000.5" -> number. Empty -> null. Garbage -> null. */
+/**
+ * Money, counts, minutes and percentages: "2.5", "2,5", "1,000", "1,000.5" ->
+ * number. Empty -> null. Garbage -> null.
+ *
+ * A comma before exactly three digits groups thousands, on any phone that is
+ * not in Portuguese: nobody types a price, a batch or a markup to a thousandth.
+ */
 export function parseDecimal(input: string): number | null {
+  return read(input, false);
+}
+
+/**
+ * An amount of material, where "1,250" may be 1250 beads or 1.25 kg. The phone
+ * decides: one that writes 1,5 for one and a half means 1.25. `readAs` tells
+ * the person which it was.
+ */
+export function parseQty(input: string): number | null {
+  return read(input, commaDecimals());
+}
+
+/** What `parseQty` made of text that could mean two numbers, to show by the box. Null when there is only one. */
+export function readAs(input: string): number | null {
+  return language() !== 'pt' && /^[1-9]\d{0,2},\d{3}$/.test(input.trim()) ? parseQty(input) : null;
+}
+
+/** `lone`: a single comma is a decimal one, even before three digits. */
+function read(input: string, lone: boolean): number | null {
   let s = input.trim();
   if (s === '') return null;
-  // "1,000.50" -> thousands comma; "2,5" -> decimal comma.
-  if (s.includes('.') && s.includes(',')) s = s.replace(/,/g, '');
-  else s = s.replace(',', '.');
+  if (language() === 'pt') {
+    // In Portuguese a dot groups thousands: "1.000,50" and "1.500". A lone "2.5" is still two and a half, for keypads without a comma.
+    if (/^\d{1,3}(\.\d{3})+,\d*$/.test(s) || /^[1-9]\d{0,2}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+    // "1,000.50" -> thousands comma; "2,5" -> decimal comma.
+    if (s.includes('.') && s.includes(',')) s = s.replace(/,/g, '');
+    else s = s.replace(',', '.');
+  } else if (lone && /^-?\d*,\d*$/.test(s)) s = s.replace(',', '.');
+  else if (/^-?[1-9]\d{0,2}(,\d{3})+(\.\d*)?$/.test(s)) s = s.replace(/,/g, '');
+  else if (/^-?(0*,\d*|\d+,\d{0,2})$/.test(s)) s = s.replace(',', '.');
+  // Any comma still here is in a wrong place ("1,00,0"), and the text is refused.
   if (!/^-?\d*\.?\d+$|^-?\d+\.$/.test(s)) return null;
   const n = Number(s);
   return Number.isFinite(n) ? n : null;
 }
 
+/** A plain number's text with the decimal mark of the phone's language. */
+function decimal(text: string): string {
+  return language() === 'pt' ? text.replace('.', ',') : text;
+}
+
 /** Cents back to the plain text a field shows when editing: 1250 -> "12.50". */
 export function centsToInput(cents: number | null | undefined): string {
   if (cents === null || cents === undefined) return '';
-  return (cents / 100).toFixed(2);
+  return decimal((cents / 100).toFixed(2));
 }
 
 /** A quantity for display: 0.5 -> "0.5", 2 -> "2", 0.16666 -> "0.167". */
 export function formatQty(q: number): string {
   if (Number.isInteger(q)) return String(q);
-  return String(Math.round(q * 1000) / 1000);
+  return decimal(String(Math.round(q * 1000) / 1000));
 }

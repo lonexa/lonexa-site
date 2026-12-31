@@ -88,13 +88,18 @@ export function parseMoney(input: string): number | null {
   return roundCents(n * 100);
 }
 
-/** "2.5", "2,5", "1,000.5" -> number. Empty -> null. Garbage -> null. */
+/**
+ * "2.5", "2,5", "1,000", "1,000.5" -> number. Empty -> null. Garbage -> null.
+ *
+ * Only money is read with this, so a comma before exactly three digits groups
+ * thousands: nobody counts a tenth of a cent. "0,125" is still an eighth. Any
+ * other comma has to be a decimal one ("2,5", "12,50"); "1,00,0" is refused.
+ */
 export function parseDecimal(input: string): number | null {
   let s = input.trim();
   if (s === '') return null;
-  // "1,000.50" -> thousands comma; "2,5" -> decimal comma.
-  if (s.includes('.') && s.includes(',')) s = s.replace(/,/g, '');
-  else s = s.replace(',', '.');
+  if (/^-?[1-9]\d{0,2}(,\d{3})+(\.\d*)?$/.test(s)) s = s.replace(/,/g, '');
+  else if (/^-?(0*,\d*|\d+,\d{0,2})$/.test(s)) s = s.replace(',', '.');
   if (!/^-?\d*\.?\d+$|^-?\d+\.$/.test(s)) return null;
   const n = Number(s);
   return Number.isFinite(n) ? n : null;
