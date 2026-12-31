@@ -65,6 +65,9 @@ describe('Google Play names', () => {
     ['vest-ledger', 'adjusted-cost-basis-etrade-fidelity-schwab/', 'Once installed, it is called Vest Ledger on your phone.'],
     ['vest-ledger', 'form-3922/', 'Once installed, it is called Vest Ledger on your phone.'],
     ['vest-ledger', 'best-rsu-tracker-app/', 'On your phone it is called Vest Ledger.'],
+    ['repair-count', '', 'Once installed, the app is called Repair Count on your phone.'],
+    ['repair-count', 'lemon-law-by-state/', 'Once installed, it is called Repair Count on your phone.'],
+    ['repair-count', 'dealership-has-had-my-car-for-a-month/', 'Once installed, it is called Repair Count on your phone.'],
     ['tallyvend', 'vending-machine-management-software/', 'On the phone the app is called Tallyvend.'],
   ]) {
     it(`/${slug}/${topic} leads with the Google Play name and gives the installed name once`, () => {
@@ -76,7 +79,7 @@ describe('Google Play names', () => {
       const left = page
         .replace(installed, '')
         .replace(`"alternateName": "${name}"`, '')
-        .replace(`<strong>Disclaimer:</strong> ${name} is not a government app.`, '');
+        .replace(`<strong>Disclaimer:</strong> ${name} is not a government app`, '');
       assert.ok(!left.includes(name), `still says ${name}`);
     });
   }

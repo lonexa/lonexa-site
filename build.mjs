@@ -166,6 +166,7 @@ const APPS = [
     slug: 'repair-count',
     play: 'live',
     name: 'Repair Count',
+    storeName: 'Lemon Law & Car Repair Tracker',
     docs: ['privacy', 'terms', 'sources'],
   },
   {

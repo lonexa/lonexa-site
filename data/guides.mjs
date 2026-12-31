@@ -90,6 +90,7 @@ export const TOPICS = [
       ['/steady-increment/smith-machine-bar-weight/', 'Smith machine bar weight', 'By brand and model, and how to weigh one with no label.'],
       ['/steady-increment/progressive-overload-app/', 'A free progressive overload app', 'How Steady Increment picks your next set.'],
       ['/steady-increment/switch/', 'Switch from Alpha Progression, Strong or Hevy', 'Bring your training history with you.'],
+      ['/steady-increment/export-alpha-progression/', 'Export your data from Alpha Progression', 'Where the export is, what’s in the file, and how to open it in Excel or Google Sheets.'],
       ['/steady-increment/vs-hevy/', 'Steady Increment and Hevy compared', 'What each does, and when Hevy is the better pick.'],
       ['/steady-increment/vs-alpha-progression/', 'Steady Increment and Alpha Progression compared', 'Price, progression and moving your history.'],
     ],
@@ -152,9 +153,10 @@ export const TOPICS = [
     ],
   },
   {
-    id: 'lemon-law', heading: 'Cars that keep going back for repair', app: 'repair-count', appName: 'Repair Count',
+    id: 'lemon-law', heading: 'Cars that keep going back for repair', app: 'repair-count', appName: 'Lemon Law & Car Repair Tracker',
     note: 'Lonexa is not a government agency, and these pages are not legal advice.',
     items: [
+      ['/repair-count/lemon-law-by-state/', 'Lemon law by state', 'How many repairs and days in the shop 46 states and D.C. look for on a new car.'],
       ['/repair-count/dealership-has-had-my-car-for-a-month/', 'Count your car’s days in the shop', 'Add up the days beside your state’s lemon law number.'],
       ['/repair-count/sources/', 'Lemon law numbers by state', 'The official page behind each state’s repair and day counts.'],
     ],
