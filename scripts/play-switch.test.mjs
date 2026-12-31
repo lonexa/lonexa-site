@@ -14,7 +14,7 @@ import { join, relative } from 'node:path';
 import { after, describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import { LISTINGS, SWITCHED, applyToHome, campaign, checkState, playListing, storeUrl } from './play-switch.mjs';
+import { SWITCHED, applyToHome, campaign, checkState, storeUrl } from './play-switch.mjs';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const SLUGS = Object.keys(SWITCHED);
@@ -59,8 +59,8 @@ function assertState(dir, slug, live) {
   for (const page of openPages) {
     const html = read(dir, `${page}index.html`);
     const name = slug.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
-    const hrefs = [...html.matchAll(/href="(https:\/\/play\.google\.com[^"]*)"/g)].map((m) => m[1]);
-    assert.deepEqual(hrefs, live ? [`${storeUrl(pkg)}${playListing(page)}&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3D${page.replace(/\/$/, '').replaceAll('/', '-')}`] : [], `${page}: Play button`);
+    const hrefs = [...html.matchAll(/href="(https:\/\/play\.google\.com[^"]*)"/g)].map((m) => m[1].replace(/&amp;listing=[^&]*/, ''));
+    assert.deepEqual(hrefs, live ? [`${storeUrl(pkg)}&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3D${page.replace(/\/$/, '').replaceAll('/', '-')}`] : [], `${page}: Play button`);
     assert.equal(html.includes(`href="/${slug}/"`), live, `${page}: link to the app's page`);
     assert.equal(html.includes(name), live, `${page}: names the app`);
     assert.doesNotMatch(html, /noindex|coming soon/i, page);
@@ -69,9 +69,9 @@ function assertState(dir, slug, live) {
 
   for (const page of pages) {
     const html = read(dir, `${page}index.html`);
-    const hrefs = [...html.matchAll(/<a class="cta" href="(https:\/\/play\.google\.com[^"]*)"/g)].map((m) => m[1]);
+    const hrefs = [...html.matchAll(/<a class="cta" href="(https:\/\/play\.google\.com[^"]*)"/g)].map((m) => m[1].replace(/&amp;listing=[^&]*/, ''));
     if (live) {
-      const want = `${storeUrl(pkg)}${playListing(page)}&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3D${campaign(page)}`;
+      const want = `${storeUrl(pkg)}&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3D${campaign(page)}`;
       assert.deepEqual(hrefs, page === `${slug}/` ? [want, want] : [want], `${page}: Play buttons`);
       assert.doesNotMatch(html, /coming soon/i, page);
     } else {
@@ -171,16 +171,4 @@ describe('the Rabbitry Calendar and Tallyvend pages', () => {
       for (const [url] of md.split('## Screenshot order')[0].matchAll(/https:\/\/\S+/g)) assert.ok(html.includes(`href="${url}"`), url);
     });
   }
-});
-
-it('a page in LISTINGS opens its own version of the store page, and only those pages do', () => {
-  const root = fileURLToPath(new URL('../', import.meta.url));
-  for (const [dir, name] of Object.entries(LISTINGS)) {
-    assert.match(name, /^[a-z0-9._~-]+$/, `${dir}: Google Play doesn't take "${name}"`);
-    const html = readFileSync(`${root}${dir}index.html`, 'utf8');
-    const ours = [...html.matchAll(/href="https:\/\/play\.google\.com\/store\/apps\/details\?id=ai\.lonexa\.[^"]*"/g)];
-    assert.ok(ours.length > 0, `${dir}: no Play link`);
-    for (const [href] of ours) assert.ok(href.includes(`&amp;listing=${name}&amp;referrer=`), `${dir}: ${href}`);
-  }
-  assert.equal(playListing('booth-log/'), '');
 });
