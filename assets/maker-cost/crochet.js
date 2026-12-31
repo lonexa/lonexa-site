@@ -6,6 +6,10 @@
  */
 import { costOf, suggestedPrice } from './domain/cost.js';
 import { parseDecimal, parseMoney } from './domain/money.js';
+import { setLocale } from './i18n/index.js';
+
+// The page is English, so the app's code reads numbers as English whatever the browser speaks.
+setLocale('en-US');
 
 const usd = (cents) => `$${(cents / 100).toFixed(2)}`;
 

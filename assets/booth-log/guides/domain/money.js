@@ -14,6 +14,8 @@
                            
 
 const CENTS_RE = /^-?\d*(?:[.,]\d{0,2})?$/;
+/** Commas that group thousands: "1,000", "12,500.50". */
+const GROUPED_RE = /^-?[1-9]\d{0,2}(?:,\d{3})+(?:\.\d{0,2})?$/;
 
 /**
  * Read a typed amount into cents, or null if it is not an amount.
@@ -23,11 +25,14 @@ const CENTS_RE = /^-?\d*(?:[.,]\d{0,2})?$/;
  * situations, and collapsing them to 0 quietly reports a profit that includes
  * a cost nobody entered.
  *
- * Accepts a comma as the decimal separator, tolerates a leading currency
- * symbol and spaces, and pads a short decimal so "5.5" is $5.50 and not 55c.
+ * A comma before exactly three digits groups thousands, which is also how
+ * `formatCents` fills a box; before one or two it is the decimal separator.
+ * Tolerates a leading currency symbol and spaces, and pads a short decimal so
+ * "5.5" is $5.50 and not 55c.
  */
 export function parseCents(input        )               {
-  const cleaned = input.trim().replace(/^[^\d.,-]+/, '').replace(/\s/g, '');
+  const typed = input.trim().replace(/^[^\d.,-]+/, '').replace(/\s/g, '');
+  const cleaned = GROUPED_RE.test(typed) ? typed.replace(/,/g, '') : typed;
   if (cleaned === '' || cleaned === '-' || !CENTS_RE.test(cleaned)) return null;
 
   const negative = cleaned.startsWith('-');

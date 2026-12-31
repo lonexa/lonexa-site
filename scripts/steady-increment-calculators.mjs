@@ -1,6 +1,6 @@
 /**
  * Writes assets/steady-increment/engine/*.js: Steady Increment's own rep-max,
- * plate-loading and next-session code as a browser loads it, with types and comments taken out
+ * plate-loading, warm-up and next-session code as a browser loads it, with types and comments taken out
  * and nothing else changed.
  *
  *   node scripts/steady-increment-calculators.mjs
@@ -20,6 +20,8 @@ export const FILES = [
   'types', 'rm', 'plates',
   // progression.ts, which picks the next weight and reps, and what it imports.
   'increments', 'machine', 'autoregulation', 'stall', 'startingWeight', 'progression',
+  // warm-up sets, on the plate calculator page.
+  'warmup',
 ];
 export const appIsHere = existsSync(APP);
 

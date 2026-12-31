@@ -6,6 +6,10 @@
 import { costOf, suggestedPrice, unitCost } from './domain/cost.js';
 import { DEFAULT_FEE_SETTINGS, ETSY, SQUARE_IN_PERSON, SQUARE_ONLINE, feesFor, netProfit } from './domain/fees.js';
 import { parseDecimal, parseMoney, roundCents } from './domain/money.js';
+import { setLocale } from './i18n/index.js';
+
+// The page is English, so the app's code reads numbers as English whatever the browser speaks.
+setLocale('en-US');
 
 /** "1,250" is a thousand, not 1.25: the app's parser reads a lone comma as a decimal comma. */
 const plain = (s) => {

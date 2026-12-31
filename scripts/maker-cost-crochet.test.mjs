@@ -9,7 +9,7 @@ import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 import { priceCrochet } from '../assets/maker-cost/crochet.js';
-import { FILES, browserFile } from './maker-cost-crochet.mjs';
+import { FILES, browserFile, target } from './maker-cost-crochet.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const read = (f) => readFileSync(new URL(f, ROOT), 'utf8');
@@ -28,7 +28,12 @@ describe('crochet pricing calculator', () => {
   it('cost.ts is the app’s file byte for byte', { skip: !existsSync(`${APP}src/domain/cost.ts`) && 'app repo not checked out' }, () => {
     assert.equal(read('scripts/maker-cost/cost.ts'), execFileSync('git', ['show', 'origin/main:src/domain/cost.ts'], { cwd: APP, encoding: 'utf8' }));
   });
-  for (const f of FILES) it(`the browser's ${f}.js is current`, () => assert.equal(read(`assets/maker-cost/domain/${f}.js`), browserFile(f)));
+  for (const f of ['index', 'pt']) {
+    it(`i18n/${f}.ts is the app’s file byte for byte`, { skip: !existsSync(`${APP}src/i18n/${f}.ts`) && 'app repo not checked out' }, () => {
+      assert.equal(read(`scripts/i18n/${f}.ts`), execFileSync('git', ['show', `origin/main:src/i18n/${f}.ts`], { cwd: APP, encoding: 'utf8' }));
+    });
+  }
+  for (const f of FILES) it(`the browser's ${f}.js is current`, () => assert.equal(read(target(f)), browserFile(f)));
 
   const marks = [...page.matchAll(/<(\w+)[^>]*\bdata-calc="(\w+)\.(\w+)"[^>]*>(.*?)<\/\1>/g)];
   it('marks every example amount', () => assert.ok(marks.length >= 23, `${marks.length} marks`));
