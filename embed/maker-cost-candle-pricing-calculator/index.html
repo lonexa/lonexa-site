@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<base target="_blank">
+<title>Candle pricing calculator | Lonexa</title>
+<link rel="canonical" href="https://lonexa.ai/maker-cost/candle-pricing-calculator/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="module" src="/assets/maker-cost/candle.js"></script>
+<script type="module" src="/assets/embed-child.js"></script>
+</head>
+<body class="clear-labels embed">
+<div class="doc">
+  <div class="doc-inner">
+    <h1>Candle pricing calculator</h1>
+    <form class="calc" id="candle-calc" autocomplete="off">
+      <div class="calc-fields">
+        <div class="calc-field"><label for="c-waxPrice">Price of a bag of wax ($)</label><input id="c-waxPrice" name="waxPrice" type="text" inputmode="decimal" value="24.99"></div>
+        <div class="calc-field"><label for="c-waxPack">Ounces of wax in the bag</label><input id="c-waxPack" name="waxPack" type="text" inputmode="decimal" value="160"></div>
+        <div class="calc-field"><label for="c-wax">Wax in one candle (oz)</label><input id="c-wax" name="wax" type="text" inputmode="decimal" value="6.5"></div>
+        <div class="calc-field"><label for="c-load">Fragrance load (%)</label><input id="c-load" name="load" type="text" inputmode="decimal" value="6"></div>
+        <div class="calc-field"><label for="c-oilPrice">Price of a bottle of oil ($)</label><input id="c-oilPrice" name="oilPrice" type="text" inputmode="decimal" value="18.00"></div>
+        <div class="calc-field"><label for="c-oilPack">Ounces in the bottle</label><input id="c-oilPack" name="oilPack" type="text" inputmode="decimal" value="16"></div>
+        <div class="calc-field"><label for="c-jar">Jar and lid, each ($)</label><input id="c-jar" name="jar" type="text" inputmode="decimal" value="2.25"></div>
+        <div class="calc-field"><label for="c-wick">Wick, each ($)</label><input id="c-wick" name="wick" type="text" inputmode="decimal" value="0.15"></div>
+        <div class="calc-field"><label for="c-label">Label, box, each ($)</label><input id="c-label" name="label" type="text" inputmode="decimal" value="0.85"></div>
+        <div class="calc-field"><label for="c-makes">Candles in the batch</label><input id="c-makes" name="makes" type="text" inputmode="decimal" value="12"></div>
+        <div class="calc-field"><label for="c-hours">Hours for the batch</label><input id="c-hours" name="hours" type="text" inputmode="decimal" value="2"></div>
+        <div class="calc-field"><label for="c-rate">Your hourly pay ($)</label><input id="c-rate" name="rate" type="text" inputmode="decimal" value="15"></div>
+        <div class="calc-field"><label for="c-markup">Markup on cost (%)</label><input id="c-markup" name="markup" type="text" inputmode="decimal" value="150"></div>
+        <div class="calc-field"><label for="c-market">Price you have in mind ($)</label><input id="c-market" name="market" type="text" inputmode="decimal" value="20"></div>
+      </div>
+      <div class="calc-out" id="candle-out" aria-live="polite"></div>
+      <noscript><p>The calculator needs JavaScript. The sum above works by hand too.</p></noscript>
+    </form>
+    <p class="by">
+      <a href="https://lonexa.ai/maker-cost/candle-pricing-calculator/">How this is worked out</a> &nbsp;&middot;&nbsp;
+      Do this every time with <a href="https://play.google.com/store/apps/details?id=ai.lonexa.makercost&amp;referrer=utm_source%3Dlonexa-site%26utm_medium%3Dembed%26utm_campaign%3Dmaker-cost-candle-pricing-calculator-calc">Craft Cost Pricing Calculator, free on Google Play</a>
+    </p>
+  </div>
+</div>
+</body>
+</html>

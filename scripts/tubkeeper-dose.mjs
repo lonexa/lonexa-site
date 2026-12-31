@@ -677,6 +677,7 @@ function hubPage() {
 ${JOB_ORDER.map((k) => `      <li><a href="/${dirOfJob(k)}">${typo(JOBS[k].h1)}</a></li>`).join('\n')}
     </ul>
     <p>Do them in that order: alkalinity, pH, calcium, then chlorine. ${SAFETY}</p>
+    <p>Bromine tub? Use the <a href="/tubkeeper/bromine-calculator/">bromine calculator</a>.</p>
     <p>Water past fixing? See <a href="/tubkeeper/how-often-to-change-hot-tub-water/">how often to change hot tub water</a>, by gallons and use.</p>
 
     <h2>Chart by tub size</h2>

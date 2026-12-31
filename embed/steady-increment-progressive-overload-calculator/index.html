@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<base target="_blank">
+<title>Progressive overload calculator | Lonexa</title>
+<link rel="canonical" href="https://lonexa.ai/steady-increment/progressive-overload-calculator/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/steady-increment/calculators.css">
+<script type="module" src="/assets/steady-increment/progressive-overload.js"></script>
+<script type="module" src="/assets/embed-child.js"></script>
+</head>
+<body class="clear-labels embed">
+<div class="doc">
+  <div class="doc-inner">
+    <h1>Progressive overload calculator</h1>
+    <form class="calc" id="po" autocomplete="off">
+      <noscript><p><strong>This calculator needs JavaScript, so the boxes won&rsquo;t work.</strong> The <a href="https://lonexa.ai/steady-increment/progressive-overload-calculator/#rule">rule</a> and <a href="https://lonexa.ai/steady-increment/progressive-overload-calculator/#example">example</a> below work by hand.</p></noscript>
+      <div class="calc-fields">
+        <div class="calc-field bar-pick"><label for="po-kind">Equipment</label><select id="po-kind"><option value="barbell" selected>Barbell</option><option value="dumbbell">Dumbbells</option><option value="machine">Machine or cable</option><option value="smith machine">Smith machine</option></select></div>
+        <fieldset><legend>Unit</legend><div class="units">
+          <label><input type="radio" name="unit" value="lb" checked><span>lb</span></label><label><input type="radio" name="unit" value="kg"><span>kg</span></label>
+        </div></fieldset>
+        <div class="calc-field"><label for="po-weight">Weight with bar</label><input id="po-weight" type="text" inputmode="decimal" value="185"></div>
+        <div class="calc-field"><label for="po-jump">Smallest plate</label><input id="po-jump" type="text" inputmode="decimal" value="2.5"></div>
+        <div class="calc-field"><label for="po-low">Bar weight</label><input id="po-low" type="text" inputmode="decimal" value="45"></div>
+        <div class="calc-field"><label for="po-min">Target reps, low</label><input id="po-min" type="text" inputmode="numeric" value="8"></div>
+        <div class="calc-field"><label for="po-max">Target reps, high</label><input id="po-max" type="text" inputmode="numeric" value="10"></div>
+        <div class="calc-field"><label for="po-sets">Sets you did</label><select id="po-sets"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+        <div class="calc-field"><label for="po-left">Reps left at end</label><select id="po-left"><option value="" selected>Not sure</option><option value="0">None</option><option value="1">1</option><option value="2">2</option><option value="3">3 or more</option></select></div>
+        <div class="calc-field bar-pick" hidden><label for="po-size">Type of lift</label><select id="po-size"><option value="medium" selected>Press, row, pulldown</option><option value="small">Curl, raise, leg extension</option><option value="large">Hack squat, belt squat</option></select></div>
+      </div>
+      <fieldset class="plates-owned"><legend>Reps you did in each set</legend>
+        <div class="pair-list"><div class="calc-field"><label for="po-set-1">Set 1</label><input id="po-set-1" data-set="1" type="text" inputmode="numeric" value="10"></div><div class="calc-field"><label for="po-set-2">Set 2</label><input id="po-set-2" data-set="2" type="text" inputmode="numeric" value="10"></div><div class="calc-field"><label for="po-set-3">Set 3</label><input id="po-set-3" data-set="3" type="text" inputmode="numeric" value="10"></div><div class="calc-field" hidden><label for="po-set-4">Set 4</label><input id="po-set-4" data-set="4" type="text" inputmode="numeric" value=""></div><div class="calc-field" hidden><label for="po-set-5">Set 5</label><input id="po-set-5" data-set="5" type="text" inputmode="numeric" value=""></div><div class="calc-field" hidden><label for="po-set-6">Set 6</label><input id="po-set-6" data-set="6" type="text" inputmode="numeric" value=""></div><div class="calc-field" hidden><label for="po-set-7">Set 7</label><input id="po-set-7" data-set="7" type="text" inputmode="numeric" value=""></div><div class="calc-field" hidden><label for="po-set-8">Set 8</label><input id="po-set-8" data-set="8" type="text" inputmode="numeric" value=""></div></div>
+      </fieldset>
+      <div class="calc-out" id="po-out" aria-live="polite"><p class="near-label">Next session</p><p class="big"><strong>190 lb &times; 8</strong> <span class="also">reps, 3 sets</span></p><p>Every set reached 10 reps, so go up to 190 lb and start again at 8 reps.</p><p class="calc-note"><strong>If you miss reps:</strong> One short of 8 is fine: stay at 190 lb. If any set falls to 6 or lower, drop to 185 lb the time after.</p><p class="calc-note"><strong>If you skip it:</strong> Do this same session when you&rsquo;re back: 190 lb for 8 reps. Away for weeks? <a href="https://lonexa.ai/steady-increment/progressive-overload-calculator/#missed">Read this first</a>.</p></div>
+    </form>
+    <p class="by">
+      <a href="https://lonexa.ai/steady-increment/progressive-overload-calculator/">How this is worked out</a> &nbsp;&middot;&nbsp;
+      Do this every time with <a href="https://play.google.com/store/apps/details?id=ai.lonexa.steadyincrement&amp;referrer=utm_source%3Dlonexa-site%26utm_medium%3Dembed%26utm_campaign%3Dsteady-increment-progressive-overload-calculator-calc">Steady Increment, free on Google Play</a>
+    </p>
+  </div>
+</div>
+</body>
+</html>

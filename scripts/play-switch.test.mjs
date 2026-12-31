@@ -14,7 +14,7 @@ import { join, relative } from 'node:path';
 import { after, describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import { SWITCHED, applyToHome, campaign, checkState, storeUrl } from './play-switch.mjs';
+import { SWITCHED, applyToHome, playReferrer, checkState, storeUrl } from './play-switch.mjs';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const SLUGS = Object.keys(SWITCHED);
@@ -71,7 +71,7 @@ function assertState(dir, slug, live) {
     const html = read(dir, `${page}index.html`);
     const hrefs = [...html.matchAll(/<a class="cta" href="(https:\/\/play\.google\.com[^"]*)"/g)].map((m) => m[1]);
     if (live) {
-      const want = `${storeUrl(pkg)}&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3D${campaign(page)}`;
+      const want = `${storeUrl(pkg)}${playReferrer(page)}`;
       assert.deepEqual(hrefs, page === `${slug}/` ? [want, want] : [want], `${page}: Play buttons`);
       assert.doesNotMatch(html, /coming soon/i, page);
     } else {

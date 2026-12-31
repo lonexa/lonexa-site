@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Made by scripts/tool-pages.mjs. Edit it there. -->
+<title>Sticker pricing calculator: cost per sticker and what you keep | Lonexa</title>
+<meta name="description" content="Free sticker pricing calculator. See what one homemade sticker costs, and what is left from a single sticker or a pack after postage and Etsy fees.">
+<link rel="canonical" href="https://lonexa.ai/maker-cost/sticker-pricing-calculator/">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sticker pricing calculator: cost per sticker and what you keep">
+<meta property="og:description" content="Free sticker pricing calculator. See what one homemade sticker costs, and what is left from a single sticker or a pack after postage and Etsy fees.">
+<meta property="og:url" content="https://lonexa.ai/maker-cost/sticker-pricing-calculator/">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Sticker pricing calculator",
+  "url": "https://lonexa.ai/maker-cost/sticker-pricing-calculator/",
+  "description": "Free sticker pricing calculator. See what one homemade sticker costs, and what is left from a single sticker or a pack after postage and Etsy fees.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Lonexa LLC",
+    "url": "https://lonexa.ai/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much should I charge for a sticker?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Start from what is left after postage and fees, not from what the sticker costs to make. In this page’s example a $3.50 sticker costs $0.73 to make but leaves only $0.73 when you mail it from Etsy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I work out the cost of one sticker?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add the sticker sheets, laminate, ink and your time for the batch. Divide by the stickers you can sell, not the ones you printed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are sticker packs worth it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually. One order pays for one envelope and one set of fixed fees. In the example, a pack of 5 leaves $8.23, against $0.73 for a single."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What about selling stickers at a craft fair?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no postage, so singles work better. In the example you would keep $2.77 on each one for cash, before the booth fee."
+      }
+    }
+  ]
+}
+</script>
+<script type="module" src="/assets/maker-cost/sticker.js"></script>
+</head>
+<body class="clear-labels">
+
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
+    <nav>
+      <a href="/maker-cost/">Craft Cost Pricing Calculator</a>
+      <a href="#faq">Questions</a>
+    </nav>
+  </header>
+</div>
+
+<div class="shell doc">
+  <div class="doc-inner">
+    <a class="backlink" href="/maker-cost/">&larr; Craft Cost Pricing Calculator</a>
+    <h1>Sticker pricing calculator</h1>
+
+    <p class="lede"><strong>Making a sticker is cheap. Mailing one isn&rsquo;t.</strong> In our made-up batch each sticker costs <strong>$0.73</strong> to make. Sold alone on Etsy for $3.50 with free shipping, it leaves <strong>$0.73</strong>. A pack of 5 at $15.00 leaves <strong>$8.23</strong>.</p>
+
+    <form class="calc" id="sticker-calc" autocomplete="off">
+      <div class="calc-fields">
+        <div class="calc-field"><label for="s-vinylPrice">Pack of sticker sheets ($)</label><input id="s-vinylPrice" name="vinylPrice" type="text" inputmode="decimal" value="14.99"></div>
+        <div class="calc-field"><label for="s-vinylPack">Sheets in the pack</label><input id="s-vinylPack" name="vinylPack" type="text" inputmode="decimal" value="20"></div>
+        <div class="calc-field"><label for="s-lamPrice">Pack of laminate ($)</label><input id="s-lamPrice" name="lamPrice" type="text" inputmode="decimal" value="15.99"></div>
+        <div class="calc-field"><label for="s-lamPack">Laminate sheets in the pack</label><input id="s-lamPack" name="lamPack" type="text" inputmode="decimal" value="20"></div>
+        <div class="calc-field"><label for="s-ink">Ink for one sheet ($)</label><input id="s-ink" name="ink" type="text" inputmode="decimal" value="0.35"></div>
+        <div class="calc-field"><label for="s-sheets">Sheets you print</label><input id="s-sheets" name="sheets" type="text" inputmode="decimal" value="10"></div>
+        <div class="calc-field"><label for="s-per">Stickers on a sheet</label><input id="s-per" name="per" type="text" inputmode="decimal" value="6"></div>
+        <div class="calc-field"><label for="s-bad">Stickers you throw out</label><input id="s-bad" name="bad" type="text" inputmode="decimal" value="3"></div>
+        <div class="calc-field"><label for="s-hours">Hours of work for the batch</label><input id="s-hours" name="hours" type="text" inputmode="decimal" value="1.5"></div>
+        <div class="calc-field"><label for="s-rate">Your hourly pay ($)</label><input id="s-rate" name="rate" type="text" inputmode="decimal" value="15"></div>
+        <div class="calc-field"><label for="s-mail">Envelope and postage, each order ($)</label><input id="s-mail" name="mail" type="text" inputmode="decimal" value="1.25"></div>
+        <div class="calc-field"><label for="s-price">Price of one sticker ($)</label><input id="s-price" name="price" type="text" inputmode="decimal" value="3.50"></div>
+        <div class="calc-field"><label for="s-packSize">Stickers in a pack</label><input id="s-packSize" name="packSize" type="text" inputmode="decimal" value="5"></div>
+        <div class="calc-field"><label for="s-packPrice">Price of a pack ($)</label><input id="s-packPrice" name="packPrice" type="text" inputmode="decimal" value="15.00"></div>
+      </div>
+      <div class="calc-out" id="sticker-out" aria-live="polite"></div>
+      <noscript><p>The calculator needs JavaScript. The example below works without it.</p></noscript>
+    </form>
+    <p class="small">The starting numbers are made up, so type over them with yours. No laminate? Put 0 for its price. If the buyer pays postage, put 0 there too. Etsy also takes about 9.5% of that postage, which isn&rsquo;t counted here. Nothing you type leaves this page.</p>
+
+    <h2>One sticker or a pack?</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>On Etsy, free shipping</th><th>One sticker</th><th>Pack of 5</th></tr></thead>
+      <tbody>
+        <tr><td>Price</td><td>$3.50</td><td>$15.00</td></tr>
+        <tr><td>Making them, with your time</td><td>$0.73</td><td>$3.64</td></tr>
+        <tr><td>Envelope and postage</td><td>$1.25</td><td>$1.25</td></tr>
+        <tr><td>Etsy fees</td><td>$0.79</td><td>$1.88</td></tr>
+        <tr><td>You keep</td><td><strong>$0.73</strong></td><td><strong>$8.23</strong></td></tr>
+      </tbody>
+    </table></div>
+    <p>Postage and Etsy&rsquo;s fixed fees are the same for one sticker or five, so packs, sheets and a minimum order do more for you than a higher price on singles. Etsy charges $0.20 a listing, 6.5% of the sale, and 3% plus $0.25 to process the payment; <a href="/maker-cost/etsy-fees-2027/">every Etsy fee, explained</a>.</p>
+    <h2>What to count</h2>
+    <ul>
+      <li><strong>Every sheet you print,</strong> including test prints and bad cuts. Type the stickers you throw out.</li>
+      <li><strong>Ink.</strong> Divide what a set of cartridges or bottles costs by the sheets you get from it.</li>
+      <li><strong>Your time.</strong> Count printing, laminating, cutting, weeding and packing orders. Leave out the minutes the cutter runs while you do something else.</li>
+      <li><strong>Blades and mats.</strong> They wear out. Add a few cents a sheet to the ink box.</li>
+    </ul>
+    <h2>Price every design you sell</h2>
+    <p><a href="/maker-cost/">Craft Cost Pricing Calculator</a>, our free Android app, keeps your vinyl, laminate and ink with their pack prices, so a new design takes a minute to price. Unlimited supplies and products are free, with no ads and no account. Etsy fees, stock counts and PDFs are in Pro, $6.99 once.</p>
+    <p>
+      <a class="cta" href="https://play.google.com/store/apps/details?id=ai.lonexa.makercost&amp;referrer=utm_source%3Dlonexa-site%26utm_medium%3Dweb%26utm_campaign%3Dmaker-cost-sticker-pricing-calculator-calc">Get it on Google Play &rarr;</a>
+    </p>
+
+    <section id="faq">
+      <h2>Questions</h2>
+      <h3>How much should I charge for a sticker?</h3>
+      <p>Start from what is left after postage and fees, not from what the sticker costs to make. In this page&rsquo;s example a $3.50 sticker costs $0.73 to make but leaves only $0.73 when you mail it from Etsy.</p>
+      <h3>How do I work out the cost of one sticker?</h3>
+      <p>Add the sticker sheets, laminate, ink and your time for the batch. Divide by the stickers you can sell, not the ones you printed.</p>
+      <h3>Are sticker packs worth it?</h3>
+      <p>Usually. One order pays for one envelope and one set of fixed fees. In the example, a pack of 5 leaves $8.23, against $0.73 for a single.</p>
+      <h3>What about selling stickers at a craft fair?</h3>
+      <p>There is no postage, so singles work better. In the example you would keep $2.77 on each one for cash, before the booth fee.</p>
+    </section>
+
+    <!-- embed -->
+    <details class="embed-code" id="embed">
+      <summary>Put this calculator on your site</summary>
+      <p>Free, with no sign-up. Paste this into an HTML or Embed block.</p>
+      <textarea readonly rows="7" aria-label="Code to paste">&lt;iframe src=&quot;https://lonexa.ai/embed/maker-cost-sticker-pricing-calculator/&quot; title=&quot;Sticker pricing calculator&quot; style=&quot;width:100%;height:900px;border:0&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p&gt;By &lt;a href=&quot;https://lonexa.ai/maker-cost/sticker-pricing-calculator/&quot; rel=&quot;nofollow&quot;&gt;Lonexa&lt;/a&gt;&lt;/p&gt;
+&lt;script async src=&quot;https://lonexa.ai/assets/embed-resize.js&quot;&gt;&lt;/script&gt;</textarea>
+      <p><a href="/embed/">All our calculators for websites</a></p>
+    </details>
+    <!-- /embed -->
+  </div>
+</div>
+
+<div class="shell">
+  <footer>
+    <span>&copy; 2026 Lonexa LLC. Not affiliated with Etsy, Inc.</span>
+    <span>
+      <a href="/guides/">All guides</a> &nbsp;&middot;&nbsp;
+      <a href="/maker-cost/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
+      <a href="/maker-cost/terms/">Terms</a>
+    </span>
+  </footer>
+</div>
+
+</body>
+</html>

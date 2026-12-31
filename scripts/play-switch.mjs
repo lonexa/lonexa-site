@@ -27,7 +27,7 @@ export const STATES = ['live', 'not live'];
 export const SWITCHED = {
   'work-months': {
     pkg: 'ai.lonexa.workmonths',
-    pages: ['work-months/', 'work-months/ssdi-2027-work-limits/', 'work-months/trial-work-month-log/'],
+    pages: ['work-months/', 'work-months/ssdi-2027-work-limits/', 'work-months/trial-work-month-log/', 'work-months/trial-work-month-counter/'],
     card: `A work tracker for people on SSDI or SSI: type each paycheck and see
         whether it is a trial work month, whether it is over the SGA limit, and
         an SSI estimate with every step shown. It is not a government app, and
@@ -101,8 +101,26 @@ const CAMPAIGNS = {
 };
 export const campaign = (dir) => CAMPAIGNS[dir] ?? (dir.replace(/\/$/, '').split('/').join('-') || 'home');
 
+/**
+ * The free tool pages made for communities and partners (scripts/tool-pages.mjs) and every
+ * /embed/ calculator are counted apart: source lonexa-site, campaign ending in -calc.
+ */
+export const TOOL_PAGES = new Set([
+  'trainee-hours/2027-fieldwork-checker/',
+  'work-months/trial-work-month-counter/',
+  'tubkeeper/bromine-calculator/',
+  'maker-cost/tumbler-pricing-calculator/',
+  'maker-cost/sticker-pricing-calculator/',
+]);
+
 /** The install referrer naming the page a Play link is on. `dir` is '' or 'a/b/'. */
-export const playReferrer = (dir) => `&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3D${campaign(dir)}`;
+export const playReferrer = (dir) => {
+  const embed = dir.match(/^embed\/([^/]+)\/$/);
+  const [source, medium, name] = embed ? ['lonexa-site', 'embed', `${embed[1]}-calc`]
+    : TOOL_PAGES.has(dir) ? ['lonexa-site', 'web', `${campaign(dir)}-calc`]
+      : ['lonexa.ai', 'web', campaign(dir)];
+  return `&amp;referrer=utm_source%3D${source}%26utm_medium%3D${medium}%26utm_campaign%3D${name}`;
+};
 
 const button = (pkg, dir) =>
   `<a class="cta" href="${storeUrl(pkg)}${playReferrer(dir)}">Get it on Google Play &rarr;</a>`;

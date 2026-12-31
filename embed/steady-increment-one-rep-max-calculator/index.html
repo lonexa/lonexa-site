@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<base target="_blank">
+<title>One rep max calculator | Lonexa</title>
+<link rel="canonical" href="https://lonexa.ai/steady-increment/one-rep-max-calculator/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/steady-increment/calculators.css">
+<script type="module" src="/assets/steady-increment/one-rep-max.js"></script>
+<script type="module" src="/assets/embed-child.js"></script>
+</head>
+<body class="clear-labels embed">
+<div class="doc">
+  <div class="doc-inner">
+    <h1>One rep max calculator</h1>
+    <form class="calc" id="orm" autocomplete="off">
+      <div class="calc-fields">
+        <div class="calc-field"><label for="orm-weight">Weight lifted</label><input id="orm-weight" type="text" inputmode="decimal" value="225"></div>
+        <fieldset><legend>Unit</legend><div class="units">
+          <label><input type="radio" name="unit" value="lb" checked><span>lb</span></label><label><input type="radio" name="unit" value="kg"><span>kg</span></label>
+        </div></fieldset>
+        <div class="calc-field"><label for="orm-reps">Reps you did</label><input id="orm-reps" type="text" inputmode="numeric" value="5"></div>
+        <div class="calc-field"><label for="orm-left">Reps you had left</label><select id="orm-left"><option value="0" selected>None</option><option value="1">1 more</option><option value="2">2 more</option><option value="3">3 more</option><option value="4">4 more</option></select></div>
+      </div>
+      <div class="calc-out" id="orm-out" aria-live="polite"><p class="big">About <strong>263 lb</strong> <span class="also">(119 kg)</span></p><p class="calc-note">Estimated one rep max. The three formulas give 253 to 264 lb.</p></div>
+      <noscript><p>The calculator needs JavaScript. The formulas below work by hand.</p></noscript>
+    </form>
+    <p class="by">
+      <a href="https://lonexa.ai/steady-increment/one-rep-max-calculator/">How this is worked out</a> &nbsp;&middot;&nbsp;
+      Do this every time with <a href="https://play.google.com/store/apps/details?id=ai.lonexa.steadyincrement&amp;referrer=utm_source%3Dlonexa-site%26utm_medium%3Dembed%26utm_campaign%3Dsteady-increment-one-rep-max-calculator-calc">Steady Increment, free on Google Play</a>
+    </p>
+  </div>
+</div>
+</body>
+</html>
