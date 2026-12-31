@@ -20,6 +20,9 @@ of date; without `--check` it updates them.
 Every Google Play link carries an install referrer naming the page it is on. The
 build fails on a link without one and prints the exact `href` to use.
 
+Some pages also open a version of the store page written for their readers: `LISTINGS`
+in `scripts/play-switch.mjs`. Google Play shows the normal page for a name it doesn't know.
+
 An app marked `play: 'not live'` in `build.mjs` has no Play button and no homepage
 card, and a new app's page is kept out of search. Change it to `play: 'live'` and
 run `npm test`: the buttons, card, indexing and sitemap entry appear together.

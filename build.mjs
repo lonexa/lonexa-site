@@ -19,7 +19,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { fileURLToPath } from 'node:url';
 
 import { notListed, renderGuides } from './scripts/guides-page.mjs';
-import { SWITCHED, applyToHome, applyToPage, checkState, playReferrer } from './scripts/play-switch.mjs';
+import { SWITCHED, applyToHome, applyToPage, checkState, playListing, playReferrer } from './scripts/play-switch.mjs';
 import { withGuidesLink } from './scripts/site-footer.mjs';
 import { contentDates } from './scripts/sitemap-dates.mjs';
 
@@ -613,7 +613,8 @@ function findPages(dir = '') {
  * comparison pages are linked plainly) carries an install referrer naming the page it came from,
  * so Play Console's acquisition report can say which page sent an install.
  * The marketing pages are hand-written, so the build cannot add it for you;
- * it fails instead, and prints the exact href to paste in.
+ * it fails instead, and prints the exact href to paste in. A page in LISTINGS
+ * (scripts/play-switch.mjs) also names its version of the store page.
  */
 const PLAY_HREF = /href="(https:\/\/play\.google\.com\/store\/apps\/details\?id=ai\.lonexa\.[^"]*)"/g;
 
@@ -644,9 +645,9 @@ for (const file of pages) {
   const dir = file.replace(/index\.html$/, '');
 
   for (const [, href] of html.matchAll(PLAY_HREF)) {
-    const want = href.replace(/&amp;referrer=.*$/, '') + playReferrer(dir);
+    const want = href.replace(/&amp;(?:listing|referrer)=.*$/, '') + playListing(dir) + playReferrer(dir);
     if (href !== want) {
-      console.error(`FAIL ${file}: Play link without this page's referrer.\n     have href="${href}"\n     want href="${want}"`);
+      console.error(`FAIL ${file}: Play link without this page's listing or referrer.\n     have href="${href}"\n     want href="${want}"`);
       failed = true;
     }
   }

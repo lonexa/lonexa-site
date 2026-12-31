@@ -104,8 +104,27 @@ export const campaign = (dir) => CAMPAIGNS[dir] ?? (dir.replace(/\/$/, '').split
 /** The install referrer naming the page a Play link is on. `dir` is '' or 'a/b/'. */
 export const playReferrer = (dir) => `&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3D${campaign(dir)}`;
 
+/**
+ * Pages whose Play links open a version of the store page written for their readers.
+ * Until that version exists, Google Play shows the app's normal page instead.
+ */
+export const LISTINGS = {
+  'trainee-hours/bacb-2027-fieldwork-rules/': 'fieldwork-2027',
+  'trainee-hours/fieldwork-log/': 'fieldwork-2027',
+  'daycare-dollars/provider-statement/': 'year-end-statement',
+  'daycare-dollars/fsa-receipt/': 'year-end-statement',
+  'thriftworth/donation-record-sheet/': 'donation-log',
+  'vest-ledger/adjusted-cost-basis-etrade-fidelity-schwab/': 'cost-basis',
+  'vest-ledger/espp-rsu-cost-basis-calculator/': 'cost-basis',
+  'booth-log/guides/craft-fair-profit-per-hour/': 'profit-per-hour',
+  'steady-increment/': 'free-gym-log',
+  'rabbitry-calendar/best-rabbit-breeding-app/': 'rabbit-pedigree',
+  'cut-chaser/meet-mobile-alternative/': 'time-standards',
+};
+export const playListing = (dir) => (LISTINGS[dir] ? `&amp;listing=${LISTINGS[dir]}` : '');
+
 const button = (pkg, dir) =>
-  `<a class="cta" href="${storeUrl(pkg)}${playReferrer(dir)}">Get it on Google Play &rarr;</a>`;
+  `<a class="cta" href="${storeUrl(pkg)}${playListing(dir)}${playReferrer(dir)}">Get it on Google Play &rarr;</a>`;
 
 /** What each region holds in each state. */
 const REGIONS = {
