@@ -30,6 +30,7 @@
 - [How much pH down to add](https://lonexa.ai/tubkeeper/dose/lower-ph-dry-acid/): Dry acid amounts when the pH is too high.
 - [How much pH up to add](https://lonexa.ai/tubkeeper/dose/raise-ph-soda-ash/): Soda ash amounts when the pH is too low.
 - [How much calcium hardness increaser to add](https://lonexa.ai/tubkeeper/dose/raise-calcium-hardness/): For soft water, by tub size.
+- [Hot tub bromine calculator](https://lonexa.ai/tubkeeper/bromine-calculator/): Sodium bromide after a refill, and how to bring a low reading back up.
 - [How often to change hot tub water](https://lonexa.ai/tubkeeper/how-often-to-change-hot-tub-water/): Work out your own date from the gallons and how many people soak.
 - [Hot tub chemical apps compared](https://lonexa.ai/tubkeeper/best-hot-tub-chemical-app/): Six Android apps, what each costs and which are really for pools.
 
@@ -65,6 +66,8 @@
 
 - [Crochet pricing calculator](https://lonexa.ai/maker-cost/crochet-pricing-calculator/): Yarn and hours in, a price out, with three worked examples.
 - [Candle pricing calculator](https://lonexa.ai/maker-cost/candle-pricing-calculator/): What one candle costs you and what to charge, retail and wholesale.
+- [Tumbler pricing calculator](https://lonexa.ai/maker-cost/tumbler-pricing-calculator/): Blank, epoxy, hours and ruined cups in, a price out.
+- [Sticker pricing calculator](https://lonexa.ai/maker-cost/sticker-pricing-calculator/): What is left from one sticker or a pack after postage and fees.
 - [Handmade pricing worksheet](https://lonexa.ai/maker-cost/pricing-worksheet/): One page to print or type into, from materials to what you keep.
 - [Etsy fees in 2027](https://lonexa.ai/maker-cost/etsy-fees-2027/): Every fee in plain words, with three worked examples.
 - [Craft pricing apps compared](https://lonexa.ai/maker-cost/best-craft-pricing-app/): Six Android apps: free limits, ads and prices.
@@ -128,11 +131,13 @@
 ## Working while on SSDI or SSI
 
 - [2026 and 2027 work limits](https://lonexa.ai/work-months/ssdi-2027-work-limits/): The SGA, trial work month and SSI earned income amounts, side by side.
+- [Trial work month counter](https://lonexa.ai/work-months/trial-work-month-counter/): Type what you earned and see how many of the nine months you have used.
 - [Trial work month log](https://lonexa.ai/work-months/trial-work-month-log/): A one-page log to print or type into.
 
 ## BCBA fieldwork hours
 
 - [2022 and 2027 BACB fieldwork rules](https://lonexa.ai/trainee-hours/bacb-2027-fieldwork-rules/): The two sets of rules side by side, each cited to bacb.com.
+- [2027 fieldwork checker](https://lonexa.ai/trainee-hours/2027-fieldwork-checker/): Type one month and see whether it meets all five monthly rules.
 - [Supervision percentage calculator](https://lonexa.ai/trainee-hours/supervision-percentage-calculator/): Check a month against both sets of rules.
 - [BCBA fieldwork log](https://lonexa.ai/trainee-hours/fieldwork-log/): A free Excel tracker and a one-page monthly log.
 - [Monthly Fieldwork Verification Form](https://lonexa.ai/trainee-hours/monthly-fieldwork-verification-form/): How to fill it in, for the 2022 and 2027 versions.

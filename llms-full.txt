@@ -200,6 +200,24 @@ A: Tubkeeper raises hardness at most 100 ppm per dose, then asks for a test befo
 Q: Why grams and not teaspoons?
 A: A spoonful of granules or powder weighs different amounts from one product to the next, and the label strength differs too, so Tubkeeper works in weight. A kitchen scale that reads to 1 g is the easy way to measure it.
 
+## Hot tub bromine calculator
+
+Page: https://lonexa.ai/tubkeeper/bromine-calculator/
+
+After a refill, add half an ounce of sodium bromide for every 100 gallons: 2 oz for a 400 gallon tub. Then keep bromine at 4 to 8 ppm, CDC’s range. If a reading is low, this works out how many chlorine granules bring it back.
+
+Q: How much sodium bromide do I add to a hot tub?
+A: Half an ounce for every 100 gallons, once after each refill, if your bottle’s label gives the usual rate. A 300 gallon tub takes 1.5 ounces and a 400 gallon tub takes 2. Some bottles are weaker, so check yours.
+
+Q: Can I use chlorine shock in a bromine hot tub?
+A: Yes, in the water. Chlorine turns the bromide reserve into bromine, so your bromine reading goes up. Never let the two products touch while they are dry.
+
+Q: Why does my bromine stay at zero with tablets in?
+A: Often there is no bromide reserve yet. Tablets dissolve slowly, so they take a long time to build one on their own. Add sodium bromide, then shock, then test again.
+
+Q: What should bromine be before I get in?
+A: At least 4 ppm and no more than 8, by CDC’s range. pH should be between 7.0 and 7.8.
+
 ## How often to change hot tub water
 
 Page: https://lonexa.ai/tubkeeper/how-often-to-change-hot-tub-water/
@@ -735,6 +753,42 @@ A: It works as a rough check if your time is in the cost. CandleScience describe
 
 Q: Is there an app for candle pricing?
 A: Craft Cost Pricing Calculator is our Android app, and it does this sum. You save each supply once with its pack price, then build every candle from them and your minutes. Unlimited supplies and products are free, with no ads and no account. Etsy and Square fees, stock counts and PDFs are in Pro, $6.99 once.
+
+## Tumbler pricing calculator
+
+Page: https://lonexa.ai/maker-cost/tumbler-pricing-calculator/
+
+Price = (blank + epoxy + decoration + packaging + your time) ÷ the cups you can sell, plus a markup. Our made-up batch starts six cups and sells five. Each one costs $27.28, so at a 50% markup the price is $40.92.
+
+Q: How much should I charge for a custom tumbler?
+A: Add up the blank, epoxy, decoration, packaging and your time, then add a markup. The made-up cup on this page costs $27.28 and sells for $40.92 at a 50% markup. If other sellers near you charge less, check whether they are paying themselves.
+
+Q: How do I price in cups that don’t turn out?
+A: Divide the cost of the whole batch by the cups you can sell, not the cups you started. That shares the loss across the good ones.
+
+Q: Should I charge for curing time?
+A: Not by the hour, because you can do something else while it cures. Do charge for the time you spend turning, sanding and recoating.
+
+Q: Is three times the materials a good rule for tumblers?
+A: It can be too low. Tumblers take a lot of hand work, and the rule leaves your hours out. Work out the full cost first, then see whether three times the materials covers it.
+
+## Sticker pricing calculator
+
+Page: https://lonexa.ai/maker-cost/sticker-pricing-calculator/
+
+Making a sticker is cheap. Mailing one isn’t. In our made-up batch each sticker costs $0.73 to make. Sold alone on Etsy for $3.50 with free shipping, it leaves $0.73. A pack of 5 at $15.00 leaves $8.23.
+
+Q: How much should I charge for a sticker?
+A: Start from what is left after postage and fees, not from what the sticker costs to make. In this page’s example a $3.50 sticker costs $0.73 to make but leaves only $0.73 when you mail it from Etsy.
+
+Q: How do I work out the cost of one sticker?
+A: Add the sticker sheets, laminate, ink and your time for the batch. Divide by the stickers you can sell, not the ones you printed.
+
+Q: Are sticker packs worth it?
+A: Usually. One order pays for one envelope and one set of fixed fees. In the example, a pack of 5 leaves $8.23, against $0.73 for a single.
+
+Q: What about selling stickers at a craft fair?
+A: There is no postage, so singles work better. In the example you would keep $2.77 on each one for cash, before the booth fee.
 
 ## Handmade pricing worksheet
 
@@ -1607,6 +1661,24 @@ A: SSI does not count the first $65 of earnings in a month, plus half of the rem
 Q: How do I report wages to Social Security while on disability?
 A: Many people on SSDI or SSI can report wages online with myWageReport in their my Social Security account. SSI also has the SSA Mobile Wage Reporting app and an automated phone line, and SSI wages are due by the sixth day of the month after you are paid. Either program takes reports through 1-800-772-1213 or your local office (ssa.gov/disability/reporting/wages; ssa.gov/ssi/reporting/wages).
 
+## Trial work month counter
+
+Page: https://lonexa.ai/work-months/trial-work-month-counter/
+
+On SSDI, a month is a trial work month when you earn more than $1,270 before taxes in 2027, or more than $1,210 in 2026. You get nine in any 60 months in a row (ssa.gov). Type your months to count yours.
+
+Q: How much can I earn in a trial work month in 2027?
+A: There is no top limit. More than $1,270 before taxes uses up one of your nine months, and your SSDI payment continues (Red Book).
+
+Q: Do the nine months have to be in a row?
+A: No. They count whenever nine fall inside any 60 months in a row (ssa.gov).
+
+Q: Does the count reset?
+A: Older months drop off once they are more than 60 months back, but only until you reach nine. After that the trial work period is over.
+
+Q: Do I still have to report my work?
+A: Yes. This counter reports nothing. Here is how to report your wages to Social Security.
+
 ## Trial work month log
 
 Page: https://lonexa.ai/work-months/trial-work-month-log/
@@ -1666,6 +1738,24 @@ A: No. The supervisory period is one calendar month (BCBA Handbook, p. 14), and 
 
 Q: How many supervisor contacts are required under the 2027 rules?
 A: None. The BACB's March 2022 newsletter, which introduced the 2027 requirements, says the number of contacts per supervisory period requirement will be eliminated (p. 4), and the 2027 requirement tables list no contact minimum. If you apply under the 2022 requirements you still need 4 contacts a month, or 6 for concentrated (BCBA Handbook, p. 20).
+
+## 2027 fieldwork checker
+
+Page: https://lonexa.ai/trainee-hours/2027-fieldwork-checker/
+
+Under the 2027 rules, a month counts when it has 20 to 160 hours, 5% supervised (7.5% for concentrated), 60 minutes of observation with a client (90 for concentrated), and no more than half of the supervision in a group. Type your month to check it.
+
+Q: Do the 2027 rules apply to hours I did in 2026?
+A: Yes, if you apply on or after January 1, 2027. The BACB goes by when you apply, not when you did the hours (BACB transition guidance, pp. 1–2).
+
+Q: What if a month misses one rule?
+A: Concentrated hours can’t be adjusted, so the month doesn’t count (BACB, Documenting Fieldwork). For supervised fieldwork, the BACB says hours can be adjusted but hasn’t published how with the 2027 figures. Ask your supervisor before you count it.
+
+Q: Can I split the 60 minutes of observation?
+A: Yes. The BACB calls it cumulative, so several shorter observations in the same month add up (2027 requirements, p. 2).
+
+Q: How many supervised hours do I need for 100 hours of fieldwork?
+A: Five hours for supervised fieldwork, or seven and a half for concentrated. The supervised hours are part of the 100.
 
 ## Supervision percentage calculator
 

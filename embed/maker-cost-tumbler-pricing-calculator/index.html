@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<base target="_blank">
+<title>Tumbler pricing calculator | Lonexa</title>
+<link rel="canonical" href="https://lonexa.ai/maker-cost/tumbler-pricing-calculator/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="module" src="/assets/maker-cost/tumbler.js"></script>
+<script type="module" src="/assets/embed-child.js"></script>
+</head>
+<body class="clear-labels embed">
+<div class="doc">
+  <div class="doc-inner">
+    <h1>Tumbler pricing calculator</h1>
+    <form class="calc" id="tumbler-calc" autocomplete="off">
+      <div class="calc-fields">
+        <div class="calc-field"><label for="t-blank">Blank tumbler, each ($)</label><input id="t-blank" name="blank" type="text" inputmode="decimal" value="9.50"></div>
+        <div class="calc-field"><label for="t-epoxyPrice">Price of the epoxy kit ($)</label><input id="t-epoxyPrice" name="epoxyPrice" type="text" inputmode="decimal" value="45.00"></div>
+        <div class="calc-field"><label for="t-epoxyPack">Ounces in the kit</label><input id="t-epoxyPack" name="epoxyPack" type="text" inputmode="decimal" value="32"></div>
+        <div class="calc-field"><label for="t-epoxy">Epoxy on one cup, all coats (oz)</label><input id="t-epoxy" name="epoxy" type="text" inputmode="decimal" value="1.5"></div>
+        <div class="calc-field"><label for="t-decor">Glitter, vinyl, paint, each ($)</label><input id="t-decor" name="decor" type="text" inputmode="decimal" value="1.75"></div>
+        <div class="calc-field"><label for="t-pack">Box, lid, straw, each ($)</label><input id="t-pack" name="pack" type="text" inputmode="decimal" value="2.25"></div>
+        <div class="calc-field"><label for="t-started">Cups you start</label><input id="t-started" name="started" type="text" inputmode="decimal" value="6"></div>
+        <div class="calc-field"><label for="t-sold">Cups good enough to sell</label><input id="t-sold" name="sold" type="text" inputmode="decimal" value="5"></div>
+        <div class="calc-field"><label for="t-hours">Hours of work for the batch</label><input id="t-hours" name="hours" type="text" inputmode="decimal" value="3"></div>
+        <div class="calc-field"><label for="t-rate">Your hourly pay ($)</label><input id="t-rate" name="rate" type="text" inputmode="decimal" value="15"></div>
+        <div class="calc-field"><label for="t-markup">Markup on cost (%)</label><input id="t-markup" name="markup" type="text" inputmode="decimal" value="50"></div>
+        <div class="calc-field"><label for="t-market">Price you have in mind ($)</label><input id="t-market" name="market" type="text" inputmode="decimal" value="45"></div>
+      </div>
+      <div class="calc-out" id="tumbler-out" aria-live="polite"></div>
+      <noscript><p>The calculator needs JavaScript. The sum above works by hand too.</p></noscript>
+    </form>
+    <p class="by">
+      <a href="https://lonexa.ai/maker-cost/tumbler-pricing-calculator/">How this is worked out</a> &nbsp;&middot;&nbsp;
+      Do this every time with <a href="https://play.google.com/store/apps/details?id=ai.lonexa.makercost&amp;referrer=utm_source%3Dlonexa-site%26utm_medium%3Dembed%26utm_campaign%3Dmaker-cost-tumbler-pricing-calculator-calc">Craft Cost Pricing Calculator, free on Google Play</a>
+    </p>
+  </div>
+</div>
+</body>
+</html>

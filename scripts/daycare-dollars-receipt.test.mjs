@@ -31,7 +31,8 @@ it('the age limit is the app\'s, and the only price is Pro\'s', () => {
 });
 
 it('the template has every item, labelled, and sends and stores nothing', () => {
-  const form = html.slice(html.indexOf('<form'), html.indexOf('</form>'));
+  const start = html.indexOf('<form class="calc receipt-form"');
+  const form = html.slice(start, html.indexOf('</form>', start));
   for (const id of ['provider', 'address', 'child', 'type', 'from', 'to', 'cost']) {
     assert.ok(form.includes(`for="r-${id}"`) && form.includes(`id="r-${id}"`), id);
   }

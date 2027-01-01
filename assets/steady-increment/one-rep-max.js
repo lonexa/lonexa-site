@@ -79,6 +79,7 @@ if (typeof document !== 'undefined') {
   const draw = () => {
     const r = oneRepMax({ weight: $('orm-weight').value, reps: $('orm-reps').value, left: $('orm-left').value, unit: unit() });
     $('orm-out').innerHTML = answerHtml(r);
+    if (!$('orm-tables')) return; // the embed shows only the answer
     for (const id of ['orm-tables', 'orm-formulas']) $(id).hidden = Boolean(r.problem);
     if (r.problem) return;
     $('orm-rows').innerHTML = rowsHtml(r);

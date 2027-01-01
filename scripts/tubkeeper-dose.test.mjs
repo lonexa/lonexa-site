@@ -14,6 +14,7 @@
  *    Play link tagged utm_campaign=tubkeeper-dose-<slug>.
  */
 
+import { EMBED_BOX } from './site-footer.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
@@ -144,7 +145,7 @@ describe('every number on every page is the app’s', () => {
 
 describe('the pages', () => {
   it('on disk are exactly what the generator writes', () => {
-    for (const p of pages) assert.equal(p.disk, p.html, `${p.dir} is stale or was edited by hand; re-run scripts/tubkeeper-dose.mjs`);
+    for (const p of pages) assert.equal(p.disk.replace(EMBED_BOX, ''), p.html, `${p.dir} is stale or was edited by hand; re-run scripts/tubkeeper-dose.mjs`);
   });
 
   it('there are 25 to 45 of them, and every size page has a real query behind it', () => {

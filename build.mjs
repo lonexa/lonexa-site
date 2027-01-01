@@ -18,6 +18,8 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+import { EMBEDS } from './data/embeds.mjs';
+import { nameOf, renderCatalog, renderEmbed, withEmbedBox } from './scripts/embeds.mjs';
 import { notListed, renderGuides } from './scripts/guides-page.mjs';
 import { renderLlms } from './scripts/llms.mjs';
 import { SWITCHED, applyToHome, applyToPage, checkState, playReferrer } from './scripts/play-switch.mjs';
@@ -626,6 +628,23 @@ const PLAY_HREF = /href="(https:\/\/play\.google\.com\/store\/apps\/details\?id=
   writeFileSync(new URL('guides/index.html', import.meta.url), html);
   console.log('built guides/index.html');
   for (const path of missing) console.log(`  not on disk yet, left out: ${path}`);
+}
+
+/** /embed/: the calculators for other people's websites, and the box on each full page. */
+{
+  const put = (dir, html) => {
+    mkdirSync(ROOT + dir, { recursive: true });
+    writeFileSync(`${ROOT}${dir}index.html`, html);
+  };
+  for (const e of EMBEDS) {
+    const file = `${ROOT}${e.page}index.html`;
+    const before = readFileSync(file, 'utf8');
+    const after = withEmbedBox(before, e);
+    if (after !== before) writeFileSync(file, after);
+    put(`embed/${nameOf(e)}/`, renderEmbed(e, after));
+  }
+  put('embed/', renderCatalog());
+  console.log(`built embed/ ${EMBEDS.length} calculators`);
 }
 
 /** /llms.txt and /llms-full.txt for AI assistants, from the same topics and the pages' own text. */

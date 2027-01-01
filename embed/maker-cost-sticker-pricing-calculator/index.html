@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<base target="_blank">
+<title>Sticker pricing calculator | Lonexa</title>
+<link rel="canonical" href="https://lonexa.ai/maker-cost/sticker-pricing-calculator/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="module" src="/assets/maker-cost/sticker.js"></script>
+<script type="module" src="/assets/embed-child.js"></script>
+</head>
+<body class="clear-labels embed">
+<div class="doc">
+  <div class="doc-inner">
+    <h1>Sticker pricing calculator</h1>
+    <form class="calc" id="sticker-calc" autocomplete="off">
+      <div class="calc-fields">
+        <div class="calc-field"><label for="s-vinylPrice">Pack of sticker sheets ($)</label><input id="s-vinylPrice" name="vinylPrice" type="text" inputmode="decimal" value="14.99"></div>
+        <div class="calc-field"><label for="s-vinylPack">Sheets in the pack</label><input id="s-vinylPack" name="vinylPack" type="text" inputmode="decimal" value="20"></div>
+        <div class="calc-field"><label for="s-lamPrice">Pack of laminate ($)</label><input id="s-lamPrice" name="lamPrice" type="text" inputmode="decimal" value="15.99"></div>
+        <div class="calc-field"><label for="s-lamPack">Laminate sheets in the pack</label><input id="s-lamPack" name="lamPack" type="text" inputmode="decimal" value="20"></div>
+        <div class="calc-field"><label for="s-ink">Ink for one sheet ($)</label><input id="s-ink" name="ink" type="text" inputmode="decimal" value="0.35"></div>
+        <div class="calc-field"><label for="s-sheets">Sheets you print</label><input id="s-sheets" name="sheets" type="text" inputmode="decimal" value="10"></div>
+        <div class="calc-field"><label for="s-per">Stickers on a sheet</label><input id="s-per" name="per" type="text" inputmode="decimal" value="6"></div>
+        <div class="calc-field"><label for="s-bad">Stickers you throw out</label><input id="s-bad" name="bad" type="text" inputmode="decimal" value="3"></div>
+        <div class="calc-field"><label for="s-hours">Hours of work for the batch</label><input id="s-hours" name="hours" type="text" inputmode="decimal" value="1.5"></div>
+        <div class="calc-field"><label for="s-rate">Your hourly pay ($)</label><input id="s-rate" name="rate" type="text" inputmode="decimal" value="15"></div>
+        <div class="calc-field"><label for="s-mail">Envelope and postage, each order ($)</label><input id="s-mail" name="mail" type="text" inputmode="decimal" value="1.25"></div>
+        <div class="calc-field"><label for="s-price">Price of one sticker ($)</label><input id="s-price" name="price" type="text" inputmode="decimal" value="3.50"></div>
+        <div class="calc-field"><label for="s-packSize">Stickers in a pack</label><input id="s-packSize" name="packSize" type="text" inputmode="decimal" value="5"></div>
+        <div class="calc-field"><label for="s-packPrice">Price of a pack ($)</label><input id="s-packPrice" name="packPrice" type="text" inputmode="decimal" value="15.00"></div>
+      </div>
+      <div class="calc-out" id="sticker-out" aria-live="polite"></div>
+      <noscript><p>The calculator needs JavaScript. The example below works without it.</p></noscript>
+    </form>
+    <p class="by">
+      <a href="https://lonexa.ai/maker-cost/sticker-pricing-calculator/">How this is worked out</a> &nbsp;&middot;&nbsp;
+      Do this every time with <a href="https://play.google.com/store/apps/details?id=ai.lonexa.makercost&amp;referrer=utm_source%3Dlonexa-site%26utm_medium%3Dembed%26utm_campaign%3Dmaker-cost-sticker-pricing-calculator-calc">Craft Cost Pricing Calculator, free on Google Play</a>
+    </p>
+  </div>
+</div>
+</body>
+</html>
