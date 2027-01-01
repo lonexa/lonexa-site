@@ -28,6 +28,8 @@ export interface FieldworkSession {
   /** Minutes of this session in which a supervisor observed the trainee with a client. 0 = no observation. */
   observationMinutes: number;
   supervisorId: string;
+  /** This supervised session carries straight on from another one: the same meeting on a second line, so not a new contact. */
+  continues?: boolean;
 }
 
 /** "2026-12" from "2026-12-31". */
@@ -69,7 +71,7 @@ export function totals(sessions: readonly FieldworkSession[]): MonthTotals {
     t.totalMinutes += m;
     if (s.supervised) {
       t.supervisedMinutes += m;
-      t.contacts += 1;
+      if (!s.continues) t.contacts += 1;
       if (s.group) t.groupMinutes += m;
       else t.individualMinutes += m;
     } else {
@@ -86,7 +88,7 @@ export function totals(sessions: readonly FieldworkSession[]): MonthTotals {
   return t;
 }
 
-export type CheckId = 'min-hours' | 'max-hours' | 'supervision' | 'contacts' | 'observation' | 'group';
+export type CheckId = 'min-hours' | 'max-hours' | 'supervision' | 'contacts' | 'observation' | 'group' | 'details';
 
 export interface Check {
   id: CheckId;
@@ -170,7 +172,12 @@ function maxIndependentFor(supervised: number, permille: number): number {
   return Math.floor((supervised * (1000 - permille)) / permille);
 }
 
-export function evaluate(sessions: readonly FieldworkSession[], ruleSet: RuleSetId, type: FieldworkType): Verdict {
+/**
+ * `waiting` is how many imported lines of this month still lack a fact the rules
+ * need. They are in none of the sums, so with even one the month can't be
+ * judged: it never passes and counts 0 until they are fixed or deleted.
+ */
+export function evaluate(sessions: readonly FieldworkSession[], ruleSet: RuleSetId, type: FieldworkType, waiting = 0): Verdict {
   const rules = RULES[ruleSet][type];
   const t = totals(sessions);
   const checks: Check[] = [];
@@ -269,9 +276,20 @@ export function evaluate(sessions: readonly FieldworkSession[], ruleSet: RuleSet
         },
   );
 
+  if (waiting > 0) {
+    checks.push({
+      id: 'details',
+      status: 'fail',
+      message: `${waiting} imported line${waiting === 1 ? ' needs' : 's need'} details and ${waiting === 1 ? 'is' : 'are'} not in these numbers, so the month can’t be judged yet.`,
+    });
+  }
+
   const failures = checks.filter((c) => c.status === 'fail');
   const passes = failures.length === 0;
-  const { countedMinutes, countedSupervisedMinutes, countedNote } = counted(t, rules, failures, passes);
+  const { countedMinutes, countedSupervisedMinutes, countedNote } =
+    waiting > 0
+      ? { countedMinutes: 0, countedSupervisedMinutes: 0, countedNote: 'Counted as 0 until every imported line of this month has its details.' }
+      : counted(t, rules, failures, passes);
 
   return { ruleSet, type, rules, totals: t, passes, checks, failures, countedMinutes, countedSupervisedMinutes, countedNote };
 }
@@ -343,12 +361,18 @@ export interface MonthReport {
   month: string;
   supervisorId: string;
   sessions: FieldworkSession[];
+  /** Imported lines of this month that still need details. */
+  waiting: number;
   v2022: Verdict;
   v2027: Verdict;
 }
 
-/** One report per (calendar month, supervisor): each M-FVF is checked on its own (Handbook p.16). */
-export function monthReports(sessions: readonly FieldworkSession[], type: FieldworkType): MonthReport[] {
+/**
+ * One report per (calendar month, supervisor): each M-FVF is checked on its own (Handbook p.16).
+ * `waiting` holds, by month, the imported lines that need details. They hold up every supervisor's
+ * report for the month, because the monthly cap covers all of them together.
+ */
+export function monthReports(sessions: readonly FieldworkSession[], type: FieldworkType, waiting: ReadonlyMap<string, number> = new Map()): MonthReport[] {
   const groups = new Map<string, FieldworkSession[]>();
   for (const s of sessions) {
     const key = `${monthOf(s.onDate)}|${s.supervisorId}`;
@@ -359,7 +383,8 @@ export function monthReports(sessions: readonly FieldworkSession[], type: Fieldw
   return [...groups.entries()]
     .map(([key, list]) => {
       const [month = '', supervisorId = ''] = key.split('|');
-      return { month, supervisorId, sessions: list, v2022: evaluate(list, '2022', type), v2027: evaluate(list, '2027', type) };
+      const held = waiting.get(month) ?? 0;
+      return { month, supervisorId, sessions: list, waiting: held, v2022: evaluate(list, '2022', type, held), v2027: evaluate(list, '2027', type, held) };
     })
     .sort((a, b) => (a.month === b.month ? a.supervisorId.localeCompare(b.supervisorId) : a.month.localeCompare(b.month)));
 }
@@ -387,6 +412,9 @@ export interface Progress {
   lostMinutes: number;
   monthsCounted: number;
   monthsShort: number;
+  /** Months (per supervisor) held up by imported lines that need details, and the minutes logged in them. Neither short nor lost. */
+  monthsWaiting: number;
+  waitingMinutes: number;
   /** Fraction 0..1, capped at 1. */
   fraction: number;
   unrestrictedMinutes: number;
@@ -400,13 +428,18 @@ export function progress(reports: readonly MonthReport[], ruleSet: RuleSetId, ty
   let loggedMinutes = 0;
   let monthsCounted = 0;
   let monthsShort = 0;
+  let monthsWaiting = 0;
+  let waitingMinutes = 0;
   let unrestrictedMinutes = 0;
   for (const r of reports) {
     const v = ruleSet === '2022' ? r.v2022 : r.v2027;
     countedMinutes += v.countedMinutes;
     loggedMinutes += v.totals.totalMinutes;
     unrestrictedMinutes += v.totals.unrestrictedMinutes;
-    if (v.passes) monthsCounted += 1;
+    if (r.waiting > 0) {
+      monthsWaiting += 1;
+      waitingMinutes += v.totals.totalMinutes;
+    } else if (v.passes) monthsCounted += 1;
     else monthsShort += 1;
   }
   const targetMinutes = rules.totalHours * 60;
@@ -417,9 +450,11 @@ export function progress(reports: readonly MonthReport[], ruleSet: RuleSetId, ty
     targetHours: rules.totalHours,
     countedMinutes,
     loggedMinutes,
-    lostMinutes: loggedMinutes - countedMinutes,
+    lostMinutes: loggedMinutes - countedMinutes - waitingMinutes,
     monthsCounted,
     monthsShort,
+    monthsWaiting,
+    waitingMinutes,
     fraction: Math.min(1, countedMinutes / targetMinutes),
     unrestrictedMinutes,
     unrestrictedNeededMinutes,
