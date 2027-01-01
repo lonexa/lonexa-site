@@ -22,5 +22,8 @@ export function withGuidesLink(html) {
   });
 }
 
-/** The page without its footer: what the sitemap's dates compare. */
-export const withoutFooter = (html) => html.replace(FOOTER, '');
+/** The "Put this on your site" box (scripts/embeds.mjs), which says nothing about the page either. */
+export const EMBED_BOX = /\s*<!-- embed -->[\s\S]*?<!-- \/embed -->/g;
+
+/** The page without its footer and embed box: what the sitemap's dates compare. */
+export const withoutFooter = (html) => html.replace(FOOTER, '').replace(EMBED_BOX, '');

@@ -647,3 +647,31 @@ table.fairs tr:target { background: #FFF8E6; }
 /* ---------- /guides/: jump list to each topic ---------- */
 .doc .jump { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
 .doc .jump li { margin: 0; }
+
+/* Tick lists in calculator results (assets/dom.js). */
+.doc .check-list { list-style: none; margin: 0.5rem 0; padding: 0; }
+.check-list li { margin-block: 0.4rem; }
+.check-list .short { color: #9A1F16; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.calc input[type="checkbox"] { width: auto; margin-right: 0.5rem; }
+.calc label.tick { display: block; font-family: var(--body); font-size: 1rem; color: var(--ink); margin-block: 0.45rem; }
+.calc .calc-more, .embed-code button {
+  font: inherit; font-size: 0.9375rem; padding: 0.5rem 0.875rem; margin-top: 0.75rem;
+  border: 1px solid var(--rule); border-radius: 2px; background: #fff; color: var(--ink); cursor: pointer;
+}
+
+/* /work-months/trial-work-month-counter/ */
+.twp-line, .twp-head { display: grid; grid-template-columns: minmax(6.5rem, 1.2fr) 1fr 1fr; gap: 0.5rem; align-items: center; margin-block: 0.4rem; }
+.twp-head { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); align-items: end; }
+
+/* "Put this on your site" (scripts/embeds.mjs) */
+.embed-code { margin-top: 2.5rem; border-top: 1px solid var(--rule); padding-top: 1rem; }
+.embed-code summary { cursor: pointer; font-weight: 600; }
+.embed-code textarea { width: 100%; font-family: var(--mono); font-size: 0.75rem; padding: 0.625rem; border: 1px solid var(--rule); background: #fff; color: var(--ink); }
+
+/* A calculator inside someone else's page (/embed/<name>/). */
+body.embed { background: transparent; }
+.embed .doc-inner { max-width: none; padding: 0.25rem; }
+.embed .calc { margin-block: 0.5rem; }
+.embed h1 { font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.01em; max-width: none; margin: 0 0 0.5rem; }
+.embed .by { font-size: 0.875rem; color: var(--muted); margin: 0.5rem 0; }

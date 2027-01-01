@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<base target="_blank">
+<title>ESPP and RSU cost basis | Lonexa</title>
+<link rel="canonical" href="https://lonexa.ai/vest-ledger/espp-rsu-cost-basis-calculator/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="module" src="/assets/vest-ledger/basis.js"></script>
+<script type="module" src="/assets/embed-child.js"></script>
+</head>
+<body class="clear-labels embed">
+<div class="doc">
+  <div class="doc-inner">
+    <h1>ESPP and RSU cost basis</h1>
+    <aside class="gov-disclaimer" role="note" aria-label="Disclaimer">
+      <strong>Disclaimer:</strong> Vest Ledger is not a government app. It is not affiliated with, endorsed by or acting for the Internal Revenue Service (IRS) or any government agency. It is not tax advice: every figure is worked out from what you type, and a tax professional or the IRS has the final word. This page isn&rsquo;t a government site either, and its figures are estimates. <a href="https://lonexa.ai/vest-ledger/espp-rsu-cost-basis-calculator/#sources">Sources&nbsp;&darr;</a>
+    </aside>
+    <form class="calc" id="basis-calc" autocomplete="off">
+      <div class="calc-field"><label for="b-kind">What did you sell?</label>
+        <select id="b-kind" name="kind"><option value="espp">ESPP shares</option><option value="rsu">RSU shares</option></select></div>
+      <div data-kind="espp">
+        <h2>The purchase</h2>
+        <div class="calc-fields">
+          <div class="calc-field"><label for="b-offeringDate">Offering (grant) date</label><input id="b-offeringDate" name="offeringDate" type="date" aria-describedby="h-offeringDate"><small id="h-offeringDate">Form 3922, box 1</small></div>
+          <div class="calc-field"><label for="b-offeringFmv">Value per share, offering date ($)</label><input id="b-offeringFmv" name="offeringFmv" type="text" inputmode="decimal" maxlength="14" aria-describedby="h-offeringFmv"><small id="h-offeringFmv">Form 3922, box 3</small></div>
+          <div class="calc-field"><label for="b-purchaseDate">Purchase date</label><input id="b-purchaseDate" name="purchaseDate" type="date" aria-describedby="h-purchaseDate"><small id="h-purchaseDate">Form 3922, box 2</small></div>
+          <div class="calc-field"><label for="b-purchaseFmv">Value per share, purchase date ($)</label><input id="b-purchaseFmv" name="purchaseFmv" type="text" inputmode="decimal" maxlength="14" aria-describedby="h-purchaseFmv"><small id="h-purchaseFmv">Form 3922, box 4</small></div>
+          <div class="calc-field"><label for="b-paid">Price you paid per share ($)</label><input id="b-paid" name="paid" type="text" inputmode="decimal" maxlength="14" aria-describedby="h-paid"><small id="h-paid">Form 3922, box 5</small></div>
+          <div class="calc-field"><label for="b-discount">Plan discount (%)</label><input id="b-discount" name="discount" type="text" inputmode="decimal" maxlength="14" aria-describedby="h-discount"><small id="h-discount">Your plan&rsquo;s summary or your employer&rsquo;s stock plan site. Often 15.</small></div>
+        </div>
+      </div>
+      <div data-kind="rsu" hidden>
+        <h2>The vest</h2>
+        <div class="calc-fields">
+          <div class="calc-field"><label for="b-vestDate">Vest date</label><input id="b-vestDate" name="vestDate" type="date" aria-describedby="h-vestDate"><small id="h-vestDate">Your broker&rsquo;s release (vest) confirmation</small></div>
+          <div class="calc-field"><label for="b-vestFmv">Value per share, vest date ($)</label><input id="b-vestFmv" name="vestFmv" type="text" inputmode="decimal" maxlength="14" aria-describedby="h-vestFmv"><small id="h-vestFmv">The same confirmation, often &ldquo;FMV&rdquo; or &ldquo;market value&rdquo;</small></div>
+        </div>
+      </div>
+      <h2>The sale</h2>
+      <div class="calc-fields">
+          <div class="calc-field"><label for="b-shares">Shares you sold</label><input id="b-shares" name="shares" type="text" inputmode="decimal" maxlength="14" aria-describedby="h-shares"><small id="h-shares">Your trade confirmation. Only shares from this one purchase or vest.</small></div>
+          <div class="calc-field"><label for="b-saleDate">Sale date</label><input id="b-saleDate" name="saleDate" type="date" aria-describedby="h-saleDate"><small id="h-saleDate">1099-B, box 1c, or the trade confirmation</small></div>
+          <div class="calc-field"><label for="b-salePrice">Sale price per share ($)</label><input id="b-salePrice" name="salePrice" type="text" inputmode="decimal" maxlength="14" aria-describedby="h-salePrice"><small id="h-salePrice">Trade confirmation</small></div>
+          <div class="calc-field"><label for="b-fees">Selling fees ($, optional)</label><input id="b-fees" name="fees" type="text" inputmode="decimal" maxlength="14" aria-describedby="h-fees"><small id="h-fees">Trade confirmation. After fees, your proceeds should match 1099-B box 1d.</small></div>
+          <div class="calc-field"><label for="b-brokerBasis">Basis your broker reported ($)</label><input id="b-brokerBasis" name="brokerBasis" type="text" inputmode="decimal" maxlength="14" aria-describedby="h-brokerBasis"><small id="h-brokerBasis">1099-B, box 1e, for these shares. ESPP: empty counts as the price you paid. RSU: brokers differ, so copy what the form shows, and type 0 only if it shows 0.</small></div>
+      </div>
+      <p class="calc-buttons"><button type="button" id="basis-example">Try an example</button> <button type="button" id="basis-clear">Clear</button></p>
+      <div class="calc-out" id="basis-out" aria-live="polite"></div>
+      <noscript><p>The calculator needs JavaScript. The rules and examples below work by hand too.</p></noscript>
+    </form>
+    <p class="by">
+      <a href="https://lonexa.ai/vest-ledger/espp-rsu-cost-basis-calculator/">How this is worked out</a> &nbsp;&middot;&nbsp;
+      Do this every time with <a href="https://play.google.com/store/apps/details?id=ai.lonexa.vestledger&amp;referrer=utm_source%3Dlonexa-site%26utm_medium%3Dembed%26utm_campaign%3Dvest-ledger-espp-rsu-cost-basis-calculator-calc">ESPP, RSU Tax Basis Calculator, free on Google Play</a>
+    </p>
+  </div>
+</div>
+</body>
+</html>
