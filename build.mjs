@@ -229,6 +229,13 @@ const APPS = [
     name: 'Lives Aloud',
     docs: ['privacy', 'terms'],
   },
+  {
+    // The app for discoverlexkids.com. Its own pages are here because Google Play needs to
+    // open them from any country, and that website only serves visitors in the US.
+    slug: 'lexkids',
+    name: 'LexKids',
+    docs: ['privacy', 'terms'],
+  },
 ];
 
 /** What each document is called, and where it comes from. */

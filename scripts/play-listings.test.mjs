@@ -20,10 +20,14 @@ for (const [dir, names] of Object.entries(LISTINGS)) {
     assert.ok(ours.length > 0, 'has a Play link');
     for (const [href, pkg] of ours) {
       const name = listingFor(dir, pkg);
+      if (typeof names === 'object' && !(pkg in names)) {
+        assert.ok(!href.includes('listing='), href);
+        continue;
+      }
       assert.match(name ?? '', /^[a-z0-9._~-]+$/, `a name Google Play takes, for ${pkg}`);
       assert.ok(href.includes(`&amp;listing=${name}&amp;referrer=`), href);
     }
-    if (typeof names === 'object') assert.deepEqual(new Set(ours.map(([, pkg]) => pkg)), new Set(Object.keys(names)));
+    if (typeof names === 'object') for (const pkg of Object.keys(names)) assert.ok(ours.some(([, p]) => p === pkg), `links to ${pkg}`);
   });
 }
 

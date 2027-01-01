@@ -147,10 +147,9 @@ export const LISTINGS = {
   'cut-chaser/meet-mobile-alternative/': 'time-standards',
   'cut-chaser/find-swim-times/': 'time-standards',
   'cut-chaser/swim-cut-card/': 'time-standards',
-  // A page with a button for more than one app names the version for each package.
+  // A page with a button for more than one app names the version for each package; an app left out opens its normal page.
   'tax-season/': {
     'ai.lonexa.vestledger': 'cost-basis',
-    'ai.lonexa.daycaredollars': 'year-end-statement',
     'ai.lonexa.thriftworth': 'donation-log',
   },
 };
