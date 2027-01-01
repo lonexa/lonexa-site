@@ -235,7 +235,7 @@ A: Not these six. You test with strips or a drop kit and enter the readings; the
 
 # Donation Value Guide & Tracker
 
-Donation Value Guide & Tracker is an Android-only app for people who give clothes and household items to charity that values each item from the Salvation Army’s guide and keeps the receipt photo; it’s free with no entry limit, with an optional one-time $7.99 Pro, and it doesn’t import ItsDeductible files or file taxes.
+Donation Value Guide & Tracker is an Android-only app for people who give clothes and household items to charity that values each item from the Salvation Army’s guide and keeps the receipt photo; it’s free with no entry limit, with an optional one-time $7.99 Pro, and it doesn’t export to TurboTax or file taxes.
 
 Called ThriftWorth on the phone.
 Google Play: https://play.google.com/store/apps/details?id=ai.lonexa.thriftworth
@@ -247,7 +247,7 @@ Q: How do I value clothing I donate to Goodwill or the Salvation Army?
 A: Fair market value is what the item would sell for used, in its condition. The app suggests a value from the Salvation Army Donation Value Guide for each item and condition, and you can change it. The Salvation Army does not set values and neither do we: you choose every figure.
 
 Q: What app can I use now that ItsDeductible is gone?
-A: Intuit announced it would discontinue ItsDeductible in October 2025. Donation Value Guide & Tracker is one option for the same job: logging noncash donations, valuing items from a guide and keeping receipts. It does not import ItsDeductible data, and it is a separate app from a different company.
+A: Intuit announced it would discontinue ItsDeductible in October 2025. Donation Value Guide & Tracker is one option for the same job: logging noncash donations, valuing items from a guide and keeping receipts. If you saved your ItsDeductible file, you can import it and confirm which column is which. It is a separate app from a different company.
 
 Q: Do I need receipts for donated items?
 A: The IRS asks for a written acknowledgment from the charity for any single contribution of $250 or more, and Form 8283 once your noncash donations pass $500 for the year. Donation Value Guide & Tracker reminds you at both points and keeps a photo of each receipt inside the app, so clearing your camera roll will not delete it.
@@ -412,16 +412,16 @@ A: No. Lonexa LLC made it and is not affiliated with Goodwill. We can’t issue,
 
 Page: https://lonexa.ai/thriftworth/itsdeductible-alternative/
 
-Intuit closed ItsDeductible in October 2025. If you want to bring in your old ItsDeductible file or send a file to TurboTax Desktop, look at DeductIt, Deductible Duck or ItsDeducted. If you’d rather keep records on your phone with no account and no subscription, look at Donations Tracker, GiveTally or our Donation Value Guide & Tracker.
+Intuit closed ItsDeductible in October 2025. If you saved your old file, you can bring it with you: our Donation Value Guide & Tracker reads it on your Android phone with no account, and DeductIt, Deductible Duck and ItsDeducted say they import it too. If you need to send a file to TurboTax Desktop, look at those three. If you’d rather keep records on your phone with no subscription, look at Donations Tracker, GiveTally or ours.
 
 Q: Is there a free ItsDeductible replacement?
-A: Yes, with limits that differ. DeductIt’s free plan has unlimited donations and ItsDeductible import. ItsDeducted is free up to $750 of tracked value and Deductible Duck up to $1,000. Ours logs donated goods free with no entry limit, but has no import.
+A: Yes, with limits that differ. DeductIt’s free plan has unlimited donations and ItsDeductible import. ItsDeducted is free up to $750 of tracked value and Deductible Duck up to $1,000. Ours logs donated goods free with no entry limit, and importing a saved file is free too.
 
 Q: Which ItsDeductible alternative works with TurboTax?
 A: DeductIt, Deductible Duck and ItsDeducted all say they export a TXF file for TurboTax Desktop. DeductIt charges for it. Ours does not make a TurboTax file.
 
 Q: Can I import my old ItsDeductible data?
-A: DeductIt, Deductible Duck and ItsDeducted say they import files exported from ItsDeductible. You need the file you saved before it closed. Ours cannot import it.
+A: Yes, if you saved the file. Ours reads a CSV, Excel (.xlsx) or ZIP file on your Android phone: you confirm which column is which, see what will be added, and can undo it. We have not tested it with a real ItsDeductible export. DeductIt, Deductible Duck and ItsDeducted say they import ItsDeductible files too.
 
 # Craft Vendor Sales Tracker
 

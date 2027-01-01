@@ -27,10 +27,10 @@ export const PAGES = [
   {
     slug: 'thriftworth', topic: 'itsdeductible-alternative', pkg: 'ai.lonexa.thriftworth', appHtml: 'Donation Value Guide &amp; Tracker', navLabel: 'Donation tracker', checked: CHECKED,
     title: 'ItsDeductible alternatives: 6 replacements compared (2026)',
-    description: 'ItsDeductible closed in October 2025. Six replacements compared: which import your old file, which export to TurboTax, what is free, and which need no account.',
+    description: 'ItsDeductible closed in October 2025. Six replacements compared: which take your old file, which export to TurboTax, what is free, and which need no account.',
     h1: 'ItsDeductible alternatives, compared',
-    lede: 'Intuit closed ItsDeductible in October 2025. If you want to <strong>bring in your old ItsDeductible file or send a file to TurboTax Desktop</strong>, look at DeductIt, Deductible Duck or ItsDeducted. If you&rsquo;d rather keep records <strong>on your phone with no account and no subscription</strong>, look at Donations Tracker, GiveTally or our Donation Value Guide &amp; Tracker.',
-    stake: 'It does <em>not</em> import ItsDeductible files or export to TurboTax, and for many former ItsDeductible users that settles it.',
+    lede: 'Intuit closed ItsDeductible in October 2025. If you <strong>saved your old file</strong>, you can bring it with you: our Donation Value Guide &amp; Tracker reads it on your Android phone with no account, and DeductIt, Deductible Duck and ItsDeducted say they import it too. If you need to <strong>send a file to TurboTax Desktop</strong>, look at those three. If you&rsquo;d rather keep records <strong>on your phone with no subscription</strong>, look at Donations Tracker, GiveTally or ours.',
+    stake: 'You can import a file you saved from ItsDeductible, and you check which column is which yourself. It does <em>not</em> export to TurboTax.',
     disclaimer: TW_DISCLAIMER,
     tableTitle: 'Six replacements side by side',
     rows: [
@@ -39,31 +39,39 @@ export const PAGES = [
       { name: 'ItsDeducted', url: 'https://itsdeducted.com/pricing', good: 'Least typing: photos of a pile, pasted lists, spreadsheets. Excel and TXF export on the free plan', cost: 'Free up to $750 of tracked value, then $29.99 a year', know: 'PDF reports and receipt attachments are Pro' },
       { name: 'Donations Tracker', url: play('net.namreh.donationsTracker'), good: 'Cash, goods and mileage kept on the phone, with receipts and a ZIP or CSV export', cost: 'Free to start; $4.99 once for unlimited tracking and exports', know: 'You set up your own values for goods' },
       { name: 'GiveTally', url: play('com.axionaiapps.deductly'), good: 'Cash and goods with suggested values, no account, works offline', cost: 'Free for 25 item entries, then $14.99 a year or $39.99 once', know: 'PDF and CSV are Pro' },
-      { name: 'Donation Value Guide &amp; Tracker (ours)', good: 'Donated goods: Salvation Army guide values, receipt photos, and warnings at the $250, $500 and $5,000 lines', cost: 'Free with no entry limit, spreadsheet export included; $7.99 once for tax-time PDFs', know: 'Android only. No import, no TXF, no web version' },
+      { name: 'Donation Value Guide &amp; Tracker (ours)', good: 'Donated goods: Salvation Army guide values, receipt photos, and warnings at the $250, $500 and $5,000 lines', cost: 'Free with no entry limit, spreadsheet export included; $7.99 once for tax-time PDFs', know: 'Android only. Imports a saved CSV, Excel (.xlsx) or ZIP file, and you confirm the columns. No TXF, no web version' },
     ],
     sections: [
       ['Which one to pick', `<ul>
-      <li><strong>You have years of ItsDeductible history:</strong> DeductIt or Deductible Duck. Both say they import the files ItsDeductible exported.</li>
+      <li><strong>You have years of ItsDeductible history:</strong> if you saved your file, ours can bring it in free, on your phone. DeductIt and Deductible Duck say they import ItsDeductible&rsquo;s files too, and they work in a browser.</li>
       <li><strong>You file with TurboTax Desktop and don&rsquo;t want to retype:</strong> any of the three with TXF export. ItsDeducted includes it free up to its $750 limit.</li>
       <li><strong>You file with TurboTax Online:</strong> Deductible Duck says Online can&rsquo;t take a TXF file, so expect to type totals in. DeductIt sells an automated entry tool in Pro.</li>
-      <li><strong>You give mostly cash or drive for charity:</strong> DeductIt or Donations Tracker. Ours is built around donated goods.</li>
+      <li><strong>You give mostly cash or drive for charity:</strong> DeductIt or Donations Tracker. Ours is built around donated goods: it keeps cash and mileage from a file you import, but you can&rsquo;t add new ones.</li>
       <li><strong>You drop off bags at a thrift store a few times a year and want it private:</strong> this is the case ours is for.</li>
     </ul>`],
       ['What ours does', `<p>On the phone the app is called ThriftWorth. Pick each item and its condition, and it suggests a figure from the Salvation Army&rsquo;s Donation Value Guide, which is built in. You can change any figure. It keeps your photos and the receipt, adds up the year, and tells you when a gift needs a written acknowledgment (<a href="https://www.irs.gov/publications/p526">$250 or more</a>) or the year needs <a href="https://www.irs.gov/forms-pubs/about-form-8283">Form 8283</a> (more than $500 of noncash gifts).</p>
     <p>There is no sign-in and nothing is uploaded. The one-time Pro purchase makes a Form 8283 Section A worksheet and a statement for each drop-off as PDFs. You or your preparer still enter the numbers. On Google Play it is listed as &ldquo;Donation Value Guide &amp; Tracker&rdquo;.</p>
     <p>Only need a few values? Our <a href="/thriftworth/value/">donation value list</a> is free on the web, no app needed. Prefer paper? Print our <a href="/thriftworth/donation-record-sheet/">donation record sheet</a>. Gave to Goodwill? <a href="/thriftworth/goodwill-donation-receipt/">Find your regional Goodwill&rsquo;s receipt page</a>.</p>`],
+      ['Bring your ItsDeductible file', `<ol>
+      <li>Put the file you saved on your phone: a CSV, an Excel workbook (.xlsx) or a ZIP of them.</li>
+      <li>In the app, open Settings and tap &ldquo;Import from ItsDeductible or a spreadsheet&rdquo;.</li>
+      <li>Check the columns. The app guesses which is the date, the charity, the item, its condition and its value. You can change any of them.</li>
+      <li>Look over what will be added and any rows that won&rsquo;t be, then import. You can undo it.</li>
+    </ol>
+    <p>Your values are kept as they are in the file. Importing the same file again skips what is already there. The file is read on your phone and not uploaded. Importing is free. Stock gifts are left out.</p>
+    <p>We have not tested it with a real ItsDeductible export, and Intuit doesn&rsquo;t publish the format. That is why you confirm the columns. If your file won&rsquo;t open, tell us at <a href="mailto:support@lonexa.ai">support@lonexa.ai</a>.</p>`],
       ['Before you switch', `<ul>
-      <li><strong>Find your old export.</strong> Look for a CSV or ZIP file from ItsDeductible in your downloads. Importers need it.</li>
+      <li><strong>Find your old export.</strong> Look for a CSV or ZIP file from ItsDeductible in your downloads. Every importer needs it, ours included.</li>
       <li><strong>Check that you itemize.</strong> Donated goods only lower your tax if you itemize on Schedule A. The new 2026 deduction for people who don&rsquo;t itemize is for cash gifts (<a href="https://www.irs.gov/taxtopics/tc506">IRS Topic 506</a>).</li>
       <li><strong>Treat every suggested value as a starting point.</strong> No app&rsquo;s figure is approved by the IRS. What counts is what the item would sell for, used (<a href="https://www.irs.gov/publications/p561">Publication 561</a>).</li>
     </ul>`],
     ],
     faq: [
-      ['Is there a free ItsDeductible replacement?', 'Yes, with limits that differ. DeductIt’s free plan has unlimited donations and ItsDeductible import. ItsDeducted is free up to $750 of tracked value and Deductible Duck up to $1,000. Ours logs donated goods free with no entry limit, but has no import.'],
+      ['Is there a free ItsDeductible replacement?', 'Yes, with limits that differ. DeductIt’s free plan has unlimited donations and ItsDeductible import. ItsDeducted is free up to $750 of tracked value and Deductible Duck up to $1,000. Ours logs donated goods free with no entry limit, and importing a saved file is free too.'],
       ['Which ItsDeductible alternative works with TurboTax?', 'DeductIt, Deductible Duck and ItsDeducted all say they export a TXF file for TurboTax Desktop. DeductIt charges for it. Ours does not make a TurboTax file.'],
-      ['Can I import my old ItsDeductible data?', 'DeductIt, Deductible Duck and ItsDeducted say they import files exported from ItsDeductible. You need the file you saved before it closed. Ours cannot import it.'],
+      ['Can I import my old ItsDeductible data?', 'Yes, if you saved the file. Ours reads a CSV, Excel (.xlsx) or ZIP file on your Android phone: you confirm which column is which, see what will be added, and can undo it. We have not tested it with a real ItsDeductible export. DeductIt, Deductible Duck and ItsDeducted say they import ItsDeductible files too.'],
     ],
-    sourceNote: 'Each app&rsquo;s own page or store listing, read 24 December 2026. The October 2025 closing date is from Intuit&rsquo;s community forum. General information, not tax advice.',
+    sourceNote: 'Each app&rsquo;s own page or store listing, read 24 December 2026. What our own app does was updated in January 2027. The October 2025 closing date is from Intuit&rsquo;s community forum. General information, not tax advice.',
     sources: [
       ['https://deductit.io/pricing', 'DeductIt: plans and prices'],
       ['https://deductibleduck.com/', 'Deductible Duck: features and price'],
