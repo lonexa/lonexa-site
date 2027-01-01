@@ -48,7 +48,7 @@ describe('data', () => {
       assert.ok(f.sources.includes(f.url), `${f.id}: url is not among its sources`);
       for (const s of f.sources) assert.match(s, /^https:\/\//, `${f.id}: ${s}`);
       assert.match(f.checked, ISO);
-      assert.ok(f.checked <= DATA.checked, `${f.id}: checked after the list`);
+      assert.ok(f.checked <= (DATA.updated ?? DATA.checked), `${f.id}: checked after the list`);
       assert.ok(['yes', 'no', 'screened', 'not stated'].includes(f.juried), `${f.id}: juried ${f.juried}`);
     }
   });

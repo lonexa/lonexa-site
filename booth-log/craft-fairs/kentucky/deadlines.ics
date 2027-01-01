@@ -4,7 +4,7 @@ PRODID:-//Lonexa LLC//Booth Log craft fair deadlines//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:Kentucky craft fair deadlines 2027
-X-WR-CALDESC:Vendor application deadlines and opening dates for 30 Kentucky
+X-WR-CALDESC:Vendor application deadlines and opening dates for 32 Kentucky
  -area craft fairs. From https://lonexa.ai/booth-log/craft-fairs/kentucky/
 BEGIN:VEVENT
 UID:st-james-court-opens-2027@lonexa.ai
@@ -32,6 +32,19 @@ DESCRIPTION:Woodland Art Fair\, Lexington\, KY. 2027 dates: Aug 21–22\, 2
  nChecked 2026-12-14. List: https://lonexa.ai/booth-log/craft-fairs/kentuck
  y/#woodland-art-fair
 URL:https://www.woodlandartfair.org/booths.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:salem-winter-craft-market-opens-2027@lonexa.ai
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Applications open: Salem Winter Craft Market
+DESCRIPTION:Salem Winter Craft Market\, Salem\, IN. 2027 dates: Feb 20\, 20
+ 27. Booth fee: Shown on the registration form.\nPosted by the organizer.\n
+ Checked 2027-01-01. List: https://lonexa.ai/booth-log/craft-fairs/kentucky
+ /#salem-winter-craft-market
+URL:https://www.showmycrafts.net/salem-winter-craft-market
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

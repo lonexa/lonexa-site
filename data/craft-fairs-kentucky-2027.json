@@ -1,5 +1,6 @@
 {
   "checked": "2026-12-14",
+  "updated": "2027-01-01",
   "about": "Kentucky craft fairs and art shows for 2027, plus about 10 within roughly two hours of Louisville, Lexington or Bowling Green in Ohio, Indiana and Tennessee. Every row was read on the organizer's own page (or the organizer's own application form) on the 'checked' date. 'expected' means the organizer had not posted 2027 details yet, so the figure is the 2026 one carried forward and the note says what it is based on. Generated into booth-log/craft-fairs/kentucky/ by scripts/booth-log-craft-fairs.mjs.",
   "kinds": {
     "dates": {
@@ -1111,6 +1112,75 @@
       ],
       "note": "Indoors at the Nashville Fairgrounds (2026: Dec 11–12). 2026 applications ran Sep 8–Oct 11. Booth prices are the 2026 list (8×8 standard $335 up to 8×12 premium wall $550).",
       "checked": "2026-12-14"
+    },
+    {
+      "id": "salem-winter-craft-market",
+      "name": "Salem Winter Craft Market",
+      "organizer": "Show My Crafts",
+      "city": "Salem",
+      "state": "IN",
+      "drive": "about an hour from Louisville",
+      "dates": {
+        "kind": "confirmed",
+        "start": "2027-02-20",
+        "end": null,
+        "text": "Feb 20, 2027"
+      },
+      "booth_fee": "Shown on the registration form",
+      "opens": {
+        "kind": "confirmed",
+        "date": "2027-01-09",
+        "text": "Jan 9, 2027"
+      },
+      "deadline": {
+        "kind": "rolling",
+        "date": null,
+        "text": "Until full"
+      },
+      "juried": "no",
+      "attendance": null,
+      "url": "https://www.showmycrafts.net/salem-winter-craft-market",
+      "sources": [
+        "https://www.showmycrafts.net/salem-winter-craft-market",
+        "https://www.showmycrafts.net/",
+        "https://www.showmycrafts.net/vendor-faq"
+      ],
+      "note": "The organizer posts the vendor registration form on January 9, 2027. Spaces and product categories are first come, first served, and paying confirms the spot. Open to handmade, boutique, direct sales, packaged food and local groups. Indoors at Southern Hills Church, 9 AM to 2 PM. The same organizer's February 6 show in Georgetown and February 13 market in Sellersburg are already full.",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "show-my-crafts-spring",
+      "name": "Show My Crafts spring shows",
+      "organizer": "Show My Crafts",
+      "city": "Jeffersonville, Sellersburg and Georgetown",
+      "state": "IN",
+      "drive": "across the river from Louisville",
+      "dates": {
+        "kind": "confirmed",
+        "start": "2027-03-14",
+        "end": "2027-05-08",
+        "text": "Mar 14 and 20, Apr 3 and 17, May 1 and 8, 2027"
+      },
+      "booth_fee": "Shown on each registration form",
+      "opens": {
+        "kind": "not-posted",
+        "date": null,
+        "text": "Not posted yet"
+      },
+      "deadline": {
+        "kind": "rolling",
+        "date": null,
+        "text": "Until full"
+      },
+      "juried": "no",
+      "attendance": null,
+      "url": "https://www.showmycrafts.net/",
+      "sources": [
+        "https://www.showmycrafts.net/",
+        "https://www.showmycrafts.net/vendor-faq"
+      ],
+      "note": "Six one-day shows. Jeffersonville: March 14 (handmade only), March 20 and May 1. Sellersburg: April 3 and May 8. Georgetown: April 17. Registration forms go up on each show's own page and in the organizer's Facebook vendor group. Spaces are first come, first served, and paying confirms the spot.",
+      "checked": "2027-01-01"
     }
   ]
 }
