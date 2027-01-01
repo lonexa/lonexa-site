@@ -129,17 +129,40 @@ export const playReferrer = (dir) => {
 export const LISTINGS = {
   'trainee-hours/bacb-2027-fieldwork-rules/': 'fieldwork-2027',
   'trainee-hours/fieldwork-log/': 'fieldwork-2027',
+  'trainee-hours/2027-fieldwork-checker/': 'fieldwork-2027',
+  'trainee-hours/supervision-percentage-calculator/': 'fieldwork-2027',
   'daycare-dollars/provider-statement/': 'year-end-statement',
   'daycare-dollars/fsa-receipt/': 'year-end-statement',
   'thriftworth/donation-record-sheet/': 'donation-log',
   'vest-ledger/adjusted-cost-basis-etrade-fidelity-schwab/': 'cost-basis',
   'vest-ledger/espp-rsu-cost-basis-calculator/': 'cost-basis',
+  'booth-log/guides/': 'profit-per-hour',
   'booth-log/guides/craft-fair-profit-per-hour/': 'profit-per-hour',
+  'booth-log/guides/how-much-can-you-make-at-a-craft-fair/': 'profit-per-hour',
+  'booth-log/guides/is-a-craft-fair-worth-it/': 'profit-per-hour',
   'steady-increment/': 'free-gym-log',
   'rabbitry-calendar/best-rabbit-breeding-app/': 'rabbit-pedigree',
+  'rabbitry-calendar/rabbit-pedigree-template/': 'rabbit-pedigree',
   'cut-chaser/meet-mobile-alternative/': 'time-standards',
+  'cut-chaser/find-swim-times/': 'time-standards',
+  'cut-chaser/swim-cut-card/': 'time-standards',
 };
-export const playListing = (dir) => (LISTINGS[dir] ? `&amp;listing=${LISTINGS[dir]}` : '');
+
+/**
+ * The version for one page. Two rules on top of the list: every national time standards page
+ * uses Cut Chaser's (Kentucky's own cuts don't: that version is about the national ones), and
+ * an /embed/ copy of a calculator uses its full page's.
+ */
+export const listingFor = (dir) => {
+  const embed = dir.match(/^embed\/([^/]+)\/$/);
+  if (embed) {
+    const page = Object.keys(LISTINGS).find((d) => d.replace(/\/$/, '').split('/').join('-') === embed[1]);
+    return LISTINGS[page];
+  }
+  if (/^cut-chaser\/times\/(?!kentucky\/)/.test(dir)) return 'time-standards';
+  return LISTINGS[dir];
+};
+export const playListing = (dir) => (listingFor(dir) ? `&amp;listing=${listingFor(dir)}` : '');
 
 const button = (pkg, dir) =>
   `<a class="cta" href="${storeUrl(pkg)}${playListing(dir)}${playReferrer(dir)}">Get it on Google Play &rarr;</a>`;

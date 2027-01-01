@@ -40,6 +40,7 @@ import { formatGap, formatTime, parseTime } from './cut-chaser/time.ts';
 import { AGE_GROUPS, AGE_GROUP_LABEL, ageGroupFor, ageOn, formatDate } from './cut-chaser/age.ts';
 import { compareEvents, eventLabel, GENDER_LABEL } from './cut-chaser/events.ts';
 import { standing } from './cut-chaser/cuts.ts';
+import { playListing } from './play-switch.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const DATA = JSON.parse(readFileSync(new URL('data/cut-chaser-times.json', ROOT), 'utf8'));
@@ -48,7 +49,7 @@ const BASE = 'cut-chaser/times/';
 
 const PLAY = 'https://play.google.com/store/apps/details?id=ai.lonexa.cutchaser';
 const playHref = (dir) =>
-  `${PLAY}&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3D${dir.replace(/\/$/, '').split('/').join('-')}`;
+  `${PLAY}${playListing(dir)}&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3D${dir.replace(/\/$/, '').split('/').join('-')}`;
 
 export const LEVELS = ['B', 'BB', 'A', 'AA', 'AAA', 'AAAA'];
 const COURSES = ['scy', 'lcm'];

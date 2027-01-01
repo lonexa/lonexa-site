@@ -216,7 +216,7 @@ describe('the page', () => {
   });
   it('has one Play button, tagged with this page', () => {
     const links = [...page.matchAll(/href="(https:\/\/play\.google\.com[^"]*)"/g)].map((m) => m[1]);
-    assert.deepEqual(links, ['https://play.google.com/store/apps/details?id=ai.lonexa.cutchaser&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3Dcut-chaser-swim-cut-card']);
+    assert.deepEqual(links, ['https://play.google.com/store/apps/details?id=ai.lonexa.cutchaser&amp;listing=time-standards&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3Dcut-chaser-swim-cut-card']);
   });
   it('is in the sitemap and linked once from every national times page', () => {
     assert.ok(read('sitemap.xml').includes('<loc>https://lonexa.ai/cut-chaser/swim-cut-card/</loc>'));

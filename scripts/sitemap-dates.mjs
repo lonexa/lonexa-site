@@ -2,7 +2,8 @@
  * <lastmod> for the sitemap: the day a page's own content last changed.
  *
  * Google asks for the date of the last significant change, and a shared footer is
- * not one, so commits that only touched <footer> are passed over. A page with
+ * not one, so commits that only touched <footer> are passed over, and so are those that
+ * only changed which version of a store page a Play link opens (&listing=). A page with
  * uncommitted content gets today's date, on this computer's clock like git's.
  */
 import { execFileSync } from 'node:child_process';
@@ -10,6 +11,9 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { withoutFooter } from './site-footer.mjs';
+
+/** The page's own content: no shared footer, no store page version in its Play links. */
+export const ownContent = (html) => withoutFooter(html).replace(/(details\?id=ai\.lonexa\.[a-z]+)&amp;listing=[^&"]*/g, '$1');
 
 export function localDate(d = new Date()) {
   const two = (n) => String(n).padStart(2, '0');
@@ -51,13 +55,13 @@ export function contentDates(root, files) {
   for (let at = 0; at < out.length; ) {
     const end = out.indexOf(10, at);
     const [id, , size] = out.subarray(at, end).toString('utf8').split(' ');
-    text.set(id, withoutFooter(out.subarray(end + 1, end + 1 + Number(size)).toString('utf8')));
+    text.set(id, ownContent(out.subarray(end + 1, end + 1 + Number(size)).toString('utf8')));
     at = end + 1 + Number(size) + 1;
   }
 
   const dates = {};
   for (const [file, commits] of history) {
-    const now = withoutFooter(readFileSync(join(root, file), 'utf8'));
+    const now = ownContent(readFileSync(join(root, file), 'utf8'));
     if (!commits.length || now !== text.get(head.get(file))) dates[file] = localDate();
     else dates[file] = (commits.find((c) => text.get(c.before) !== text.get(c.after)) ?? commits.at(-1)).date;
   }

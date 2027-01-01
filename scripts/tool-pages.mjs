@@ -18,7 +18,7 @@ import { priceSticker } from '../assets/maker-cost/sticker.js';
 import { priceTumbler } from '../assets/maker-cost/tumbler.js';
 import { usd } from '../assets/maker-cost/typed.js';
 import { BROMIDE_OZ_PER_100_GAL, BROMIDE_PPM, CDC_HIGH, CDC_LOW, bromideOunces, bromine } from '../assets/tubkeeper/bromine.js';
-import { playReferrer, storeUrl } from './play-switch.mjs';
+import { playListing, playReferrer, storeUrl } from './play-switch.mjs';
 import { RULES as TH, SOURCES as BACB } from './trainee-hours/rules.ts';
 import { DISCLAIMER as WM_DISCLAIMER, RULES as WM, SOURCES as SSA } from './work-months/rules.ts';
 
@@ -342,7 +342,7 @@ ${p.disclaimer ? `    <aside class="gov-disclaimer" role="note" aria-label="Disc
 
     ${p.body}
     <p>
-      ${p.app === 'work-months' ? '<!-- play:button -->' : ''}<a class="cta" href="${storeUrl(app.pkg)}${playReferrer(p.dir)}">Get it on Google Play &rarr;</a>${p.app === 'work-months' ? '<!-- /play:button -->' : ''}
+      ${p.app === 'work-months' ? '<!-- play:button -->' : ''}<a class="cta" href="${storeUrl(app.pkg)}${playListing(p.dir)}${playReferrer(p.dir)}">Get it on Google Play &rarr;</a>${p.app === 'work-months' ? '<!-- /play:button -->' : ''}
     </p>
 
     <section id="faq">

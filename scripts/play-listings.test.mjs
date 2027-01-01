@@ -8,7 +8,8 @@ import { readFileSync } from 'node:fs';
 import { it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import { LISTINGS, playListing } from './play-switch.mjs';
+import { LISTINGS, listingFor, playListing } from './play-switch.mjs';
+import { ownContent } from './sitemap-dates.mjs';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 
@@ -23,3 +24,22 @@ for (const [dir, name] of Object.entries(LISTINGS)) {
 }
 
 it('other pages link to the normal store page', () => assert.equal(playListing('booth-log/'), ''));
+
+it('national time standards pages use the swim version, Kentucky cuts the normal page', () => {
+  assert.equal(listingFor('cut-chaser/times/'), 'time-standards');
+  assert.equal(listingFor('cut-chaser/times/girls-11-12/'), 'time-standards');
+  assert.equal(listingFor('cut-chaser/times/kentucky/'), undefined);
+  assert.equal(listingFor('cut-chaser/times/kentucky/11-12/'), undefined);
+});
+
+it("an embedded calculator uses its full page's version", () => {
+  assert.equal(listingFor('embed/trainee-hours-2027-fieldwork-checker/'), 'fieldwork-2027');
+  assert.equal(listingFor('embed/booth-log-guides/'), 'profit-per-hour');
+  assert.equal(listingFor('embed/tubkeeper-dose/'), undefined);
+});
+
+it('a new store page version is not a new date in the sitemap', () => {
+  const link = (extra) => `<p>Text</p><a href="https://play.google.com/store/apps/details?id=ai.lonexa.cutchaser${extra}&amp;referrer=x">Get it</a>`;
+  assert.equal(ownContent(link('&amp;listing=time-standards')), ownContent(link('')));
+  assert.notEqual(ownContent(link('').replace('Text', 'New text')), ownContent(link('')));
+});

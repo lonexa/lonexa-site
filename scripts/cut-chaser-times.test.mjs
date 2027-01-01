@@ -213,7 +213,7 @@ describe('the pages', () => {
       assert.deepEqual(ld.mainEntity.map((e) => [e.name, e.acceptedAnswer.text]), qs);
 
       const slug = p.dir.replace(/\/$/, '').split('/').join('-');
-      assert.ok(p.disk.includes(`href="https://play.google.com/store/apps/details?id=ai.lonexa.cutchaser&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3D${slug}"`), `${p.dir}: Play link not tagged ${slug}`);
+      assert.ok(p.disk.includes(`href="https://play.google.com/store/apps/details?id=ai.lonexa.cutchaser&amp;listing=time-standards&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3D${slug}"`), `${p.dir}: Play link not tagged ${slug}`);
 
       // STANDARDS-LICENSING.md
       assert.ok(p.disk.includes('href="https://www.usaswimming.org/times/popular-resources/time-standards"'), 'links USA Swimming’s own page');

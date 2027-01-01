@@ -10,7 +10,7 @@
  * handed out inside widgets: https://developers.google.com/search/blog/2016/09/a-reminder-about-widget-links
  */
 import { EMBEDS } from '../data/embeds.mjs';
-import { campaign, playReferrer, storeUrl } from './play-switch.mjs';
+import { campaign, playListing, playReferrer, storeUrl } from './play-switch.mjs';
 import { EMBED_BOX } from './site-footer.mjs';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -71,7 +71,7 @@ ${[...css, ...js].join('\n')}
     ${inside}
     <p class="by">
       <a href="${full}">How this is worked out</a> &nbsp;&middot;&nbsp;
-      Do this every time with <a href="${storeUrl(e.pkg)}${playReferrer(dir)}">${esc(e.app)}, free on Google Play</a>
+      Do this every time with <a href="${storeUrl(e.pkg)}${playListing(dir)}${playReferrer(dir)}">${esc(e.app)}, free on Google Play</a>
     </p>
   </div>
 </div>
