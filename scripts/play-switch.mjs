@@ -141,19 +141,31 @@ export const LISTINGS = {
   'booth-log/guides/how-much-can-you-make-at-a-craft-fair/': 'profit-per-hour',
   'booth-log/guides/is-a-craft-fair-worth-it/': 'profit-per-hour',
   'steady-increment/': 'free-gym-log',
+  'steady-increment/4-week-progressive-overload-plan/': 'free-gym-log',
   'rabbitry-calendar/best-rabbit-breeding-app/': 'rabbit-pedigree',
   'rabbitry-calendar/rabbit-pedigree-template/': 'rabbit-pedigree',
   'cut-chaser/meet-mobile-alternative/': 'time-standards',
   'cut-chaser/find-swim-times/': 'time-standards',
   'cut-chaser/swim-cut-card/': 'time-standards',
+  // A page with a button for more than one app names the version for each package.
+  'tax-season/': {
+    'ai.lonexa.vestledger': 'cost-basis',
+    'ai.lonexa.daycaredollars': 'year-end-statement',
+    'ai.lonexa.thriftworth': 'donation-log',
+  },
 };
 
 /**
  * The version for one page. Two rules on top of the list: every national time standards page
  * uses Cut Chaser's (Kentucky's own cuts don't: that version is about the national ones), and
- * an /embed/ copy of a calculator uses its full page's.
+ * an /embed/ copy of a calculator uses its full page's. `pkg` only matters on a page with
+ * buttons for more than one app.
  */
-export const listingFor = (dir) => {
+export const listingFor = (dir, pkg) => {
+  const own = versionsFor(dir);
+  return typeof own === 'object' ? own[pkg] : own;
+};
+const versionsFor = (dir) => {
   const embed = dir.match(/^embed\/([^/]+)\/$/);
   if (embed) {
     const page = Object.keys(LISTINGS).find((d) => d.replace(/\/$/, '').split('/').join('-') === embed[1]);
@@ -162,10 +174,10 @@ export const listingFor = (dir) => {
   if (/^cut-chaser\/times\/(?!kentucky\/)/.test(dir)) return 'time-standards';
   return LISTINGS[dir];
 };
-export const playListing = (dir) => (listingFor(dir) ? `&amp;listing=${listingFor(dir)}` : '');
+export const playListing = (dir, pkg) => (listingFor(dir, pkg) ? `&amp;listing=${listingFor(dir, pkg)}` : '');
 
 const button = (pkg, dir) =>
-  `<a class="cta" href="${storeUrl(pkg)}${playListing(dir)}${playReferrer(dir)}">Get it on Google Play &rarr;</a>`;
+  `<a class="cta" href="${storeUrl(pkg)}${playListing(dir, pkg)}${playReferrer(dir)}">Get it on Google Play &rarr;</a>`;
 
 /** What each region holds in each state. */
 const REGIONS = {

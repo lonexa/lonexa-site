@@ -676,7 +676,7 @@ for (const file of pages) {
   const dir = file.replace(/index\.html$/, '');
 
   for (const [, href] of html.matchAll(PLAY_HREF)) {
-    const want = href.replace(/&amp;(?:listing|referrer)=.*$/, '') + playListing(dir) + playReferrer(dir);
+    const want = href.replace(/&amp;(?:listing|referrer)=.*$/, '') + playListing(dir, href.match(/\?id=([\w.]+)/)?.[1]) + playReferrer(dir);
     if (href !== want) {
       console.error(`FAIL ${file}: Play link without this page's listing or referrer.\n     have href="${href}"\n     want href="${want}"`);
       failed = true;

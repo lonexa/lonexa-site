@@ -13,13 +13,17 @@ import { ownContent } from './sitemap-dates.mjs';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 
-for (const [dir, name] of Object.entries(LISTINGS)) {
-  it(`${dir} links to the "${name}" version`, () => {
-    assert.match(name, /^[a-z0-9._~-]+$/, 'a name Google Play takes');
+for (const [dir, names] of Object.entries(LISTINGS)) {
+  it(`${dir} links to ${JSON.stringify(names)}`, () => {
     const html = readFileSync(`${ROOT}${dir}index.html`, 'utf8');
-    const ours = [...html.matchAll(/href="https:\/\/play\.google\.com\/store\/apps\/details\?id=ai\.lonexa\.[^"]*"/g)];
+    const ours = [...html.matchAll(/href="https:\/\/play\.google\.com\/store\/apps\/details\?id=(ai\.lonexa\.\w+)[^"]*"/g)];
     assert.ok(ours.length > 0, 'has a Play link');
-    for (const [href] of ours) assert.ok(href.includes(`&amp;listing=${name}&amp;referrer=`), href);
+    for (const [href, pkg] of ours) {
+      const name = listingFor(dir, pkg);
+      assert.match(name ?? '', /^[a-z0-9._~-]+$/, `a name Google Play takes, for ${pkg}`);
+      assert.ok(href.includes(`&amp;listing=${name}&amp;referrer=`), href);
+    }
+    if (typeof names === 'object') assert.deepEqual(new Set(ours.map(([, pkg]) => pkg)), new Set(Object.keys(names)));
   });
 }
 
