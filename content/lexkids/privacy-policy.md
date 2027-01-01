@@ -31,14 +31,14 @@ app does and what the website does inside it. The website's own policy is at
 | Your name and email address, and a phone number, your child's age, good times and a message if you add them | Only if you ask a daycare for a tour | To pass your request to that daycare |
 | What you write, and your name, kids' ages or email address if you add them | Only if you leave a tip about a place, or report a deal or a mistake | To check it, and to publish tips we approve |
 | The address, description and hours of your holiday display, and an email address if you add one | Only if you add your home to a display map | To check it and show the display on the map. The email address isn't shown |
-| A child's birth month and year | Only if a parent joins the Kids' Birthday Club | To send birthday ideas. Never a child's name or full birth date |
+| A child's birth month and year | Only if a parent joins the Kids' Birthday Club, or adds kids' ages while signed in on our website | To send birthday ideas, or to keep the ages current. Never a child's name or full birth date |
 
 Most of these forms and sign-ups, and notifications, also keep a scrambled code made from your IP address, so we can
 limit spam. Except for the contact form, they don't keep the IP address itself.
 
 Saved events, your kids' ages and the summer camp planner are kept on your phone. Your kids' age groups are also in a
 cookie, so the events list can start with the right ages. If you have signed in on our website in the same browser, saved events
-and kids' ages are kept in your account too. If you share a summer camp plan, its link holds the ages, camps
+and kids' ages (as a birth month and year) are kept in your account too. If you share a summer camp plan, its link holds the ages, camps
 and weeks, so our website receives them when someone opens it.
 
 When you use your location, the rounded position becomes part of the page's address. Our website receives it, and anyone
