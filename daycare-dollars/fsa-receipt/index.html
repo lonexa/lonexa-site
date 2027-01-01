@@ -49,6 +49,7 @@
   "publisher": { "@type": "Organization", "name": "Lonexa LLC", "url": "https://lonexa.ai" }
 }
 </script>
+<script type="module" src="/assets/daycare-dollars/receipt-check.js"></script>
 </head>
 <body>
 
@@ -87,6 +88,22 @@
       </table>
     </div>
     <p>The IRS&rsquo;s <a href="https://www.govinfo.gov/content/pkg/FR-2007-08-06/html/E7-14827.htm">proposed rules for these plans</a> ask for the service, the date and the amount, from a third party independent of you, your spouse and your dependents. The provider and the child are what plans commonly ask for on top. <strong>Your plan can ask for more</strong>, so check its claim form.</p>
+
+    <h2 id="check">Check a receipt you already have</h2>
+    <p>Tick what is true. You see what is missing for the FSA, and what you still need for Form 2441 at tax time.</p>
+    <form class="calc" id="receipt-check" autocomplete="off">
+      <label class="tick"><input type="checkbox" name="provider">The provider&rsquo;s name</label>
+      <label class="tick"><input type="checkbox" name="address">The provider&rsquo;s address</label>
+      <label class="tick"><input type="checkbox" name="child">Your child&rsquo;s name</label>
+      <label class="tick"><input type="checkbox" name="type">What kind of care it was</label>
+      <label class="tick"><input type="checkbox" name="dates">The first and last day of care</label>
+      <label class="tick"><input type="checkbox" name="cost">What those dates cost</label>
+      <label class="tick"><input type="checkbox" name="third">It came from the provider, not from you or your bank</label>
+      <label class="tick"><input type="checkbox" name="done">The last day of care has already passed</label>
+      <label class="tick"><input type="checkbox" name="tin">You have the provider&rsquo;s tax ID, on the receipt or elsewhere</label>
+      <div class="calc-out" id="receipt-check-out" aria-live="polite"></div>
+      <noscript><p>The checker needs JavaScript. The list above covers the same things.</p></noscript>
+    </form>
 
     <h2>Why a daycare receipt gets sent back</h2>
     <ul>
@@ -137,7 +154,7 @@
     <h2>How Daycare Dollars helps</h2>
     <p><a href="/daycare-dollars/">Daycare Dollars</a> is our Android app for keeping all of this in one place. You log each payment with its dates of care and a receipt photo, and it lists the payments that still have no receipt, the care you haven&rsquo;t claimed, and the days left until your claim deadline. It doesn&rsquo;t connect to your FSA or file claims: you file with your administrator, then mark it in the app.</p>
     <p>That is free for one child and one provider, with no ads and no account. Pro is one US$5.99 payment, not a subscription. It adds a claim packet PDF with the receipt photos attached, more children and providers, and deadline reminders.</p>
-    <p><a class="cta" href="https://play.google.com/store/apps/details?id=ai.lonexa.daycaredollars&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3Ddaycare-dollars-fsa-receipt">Get it on Google Play &rarr;</a></p>
+    <p><a class="cta" href="https://play.google.com/store/apps/details?id=ai.lonexa.daycaredollars&amp;listing=year-end-statement&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3Ddaycare-dollars-fsa-receipt">Get it on Google Play &rarr;</a></p>
 
     <section id="sources">
       <h2>Sources</h2>
@@ -149,6 +166,19 @@
         <li>Form W-10, for asking a provider for their details: <a href="https://www.irs.gov/forms-pubs/about-form-w-10">www.irs.gov/forms-pubs/about-form-w-10</a></li>
       </ul>
     </section>
+
+    <!-- embed -->
+    <details class="embed-code" id="embed">
+      <summary>Put this calculator on your site</summary>
+      <p>Free, with no sign-up. Paste this into an HTML or Embed block.</p>
+      <textarea readonly rows="7" aria-label="Code to paste">&lt;iframe src=&quot;https://lonexa.ai/embed/daycare-dollars-fsa-receipt/&quot; title=&quot;Will this daycare receipt work?&quot; style=&quot;width:100%;height:760px;border:0&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p&gt;By &lt;a href=&quot;https://lonexa.ai/daycare-dollars/fsa-receipt/&quot; rel=&quot;nofollow&quot;&gt;Lonexa&lt;/a&gt;&lt;/p&gt;
+&lt;script async src=&quot;https://lonexa.ai/assets/embed-resize.js&quot;&gt;&lt;/script&gt;</textarea>
+      <p><a href="/embed/">All our calculators for websites</a></p>
+    </details>
+    <!-- /embed -->
+
+    
   </div>
 </div>
 

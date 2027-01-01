@@ -14,7 +14,7 @@ import { join, relative } from 'node:path';
 import { after, describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import { SWITCHED, applyToHome, campaign, checkState, storeUrl } from './play-switch.mjs';
+import { SWITCHED, applyToHome, playReferrer, checkState, storeUrl } from './play-switch.mjs';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const SLUGS = Object.keys(SWITCHED);
@@ -59,7 +59,7 @@ function assertState(dir, slug, live) {
   for (const page of openPages) {
     const html = read(dir, `${page}index.html`);
     const name = slug.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
-    const hrefs = [...html.matchAll(/href="(https:\/\/play\.google\.com[^"]*)"/g)].map((m) => m[1]);
+    const hrefs = [...html.matchAll(/href="(https:\/\/play\.google\.com[^"]*)"/g)].map((m) => m[1].replace(/&amp;listing=[^&]*/, ''));
     assert.deepEqual(hrefs, live ? [`${storeUrl(pkg)}&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3D${page.replace(/\/$/, '').replaceAll('/', '-')}`] : [], `${page}: Play button`);
     assert.equal(html.includes(`href="/${slug}/"`), live, `${page}: link to the app's page`);
     assert.equal(html.includes(name), live, `${page}: names the app`);
@@ -69,9 +69,9 @@ function assertState(dir, slug, live) {
 
   for (const page of pages) {
     const html = read(dir, `${page}index.html`);
-    const hrefs = [...html.matchAll(/<a class="cta" href="(https:\/\/play\.google\.com[^"]*)"/g)].map((m) => m[1]);
+    const hrefs = [...html.matchAll(/<a class="cta" href="(https:\/\/play\.google\.com[^"]*)"/g)].map((m) => m[1].replace(/&amp;listing=[^&]*/, ''));
     if (live) {
-      const want = `${storeUrl(pkg)}&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3D${campaign(page)}`;
+      const want = `${storeUrl(pkg)}${playReferrer(page)}`;
       assert.deepEqual(hrefs, page === `${slug}/` ? [want, want] : [want], `${page}: Play buttons`);
       assert.doesNotMatch(html, /coming soon/i, page);
     } else {

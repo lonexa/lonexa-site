@@ -27,7 +27,7 @@ export const STATES = ['live', 'not live'];
 export const SWITCHED = {
   'work-months': {
     pkg: 'ai.lonexa.workmonths',
-    pages: ['work-months/', 'work-months/ssdi-2027-work-limits/', 'work-months/trial-work-month-log/'],
+    pages: ['work-months/', 'work-months/ssdi-2027-work-limits/', 'work-months/trial-work-month-log/', 'work-months/trial-work-month-counter/'],
     card: `A work tracker for people on SSDI or SSI: type each paycheck and see
         whether it is a trial work month, whether it is over the SGA limit, and
         an SSI estimate with every step shown. It is not a government app, and
@@ -101,11 +101,48 @@ const CAMPAIGNS = {
 };
 export const campaign = (dir) => CAMPAIGNS[dir] ?? (dir.replace(/\/$/, '').split('/').join('-') || 'home');
 
+/**
+ * The free tool pages made for communities and partners (scripts/tool-pages.mjs) and every
+ * /embed/ calculator are counted apart: source lonexa-site, campaign ending in -calc.
+ */
+export const TOOL_PAGES = new Set([
+  'trainee-hours/2027-fieldwork-checker/',
+  'work-months/trial-work-month-counter/',
+  'tubkeeper/bromine-calculator/',
+  'maker-cost/tumbler-pricing-calculator/',
+  'maker-cost/sticker-pricing-calculator/',
+]);
+
 /** The install referrer naming the page a Play link is on. `dir` is '' or 'a/b/'. */
-export const playReferrer = (dir) => `&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3D${campaign(dir)}`;
+export const playReferrer = (dir) => {
+  const embed = dir.match(/^embed\/([^/]+)\/$/);
+  const [source, medium, name] = embed ? ['lonexa-site', 'embed', `${embed[1]}-calc`]
+    : TOOL_PAGES.has(dir) ? ['lonexa-site', 'web', `${campaign(dir)}-calc`]
+      : ['lonexa.ai', 'web', campaign(dir)];
+  return `&amp;referrer=utm_source%3D${source}%26utm_medium%3D${medium}%26utm_campaign%3D${name}`;
+};
+
+/**
+ * Pages whose Play links open a version of the store page written for their readers.
+ * Until that version exists, Google Play shows the app's normal page instead.
+ */
+export const LISTINGS = {
+  'trainee-hours/bacb-2027-fieldwork-rules/': 'fieldwork-2027',
+  'trainee-hours/fieldwork-log/': 'fieldwork-2027',
+  'daycare-dollars/provider-statement/': 'year-end-statement',
+  'daycare-dollars/fsa-receipt/': 'year-end-statement',
+  'thriftworth/donation-record-sheet/': 'donation-log',
+  'vest-ledger/adjusted-cost-basis-etrade-fidelity-schwab/': 'cost-basis',
+  'vest-ledger/espp-rsu-cost-basis-calculator/': 'cost-basis',
+  'booth-log/guides/craft-fair-profit-per-hour/': 'profit-per-hour',
+  'steady-increment/': 'free-gym-log',
+  'rabbitry-calendar/best-rabbit-breeding-app/': 'rabbit-pedigree',
+  'cut-chaser/meet-mobile-alternative/': 'time-standards',
+};
+export const playListing = (dir) => (LISTINGS[dir] ? `&amp;listing=${LISTINGS[dir]}` : '');
 
 const button = (pkg, dir) =>
-  `<a class="cta" href="${storeUrl(pkg)}${playReferrer(dir)}">Get it on Google Play &rarr;</a>`;
+  `<a class="cta" href="${storeUrl(pkg)}${playListing(dir)}${playReferrer(dir)}">Get it on Google Play &rarr;</a>`;
 
 /** What each region holds in each state. */
 const REGIONS = {

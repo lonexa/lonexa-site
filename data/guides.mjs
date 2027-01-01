@@ -18,6 +18,7 @@ export const TOPICS = [
       ['/tubkeeper/dose/lower-ph-dry-acid/', 'How much pH down to add', 'Dry acid amounts when the pH is too high.'],
       ['/tubkeeper/dose/raise-ph-soda-ash/', 'How much pH up to add', 'Soda ash amounts when the pH is too low.'],
       ['/tubkeeper/dose/raise-calcium-hardness/', 'How much calcium hardness increaser to add', 'For soft water, by tub size.'],
+      ['/tubkeeper/bromine-calculator/', 'Hot tub bromine calculator', 'Sodium bromide after a refill, and how to bring a low reading back up.'],
       ['/tubkeeper/how-often-to-change-hot-tub-water/', 'How often to change hot tub water', 'Work out your own date from the gallons and how many people soak.'],
       ['/tubkeeper/best-hot-tub-chemical-app/', 'Hot tub chemical apps compared', 'Six Android apps, what each costs and which are really for pools.'],
     ],
@@ -59,6 +60,8 @@ export const TOPICS = [
     items: [
       ['/maker-cost/crochet-pricing-calculator/', 'Crochet pricing calculator', 'Yarn and hours in, a price out, with three worked examples.'],
       ['/maker-cost/candle-pricing-calculator/', 'Candle pricing calculator', 'What one candle costs you and what to charge, retail and wholesale.'],
+      ['/maker-cost/tumbler-pricing-calculator/', 'Tumbler pricing calculator', 'Blank, epoxy, hours and ruined cups in, a price out.'],
+      ['/maker-cost/sticker-pricing-calculator/', 'Sticker pricing calculator', 'What is left from one sticker or a pack after postage and fees.'],
       ['/maker-cost/pricing-worksheet/', 'Handmade pricing worksheet', 'One page to print or type into, from materials to what you keep.'],
       ['/maker-cost/etsy-fees-2027/', 'Etsy fees in 2027', 'Every fee in plain words, with three worked examples.'],
       ['/maker-cost/best-craft-pricing-app/', 'Craft pricing apps compared', 'Six Android apps: free limits, ads and prices.'],
@@ -137,6 +140,7 @@ export const TOPICS = [
     note: 'Lonexa is not a government agency, and these pages are not legal or benefits advice. Each one links the ssa.gov page behind its numbers.',
     items: [
       ['/work-months/ssdi-2027-work-limits/', '2026 and 2027 work limits', 'The SGA, trial work month and SSI earned income amounts, side by side.'],
+      ['/work-months/trial-work-month-counter/', 'Trial work month counter', 'Type what you earned and see how many of the nine months you have used.'],
       ['/work-months/trial-work-month-log/', 'Trial work month log', 'A one-page log to print or type into.'],
     ],
   },
@@ -145,6 +149,7 @@ export const TOPICS = [
     note: 'Not affiliated with the Behavior Analyst Certification Board.',
     items: [
       ['/trainee-hours/bacb-2027-fieldwork-rules/', '2022 and 2027 BACB fieldwork rules', 'The two sets of rules side by side, each cited to bacb.com.'],
+      ['/trainee-hours/2027-fieldwork-checker/', '2027 fieldwork checker', 'Type one month and see whether it meets all five monthly rules.'],
       ['/trainee-hours/supervision-percentage-calculator/', 'Supervision percentage calculator', 'Check a month against both sets of rules.'],
       ['/trainee-hours/fieldwork-log/', 'BCBA fieldwork log', 'A free Excel tracker and a one-page monthly log.'],
       ['/trainee-hours/monthly-fieldwork-verification-form/', 'Monthly Fieldwork Verification Form', 'How to fill it in, for the 2022 and 2027 versions.'],

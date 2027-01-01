@@ -6,7 +6,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-const PAGES = ['steady-increment', 'tallyvend', 'rabbitry-calendar', 'cut-chaser', 'work-months', 'vest-ledger'];
+const PAGES = ['steady-increment', 'tallyvend', 'rabbitry-calendar', 'cut-chaser', 'work-months', 'vest-ledger', 'booth-log', 'daycare-dollars', 'maker-cost', 'repair-count', 'thriftworth', 'trainee-hours', 'tubkeeper'];
 const plain = (s) => s.replace(/<[^>]+>/g, '').replace(/&rsquo;/g, '’').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 
 for (const slug of PAGES) {

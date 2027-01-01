@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Made by scripts/tool-pages.mjs. Edit it there. -->
+<title>Tumbler pricing calculator: what to charge for a custom cup | Lonexa</title>
+<meta name="description" content="Free tumbler pricing calculator. Add the blank, epoxy, glitter, your hours and the cups that go wrong to see what one custom tumbler costs and what to charge.">
+<link rel="canonical" href="https://lonexa.ai/maker-cost/tumbler-pricing-calculator/">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tumbler pricing calculator: what to charge for a custom cup">
+<meta property="og:description" content="Free tumbler pricing calculator. Add the blank, epoxy, glitter, your hours and the cups that go wrong to see what one custom tumbler costs and what to charge.">
+<meta property="og:url" content="https://lonexa.ai/maker-cost/tumbler-pricing-calculator/">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Tumbler pricing calculator",
+  "url": "https://lonexa.ai/maker-cost/tumbler-pricing-calculator/",
+  "description": "Free tumbler pricing calculator. Add the blank, epoxy, glitter, your hours and the cups that go wrong to see what one custom tumbler costs and what to charge.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Lonexa LLC",
+    "url": "https://lonexa.ai/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much should I charge for a custom tumbler?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add up the blank, epoxy, decoration, packaging and your time, then add a markup. The made-up cup on this page costs $27.28 and sells for $40.92 at a 50% markup. If other sellers near you charge less, check whether they are paying themselves."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I price in cups that don’t turn out?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the cost of the whole batch by the cups you can sell, not the cups you started. That shares the loss across the good ones."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I charge for curing time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not by the hour, because you can do something else while it cures. Do charge for the time you spend turning, sanding and recoating."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is three times the materials a good rule for tumblers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It can be too low. Tumblers take a lot of hand work, and the rule leaves your hours out. Work out the full cost first, then see whether three times the materials covers it."
+      }
+    }
+  ]
+}
+</script>
+<script type="module" src="/assets/maker-cost/tumbler.js"></script>
+</head>
+<body class="clear-labels">
+
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
+    <nav>
+      <a href="/maker-cost/">Craft Cost Pricing Calculator</a>
+      <a href="#faq">Questions</a>
+    </nav>
+  </header>
+</div>
+
+<div class="shell doc">
+  <div class="doc-inner">
+    <a class="backlink" href="/maker-cost/">&larr; Craft Cost Pricing Calculator</a>
+    <h1>Tumbler pricing calculator</h1>
+
+    <p class="lede"><strong>Price = (blank + epoxy + decoration + packaging + your time) &divide; the cups you can sell, plus a markup.</strong> Our made-up batch starts six cups and sells five. Each one costs <strong>$27.28</strong>, so at a 50% markup the price is <strong>$40.92</strong>.</p>
+
+    <form class="calc" id="tumbler-calc" autocomplete="off">
+      <div class="calc-fields">
+        <div class="calc-field"><label for="t-blank">Blank tumbler, each ($)</label><input id="t-blank" name="blank" type="text" inputmode="decimal" value="9.50"></div>
+        <div class="calc-field"><label for="t-epoxyPrice">Price of the epoxy kit ($)</label><input id="t-epoxyPrice" name="epoxyPrice" type="text" inputmode="decimal" value="45.00"></div>
+        <div class="calc-field"><label for="t-epoxyPack">Ounces in the kit</label><input id="t-epoxyPack" name="epoxyPack" type="text" inputmode="decimal" value="32"></div>
+        <div class="calc-field"><label for="t-epoxy">Epoxy on one cup, all coats (oz)</label><input id="t-epoxy" name="epoxy" type="text" inputmode="decimal" value="1.5"></div>
+        <div class="calc-field"><label for="t-decor">Glitter, vinyl, paint, each ($)</label><input id="t-decor" name="decor" type="text" inputmode="decimal" value="1.75"></div>
+        <div class="calc-field"><label for="t-pack">Box, lid, straw, each ($)</label><input id="t-pack" name="pack" type="text" inputmode="decimal" value="2.25"></div>
+        <div class="calc-field"><label for="t-started">Cups you start</label><input id="t-started" name="started" type="text" inputmode="decimal" value="6"></div>
+        <div class="calc-field"><label for="t-sold">Cups good enough to sell</label><input id="t-sold" name="sold" type="text" inputmode="decimal" value="5"></div>
+        <div class="calc-field"><label for="t-hours">Hours of work for the batch</label><input id="t-hours" name="hours" type="text" inputmode="decimal" value="3"></div>
+        <div class="calc-field"><label for="t-rate">Your hourly pay ($)</label><input id="t-rate" name="rate" type="text" inputmode="decimal" value="15"></div>
+        <div class="calc-field"><label for="t-markup">Markup on cost (%)</label><input id="t-markup" name="markup" type="text" inputmode="decimal" value="50"></div>
+        <div class="calc-field"><label for="t-market">Price you have in mind ($)</label><input id="t-market" name="market" type="text" inputmode="decimal" value="45"></div>
+      </div>
+      <div class="calc-out" id="tumbler-out" aria-live="polite"></div>
+      <noscript><p>The calculator needs JavaScript. The sum above works by hand too.</p></noscript>
+    </form>
+    <p class="small">The starting numbers are made up, so type over them with yours. Nothing you type leaves this page.</p>
+
+    <h2>What changes the price most</h2>
+    <p>The same made-up cup, with one thing changed each time:</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Batch</th><th>Cost each</th><th>Price</th></tr></thead>
+      <tbody>
+        <tr><td>6 started, 5 sold, 3 hours, as above</td><td>$27.28</td><td>$40.92</td></tr>
+        <tr><td>All 6 turn out well</td><td>$23.11</td><td>$34.67</td></tr>
+        <tr><td>12 started, 10 sold, 5 hours</td><td>$25.78</td><td>$38.67</td></tr>
+        <tr><td>One custom cup, 1.5 hours</td><td>$38.11</td><td>$57.17</td></tr>
+      </tbody>
+    </table></div>
+    <p>One ruined cup in six adds <strong>$4.17</strong> to every cup you sell. And a single custom order costs more than a batch, because setting up and cleaning up don&rsquo;t shrink with it.</p>
+    <h2>What to count</h2>
+    <ul>
+      <li><strong>Epoxy.</strong> Add up every coat, plus what stays in the mixing cup.</li>
+      <li><strong>Your hours.</strong> Count prep, taping, sanding, each coat and cleanup. Leave out the time the cup spins and cures on its own.</li>
+      <li><strong>Gloves, sandpaper, tape and brushes.</strong> Small, but in every batch. Put them in with the glitter.</li>
+      <li><strong>Postage.</strong> A boxed tumbler is heavy. Charge it on top, or add it to the box.</li>
+    </ul>
+    <p>Selling online? At $45.00, Etsy&rsquo;s listing, transaction and payment fees take $4.73. See <a href="/maker-cost/etsy-fees-2027/">what Etsy takes from a sale</a>. Selling in person? Check <a href="/booth-log/guides/craft-fair-break-even/">how many you must sell to cover a booth</a>.</p>
+    <h2>Price every cup you make</h2>
+    <p><a href="/maker-cost/">Craft Cost Pricing Calculator</a>, our free Android app, keeps your blanks, epoxy and glitter with their pack prices. Build each design from them once, and when a price changes, every cup that uses it updates. Unlimited supplies and products are free, with no ads and no account. Etsy fees, stock counts and PDFs are in Pro, $6.99 once.</p>
+    <p>
+      <a class="cta" href="https://play.google.com/store/apps/details?id=ai.lonexa.makercost&amp;referrer=utm_source%3Dlonexa-site%26utm_medium%3Dweb%26utm_campaign%3Dmaker-cost-tumbler-pricing-calculator-calc">Get it on Google Play &rarr;</a>
+    </p>
+
+    <section id="faq">
+      <h2>Questions</h2>
+      <h3>How much should I charge for a custom tumbler?</h3>
+      <p>Add up the blank, epoxy, decoration, packaging and your time, then add a markup. The made-up cup on this page costs $27.28 and sells for $40.92 at a 50% markup. If other sellers near you charge less, check whether they are paying themselves.</p>
+      <h3>How do I price in cups that don&rsquo;t turn out?</h3>
+      <p>Divide the cost of the whole batch by the cups you can sell, not the cups you started. That shares the loss across the good ones.</p>
+      <h3>Should I charge for curing time?</h3>
+      <p>Not by the hour, because you can do something else while it cures. Do charge for the time you spend turning, sanding and recoating.</p>
+      <h3>Is three times the materials a good rule for tumblers?</h3>
+      <p>It can be too low. Tumblers take a lot of hand work, and the rule leaves your hours out. Work out the full cost first, then see whether three times the materials covers it.</p>
+    </section>
+
+    <!-- embed -->
+    <details class="embed-code" id="embed">
+      <summary>Put this calculator on your site</summary>
+      <p>Free, with no sign-up. Paste this into an HTML or Embed block.</p>
+      <textarea readonly rows="7" aria-label="Code to paste">&lt;iframe src=&quot;https://lonexa.ai/embed/maker-cost-tumbler-pricing-calculator/&quot; title=&quot;Tumbler pricing calculator&quot; style=&quot;width:100%;height:760px;border:0&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p&gt;By &lt;a href=&quot;https://lonexa.ai/maker-cost/tumbler-pricing-calculator/&quot; rel=&quot;nofollow&quot;&gt;Lonexa&lt;/a&gt;&lt;/p&gt;
+&lt;script async src=&quot;https://lonexa.ai/assets/embed-resize.js&quot;&gt;&lt;/script&gt;</textarea>
+      <p><a href="/embed/">All our calculators for websites</a></p>
+    </details>
+    <!-- /embed -->
+  </div>
+</div>
+
+<div class="shell">
+  <footer>
+    <span>&copy; 2026 Lonexa LLC. Not affiliated with Etsy, Inc.</span>
+    <span>
+      <a href="/guides/">All guides</a> &nbsp;&middot;&nbsp;
+      <a href="/maker-cost/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
+      <a href="/maker-cost/terms/">Terms</a>
+    </span>
+  </footer>
+</div>
+
+</body>
+</html>

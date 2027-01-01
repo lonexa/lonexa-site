@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Made by scripts/tool-pages.mjs. Edit it there. -->
+<title>Trial work month counter for SSDI, 2026 and 2027 amounts | Lonexa</title>
+<meta name="description" content="Type what you earned each month and see which months count as SSDI trial work months, and how many of the 9 you have used. Uses $1,270 for 2027.">
+<link rel="canonical" href="https://lonexa.ai/work-months/trial-work-month-counter/">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Trial work month counter for SSDI, 2026 and 2027 amounts">
+<meta property="og:description" content="Type what you earned each month and see which months count as SSDI trial work months, and how many of the 9 you have used. Uses $1,270 for 2027.">
+<meta property="og:url" content="https://lonexa.ai/work-months/trial-work-month-counter/">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Trial work month counter",
+  "url": "https://lonexa.ai/work-months/trial-work-month-counter/",
+  "description": "Type what you earned each month and see which months count as SSDI trial work months, and how many of the 9 you have used. Uses $1,270 for 2027.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Lonexa LLC",
+    "url": "https://lonexa.ai/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much can I earn in a trial work month in 2027?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no top limit. More than $1,270 before taxes uses up one of your nine months, and your SSDI payment continues (Red Book)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do the nine months have to be in a row?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. They count whenever nine fall inside any 60 months in a row (ssa.gov)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the count reset?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Older months drop off once they are more than 60 months back, but only until you reach nine. After that the trial work period is over."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I still have to report my work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. This counter reports nothing. Here is how to report your wages to Social Security."
+      }
+    }
+  ]
+}
+</script>
+<script type="module" src="/assets/work-months/counter.js"></script>
+</head>
+<body class="clear-labels">
+
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
+    <nav>
+      <a href="/work-months/">Work Months</a>
+      <a href="#faq">Questions</a>
+    </nav>
+  </header>
+</div>
+
+<div class="shell doc">
+  <div class="doc-inner">
+    <a class="backlink" href="/work-months/">&larr; Work Months</a>
+    <aside class="gov-disclaimer" role="note" aria-label="Disclaimer">
+      <p><strong>Disclaimer:</strong> Work Months is not a government app. It is not affiliated with, endorsed by or acting for the Social Security Administration (SSA) or any government agency, and it sends nothing to SSA. Every result is an estimate; SSA makes the decision. <a href="#sources">Sources&nbsp;&darr;</a></p>
+    </aside>
+    <h1>Trial work month counter</h1>
+
+    <p class="lede">On SSDI, a month is a trial work month when you earn <strong>more than $1,270 before taxes in 2027</strong>, or more than $1,210 in 2026. You get <strong>nine</strong> in any 60 months in a row (<a href="https://www.ssa.gov/oact/cola/twp.html">ssa.gov</a>). Type your months to count yours.</p>
+
+    <form class="calc" id="twp-form" autocomplete="off">
+      <div class="twp-head"><span>Month worked</span><span>Earned ($)</span><span>Hours, if self-employed</span></div>
+      <div id="twp-lines"></div>
+      <button type="button" class="calc-more" id="twp-more">Add 12 earlier months</button>
+      <div class="calc-out" id="twp-out" aria-live="polite"></div>
+      <noscript><p>The counter needs JavaScript. The amounts below work without it.</p></noscript>
+    </form>
+    <p class="small">From a job, type pay before taxes, for the month you did the work. If you&rsquo;re self-employed, type what is left after business expenses. Nothing you type is sent or saved.</p>
+
+    <h2>The amount for each year</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Year</th><th>A month counts over</th></tr></thead>
+      <tbody>
+        <tr><td>2027</td><td>$1,270</td></tr>
+        <tr><td>2026</td><td>$1,210</td></tr>
+        <tr><td>2025</td><td>$1,160</td></tr>
+        <tr><td>2024</td><td>$1,110</td></tr>
+        <tr><td>2023</td><td>$1,050</td></tr>
+        <tr><td>2022</td><td>$970</td></tr>
+      </tbody>
+    </table></div>
+    <p>Each month is checked against its own year (<a href="https://www.ssa.gov/oact/cola/twp.html">ssa.gov, Trial Work Period</a>). Earning exactly the amount doesn&rsquo;t count: it has to be more. If you&rsquo;re self-employed, a month also counts when you work more than 80 hours in the business (<a href="https://www.ssa.gov/redbook/eng/twp.htm">SSA Red Book</a>).</p>
+    <h2>What happens at nine</h2>
+    <p>During the trial work period you get your full SSDI payment however much you earn, as long as you report your work and still have a disabling impairment (<a href="https://www.ssa.gov/redbook/eng/twp.htm">Red Book</a>). After the ninth month, a 36-month period starts. In it you are paid for months at or under the SGA limit, which is $1,770 in 2027, or $2,950 if you are blind (<a href="https://www.ssa.gov/redbook/eng/epe.htm">Red Book</a>; <a href="https://www.ssa.gov/cola/factsheets/2027.html">2027 fact sheet</a>).</p>
+    <p>This page isn&rsquo;t legal or benefits advice. A benefits counselor can check your count for free: <a href="https://choosework.ssa.gov/findhelp">find one through Ticket to Work</a>.</p>
+    <h2>Keep the count as you go</h2>
+    <p>This page forgets your months when you close it. <a href="/work-months/">Work Months</a>, our free Android app, keeps them: type each paycheck and it updates the same count. No account and no ads. Pro is US$4.99 once, for more than one employer, work expenses and a printable chart. Prefer paper? Print the <a href="/work-months/trial-work-month-log/">trial work month log</a>.</p>
+    <p>
+      <!-- play:button --><a class="cta" href="https://play.google.com/store/apps/details?id=ai.lonexa.workmonths&amp;referrer=utm_source%3Dlonexa-site%26utm_medium%3Dweb%26utm_campaign%3Dwork-months-trial-work-month-counter-calc">Get it on Google Play &rarr;</a><!-- /play:button -->
+    </p>
+
+    <section id="faq">
+      <h2>Questions</h2>
+      <h3>How much can I earn in a trial work month in 2027?</h3>
+      <p>There is no top limit. More than $1,270 before taxes uses up one of your nine months, and your SSDI payment continues (<a href="https://www.ssa.gov/redbook/eng/twp.htm">Red Book</a>).</p>
+      <h3>Do the nine months have to be in a row?</h3>
+      <p>No. They count whenever nine fall inside any 60 months in a row (<a href="https://www.ssa.gov/oact/cola/twp.html">ssa.gov</a>).</p>
+      <h3>Does the count reset?</h3>
+      <p>Older months drop off once they are more than 60 months back, but only until you reach nine. After that the trial work period is over.</p>
+      <h3>Do I still have to report my work?</h3>
+      <p>Yes. This counter reports nothing. Here is <a href="/work-months/ssdi-2027-work-limits/#report-wages">how to report your wages</a> to Social Security.</p>
+    </section>
+
+    <section id="sources">
+      <h2>Sources</h2>
+      <p>All from the Social Security Administration, last read in December 2026. If anything here disagrees with ssa.gov, ssa.gov is right.</p>
+      <ul class="source-list">
+        <li>Trial work amount for each year; nine months in a rolling 60: <a href="https://www.ssa.gov/oact/cola/twp.html">ssa.gov/oact/cola/twp.html</a></li>
+        <li>2026 and 2027 amounts: <a href="https://www.ssa.gov/cola/factsheets/2027.html">ssa.gov/cola/factsheets/2027.html</a></li>
+        <li>Trial work period and the 80-hour rule: <a href="https://www.ssa.gov/redbook/eng/twp.htm">ssa.gov/redbook/eng/twp.htm</a></li>
+        <li>The 36 months after it: <a href="https://www.ssa.gov/redbook/eng/epe.htm">ssa.gov/redbook/eng/epe.htm</a></li>
+        <li>Pay counted by when the work was done: <a href="https://secure.ssa.gov/poms.nsf/lnx/0410505005">secure.ssa.gov/poms.nsf/lnx/0410505005</a></li>
+        <li>Free help with working while on benefits: <a href="https://choosework.ssa.gov/findhelp">choosework.ssa.gov/findhelp</a></li>
+      </ul>
+    </section>
+
+    <!-- embed -->
+    <details class="embed-code" id="embed">
+      <summary>Put this calculator on your site</summary>
+      <p>Free, with no sign-up. Paste this into an HTML or Embed block.</p>
+      <textarea readonly rows="7" aria-label="Code to paste">&lt;iframe src=&quot;https://lonexa.ai/embed/work-months-trial-work-month-counter/&quot; title=&quot;Trial work month counter&quot; style=&quot;width:100%;height:760px;border:0&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p&gt;By &lt;a href=&quot;https://lonexa.ai/work-months/trial-work-month-counter/&quot; rel=&quot;nofollow&quot;&gt;Lonexa&lt;/a&gt;&lt;/p&gt;
+&lt;script async src=&quot;https://lonexa.ai/assets/embed-resize.js&quot;&gt;&lt;/script&gt;</textarea>
+      <p><a href="/embed/">All our calculators for websites</a></p>
+    </details>
+    <!-- /embed -->
+  </div>
+</div>
+
+<div class="shell">
+  <footer>
+    <span>&copy; 2026 Lonexa LLC. Not legal or benefits advice. Not affiliated with, endorsed by or connected to the Social Security Administration.</span>
+    <span>
+      <a href="/guides/">All guides</a> &nbsp;&middot;&nbsp;
+      <a href="/work-months/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
+      <a href="/work-months/terms/">Terms</a>
+    </span>
+  </footer>
+</div>
+
+</body>
+</html>

@@ -149,7 +149,7 @@ const faqJsonLd = (faq) =>
 
 // ---------------------------------------------------------------- page shell
 
-function page({ dir, title, description, h1, body, ldjson, backHref, backLabel }) {
+function page({ dir, title, description, h1, body, ldjson, backHref, backLabel, script = '' }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -177,7 +177,7 @@ function page({ dir, title, description, h1, body, ldjson, backHref, backLabel }
 <script type="application/ld+json">
 ${ldjson}
 </script>
-</head>
+${script}</head>
 <body>
 
 <div class="shell">
@@ -424,6 +424,11 @@ ${rows}
       Want a list to keep? Print our <a href="/thriftworth/donation-record-sheet/">donation record sheet</a>.
       Used ItsDeductible? See <a href="/thriftworth/itsdeductible-alternative/">what can replace it</a>.
     </p>
+    <form class="calc" id="value-lookup" autocomplete="off">
+      <div class="calc-field"><label for="v-item">Look up one item</label><input id="v-item" name="item" type="search" maxlength="40"></div>
+      <div class="calc-out" id="value-lookup-out" aria-live="polite"></div>
+      <noscript><p>The lookup needs JavaScript. Every item is in the tables below.</p></noscript>
+    </form>
     <p>
       Jump to:
       ${Object.entries(GROUPS).map(([k, l]) => `<a href="#${k}">${typo(l)}</a>`).join(' &middot;\n      ')}
@@ -462,8 +467,24 @@ ${sourcesSection(SOURCE_ORDER)}
       ldjson: faqJsonLd(faq),
       backHref: '/thriftworth/',
       backLabel: APP,
+      script: '<script type="module" src="/assets/thriftworth/value-lookup.js"></script>\n',
     }),
   };
+}
+
+/** assets/thriftworth/values.js: the index table's figures, for the lookup box. */
+function lookupData() {
+  const list = ITEMS.map((item) => {
+    const s = summary(item);
+    return {
+      slug: item.slug,
+      name: plain(item.name),
+      words: [...new Set(item.rows.flatMap(([, , label]) => plain(label).toLowerCase().split(/[^a-z0-9’-]+/)))].filter((w) => w.length > 2).join(' '),
+      sa: s.sa.length ? range(Math.min(...s.sa.map((r) => r.low)), Math.max(...s.sa.map((r) => r.high))) : '',
+      gw: s.gw.length ? range(s.gwLow, s.gwHigh) : '',
+    };
+  });
+  return `// Made by scripts/thriftworth-values.mjs from data/thriftworth-values.json. Do not edit.\nexport const VALUES = ${JSON.stringify(list, null, 1)};\n`;
 }
 
 // ---------------------------------------------------------------- checks + write
@@ -487,4 +508,5 @@ for (const { dir, html } of pages) {
   mkdirSync(new URL(dir, ROOT), { recursive: true });
   writeFileSync(new URL(`${dir}index.html`, ROOT), html);
 }
+writeFileSync(new URL('assets/thriftworth/values.js', ROOT), lookupData());
 console.log(`thriftworth/value/  ${pages.length} pages (${ITEMS.length} items + index)`);

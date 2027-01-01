@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<base target="_blank">
+<title>BCBA supervision percentage | Lonexa</title>
+<link rel="canonical" href="https://lonexa.ai/trainee-hours/supervision-percentage-calculator/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/trainee-hours/supervision-calculator.css">
+<script type="module" src="/assets/trainee-hours/supervision-calculator.js"></script>
+<script type="module" src="/assets/embed-child.js"></script>
+</head>
+<body class="clear-labels embed">
+<div class="doc">
+  <div class="doc-inner">
+    <h1>BCBA supervision percentage</h1>
+    <aside class="gov-disclaimer" role="note" aria-label="Disclaimer">
+      <strong>Disclaimer:</strong> Trainee Hours is not affiliated with, endorsed by or sponsored by the Behavior Analyst Certification Board (BACB). BCBA and BACB are the BACB&rsquo;s marks, used here only to say which requirements the app checks. <a href="https://lonexa.ai/trainee-hours/supervision-percentage-calculator/#sources">Sources&nbsp;&darr;</a>
+    </aside>
+    <form class="calc" id="sup-calc" autocomplete="off">
+      <div class="calc-field calc-wide"><label for="s-type">Fieldwork type</label><select id="s-type"><option value="supervised">Supervised fieldwork</option><option value="concentrated">Concentrated supervised fieldwork</option></select></div>
+      <div class="sup-times">
+        <fieldset>
+          <legend>Independent<span>Supervisor not present</span></legend>
+          <div class="sup-pair">
+            <div class="calc-field"><label for="s-ind-h">Hours</label><input id="s-ind-h" type="text" inputmode="decimal" maxlength="7"></div>
+            <div class="calc-field"><label for="s-ind-m">Minutes</label><input id="s-ind-m" type="text" inputmode="numeric" maxlength="2"></div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Supervised<span>Supervisor present, individual and group</span></legend>
+          <div class="sup-pair">
+            <div class="calc-field"><label for="s-sup-h">Hours</label><input id="s-sup-h" type="text" inputmode="decimal" maxlength="7"></div>
+            <div class="calc-field"><label for="s-sup-m">Minutes</label><input id="s-sup-m" type="text" inputmode="numeric" maxlength="2"></div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Group part (optional)<span>How much of the supervised time was group</span></legend>
+          <div class="sup-pair">
+            <div class="calc-field"><label for="s-grp-h">Hours</label><input id="s-grp-h" type="text" inputmode="decimal" maxlength="7"></div>
+            <div class="calc-field"><label for="s-grp-m">Minutes</label><input id="s-grp-m" type="text" inputmode="numeric" maxlength="2"></div>
+          </div>
+        </fieldset>
+      </div>
+      <div class="calc-out" id="sup-out" aria-live="polite"></div>
+      <noscript><p>The calculator needs JavaScript. The table below works without it.</p></noscript>
+    </form>
+    <p class="by">
+      <a href="https://lonexa.ai/trainee-hours/supervision-percentage-calculator/">How this is worked out</a> &nbsp;&middot;&nbsp;
+      Do this every time with <a href="https://play.google.com/store/apps/details?id=ai.lonexa.traineehours&amp;referrer=utm_source%3Dlonexa-site%26utm_medium%3Dembed%26utm_campaign%3Dtrainee-hours-supervision-percentage-calculator-calc">Trainee Hours, free on Google Play</a>
+    </p>
+  </div>
+</div>
+</body>
+</html>

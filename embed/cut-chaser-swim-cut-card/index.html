@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<base target="_blank">
+<title>Swim cut card | Lonexa</title>
+<link rel="canonical" href="https://lonexa.ai/cut-chaser/swim-cut-card/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/cut-chaser/swim-cut-card.css">
+<script type="module" src="/assets/cut-chaser/swim-cut-card.js"></script>
+<script type="module" src="/assets/embed-child.js"></script>
+</head>
+<body class="clear-labels embed">
+<div class="doc">
+  <div class="doc-inner">
+    <h1>Swim cut card</h1>
+    <form class="calc" id="card-form" autocomplete="off">
+      <div class="calc-fields">
+        <div class="calc-field"><label for="c-age">Age group</label><select id="c-age" aria-describedby="c-age-help"></select></div>
+        <div class="calc-field"><label for="c-gender">Girls or boys</label><select id="c-gender"></select></div>
+        <div class="calc-field"><label for="c-course">Course</label><select id="c-course"></select></div>
+        <div class="calc-field"><label for="c-event">Event</label><select id="c-event"></select></div>
+        <div class="calc-field"><label for="c-time">Time</label><input id="c-time" type="text" placeholder="1:05.32" aria-describedby="c-time-help"></div>
+        <div class="calc-field"><label for="c-name">First name or nickname (optional)</label><input id="c-name" type="text" maxlength="20" aria-describedby="c-name-help"></div>
+      </div>
+      <p class="calc-note" id="c-age-help">Use the swimmer&rsquo;s age on the first day of the meet.</p>
+      <p class="calc-note" id="c-time-help">Type 1:05.32, or just 10532.</p>
+      <p class="calc-note" id="c-name-help">The name stays on this device. Nothing you type is uploaded or stored.</p>
+      <p class="calc-note" id="c-name-hint" role="status" hidden>Is that a full name? A first name or nickname is safer on a public post.</p>
+      <fieldset class="card-sizes">
+        <legend>Picture size</legend>
+        <label><input type="radio" name="size" value="square" checked> Square, for posts</label>
+        <label><input type="radio" name="size" value="tall"> Tall, for stories</label>
+      </fieldset>
+      <div class="calc-out" id="card-out" aria-live="polite"></div>
+      <img id="card-img" alt="" hidden>
+      <button type="button" id="card-save">Save the picture</button>
+      <p class="calc-note" id="card-said" role="status"></p>
+      <noscript><p>The card maker needs JavaScript. The <a href="/cut-chaser/times/">time tables</a> work without it.</p></noscript>
+    </form>
+    <p class="by">
+      <a href="https://lonexa.ai/cut-chaser/swim-cut-card/">How this is worked out</a> &nbsp;&middot;&nbsp;
+      Do this every time with <a href="https://play.google.com/store/apps/details?id=ai.lonexa.cutchaser&amp;referrer=utm_source%3Dlonexa-site%26utm_medium%3Dembed%26utm_campaign%3Dcut-chaser-swim-cut-card-calc">Cut Chaser, free on Google Play</a>
+    </p>
+  </div>
+</div>
+</body>
+</html>

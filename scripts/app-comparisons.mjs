@@ -10,13 +10,14 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { PAGES } from '../data/app-comparisons.mjs';
+import { playListing } from './play-switch.mjs';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const attr = (s) => s.replace(/&(?![a-z]+;|#)/g, '&amp;').replace(/"/g, '&quot;');
 const plain = (s) => s.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
 
 export const playUrl = (p) =>
-  `https://play.google.com/store/apps/details?id=${p.pkg}&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3D${p.slug}-${p.topic}`;
+  `https://play.google.com/store/apps/details?id=${p.pkg}${playListing(`${p.slug}/${p.topic}/`)}&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3D${p.slug}-${p.topic}`;
 
 export function render(p) {
   const url = `https://lonexa.ai/${p.slug}/${p.topic}/`;

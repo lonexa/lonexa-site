@@ -47,12 +47,13 @@ export const APP_CODE = [
   // The downloadable spreadsheet (scripts/trainee-hours-excel.mjs) also reads rules.ts, but making it needs a zip
   // library this site doesn't have, so it isn't run here. Its test still fails if the rules change.
   { repo: 'lonexa-trainee-hours', branch: 'main', files: domain('trainee-hours', 'rules', 'engine'),
-    generators: ['scripts/trainee-hours-fieldwork-log.mjs'] },
+    generators: ['scripts/trainee-hours-fieldwork-log.mjs', 'scripts/tool-pages.mjs'] },
   { repo: 'lonexa-tubkeeper', branch: 'main', files: domain('tubkeeper', 'chemistry', 'units', 'ranges', 'schedule'),
     generators: ['scripts/tubkeeper-dose.mjs', 'scripts/tubkeeper-water-change.mjs'] },
   { repo: 'lonexa-vest-ledger', branch: 'main', files: domain('vest-ledger', 'dates', 'units', 'engine', 'engine.test'),
     generators: ['scripts/vest-ledger-basis.mjs'] },
-  { repo: 'lonexa-work-months', branch: 'main', files: domain('work-months', 'rules'), generators: [] },
+  { repo: 'lonexa-work-months', branch: 'main', files: domain('work-months', 'rules', 'engine'),
+    generators: ['scripts/work-months-counter.mjs', 'scripts/tool-pages.mjs'] },
   { repo: 'exerciseapp', branch: 'master', files: [], generators: ['scripts/steady-increment-calculators.mjs'],
     builds: ['types', 'rm', 'plates', 'increments', 'machine', 'autoregulation', 'stall', 'startingWeight', 'progression', 'warmup'].map((n) => ({ from: `mobile/src/engine/${n}.ts`, to: `assets/steady-increment/engine/${n}.js`, by: 'scripts/steady-increment-calculators.mjs', name: n })) },
 ];

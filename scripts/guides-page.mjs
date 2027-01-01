@@ -71,7 +71,8 @@ ${t.items.map(([path, label, text]) => `      <li><a href="${path}">${esc(label)
     <h1>Guides and calculators</h1>
     <p class="lede">
       Free to use in your browser, with no sign-up. We wrote them alongside our
-      Android apps, but you don&rsquo;t need an app for any of them.
+      Android apps, but you don&rsquo;t need an app for any of them. Have a website?
+      <a href="/embed/">Put a calculator on it</a>.
     </p>
     <ul class="jump">
 ${jump}

@@ -41,6 +41,7 @@ import {
   worthIt,
 } from '../assets/booth-log/guides/show.js';
 import { FIELDS as BREAK_EVEN_FIELDS, itemsToBreakEven, readForm as readBreakEven } from '../assets/booth-log/guides/break-even.js';
+import { playListing } from './play-switch.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const DATA = JSON.parse(readFileSync(new URL('data/booth-log-guides.json', ROOT), 'utf8'));
@@ -48,7 +49,7 @@ const BASE = 'booth-log/guides/';
 
 const PLAY = 'https://play.google.com/store/apps/details?id=ai.lonexa.boothlog';
 const playHref = (dir) =>
-  `${PLAY}&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3D${dir.replace(/\/$/, '').split('/').join('-')}`;
+  `${PLAY}${playListing(dir)}&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3D${dir.replace(/\/$/, '').split('/').join('-')}`;
 
 // ---------------------------------------------------------------- helpers
 

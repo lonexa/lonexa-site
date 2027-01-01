@@ -18,6 +18,7 @@
  *    tracking or affiliate code.
  */
 
+import { EMBED_BOX } from './site-footer.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
@@ -296,7 +297,7 @@ describe('every figure on every page is the app’s', () => {
 
 describe('the pages', () => {
   it('on disk are exactly what the generator writes', () => {
-    for (const p of pages) assert.equal(p.disk, p.html, `${p.dir} is stale or was edited by hand; re-run scripts/booth-log-guides.mjs`);
+    for (const p of pages) assert.equal(p.disk.replace(EMBED_BOX, ''), p.html, `${p.dir} is stale or was edited by hand; re-run scripts/booth-log-guides.mjs`);
   });
 
   it('there are 8 to 20 of them, and every one has a real query behind it', () => {

@@ -1,0 +1,156 @@
+# Lonexa
+
+> Lonexa LLC is a small independent software company in Richmond, Kentucky. It makes Android apps that each do one job, and
+> publishes free guides and calculators to go with them. No subscriptions in the apps below: each is free to download with one
+> optional one-time purchase.
+
+## Apps on Google Play
+
+- [Tubkeeper](https://lonexa.ai/tubkeeper/): Tubkeeper is an Android-only app for hot tub owners that logs test readings and shows what is out of range, what to fix first and when to drain; it’s free for the log and range checks, with an optional one-time $6.99 Pro for exact doses and reminders, and it doesn’t read test strips for you.
+- [Donation Value Guide & Tracker](https://lonexa.ai/thriftworth/): Donation Value Guide & Tracker is an Android-only app for people who give clothes and household items to charity that values each item from the Salvation Army’s guide and keeps the receipt photo; it’s free with no entry limit, with an optional one-time $7.99 Pro, and it doesn’t import ItsDeductible files or file taxes.
+- [Craft Vendor Sales Tracker](https://lonexa.ai/booth-log/): Craft Vendor Sales Tracker is an Android-only app for craft fair and market vendors that logs each sale and works out what a show paid per hour after the booth fee, travel and materials; it’s free for logging sales and settling up each show, with an optional one-time $12.99 Pro, and it doesn’t take card payments.
+- [Craft Cost Pricing Calculator](https://lonexa.ai/maker-cost/): Craft Cost Pricing Calculator is an Android-only app for people who sell handmade items that works out what one finished piece costs in materials and time and suggests a price at your markup; it’s free for unlimited products, with an optional one-time $6.99 Pro, and it doesn’t connect to Etsy or any shop.
+- [Cut Chaser](https://lonexa.ai/cut-chaser/): Cut Chaser is an Android-only app for swim parents and swimmers that shows which USA Swimming motivational cut a time makes and how far it is to the next one; it’s free for one swimmer, with a one-time $7.99 Pro for more, and it doesn’t show live results or import times from meets.
+- [Steady Increment](https://lonexa.ai/steady-increment/): Steady Increment is a free, Android-only workout log for people who lift in a gym: it works out your next set using weights your equipment can actually load, with no ads or subscription, and it doesn’t have a watch app, a social feed or GPS for outdoor runs.
+- [Rabbit Breeding & Pedigree](https://lonexa.ai/rabbitry-calendar/): Rabbit Breeding & Pedigree is an Android-only app for meat, show and pet rabbit breeders that turns one breeding date into nest box, kindling and weaning reminders and keeps pedigrees; it’s free for three does, with a one-time $9.99 Pro for more, and it doesn’t sync between devices or give veterinary advice.
+- [Vending Machine Profit Tracker](https://lonexa.ai/tallyvend/): Vending Machine Profit Tracker is an Android-only app for small vending operators that works out what each machine really made from the cash, card sales and refills you type in; it’s free for unlimited machines, with an optional one-time $9.99 Pro, and it doesn’t connect to card readers or take payments.
+- [Daycare Dollars](https://lonexa.ai/daycare-dollars/): Daycare Dollars is an Android-only app for parents with a dependent care FSA that logs what they pay for care, keeps the receipts and shows what can be claimed back before the deadline; it’s free for one child and one provider, with an optional one-time $5.99 Pro, and it doesn’t file claims for you.
+- [ESPP, RSU Tax Basis Calculator](https://lonexa.ai/vest-ledger/): ESPP, RSU Tax Basis Calculator is an Android-only app for people with ESPP or RSU shares from work that works out the corrected cost basis and Form 8949 line for each sale you type in; it’s free for one plan, with an optional one-time $9.99 Pro, and it doesn’t file your return or give tax advice.
+- [Work Months](https://lonexa.ai/work-months/): Work Months is an Android-only app for people working while on SSDI or SSI that estimates whether each paycheck uses a trial work month or goes over the SGA earnings limit; it’s free, with an optional one-time $4.99 Pro, and it doesn’t report your wages to Social Security or decide your case.
+- [Trainee Hours](https://lonexa.ai/trainee-hours/): Trainee Hours is an Android-only app for BCBA trainees that logs fieldwork and supervision hours and checks each month against the BACB’s 2022 and 2027 rules; it’s free for one supervisor, with an optional one-time $9.99 Pro, and it doesn’t replace the BACB’s official forms or send anything to the board.
+- [Repair Count](https://lonexa.ai/repair-count/): Repair Count is an Android-only app for owners of a new car that keeps going back to the dealer that counts repair attempts for each defect and days in the shop beside the state’s lemon law numbers; it’s free for one car, with an optional one-time $6.99 Pro, and it doesn’t give legal advice.
+
+## Hot tubs
+
+- [Hot tub chemical dose chart by gallons](https://lonexa.ai/tubkeeper/dose/): How much chlorine, baking soda, pH down, pH up and calcium to add, for tubs from 200 to 700 gallons.
+- [How much chlorine granules to add](https://lonexa.ai/tubkeeper/dose/raise-chlorine-dichlor/): Raise free chlorine with dichlor granules, by tub size.
+- [Chlorine for a 300 gallon hot tub](https://lonexa.ai/tubkeeper/dose/chlorine-300-gallon-hot-tub/): The amounts for one common tub size.
+- [Chlorine for a 400 gallon hot tub](https://lonexa.ai/tubkeeper/dose/chlorine-400-gallon-hot-tub/): The same amounts for a larger tub.
+- [How much baking soda raises alkalinity](https://lonexa.ai/tubkeeper/dose/raise-alkalinity-baking-soda/): Baking soda amounts by tub size and test reading.
+- [How much pH down to add](https://lonexa.ai/tubkeeper/dose/lower-ph-dry-acid/): Dry acid amounts when the pH is too high.
+- [How much pH up to add](https://lonexa.ai/tubkeeper/dose/raise-ph-soda-ash/): Soda ash amounts when the pH is too low.
+- [How much calcium hardness increaser to add](https://lonexa.ai/tubkeeper/dose/raise-calcium-hardness/): For soft water, by tub size.
+- [Hot tub bromine calculator](https://lonexa.ai/tubkeeper/bromine-calculator/): Sodium bromide after a refill, and how to bring a low reading back up.
+- [How often to change hot tub water](https://lonexa.ai/tubkeeper/how-often-to-change-hot-tub-water/): Work out your own date from the gallons and how many people soak.
+- [Hot tub chemical apps compared](https://lonexa.ai/tubkeeper/best-hot-tub-chemical-app/): Six Android apps, what each costs and which are really for pools.
+
+## Donating clothes and household items
+
+- [Donation value guide](https://lonexa.ai/thriftworth/value/): Low and high values for common items, from the Salvation Army and four regional Goodwill guides.
+- [Jeans donation value](https://lonexa.ai/thriftworth/value/jeans/): What each guide prints for a used pair.
+- [Shoes donation value](https://lonexa.ai/thriftworth/value/shoes/): What each guide prints for used shoes.
+- [Winter coat donation value](https://lonexa.ai/thriftworth/value/winter-coat/): What each guide prints for a used coat.
+- [Books donation value](https://lonexa.ai/thriftworth/value/books/): What each guide prints for used books.
+- [Sofa donation value](https://lonexa.ai/thriftworth/value/sofa/): What each guide prints for a used sofa.
+- [What a bag of clothes is worth](https://lonexa.ai/thriftworth/bag-of-clothes-donation-value/): Count the pieces and add up your own bag.
+- [Donation record sheet](https://lonexa.ai/thriftworth/donation-record-sheet/): A one-page log to print blank or type into.
+- [Goodwill donation receipts by state](https://lonexa.ai/thriftworth/goodwill-donation-receipt/): Find your regional Goodwill’s receipt page, and what to do about a lost receipt.
+- [ItsDeductible alternatives compared](https://lonexa.ai/thriftworth/itsdeductible-alternative/): Six replacements since it closed, and which can import your old file.
+
+## Craft fairs
+
+- [Craft fair profit calculator](https://lonexa.ai/booth-log/guides/): Was this show worth it? Profit per hour after materials, booth fee and travel.
+- [Craft fair break-even calculator](https://lonexa.ai/booth-log/guides/craft-fair-break-even/): How many items you need to sell to cover the day.
+- [Kentucky craft fairs in 2027](https://lonexa.ai/booth-log/craft-fairs/kentucky/): Dates, booth fees and vendor deadlines, checked on each organizer’s page.
+- [How much change to bring](https://lonexa.ai/booth-log/how-much-change-for-a-craft-fair/): Work out a starting cash box for your prices.
+- [Card readers for craft fairs compared](https://lonexa.ai/booth-log/best-pos-for-craft-fairs/): What Square, PayPal, SumUp and Venmo take from a $20 sale.
+- [Is a craft fair worth it?](https://lonexa.ai/booth-log/guides/is-a-craft-fair-worth-it/): How to decide before you book.
+- [How much booth fee is too much?](https://lonexa.ai/booth-log/guides/how-much-booth-fee-is-too-much/): The most to pay at the sales you expect.
+- [Craft fair profit per hour](https://lonexa.ai/booth-log/guides/craft-fair-profit-per-hour/): Which hours to count, with a worked example.
+- [How much can you make at a craft fair?](https://lonexa.ai/booth-log/guides/how-much-can-you-make-at-a-craft-fair/): What you keep at each level of sales.
+- [Craft show mileage](https://lonexa.ai/booth-log/guides/craft-fair-mileage/): The 2026 IRS rates and what the drive costs you.
+- [How much inventory to bring](https://lonexa.ai/booth-log/guides/how-much-inventory-to-bring-to-a-craft-show/): Plan your stock from the sales you want.
+- [How to track sales at a craft fair](https://lonexa.ai/booth-log/guides/how-to-track-sales-at-a-craft-fair/): Paper, spreadsheet or phone, and what to write down.
+
+## Pricing handmade items
+
+- [Crochet pricing calculator](https://lonexa.ai/maker-cost/crochet-pricing-calculator/): Yarn and hours in, a price out, with three worked examples.
+- [Candle pricing calculator](https://lonexa.ai/maker-cost/candle-pricing-calculator/): What one candle costs you and what to charge, retail and wholesale.
+- [Tumbler pricing calculator](https://lonexa.ai/maker-cost/tumbler-pricing-calculator/): Blank, epoxy, hours and ruined cups in, a price out.
+- [Sticker pricing calculator](https://lonexa.ai/maker-cost/sticker-pricing-calculator/): What is left from one sticker or a pack after postage and fees.
+- [Handmade pricing worksheet](https://lonexa.ai/maker-cost/pricing-worksheet/): One page to print or type into, from materials to what you keep.
+- [Etsy fees in 2027](https://lonexa.ai/maker-cost/etsy-fees-2027/): Every fee in plain words, with three worked examples.
+- [Craft pricing apps compared](https://lonexa.ai/maker-cost/best-craft-pricing-app/): Six Android apps: free limits, ads and prices.
+
+## Swimming
+
+- [USA Swimming motivational times](https://lonexa.ai/cut-chaser/times/): B to AAAA tables for girls and boys, 10 & under to 17–18.
+- [Swim cut card](https://lonexa.ai/cut-chaser/swim-cut-card/): Type a time, see the cut it makes and save a picture.
+- [Swim time converter](https://lonexa.ai/cut-chaser/swim-time-converter/): Estimate a time between yards and meters.
+- [How to look up your swimmer’s times](https://lonexa.ai/cut-chaser/find-swim-times/): Where official times are kept, and how to check a cut.
+- [Kentucky swimming state cuts](https://lonexa.ai/cut-chaser/times/kentucky/): The 2026–2027 state championship qualifying times.
+- [What is a B time?](https://lonexa.ai/cut-chaser/times/what-is-a-b-time/): The first motivational cut, by age group.
+- [How to get a BB time](https://lonexa.ai/cut-chaser/times/how-to-get-a-bb-time/): The BB cuts and how far each is from B.
+- [What is an A time?](https://lonexa.ai/cut-chaser/times/what-is-an-a-time/): The A cuts, and the step after them.
+- [Age-up rules](https://lonexa.ai/cut-chaser/times/age-up-rules/): Which age group counts on meet day.
+- [SCY and LCM explained](https://lonexa.ai/cut-chaser/times/scy-vs-lcm/): Why yards and long course meters have separate cuts.
+- [Meet Mobile alternatives compared](https://lonexa.ai/cut-chaser/meet-mobile-alternative/): What can replace it, and what can’t.
+
+## Lifting
+
+- [Progressive overload calculator](https://lonexa.ai/steady-increment/progressive-overload-calculator/): What to lift next session, from your last sets.
+- [Barbell plate calculator](https://lonexa.ai/steady-increment/plate-calculator/): Which plates go on each side, from the ones you own.
+- [One rep max calculator](https://lonexa.ai/steady-increment/one-rep-max-calculator/): An estimated max and a table of working weights.
+- [How much a barbell weighs](https://lonexa.ai/steady-increment/bar-weights/): Olympic, EZ curl, trap and other bars, from the makers’ own figures.
+- [Smith machine bar weight](https://lonexa.ai/steady-increment/smith-machine-bar-weight/): By brand and model, and how to weigh one with no label.
+- [A free progressive overload app](https://lonexa.ai/steady-increment/progressive-overload-app/): How Steady Increment picks your next set.
+- [Switch from Alpha Progression, Strong or Hevy](https://lonexa.ai/steady-increment/switch/): Bring your training history with you.
+- [Steady Increment and Hevy compared](https://lonexa.ai/steady-increment/vs-hevy/): What each does, and when Hevy is the better pick.
+- [Steady Increment and Alpha Progression compared](https://lonexa.ai/steady-increment/vs-alpha-progression/): Price, progression and moving your history.
+
+## Rabbits
+
+- [Rabbit gestation calculator](https://lonexa.ai/rabbitry-calendar/rabbit-gestation-calculator/): Due date, nest box date and a breeding chart to print.
+- [Rabbit pedigree template and cage cards](https://lonexa.ai/rabbitry-calendar/rabbit-pedigree-template/): Three generations on one page, blank or typed in.
+- [Rabbit breeding apps compared](https://lonexa.ai/rabbitry-calendar/best-rabbit-breeding-app/): Seven apps by price, pedigrees and herd limits.
+
+## Vending machines
+
+- [Vending machine profit calculator](https://lonexa.ai/tallyvend/vending-machine-profit-calculator/): What you keep after product, card fees and the location’s share.
+- [Where to put a vending machine](https://lonexa.ai/tallyvend/where-to-put-a-vending-machine/): Ten kinds of places compared, and how to ask the owner.
+- [Vending machine contract template](https://lonexa.ai/tallyvend/vending-machine-contract-template/): A two-page sample to fill in here, or in Word or PDF.
+- [Vending machine collection sheet](https://lonexa.ai/tallyvend/collection-sheet/): One page for 14 machines: meter, cash, card and refills.
+- [Vending software for small routes compared](https://lonexa.ai/tallyvend/vending-machine-management-software/): Monthly cost, free limits and card readers.
+
+## Daycare costs and dependent care FSAs
+
+- [Dependent care FSA or child care credit?](https://lonexa.ai/daycare-dollars/fsa-vs-child-care-credit/): Compare what each saves you in 2026 and 2027.
+- [Daycare receipt for an FSA claim](https://lonexa.ai/daycare-dollars/fsa-receipt/): What it must show, with a template to print.
+- [Is daycare tax deductible?](https://lonexa.ai/daycare-dollars/is-daycare-tax-deductible/): Five questions, and what the credit and a dependent care FSA each cover.
+- [Year-end daycare statement](https://lonexa.ai/daycare-dollars/provider-statement/): A printable form for a provider to give parents.
+- [Where to enter daycare costs in TurboTax](https://lonexa.ai/daycare-dollars/daycare-expenses-turbotax/): Also FreeTaxUSA and TaxAct, and how to check Form 2441.
+
+## Stock plans: ESPP and RSU shares
+
+- [ESPP and RSU cost basis calculator](https://lonexa.ai/vest-ledger/espp-rsu-cost-basis-calculator/): Compare your 1099-B with the corrected basis and see the Form 8949 line.
+- [Form 3922, box by box](https://lonexa.ai/vest-ledger/form-3922/): Whether you report anything this year, and what to keep.
+- [Where to enter the basis in tax software](https://lonexa.ai/vest-ledger/espp-rsu-cost-basis-turbotax/): TurboTax, FreeTaxUSA and H&R Block.
+- [Adjusted basis at E*TRADE, Fidelity and Schwab](https://lonexa.ai/vest-ledger/adjusted-cost-basis-etrade-fidelity-schwab/): Where each broker shows it, and when not to adjust twice.
+- [RSU tracker apps compared](https://lonexa.ai/vest-ledger/best-rsu-tracker-app/): Five trackers by price, vesting schedules and tax help.
+
+## Working while on SSDI or SSI
+
+- [2026 and 2027 work limits](https://lonexa.ai/work-months/ssdi-2027-work-limits/): The SGA, trial work month and SSI earned income amounts, side by side.
+- [Trial work month counter](https://lonexa.ai/work-months/trial-work-month-counter/): Type what you earned and see how many of the nine months you have used.
+- [Trial work month log](https://lonexa.ai/work-months/trial-work-month-log/): A one-page log to print or type into.
+
+## BCBA fieldwork hours
+
+- [2022 and 2027 BACB fieldwork rules](https://lonexa.ai/trainee-hours/bacb-2027-fieldwork-rules/): The two sets of rules side by side, each cited to bacb.com.
+- [2027 fieldwork checker](https://lonexa.ai/trainee-hours/2027-fieldwork-checker/): Type one month and see whether it meets all five monthly rules.
+- [Supervision percentage calculator](https://lonexa.ai/trainee-hours/supervision-percentage-calculator/): Check a month against both sets of rules.
+- [BCBA fieldwork log](https://lonexa.ai/trainee-hours/fieldwork-log/): A free Excel tracker and a one-page monthly log.
+- [Monthly Fieldwork Verification Form](https://lonexa.ai/trainee-hours/monthly-fieldwork-verification-form/): How to fill it in, for the 2022 and 2027 versions.
+- [BCBA fieldwork trackers compared](https://lonexa.ai/trainee-hours/best-bcba-fieldwork-tracker/): What is free, and which handle the 2027 rules.
+
+## Cars that keep going back for repair
+
+- [Count your car’s days in the shop](https://lonexa.ai/repair-count/dealership-has-had-my-car-for-a-month/): Add up the days beside your state’s lemon law number.
+- [Lemon law numbers by state](https://lonexa.ai/repair-count/sources/): The official page behind each state’s repair and day counts.
+
+## Optional
+
+- [Every app and guide with its questions answered, as text](https://lonexa.ai/llms-full.txt)
+- [All guides by topic](https://lonexa.ai/guides/)
+- [Privacy policies and terms](https://lonexa.ai/legal/)
+- Contact: support@lonexa.ai

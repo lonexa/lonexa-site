@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<base target="_blank">
+<title>Dependent care FSA or child care credit? | Lonexa</title>
+<link rel="canonical" href="https://lonexa.ai/daycare-dollars/fsa-vs-child-care-credit/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="module" src="/assets/daycare-dollars/fsa-vs-credit.js"></script>
+<script type="module" src="/assets/embed-child.js"></script>
+</head>
+<body class="clear-labels embed">
+<div class="doc">
+  <div class="doc-inner">
+    <h1>Dependent care FSA or child care credit?</h1>
+    <aside class="gov-disclaimer" role="note" aria-label="Disclaimer">
+      <strong>Disclaimer:</strong> This is not a government site. It is run by Lonexa LLC, a private company, and is not affiliated with, endorsed by or acting for the IRS, the U.S. Treasury or any government agency, or with any FSA administrator or employer. The results are estimates, not tax advice. <a href="https://lonexa.ai/daycare-dollars/fsa-vs-child-care-credit/#sources">Official sources&nbsp;&darr;</a>
+    </aside>
+    <form class="calc" id="fsa-calc" autocomplete="off">
+      <div class="calc-fields">
+        <div class="calc-field"><label for="f-year">Tax year</label><select id="f-year" name="year"><option value="2026">2026 (filed in 2027)</option><option value="2027" selected>2027 (filed in 2028)</option></select></div>
+        <div class="calc-field"><label for="f-filing">Filing status</label><select id="f-filing" name="filing"><option value="mfj" selected>Married filing jointly</option><option value="hoh">Head of household</option><option value="single">Single</option><option value="mfs">Married filing separately</option></select></div>
+        <div class="calc-field"><label for="f-kids">Children under 13 in care</label><select id="f-kids" name="kids"><option value="1">1</option><option value="2" selected>2 or more</option></select></div>
+        <div class="calc-field"><label for="f-income" id="f-income-label">Household income ($ a year)</label><input id="f-income" name="income" type="text" inputmode="decimal" value="120,000" aria-describedby="fsa-help fsa-answer"></div>
+        <div class="calc-field"><label for="f-care">Care costs ($ a year)</label><input id="f-care" name="care" type="text" inputmode="decimal" value="12,000" aria-describedby="fsa-answer"></div>
+        <div class="calc-field"><label for="f-pay" id="f-pay-label">Pay: parent with the FSA ($)</label><input id="f-pay" name="pay" type="text" inputmode="decimal" value="70,000" aria-describedby="fsa-help fsa-answer"></div>
+        <div class="calc-field" id="f-other-box"><label for="f-other">Pay: other parent ($)</label><input id="f-other" name="other" type="text" inputmode="decimal" value="50,000" aria-describedby="fsa-help fsa-answer"></div>
+        <div class="calc-field"><label for="f-fsa">FSA amount ($ a year)</label><input id="f-fsa" name="fsa" type="text" inputmode="decimal" value="7,500" aria-describedby="fsa-answer"></div>
+      </div>
+      <p class="calc-group">Only if you know them:</p>
+      <div class="calc-fields">
+        <div class="calc-field"><label for="f-max">Your plan&rsquo;s own limit ($)</label><input id="f-max" name="planMax" type="text" inputmode="decimal" placeholder="Same as the law" aria-describedby="fsa-answer"></div>
+        <div class="calc-field"><label for="f-rate">Your top federal tax rate (%)</label><input id="f-rate" name="rate" type="text" inputmode="decimal" placeholder="We estimate it" aria-describedby="fsa-help fsa-answer"></div>
+      </div>
+      <div class="calc-out">
+        <p class="calc-answer" id="fsa-answer" role="status"></p>
+        <div id="fsa-out"></div>
+      </div>
+      <noscript><p>The calculator needs JavaScript. The examples and limits below don&rsquo;t.</p></noscript>
+    </form>
+    <div id="fsa-help">
+      <p class="small"><strong>Income and pay:</strong> use yearly amounts before any FSA money comes out. If a parent was a full-time student or couldn&rsquo;t care for themselves, count at least $250 of pay for each of those months, or $500 with two or more children. Only one parent can use that rule in the same month.</p>
+      <p class="small"><strong>Tax rate:</strong> left blank, we estimate it from your income, filing status and the standard deduction. It is the rate on your last dollar, not your average.</p>
+    </div>
+    <p class="by">
+      <a href="https://lonexa.ai/daycare-dollars/fsa-vs-child-care-credit/">How this is worked out</a> &nbsp;&middot;&nbsp;
+      Do this every time with <a href="https://play.google.com/store/apps/details?id=ai.lonexa.daycaredollars&amp;referrer=utm_source%3Dlonexa-site%26utm_medium%3Dembed%26utm_campaign%3Ddaycare-dollars-fsa-vs-child-care-credit-calc">Daycare Dollars, free on Google Play</a>
+    </p>
+  </div>
+</div>
+</body>
+</html>

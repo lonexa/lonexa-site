@@ -18,8 +18,11 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+import { EMBEDS } from './data/embeds.mjs';
+import { nameOf, renderCatalog, renderEmbed, withEmbedBox } from './scripts/embeds.mjs';
 import { notListed, renderGuides } from './scripts/guides-page.mjs';
-import { SWITCHED, applyToHome, applyToPage, checkState, playReferrer } from './scripts/play-switch.mjs';
+import { renderLlms } from './scripts/llms.mjs';
+import { SWITCHED, applyToHome, applyToPage, checkState, playListing, playReferrer } from './scripts/play-switch.mjs';
 import { withGuidesLink } from './scripts/site-footer.mjs';
 import { contentDates } from './scripts/sitemap-dates.mjs';
 
@@ -613,7 +616,8 @@ function findPages(dir = '') {
  * comparison pages are linked plainly) carries an install referrer naming the page it came from,
  * so Play Console's acquisition report can say which page sent an install.
  * The marketing pages are hand-written, so the build cannot add it for you;
- * it fails instead, and prints the exact href to paste in.
+ * it fails instead, and prints the exact href to paste in. A page in LISTINGS
+ * (scripts/play-switch.mjs) also names its version of the store page.
  */
 const PLAY_HREF = /href="(https:\/\/play\.google\.com\/store\/apps\/details\?id=ai\.lonexa\.[^"]*)"/g;
 
@@ -625,6 +629,33 @@ const PLAY_HREF = /href="(https:\/\/play\.google\.com\/store\/apps\/details\?id=
   writeFileSync(new URL('guides/index.html', import.meta.url), html);
   console.log('built guides/index.html');
   for (const path of missing) console.log(`  not on disk yet, left out: ${path}`);
+}
+
+/** /embed/: the calculators for other people's websites, and the box on each full page. */
+{
+  const put = (dir, html) => {
+    mkdirSync(ROOT + dir, { recursive: true });
+    writeFileSync(`${ROOT}${dir}index.html`, html);
+  };
+  for (const e of EMBEDS) {
+    const file = `${ROOT}${e.page}index.html`;
+    const before = readFileSync(file, 'utf8');
+    const after = withEmbedBox(before, e);
+    if (after !== before) writeFileSync(file, after);
+    put(`embed/${nameOf(e)}/`, renderEmbed(e, after));
+  }
+  put('embed/', renderCatalog());
+  console.log(`built embed/ ${EMBEDS.length} calculators`);
+}
+
+/** /llms.txt and /llms-full.txt for AI assistants, from the same topics and the pages' own text. */
+{
+  const hidden = new Set(APPS.filter((app) => app.play === 'not live').map((app) => app.slug));
+  const read = (path) => (existsSync(`${ROOT}${path.slice(1)}index.html`) ? readFileSync(`${ROOT}${path.slice(1)}index.html`, 'utf8') : null);
+  const { short, full } = renderLlms({ hidden, read });
+  writeFileSync(ROOT + 'llms.txt', short);
+  writeFileSync(ROOT + 'llms-full.txt', full);
+  console.log(`llms.txt ${short.length} bytes, llms-full.txt ${full.length} bytes`);
 }
 
 const pages = findPages().sort();
@@ -644,9 +675,9 @@ for (const file of pages) {
   const dir = file.replace(/index\.html$/, '');
 
   for (const [, href] of html.matchAll(PLAY_HREF)) {
-    const want = href.replace(/&amp;referrer=.*$/, '') + playReferrer(dir);
+    const want = href.replace(/&amp;(?:listing|referrer)=.*$/, '') + playListing(dir) + playReferrer(dir);
     if (href !== want) {
-      console.error(`FAIL ${file}: Play link without this page's referrer.\n     have href="${href}"\n     want href="${want}"`);
+      console.error(`FAIL ${file}: Play link without this page's listing or referrer.\n     have href="${href}"\n     want href="${want}"`);
       failed = true;
     }
   }
