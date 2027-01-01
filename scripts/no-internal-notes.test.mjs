@@ -16,7 +16,8 @@ import { fileURLToPath } from 'node:url';
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const SELF = 'scripts/no-internal-notes.test.mjs';
 /** Documents visitors download. */
-const DOWNLOADS = ['trainee-hours/fieldwork-log/bcba-fieldwork-tracker.xlsx', 'tallyvend/vending-machine-contract-template/vending-machine-contract-template.docx'];
+const DOWNLOADS = ['trainee-hours/fieldwork-log/bcba-fieldwork-tracker.xlsx', 'tallyvend/vending-machine-contract-template/vending-machine-contract-template.docx',
+  'steady-increment/progressive-overload-calculator/workout-log-template.xlsx'];
 
 /** Why a path must not be committed here, or null when it is fine. */
 export function pathProblem(path) {

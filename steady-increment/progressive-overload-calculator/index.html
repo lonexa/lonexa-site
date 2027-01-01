@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Progressive Overload Calculator: What to Lift Next Session</title>
-<meta name="description" content="Enter your last weight, sets and reps to see what to lift next session and why. Works in pounds or kilograms, with the plates you have. Free, no sign-up.">
+<meta name="description" content="Enter your last weight, sets and reps to see what to lift next, in lb or kg. Plus a free workout log template for Excel, Google Sheets or paper.">
 <link rel="canonical" href="https://lonexa.ai/steady-increment/progressive-overload-calculator/">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Progressive Overload Calculator: What to Lift Next Session">
-<meta property="og:description" content="Enter your last weight, sets and reps to see what to lift next session and why. Works in pounds or kilograms, with the plates you have. Free, no sign-up.">
+<meta property="og:description" content="Enter your last weight, sets and reps to see what to lift next, in lb or kg. Plus a free workout log template for Excel, Google Sheets or paper.">
 <meta property="og:url" content="https://lonexa.ai/steady-increment/progressive-overload-calculator/">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -100,6 +100,7 @@
       <div class="calc-out" id="po-out" aria-live="polite"><p class="near-label">Next session</p><p class="big"><strong>190 lb &times; 8</strong> <span class="also">reps, 3 sets</span></p><p>Every set reached 10 reps, so go up to 190 lb and start again at 8 reps.</p><p class="calc-note"><strong>If you miss reps:</strong> One short of 8 is fine: stay at 190 lb. If any set falls to 6 or lower, drop to 185 lb the time after.</p><p class="calc-note"><strong>If you skip it:</strong> Do this same session when you&rsquo;re back: 190 lb for 8 reps. Away for weeks? <a href="#missed">Read this first</a>.</p></div>
     </form>
     <p>Leave out warm-ups, and enter sets done at the same weight. &ldquo;Reps left at end&rdquo; means how many more you could have done on your last set. Nothing you type leaves this page. This is general training math, not medical advice.</p>
+    <p>Want to keep a record? Get the <a href="#workout-log">free workout log template</a>, as a spreadsheet or a page to print.</p>
 
     <h2 id="rule">How it decides</h2>
     <p>Progressive overload means asking a little more of your muscles over time. This page adds reps first and weight second, which lifters call double progression.</p>
@@ -130,6 +131,47 @@
     <h2 id="missed">If you miss a session</h2>
     <p><strong>A few days or a week late:</strong> do the session you had planned. The rule looks at what you lifted, not how long ago it was, and you don&rsquo;t need to make up the lost workout.</p>
     <p><strong>More than about three weeks off:</strong> start lighter than this page says, then enter that lighter session here. A 2013 review of elite rugby and American football players found that strength can hold for up to three weeks without training, then fades faster. Your own limit may be different. This is our suggestion and isn&rsquo;t part of the app&rsquo;s rule.</p>
+
+    <h2 id="workout-log">Free workout log template</h2>
+    <p>A spreadsheet that shows your progress week by week, and a one-page sheet to print and fill in by hand. Both work in pounds or kilograms. Free, no sign-up.</p>
+    <p class="downloads">
+      <a class="cta" href="/steady-increment/progressive-overload-calculator/workout-log-template.xlsx" download>Download the spreadsheet</a>
+      <a class="cta plain" href="/steady-increment/progressive-overload-calculator/workout-log-template.pdf">Print the one-page PDF</a>
+    </p>
+    <figure class="sheet-picture">
+      <img src="/assets/steady-increment/workout-log-sheet.png" width="1152" height="624" loading="lazy" alt="The Log sheet: one line for each set, with the date, exercise, set number, weight in pounds and reps. The example lines are gray.">
+      <img src="/assets/steady-increment/workout-log-progress.png" width="1248" height="396" loading="lazy" alt="The Progress sheet: for bench press and squat, the heaviest set and estimated one rep max in each of three weeks, with the best so far in bold.">
+      <figcaption>The Log and Progress sheets, with the made-up example lines.</figcaption>
+    </figure>
+    <ul>
+      <li><strong>How to use:</strong> choose lb or kg here, and read the five steps.</li>
+      <li><strong>Log:</strong> one line for each set, with the date, exercise, set, weight, reps and notes. There is room for 3,000 sets.</li>
+      <li><strong>Progress:</strong> your heaviest set and estimated one rep max for each exercise, week by week. It fills itself in.</li>
+    </ul>
+    <p>The example lines are gray and say EXAMPLE, so clear them before you start. A fourth sheet, Sums, does the working out, and you can ignore it.</p>
+
+    <h3>Copy it into Google Sheets</h3>
+    <ol>
+      <li>Download the spreadsheet on a computer.</li>
+      <li>Go to drive.google.com, click New, then File upload, and choose the file.</li>
+      <li>Double-click it in Drive. It opens in Google Sheets.</li>
+      <li>In the File menu, choose Save as Google Sheets. That gives you your own copy.</li>
+    </ol>
+    <p>The steps are <a href="https://support.google.com/docs/answer/9331167?hl=en">Google&rsquo;s own</a>. The file stays in your account, and we can&rsquo;t see it.</p>
+    <p>In Excel you need the 2019 version or later, or Microsoft 365. We checked every formula in LibreOffice, and its one rep max figures match our app&rsquo;s. We haven&rsquo;t opened it in Excel or Google Sheets, so if something looks wrong there, write to <a href="mailto:support@lonexa.ai">support@lonexa.ai</a>.</p>
+
+    <h3>When a spreadsheet is enough</h3>
+    <p>A spreadsheet or a sheet of paper is enough if you already know what you&rsquo;ll lift and want a record to look back on. This one doesn&rsquo;t tell you what to lift next. For that, use the calculator above, one exercise at a time.</p>
+    <p>Our Android app works out the next weight and reps by itself from the sets you log, using weights your gym can load. If you&rsquo;d rather not type rows between sets, that is the reason to switch.</p>
+
+    <h3>Moving your log to the app later</h3>
+    <p>Steady Increment can&rsquo;t open the spreadsheet itself, but it can import the Log sheet once you save it as a CSV file:</p>
+    <ol>
+      <li>Clear the example lines and open the Log sheet.</li>
+      <li>In Google Sheets, choose File, Download, then Comma Separated Values. In Excel, choose File, Save As, then CSV UTF-8.</li>
+      <li>Put the file on your phone. In the app, open Profile, then Import history, and choose it.</li>
+    </ol>
+    <p>Dates, exercises, weights and reps come across. If the app doesn&rsquo;t recognize an exercise, it asks you which one it is. Pounds and kilograms are converted if the app uses the other one. Only the first note for each exercise in a workout is kept. If the app says it will skip rows with no exercise name, those are the empty lines. You see a preview first, and you can undo an import.</p>
 
     <h2>What the app adds</h2>
     <p>
