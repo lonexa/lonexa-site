@@ -1,591 +1,94 @@
 // Made by scripts/thriftworth-values.mjs from data/thriftworth-values.json. Do not edit.
+export const GUIDES = {"sa":"Salvation Army","gwaz":"Goodwill Arizona","gwnne":"Goodwill Northern New England","gwcc":"Goodwill Central Coast","gwwy":"Goodwill Wyoming (2012 list)"};
 export const VALUES = [
- {
-  "slug": "jeans",
-  "name": "Jeans",
-  "words": "levi’s non-levi jeans pants",
-  "sa": "$4–$12",
-  "gw": "$2–$32"
- },
- {
-  "slug": "mens-suit",
-  "name": "Men’s suit",
-  "words": "suit suits 2pc two-piece",
-  "sa": "$16–$62",
-  "gw": "$5–$96"
- },
- {
-  "slug": "womens-suit",
-  "name": "Women’s suit",
-  "words": "suit pants suits 2pc two-piece",
-  "sa": "$6–$26",
-  "gw": "$5–$96"
- },
- {
-  "slug": "tuxedo",
-  "name": "Tuxedo",
-  "words": "tuxedo",
-  "sa": "$10–$62",
-  "gw": ""
- },
- {
-  "slug": "winter-coat",
-  "name": "Winter coat",
-  "words": "overcoat raincoat coat coats jackets outerwear",
-  "sa": "$5–$62",
-  "gw": "$3–$40"
- },
- {
-  "slug": "jacket",
-  "name": "Jacket or blazer",
-  "words": "jacket sports jackets blazer coat",
-  "sa": "$3–$26",
-  "gw": "$2–$45"
- },
- {
-  "slug": "fur-coat",
-  "name": "Fur coat",
-  "words": "fur coat hat",
-  "sa": "$7–$415",
-  "gw": ""
- },
- {
-  "slug": "kids-clothing",
-  "name": "Kids’ clothing",
-  "words": "shirt pants jeans dress sweater coat shoes snowsuit shirts dresses blouses t-shirts",
-  "sa": "$2–$21",
-  "gw": "$0.50–$12"
- },
- {
-  "slug": "mens-shirt",
-  "name": "Men’s shirt",
-  "words": "shirt dress shirts t-shirts blouses",
-  "sa": "$3–$12",
-  "gw": "$1–$9"
- },
- {
-  "slug": "womens-blouse",
-  "name": "Women’s blouse or top",
-  "words": "blouse blouses shirts t-shirts",
-  "sa": "$3–$12",
-  "gw": "$1–$12"
- },
- {
-  "slug": "t-shirt",
-  "name": "T-shirt",
-  "words": "t-shirts tanks",
-  "sa": "",
-  "gw": "$0.50–$6"
- },
- {
-  "slug": "sweater",
-  "name": "Sweater",
-  "words": "sweater sweaters",
-  "sa": "$3–$16",
-  "gw": "$1–$15"
- },
- {
-  "slug": "pants",
-  "name": "Pants and slacks",
-  "words": "slacks pants bottoms dress casual",
-  "sa": "$2–$12",
-  "gw": "$1–$23"
- },
- {
-  "slug": "dress",
-  "name": "Dress",
-  "words": "dress dresses",
-  "sa": "$4–$20",
-  "gw": "$1–$28"
- },
- {
-  "slug": "evening-dress",
-  "name": "Evening or prom dress",
-  "words": "evening dress wear",
-  "sa": "$10–$62",
-  "gw": "$10–$30"
- },
- {
-  "slug": "skirt",
-  "name": "Skirt",
-  "words": "skirt skirts",
-  "sa": "$2–$8",
-  "gw": "$2–$11"
- },
- {
-  "slug": "shorts",
-  "name": "Shorts",
-  "words": "shorts",
-  "sa": "$4–$10",
-  "gw": "$0.50–$9"
- },
- {
-  "slug": "pajamas-robes",
-  "name": "Pajamas and robes",
-  "words": "pajamas nightgown bathrobe robes gowns pajama robe",
-  "sa": "$2–$12",
-  "gw": "$1–$13"
- },
- {
-  "slug": "swimsuit",
-  "name": "Swimsuit",
-  "words": "bathing suit swim trunks swimwear one- and two-piece",
-  "sa": "$3–$12",
-  "gw": "$1–$12"
- },
- {
-  "slug": "snowsuit",
-  "name": "Kids’ snowsuit",
-  "words": "snowsuit",
-  "sa": "$4–$20",
-  "gw": "$2–$10"
- },
- {
-  "slug": "shoes",
-  "name": "Shoes",
-  "words": "shoes shoe tennis",
-  "sa": "$2–$26",
-  "gw": "$1–$30"
- },
- {
-  "slug": "boots",
-  "name": "Boots",
-  "words": "boots ankle",
-  "sa": "$2–$21",
-  "gw": "$2–$18"
- },
- {
-  "slug": "handbag",
-  "name": "Handbag or purse",
-  "words": "handbag handbags",
-  "sa": "$2–$21",
-  "gw": "$2–$11"
- },
- {
-  "slug": "accessories",
-  "name": "Hats, belts and accessories",
-  "words": "hat accessories belts leather cloth plastic wallets",
-  "sa": "$1–$8",
-  "gw": "$1–$35"
- },
- {
-  "slug": "underwear-socks",
-  "name": "Underwear and socks",
-  "words": "undershirt undershorts bra slip socks underwear intimate apparel",
-  "sa": "$0.50–$6",
-  "gw": "$2–$10"
- },
- {
-  "slug": "sofa",
-  "name": "Sofa or couch",
-  "words": "sofa sleeper with mattress sofas loveseats",
-  "sa": "$36–$311",
-  "gw": "$30–$500"
- },
- {
-  "slug": "armchair-recliner",
-  "name": "Armchair or recliner",
-  "words": "chair upholstered stuffed recliners chairs",
-  "sa": "$26–$104",
-  "gw": "$5–$75"
- },
- {
-  "slug": "dresser",
-  "name": "Dresser",
-  "words": "dresser mirror chest with chests dressers mirrors",
-  "sa": "$21–$104",
-  "gw": "$20–$200"
- },
- {
-  "slug": "bed",
-  "name": "Bed frame",
-  "words": "bed full queen king single folding riser headboard foot",
-  "sa": "$21–$176",
-  "gw": "$30–$100"
- },
- {
-  "slug": "mattress",
-  "name": "Mattress",
-  "words": "mattress double single",
-  "sa": "$13–$78",
-  "gw": ""
- },
- {
-  "slug": "bedroom-set",
-  "name": "Bedroom set",
-  "words": "bedroom set complete",
-  "sa": "$259–$1,037",
-  "gw": ""
- },
- {
-  "slug": "coffee-table",
-  "name": "Coffee table",
-  "words": "coffee table tables",
-  "sa": "$16–$67",
-  "gw": "$10–$100"
- },
- {
-  "slug": "end-table",
-  "name": "End table",
-  "words": "end table tables",
-  "sa": "$10–$52",
-  "gw": "$2–$75"
- },
- {
-  "slug": "desk",
-  "name": "Desk",
-  "words": "desk secretary desks",
-  "sa": "$26–$145",
-  "gw": "$20–$100"
- },
- {
-  "slug": "kitchen-table",
-  "name": "Kitchen table and chairs",
-  "words": "kitchen set chair dinette sets",
-  "sa": "$3–$176",
-  "gw": "$25–$135"
- },
- {
-  "slug": "dining-room-set",
-  "name": "Dining room set",
-  "words": "dining room set complete",
-  "sa": "$156–$934",
-  "gw": ""
- },
- {
-  "slug": "china-cabinet",
-  "name": "China cabinet",
-  "words": "china cabinet cabinets",
-  "sa": "$89–$311",
-  "gw": "$40–$500"
- },
- {
-  "slug": "wardrobe",
-  "name": "Wardrobe or armoire",
-  "words": "wardrobe clothes closet wardrobes",
-  "sa": "$16–$104",
-  "gw": "$15–$300"
- },
- {
-  "slug": "trunk",
-  "name": "Trunk or chest",
-  "words": "trunk trunks",
-  "sa": "$5–$73",
-  "gw": "$15–$200"
- },
- {
-  "slug": "kitchen-cabinet",
-  "name": "Kitchen cabinet",
-  "words": "kitchen cabinet",
-  "sa": "$26–$78",
-  "gw": ""
- },
- {
-  "slug": "rug",
-  "name": "Rug",
-  "words": "rugs throw rug area",
-  "sa": "$2–$93",
-  "gw": "$2–$16"
- },
- {
-  "slug": "lamp",
-  "name": "Lamp",
-  "words": "lamp floor table lamps",
-  "sa": "$5–$78",
-  "gw": "$3–$50"
- },
- {
-  "slug": "blankets-quilts",
-  "name": "Blankets and quilts",
-  "words": "bedspread quilt blanket quilts bed spreads blankets afghans",
-  "sa": "$3–$25",
-  "gw": "$2–$24"
- },
- {
-  "slug": "sheets-towels",
-  "name": "Sheets, towels and pillows",
-  "words": "sheets towel pillow sheet dust ruffles mattress pads",
-  "sa": "$0.50–$8",
-  "gw": "$2–$9"
- },
- {
-  "slug": "curtains",
-  "name": "Curtains and drapes",
-  "words": "curtains drapes curtain",
-  "sa": "$2–$41",
-  "gw": "$2–$7"
- },
- {
-  "slug": "dishes",
-  "name": "Dishes and glasses",
-  "words": "plate glass cup plates platters mugs glasses tabletops cups",
-  "sa": "$0.50–$3",
-  "gw": "$0.50–$50"
- },
- {
-  "slug": "pots-and-pans",
-  "name": "Pots, pans and bakeware",
-  "words": "pot pan bakeware pots pans cookware and baking",
-  "sa": "$1–$3",
-  "gw": "$1–$35"
- },
- {
-  "slug": "kitchen-utensils",
-  "name": "Kitchen utensils",
-  "words": "kitchen utensils gadgets",
-  "sa": "$0.50–$2",
-  "gw": "$0.50–$1.50"
- },
- {
-  "slug": "pictures-art",
-  "name": "Pictures and framed art",
-  "words": "picture painting framed pictures",
-  "sa": "$5–$207",
-  "gw": "$2–$50"
- },
- {
-  "slug": "luggage",
-  "name": "Luggage",
-  "words": "luggage",
-  "sa": "$5–$16",
-  "gw": "$5–$30"
- },
- {
-  "slug": "umbrella",
-  "name": "Umbrella",
-  "words": "umbrella umbrellas",
-  "sa": "$2–$6",
-  "gw": "$2–$6"
- },
- {
-  "slug": "fireplace-set",
-  "name": "Fireplace tool set",
-  "words": "fireplace set",
-  "sa": "$21–$83",
-  "gw": ""
- },
- {
-  "slug": "small-appliances",
-  "name": "Small kitchen appliances",
-  "words": "microwave coffeemaker mixer blender griddle heater coffee maker iron makers griddles",
-  "sa": "$4–$50",
-  "gw": "$3–$15"
- },
- {
-  "slug": "microwave",
-  "name": "Microwave",
-  "words": "microwave",
-  "sa": "$10–$50",
-  "gw": ""
- },
- {
-  "slug": "coffee-maker",
-  "name": "Coffee maker",
-  "words": "coffeemaker coffee maker makers",
-  "sa": "$4–$16",
-  "gw": "$4–$15"
- },
- {
-  "slug": "blender-mixer",
-  "name": "Blender or mixer",
-  "words": "mixer blender",
-  "sa": "$5–$21",
-  "gw": ""
- },
- {
-  "slug": "vacuum-cleaner",
-  "name": "Vacuum cleaner",
-  "words": "vacuum cleaner cleaners vacuums",
-  "sa": "$16–$67",
-  "gw": "$5–$60"
- },
- {
-  "slug": "space-heater",
-  "name": "Space heater",
-  "words": "heater",
-  "sa": "$8–$23",
-  "gw": ""
- },
- {
-  "slug": "sewing-machine",
-  "name": "Sewing machine",
-  "words": "sewing machine",
-  "sa": "$15–$88",
-  "gw": ""
- },
- {
-  "slug": "washer-dryer",
-  "name": "Washer and dryer",
-  "words": "washing machine dryer",
-  "sa": "$41–$156",
-  "gw": ""
- },
- {
-  "slug": "refrigerator",
-  "name": "Refrigerator",
-  "words": "refrigerator working freezer",
-  "sa": "$25–$259",
-  "gw": ""
- },
- {
-  "slug": "stove",
-  "name": "Stove",
-  "words": "electric stove gas",
-  "sa": "$52–$156",
-  "gw": ""
- },
- {
-  "slug": "air-conditioner",
-  "name": "Air conditioner",
-  "words": "air conditioner",
-  "sa": "$21–$93",
-  "gw": ""
- },
- {
-  "slug": "lawn-mower",
-  "name": "Lawn mower",
-  "words": "mower riding edger",
-  "sa": "$5–$311",
-  "gw": ""
- },
- {
-  "slug": "tv",
-  "name": "TV",
-  "words": "color working televisions",
-  "sa": "$78–$233",
-  "gw": "$20–$1,200"
- },
- {
-  "slug": "computer",
-  "name": "Computer or laptop",
-  "words": "computer system desktop computers laptops systems",
-  "sa": "$104–$415",
-  "gw": "$20–$500"
- },
- {
-  "slug": "computer-monitor",
-  "name": "Computer monitor",
-  "words": "computer monitor monitors",
-  "sa": "$5–$51",
-  "gw": "$5–$60"
- },
- {
-  "slug": "printer",
-  "name": "Printer",
-  "words": "computer printer printers",
-  "sa": "$5–$155",
-  "gw": "$1–$150"
- },
- {
-  "slug": "tablet",
-  "name": "Tablet or e-reader",
-  "words": "tablet ereader",
-  "sa": "$10–$150",
-  "gw": ""
- },
- {
-  "slug": "cell-phone",
-  "name": "Cell phone",
-  "words": "cell phone",
-  "sa": "$25–$100",
-  "gw": ""
- },
- {
-  "slug": "video-game-console",
-  "name": "Video game console",
-  "words": "gaming systems",
-  "sa": "",
-  "gw": "$175–$500"
- },
- {
-  "slug": "stereo",
-  "name": "Stereo system",
-  "words": "stereo systems",
-  "sa": "$16–$78",
-  "gw": "$20–$200"
- },
- {
-  "slug": "radio",
-  "name": "Radio",
-  "words": "radio radios",
-  "sa": "$8–$52",
-  "gw": "$1–$30"
- },
- {
-  "slug": "dvd-player",
-  "name": "DVD player or VCR",
-  "words": "dvd player vcr vcrs players",
-  "sa": "$8–$16",
-  "gw": "$8–$15"
- },
- {
-  "slug": "books",
-  "name": "Books",
-  "words": "book hardback paperback books hardcover",
-  "sa": "$1–$3",
-  "gw": "$0.59–$3"
- },
- {
-  "slug": "dvds",
-  "name": "DVDs",
-  "words": "dvd dvds",
-  "sa": "$2–$5",
-  "gw": "$2–$5"
- },
- {
-  "slug": "cds-records",
-  "name": "CDs and records",
-  "words": "cds records",
-  "sa": "$2–$5",
-  "gw": "$1–$5"
- },
- {
-  "slug": "toys",
-  "name": "Toys and games",
-  "words": "board game stuffed animal games puzzles animals",
-  "sa": "$0.50–$3",
-  "gw": "$0.50–$1"
- },
- {
-  "slug": "baby-gear",
-  "name": "Crib, high chair and stroller",
-  "words": "crib mattress high chair playpen carriage",
-  "sa": "$4–$104",
-  "gw": ""
- },
- {
-  "slug": "bicycle",
-  "name": "Bicycle",
-  "words": "bicycle bicycles",
-  "sa": "$5–$83",
-  "gw": "$12–$70"
- },
- {
-  "slug": "golf-clubs",
-  "name": "Golf clubs",
-  "words": "golf club individual clubs",
-  "sa": "$2–$26",
-  "gw": "$2–$25"
- },
- {
-  "slug": "tennis-racket",
-  "name": "Tennis racket",
-  "words": "tennis racket rackets",
-  "sa": "$2–$5",
-  "gw": "$2–$10"
- },
- {
-  "slug": "skates",
-  "name": "Ice skates and roller blades",
-  "words": "ice skates roller blades",
-  "sa": "$3–$16",
-  "gw": "$3–$20"
- },
- {
-  "slug": "fishing-rod",
-  "name": "Fishing rod",
-  "words": "fishing rods",
-  "sa": "",
-  "gw": "$1–$10"
- }
+{"slug":"jeans","name":"Jeans","words":"children’s clothing jeans men’s levi’s non-levi women’s pants","rows":[["sa","Children’s Clothing › Jeans",4,12],["gwaz","Men’s › Levi’s",7,32],["gwaz","Men’s › Non-Levi jeans",6,11],["gwaz","Women’s › Levi’s",7,32],["gwaz","Women’s › Non-Levi jeans",7,11],["gwnne","Children’s › Pants / Jeans",2,10],["gwwy","Women’s › Jeans",4,21],["gwwy","Men’s › Jeans",4,21],["gwwy","Children’s › Jeans",2,10]]},
+{"slug":"mens-suit","name":"Men’s suit","words":"men’s clothing suit suits 2pc two-piece","rows":[["sa","Men’s Clothing › Suit",16,62],["gwaz","Men’s › Suits",25,35],["gwnne","Men’s › 2pc Suit",5,96],["gwcc","Men’s › Suits",15,40],["gwwy","Men’s › Suits › Two-piece",10,30]]},
+{"slug":"womens-suit","name":"Women’s suit","words":"women’s clothing suit pants suits 2pc two-piece","rows":[["sa","Women’s Clothing › Suit",6,26],["sa","Women’s Clothing › Pants Suit",7,26],["gwaz","Women’s › Suits",8,25],["gwnne","Women’s › 2pc Suit",10,96],["gwcc","Women’s › Suits",5,15],["gwwy","Women’s › Suits › Two-piece",5,30]]},
+{"slug":"tuxedo","name":"Tuxedo","words":"men’s clothing tuxedo","rows":[["sa","Men’s Clothing › Tuxedo",10,62]]},
+{"slug":"winter-coat","name":"Winter coat","words":"men’s clothing overcoat raincoat women’s coat children’s coats jackets outerwear","rows":[["sa","Men’s Clothing › Overcoat",16,62],["sa","Men’s Clothing › Raincoat",5,21],["sa","Women’s Clothing › Coat",10,41],["sa","Children’s Clothing › Coat",5,21],["gwaz","Men’s › Coats & jackets",11,13],["gwaz","Women’s › Coats",10,14],["gwaz","Children’s › Coats, jackets",5,12],["gwnne","Men’s › Overcoat",3,9],["gwcc","Men’s › Outerwear",7,16],["gwcc","Women’s › Outerwear",7,35],["gwcc","Children’s › Outerwear",3,8],["gwwy","Women’s › Coat",7,40],["gwwy","Men’s › Coat",7,40],["gwwy","Children’s › Coat",3,15]]},
+{"slug":"jacket","name":"Jacket or blazer","words":"men’s clothing jacket women’s children’s sports jackets blazer coat","rows":[["sa","Men’s Clothing › Jacket",8,26],["sa","Women’s Clothing › Jacket",4,12],["sa","Children’s Clothing › Jacket",3,26],["gwaz","Men’s › Sports jackets",7,12],["gwnne","Men’s › Jacket",10,45],["gwcc","Men’s › Jackets",6,20],["gwwy","Women’s › Blazer",6,12],["gwwy","Men’s › Blazer",6,12],["gwwy","Children’s › Blazer",2,6],["gwwy","Men’s › Sports coat",6,12]]},
+{"slug":"fur-coat","name":"Fur coat","words":"women’s clothing fur coat hat","rows":[["sa","Women’s Clothing › Fur Coat",26,415],["sa","Women’s Clothing › Fur Hat",7,16]]},
+{"slug":"kids-clothing","name":"Kids’ clothing","words":"children’s clothing shirt pants jeans dress sweater coat shoes snowsuit shirts dresses blouses t-shirts","rows":[["sa","Children’s Clothing › Shirt",2,6],["sa","Children’s Clothing › Pants",3,12],["sa","Children’s Clothing › Jeans",4,12],["sa","Children’s Clothing › Dress",4,12],["sa","Children’s Clothing › Sweater",3,8],["sa","Children’s Clothing › Coat",5,21],["sa","Children’s Clothing › Shoes",3,9],["sa","Children’s Clothing › Snowsuit",4,20],["gwaz","Children’s › Shirts",4,6],["gwaz","Children’s › Pants",4,12],["gwaz","Children’s › Dresses",4,12],["gwnne","Children’s › Shirt",2,10],["gwnne","Children’s › Pants / Jeans",2,10],["gwnne","Children’s › Dress",2,10],["gwcc","Children’s › Shirts",1,5],["gwcc","Children’s › Pants",1,5],["gwcc","Children’s › Dresses",1,3],["gwwy","Children’s › Shirts/blouses",1,6],["gwwy","Children’s › T-shirts",0.5,3],["gwwy","Children’s › Jeans",2,10]]},
+{"slug":"mens-shirt","name":"Men’s shirt","words":"men’s clothing shirt dress shirts t-shirts blouses","rows":[["sa","Men’s Clothing › Shirt",3,12],["gwaz","Men’s › Dress shirts",4,9],["gwaz","Men’s › T-shirts",3,6],["gwnne","Men’s › Shirt",4,9],["gwcc","Men’s › Shirts",2,6],["gwwy","Men’s › Shirts/blouses",2,8],["gwwy","Men’s › T-shirts",1,6]]},
+{"slug":"womens-blouse","name":"Women’s blouse or top","words":"women’s clothing blouse blouses shirts t-shirts","rows":[["sa","Women’s Clothing › Blouse",3,12],["gwaz","Women’s › Blouses",4,11],["gwnne","Women’s › Blouse",4,9],["gwcc","Women’s › Blouses",2,8],["gwwy","Women’s › Shirts/blouses",2,12],["gwwy","Women’s › T-shirts",1,6]]},
+{"slug":"t-shirt","name":"T-shirt","words":"men’s t-shirts women’s children’s tanks","rows":[["gwaz","Men’s › T-shirts",3,6],["gwwy","Women’s › T-shirts",1,6],["gwwy","Men’s › T-shirts",1,6],["gwwy","Children’s › T-shirts",0.5,3],["gwwy","Women’s › Tanks",1,6],["gwwy","Men’s › Tanks",1,6]]},
+{"slug":"sweater","name":"Sweater","words":"men’s clothing sweater women’s children’s sweaters","rows":[["sa","Men’s Clothing › Sweater",3,12],["sa","Women’s Clothing › Sweater",4,16],["sa","Children’s Clothing › Sweater",3,8],["gwaz","Men’s › Sweaters",5,9],["gwaz","Women’s › Sweaters",5,11],["gwaz","Children’s › Sweaters",5,11],["gwnne","Women’s › Sweater",4,13],["gwnne","Men’s › Sweater",4,6],["gwnne","Children’s › Sweater",2,10],["gwcc","Men’s › Sweaters",2,10],["gwcc","Children’s › Sweaters",1,5],["gwwy","Women’s › Sweaters",5,15],["gwwy","Men’s › Sweaters",5,15],["gwwy","Children’s › Sweaters",1,6]]},
+{"slug":"pants","name":"Pants and slacks","words":"men’s clothing slacks women’s children’s pants bottoms dress casual","rows":[["sa","Men’s Clothing › Slacks",5,12],["sa","Women’s Clothing › Slacks",4,12],["sa","Children’s Clothing › Pants",3,12],["sa","Children’s Clothing › Slacks",2,8],["gwaz","Men’s › Slacks",5,11],["gwaz","Women’s › Slacks",5,11],["gwaz","Children’s › Pants",4,12],["gwnne","Women’s › Pants",4,23],["gwnne","Men’s › Pants",4,23],["gwcc","Women’s › Slacks",2,8],["gwcc","Children’s › Pants",1,5],["gwwy","Women’s › Bottoms › Dress",2,10],["gwwy","Men’s › Bottoms › Dress",2,15],["gwwy","Women’s › Bottoms › Casual",2,10],["gwwy","Men’s › Bottoms › Casual",2,10]]},
+{"slug":"dress","name":"Dress","words":"women’s clothing dress children’s dresses everyday","rows":[["sa","Women’s Clothing › Dress",4,20],["sa","Children’s Clothing › Dress",4,12],["gwaz","Women’s › Dresses",6,12],["gwaz","Children’s › Dresses",4,12],["gwnne","Women’s › Dress",6,28],["gwnne","Children’s › Dress",2,10],["gwcc","Women’s › Dresses",3,16],["gwcc","Children’s › Dresses",1,3],["gwwy","Women’s › Dresses › Everyday",3,17],["gwwy","Children’s › Dresses › Everyday",2,6]]},
+{"slug":"evening-dress","name":"Evening or prom dress","words":"women’s clothing evening dress wear","rows":[["sa","Women’s Clothing › Evening Dress",10,62],["gwwy","Women’s › Evening wear",10,30]]},
+{"slug":"skirt","name":"Skirt","words":"women’s clothing skirt children’s skirts","rows":[["sa","Women’s Clothing › Skirt",3,8],["sa","Children’s Clothing › Skirt",2,6],["gwaz","Women’s › Skirts",4,11],["gwcc","Women’s › Skirts",2,8],["gwwy","Women’s › Skirts",2,12],["gwwy","Children’s › Skirts",1,6]]},
+{"slug":"shorts","name":"Shorts","words":"men’s clothing shorts women’s children’s","rows":[["sa","Men’s Clothing › Shorts",4,10],["gwwy","Women’s › Shorts",1,9],["gwwy","Men’s › Shorts",1,9],["gwwy","Children’s › Shorts",0.5,6]]},
+{"slug":"pajamas-robes","name":"Pajamas and robes","words":"men’s clothing pajamas women’s nightgown bathrobe robes gowns pajama children’s robe","rows":[["sa","Men’s Clothing › Pajamas",2,8],["sa","Women’s Clothing › Nightgown",4,12],["sa","Women’s Clothing › Bathrobe",3,12],["gwaz","Women’s › Robes & gowns",5,13],["gwwy","Women’s › Pajama",2,10],["gwwy","Men’s › Pajama",2,10],["gwwy","Children’s › Pajama",1,6],["gwwy","Women’s › Nightgown",2,10],["gwwy","Children’s › Nightgown",1,6],["gwwy","Women’s › Robe",2,10],["gwwy","Men’s › Robe",2,10],["gwwy","Children’s › Robe",1,6]]},
+{"slug":"swimsuit","name":"Swimsuit","words":"women’s clothing bathing suit men’s swim trunks swimwear one- and two-piece children’s","rows":[["sa","Women’s Clothing › Bathing Suit",4,12],["sa","Men’s Clothing › Swim Trunks",3,8],["gwwy","Women’s › Swimwear › One- and two-piece",4,12],["gwwy","Men’s › Swimwear › One- and two-piece",4,12],["gwwy","Children’s › Swimwear › One- and two-piece",1,6]]},
+{"slug":"snowsuit","name":"Kids’ snowsuit","words":"children’s clothing snowsuit","rows":[["sa","Children’s Clothing › Snowsuit",4,20],["gwnne","Children’s › Snowsuit",2,10]]},
+{"slug":"shoes","name":"Shoes","words":"men’s clothing shoes women’s children’s shoe tennis","rows":[["sa","Men’s Clothing › Shoes",4,26],["sa","Women’s Clothing › Shoes",2,26],["sa","Children’s Clothing › Shoes",3,9],["gwaz","Men’s › Shoes",4,11],["gwaz","Women’s › Shoes",4,11],["gwaz","Children’s › Shoes",4,11],["gwnne","Women’s › Shoes",3,30],["gwnne","Men’s › Shoes",3,30],["gwnne","Children’s › Shoes",3,10],["gwcc","Women’s › Shoes",2,10],["gwcc","Men’s › Shoes",2,10],["gwcc","Children’s › Shoes",1,6],["gwwy","Women’s › Shoe/tennis",4,9],["gwwy","Men’s › Shoe/tennis",4,9],["gwwy","Children’s › Shoe/tennis",2,6]]},
+{"slug":"boots","name":"Boots","words":"women’s clothing boots children’s ankle men’s","rows":[["sa","Women’s Clothing › Boots",2,5],["sa","Children’s Clothing › Boots",3,21],["gwnne","Children’s › Boots",6,10],["gwwy","Women’s › Boots (ankle)",6,18],["gwwy","Men’s › Boots (ankle)",6,18],["gwwy","Children’s › Boots (ankle)",2,6]]},
+{"slug":"handbag","name":"Handbag or purse","words":"women’s clothing handbag handbags","rows":[["sa","Women’s Clothing › Handbag",2,21],["gwaz","Women’s › Handbags",2,11],["gwnne","Women’s › Handbag",2,10],["gwcc","Women’s › Handbags",2,4],["gwwy","Women’s › Handbags",3,9]]},
+{"slug":"accessories","name":"Hats, belts and accessories","words":"women’s clothing hat men’s accessories belts leather cloth plastic wallets","rows":[["sa","Women’s Clothing › Hat",1,8],["gwaz","Men’s › Accessories",2,6],["gwaz","Women’s › Accessories",2,6],["gwnne","Women’s › Hat",1,9],["gwcc","Women’s › Accessories",2,8],["gwcc","Men’s › Accessories",7,35],["gwwy","Women’s › Belts › Leather",5,15],["gwwy","Men’s › Belts › Leather",5,15],["gwwy","Women’s › Belts › Cloth/plastic",2,6],["gwwy","Men’s › Belts › Cloth/plastic",2,6],["gwwy","Women’s › Wallets",2,6],["gwwy","Men’s › Wallets",2,6]]},
+{"slug":"underwear-socks","name":"Underwear and socks","words":"men’s clothing undershirt undershorts women’s bra slip socks children’s underwear intimate apparel","rows":[["sa","Men’s Clothing › Undershirt",1,3],["sa","Men’s Clothing › Undershorts",1,3],["sa","Women’s Clothing › Bra",1,3],["sa","Women’s Clothing › Slip",1,6],["sa","Women’s Clothing › Socks",0.5,1],["sa","Children’s Clothing › Socks",0.5,2],["sa","Children’s Clothing › Underwear",1,4],["gwcc","Women’s › Intimate apparel",2,10]]},
+{"slug":"sofa","name":"Sofa or couch","words":"furniture sofa sleeper with mattress sofas loveseats","rows":[["sa","Furniture › Sofa",36,207],["sa","Furniture › Sleeper Sofa (with mattress)",88,311],["gwaz","Furniture › Sofas",30,500],["gwaz","Furniture › Loveseats",30,500],["gwnne","Furniture › Sofa",40,395],["gwcc","Furniture › Sofas",59,125],["gwwy","Furniture › Sofas",30,150]]},
+{"slug":"armchair-recliner","name":"Armchair or recliner","words":"furniture chair upholstered stuffed recliners chairs","rows":[["sa","Furniture › Chair (upholstered)",26,104],["gwnne","Furniture › Stuffed Chair",10,75],["gwcc","Furniture › Recliners",20,50],["gwwy","Furniture › Chairs",5,15]]},
+{"slug":"dresser","name":"Dresser","words":"furniture dresser mirror chest with chests dressers mirrors","rows":[["sa","Furniture › Dresser w/Mirror",21,104],["sa","Furniture › Chest",26,99],["gwaz","Furniture › Dresser with mirror",20,100],["gwaz","Furniture › Chests",20,200],["gwnne","Furniture › Dresser",20,80],["gwcc","Furniture › Dressers w/mirrors",25,60],["gwwy","Furniture › Dressers",20,60]]},
+{"slug":"bed","name":"Bed frame","words":"furniture bed full queen king single folding riser headboard foot","rows":[["sa","Furniture › Bed (full, queen, king)",52,176],["sa","Furniture › Bed (single)",36,104],["sa","Furniture › Folding Bed",21,62],["sa","Furniture › Hi Riser",36,78],["gwaz","Furniture › Headboard/foot",30,100]]},
+{"slug":"mattress","name":"Mattress","words":"furniture mattress double single","rows":[["sa","Furniture › Mattress (double)",13,78],["sa","Furniture › Mattress (single)",16,36]]},
+{"slug":"bedroom-set","name":"Bedroom set","words":"furniture bedroom set complete","rows":[["sa","Furniture › Bedroom Set (complete)",259,1037]]},
+{"slug":"coffee-table","name":"Coffee table","words":"furniture coffee table tables","rows":[["sa","Furniture › Coffee Table",16,67],["gwaz","Furniture › Coffee tables",15,30],["gwnne","Furniture › Coffee Table",15,100],["gwcc","Furniture › Coffee tables",10,25],["gwwy","Furniture › Coffee tables",10,12]]},
+{"slug":"end-table","name":"End table","words":"furniture end table tables","rows":[["sa","Furniture › End Table",10,52],["gwaz","Furniture › End tables",15,30],["gwnne","Furniture › End Table",10,75],["gwcc","Furniture › End tables",2,20],["gwwy","Furniture › End tables",4,20]]},
+{"slug":"desk","name":"Desk","words":"furniture desk secretary desks","rows":[["sa","Furniture › Desk",26,145],["sa","Furniture › Secretary",52,145],["gwaz","Furniture › Desks",40,100],["gwcc","Furniture › Desks",20,75],["gwwy","Furniture › Desks",30,60]]},
+{"slug":"kitchen-table","name":"Kitchen table and chairs","words":"furniture kitchen set chair dinette sets","rows":[["sa","Furniture › Kitchen Set",36,176],["sa","Furniture › Kitchen Chair",3,10],["gwaz","Furniture › Dinette set",25,100],["gwnne","Furniture › Kitchen Set",35,135],["gwcc","Furniture › Kitchen sets",40,100],["gwwy","Furniture › Kitchen/dinette sets",40,100]]},
+{"slug":"dining-room-set","name":"Dining room set","words":"furniture dining room set complete","rows":[["sa","Furniture › Dining Room Set (complete)",156,934]]},
+{"slug":"china-cabinet","name":"China cabinet","words":"furniture china cabinet cabinets","rows":[["sa","Furniture › China Cabinet",89,311],["gwaz","Furniture › China cabinets",50,500],["gwcc","Furniture › China cabinets",40,150]]},
+{"slug":"wardrobe","name":"Wardrobe or armoire","words":"furniture wardrobe clothes closet wardrobes","rows":[["sa","Furniture › Wardrobe",21,104],["sa","Furniture › Clothes Closet",16,52],["gwaz","Furniture › Wardrobes",40,300],["gwcc","Furniture › Wardrobes",15,60]]},
+{"slug":"trunk","name":"Trunk or chest","words":"furniture trunk trunks","rows":[["sa","Furniture › Trunk",5,73],["gwaz","Furniture › Trunks",50,200],["gwcc","Furniture › Trunks",15,30]]},
+{"slug":"kitchen-cabinet","name":"Kitchen cabinet","words":"furniture kitchen cabinet","rows":[["sa","Furniture › Kitchen Cabinet",26,78]]},
+{"slug":"rug","name":"Rug","words":"furniture rugs household goods throw rug dry area","rows":[["sa","Furniture › Rugs",21,93],["sa","Household Goods › Throw Rug",2,12],["gwnne","Dry Goods › Area Rug",2,16]]},
+{"slug":"lamp","name":"Lamp","words":"household goods lamp floor appliances table lamps furniture housewares electrical","rows":[["sa","Household Goods › Lamp",5,78],["sa","Household Goods › Floor Lamp",6,52],["gwaz","Appliances › Floor/table lamps",15,50],["gwnne","Furniture › Lamp, Floor",8,34],["gwnne","Furniture › Lamp, Table",3,20],["gwcc","Housewares › Lamps",5,30],["gwwy","Electrical › Lamps",4,12]]},
+{"slug":"blankets-quilts","name":"Blankets and quilts","words":"household goods bedspread quilt blanket dry bedding quilts bed spreads blankets afghans","rows":[["sa","Household Goods › Bedspread/Quilt",3,25],["sa","Household Goods › Blanket",3,16],["gwnne","Dry Goods › Blanket",3,14],["gwwy","Bedding › Quilts/bed spreads",8,24],["gwwy","Bedding › Blankets/afghans",2,15]]},
+{"slug":"sheets-towels","name":"Sheets, towels and pillows","words":"household goods sheets towel pillow dry sheet bedding dust ruffles mattress pads","rows":[["sa","Household Goods › Sheets",2,8],["sa","Household Goods › Towel",0.5,4],["sa","Household Goods › Pillow",2,8],["gwnne","Dry Goods › Sheet",2,9],["gwnne","Dry Goods › Pillow",2,5],["gwwy","Bedding › Sheets/dust ruffles/mattress pads",2,6]]},
+{"slug":"curtains","name":"Curtains and drapes","words":"household goods curtains drapes dry curtain","rows":[["sa","Household Goods › Curtains",2,12],["sa","Household Goods › Drapes",7,41],["gwnne","Dry Goods › Curtain",2,7],["gwnne","Dry Goods › Drapes",2,5]]},
+{"slug":"dishes","name":"Dishes and glasses","words":"household goods plate glass cup housewares plates platters mugs glasses tabletops kitchen items cups","rows":[["sa","Household Goods › Plate",0.5,3],["sa","Household Goods › Glass/Cup",0.5,2],["gwaz","Housewares › Plates/platters",1,50],["gwaz","Housewares › Mugs/glasses",1,2],["gwcc","Housewares › Tabletops",1,10],["gwwy","Kitchen items › Plates",0.5,3],["gwwy","Kitchen items › Glasses/mugs/cups",0.5,1.5]]},
+{"slug":"pots-and-pans","name":"Pots, pans and bakeware","words":"household goods pot pan bakeware housewares pots pans cookware kitchen items and baking","rows":[["sa","Household Goods › Pot/Pan",1,3],["sa","Household Goods › Bakeware",1,3],["gwaz","Housewares › Pots & pans",1,35],["gwcc","Housewares › Cookware",2,10],["gwwy","Kitchen items › Pots and pans",1,3],["gwwy","Kitchen items › Baking pans",1,3]]},
+{"slug":"kitchen-utensils","name":"Kitchen utensils","words":"household goods kitchen utensils items gadgets","rows":[["sa","Household Goods › Kitchen Utensils",0.5,2],["gwwy","Kitchen items › Gadgets",0.5,1.5]]},
+{"slug":"pictures-art","name":"Pictures and framed art","words":"household goods picture painting housewares framed pictures","rows":[["sa","Household Goods › Picture/Painting",5,207],["gwaz","Housewares › Framed pictures",5,50],["gwcc","Housewares › Pictures",2,10]]},
+{"slug":"luggage","name":"Luggage","words":"miscellaneous luggage housewares hand-carried items","rows":[["sa","Miscellaneous › Luggage",5,16],["gwaz","Housewares › Luggage",5,30],["gwcc","Housewares › Luggage",5,10],["gwwy","Hand-carried items › Luggage",5,15]]},
+{"slug":"umbrella","name":"Umbrella","words":"miscellaneous umbrella hand-carried items umbrellas","rows":[["sa","Miscellaneous › Umbrella",2,6],["gwwy","Hand-carried items › Umbrellas",2,6]]},
+{"slug":"fireplace-set","name":"Fireplace tool set","words":"household goods fireplace set","rows":[["sa","Household Goods › Fireplace Set",21,83]]},
+{"slug":"small-appliances","name":"Small kitchen appliances","words":"appliances microwave household goods coffeemaker mixer blender griddle heater coffee maker iron electrical makers griddles","rows":[["sa","Appliances › Microwave",10,50],["sa","Household Goods › Coffeemaker",4,16],["sa","Household Goods › Mixer/Blender",5,21],["sa","Household Goods › Griddle",4,12],["sa","Appliances › Heater",8,23],["gwnne","Appliances › Coffee Maker",5,10],["gwnne","Appliances › Iron",3,10],["gwwy","Electrical › Coffee makers",4,15],["gwwy","Electrical › Griddles",4,12]]},
+{"slug":"microwave","name":"Microwave","words":"appliances microwave","rows":[["sa","Appliances › Microwave",10,50]]},
+{"slug":"coffee-maker","name":"Coffee maker","words":"household goods coffeemaker appliances coffee maker electrical makers","rows":[["sa","Household Goods › Coffeemaker",4,16],["gwnne","Appliances › Coffee Maker",5,10],["gwwy","Electrical › Coffee makers",4,15]]},
+{"slug":"blender-mixer","name":"Blender or mixer","words":"household goods mixer blender","rows":[["sa","Household Goods › Mixer/Blender",5,21]]},
+{"slug":"vacuum-cleaner","name":"Vacuum cleaner","words":"miscellaneous vacuum cleaner appliances cleaners housewares vacuums","rows":[["sa","Miscellaneous › Vacuum Cleaner",16,67],["gwaz","Appliances › Vacuum cleaners",10,40],["gwnne","Appliances › Vacuum Cleaner",5,60],["gwcc","Housewares › Vacuums",15,25]]},
+{"slug":"space-heater","name":"Space heater","words":"appliances heater","rows":[["sa","Appliances › Heater",8,23]]},
+{"slug":"sewing-machine","name":"Sewing machine","words":"miscellaneous sewing machine","rows":[["sa","Miscellaneous › Sewing Machine",15,88]]},
+{"slug":"washer-dryer","name":"Washer and dryer","words":"appliances washing machine dryer","rows":[["sa","Appliances › Washing Machine",41,156],["sa","Appliances › Dryer",47,93]]},
+{"slug":"refrigerator","name":"Refrigerator","words":"appliances refrigerator working freezer","rows":[["sa","Appliances › Refrigerator (Working)",78,259],["sa","Appliances › Freezer",25,100]]},
+{"slug":"stove","name":"Stove","words":"appliances electric stove gas","rows":[["sa","Appliances › Electric Stove",78,156],["sa","Appliances › Gas Stove",52,130]]},
+{"slug":"air-conditioner","name":"Air conditioner","words":"appliances air conditioner","rows":[["sa","Appliances › Air Conditioner",21,93]]},
+{"slug":"lawn-mower","name":"Lawn mower","words":"miscellaneous mower riding edger","rows":[["sa","Miscellaneous › Mower",26,104],["sa","Miscellaneous › Mower (riding)",104,311],["sa","Miscellaneous › Edger",5,26]]},
+{"slug":"tv","name":"TV","words":"appliances color working televisions electronics","rows":[["sa","Appliances › TV (Color Working)",78,233],["gwaz","Appliances › Televisions",60,1200],["gwcc","Electronics › Televisions",20,170]]},
+{"slug":"computer","name":"Computer or laptop","words":"miscellaneous computer system equipment desktop computers laptops systems","rows":[["sa","Miscellaneous › Computer System",104,415],["gwnne","Computer Equipment › Desktop Computers",20,50],["gwnne","Computer Equipment › Laptops",25,60],["gwcc","Computers › Systems",100,500],["gwwy","Computers › Systems",50,250]]},
+{"slug":"computer-monitor","name":"Computer monitor","words":"miscellaneous computer monitor computers monitors","rows":[["sa","Miscellaneous › Computer Monitor",5,51],["gwaz","Computers › Monitors",30,60],["gwcc","Computers › Monitors",10,50],["gwwy","Computers › Monitors",5,50]]},
+{"slug":"printer","name":"Printer","words":"miscellaneous computer printer computers printers equipment","rows":[["sa","Miscellaneous › Computer Printer",5,155],["gwaz","Computers › Printers",45,60],["gwnne","Computer Equipment › Printers",1,10],["gwwy","Computers › Printers",5,150]]},
+{"slug":"tablet","name":"Tablet or e-reader","words":"miscellaneous tablet ereader","rows":[["sa","Miscellaneous › Tablet",25,150],["sa","Miscellaneous › eReader",10,50]]},
+{"slug":"cell-phone","name":"Cell phone","words":"miscellaneous cell phone","rows":[["sa","Miscellaneous › Cell Phone",25,100]]},
+{"slug":"video-game-console","name":"Video game console","words":"computers gaming systems","rows":[["gwaz","Computers › Gaming Systems",175,500]]},
+{"slug":"stereo","name":"Stereo system","words":"miscellaneous stereo appliances systems electronics","rows":[["sa","Miscellaneous › Stereo",16,78],["gwaz","Appliances › Stereo systems",20,200],["gwcc","Electronics › Stereo systems",25,100]]},
+{"slug":"radio","name":"Radio","words":"miscellaneous radio appliances radios electronics electrical","rows":[["sa","Miscellaneous › Radio",8,52],["gwaz","Appliances › Radios",8,30],["gwnne","Appliances › Radio",1,10],["gwcc","Electronics › Radios",5,20],["gwwy","Electrical › Radios",2,15]]},
+{"slug":"dvd-player","name":"DVD player or VCR","words":"miscellaneous dvd player vcr electrical vcrs players","rows":[["sa","Miscellaneous › DVD Player/VCR",8,16],["gwwy","Electrical › VCRs/DVD players",8,15]]},
+{"slug":"books","name":"Books","words":"miscellaneous book hardback paperback dry goods books and multimedia hardcover","rows":[["sa","Miscellaneous › Book (hardback)",1,3],["sa","Miscellaneous › Book (paperback)",1,2],["gwnne","Dry Goods › Books",0.59,2],["gwwy","Books and multimedia › Hardcover",1,3],["gwwy","Books and multimedia › Paperback",0.75,2]]},
+{"slug":"dvds","name":"DVDs","words":"miscellaneous dvd books and multimedia dvds","rows":[["sa","Miscellaneous › DVD",2,5],["gwwy","Books and multimedia › DVDs",2,5]]},
+{"slug":"cds-records","name":"CDs and records","words":"miscellaneous books and multimedia cds records","rows":[["sa","Miscellaneous › CD",2,5],["gwwy","Books and multimedia › CDs",2,5],["gwwy","Books and multimedia › Records",1,1]]},
+{"slug":"toys","name":"Toys and games","words":"miscellaneous board game stuffed animal toys games sports equipment puzzles animals","rows":[["sa","Miscellaneous › Board Game",1,3],["sa","Miscellaneous › Stuffed Animal",0.5,1],["gwwy","Toys, games, sports equipment › Board games",1,1],["gwwy","Toys, games, sports equipment › Puzzles",0.5,0.5],["gwwy","Toys, games, sports equipment › Stuffed animals",0.5,1]]},
+{"slug":"baby-gear","name":"Crib, high chair and stroller","words":"furniture crib mattress high chair playpen miscellaneous carriage","rows":[["sa","Furniture › Crib (w/mattress)",26,104],["sa","Furniture › High Chair",10,52],["sa","Furniture › Playpen",4,31],["sa","Miscellaneous › Carriage",5,100]]},
+{"slug":"bicycle","name":"Bicycle","words":"miscellaneous bicycle sporting goods bicycles","rows":[["sa","Miscellaneous › Bicycle",5,83],["gwaz","Sporting Goods › Bicycles",20,70],["gwcc","Sporting Goods › Bicycles",12,60]]},
+{"slug":"golf-clubs","name":"Golf clubs","words":"miscellaneous golf club individual sporting goods clubs toys games sports equipment","rows":[["sa","Miscellaneous › Golf Club (individual)",2,26],["gwaz","Sporting Goods › Golf clubs",2,6],["gwcc","Sporting Goods › Golf clubs",2,10],["gwwy","Toys, games, sports equipment › Golf clubs",2,25]]},
+{"slug":"tennis-racket","name":"Tennis racket","words":"miscellaneous tennis racket sporting goods rackets toys games sports equipment","rows":[["sa","Miscellaneous › Tennis Racket",2,5],["gwaz","Sporting Goods › Tennis rackets",2,10],["gwcc","Sporting Goods › Tennis rackets",2,10],["gwwy","Toys, games, sports equipment › Tennis rackets",3,3]]},
+{"slug":"skates","name":"Ice skates and roller blades","words":"miscellaneous ice skates roller blades sporting goods toys games sports equipment","rows":[["sa","Miscellaneous › Ice Skates",3,16],["sa","Miscellaneous › Roller Blades",3,16],["gwaz","Sporting Goods › Roller blades/skates",5,20],["gwcc","Sporting Goods › Skates",3,5],["gwwy","Toys, games, sports equipment › Ice skates",3,15],["gwwy","Toys, games, sports equipment › Roller blades",4,15]]},
+{"slug":"fishing-rod","name":"Fishing rod","words":"sporting goods fishing rods","rows":[["gwaz","Sporting Goods › Fishing rods",1,10],["gwcc","Sporting Goods › Fishing rods",3,10]]},
+{"slug":"","name":"Blouse","words":"","rows":[["sa","Children’s Clothing › Blouse",2,8]]},
+{"slug":"","name":"Chair/Sofa Cover","words":"","rows":[["sa","Household Goods › Chair/Sofa Cover",16,36]]},
+{"slug":"","name":"Answering Machine","words":"","rows":[["sa","Miscellaneous › Answering Machine",10,31]]},
+{"slug":"","name":"Copier","words":"","rows":[["sa","Miscellaneous › Copier",41,207]]},
+{"slug":"","name":"Typewriter","words":"","rows":[["sa","Miscellaneous › Typewriter",5,26]]},
+{"slug":"","name":"Foundation Garment","words":"","rows":[["sa","Women’s Clothing › Foundation Garment",3,8]]}
 ];

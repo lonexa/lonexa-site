@@ -282,17 +282,23 @@ A: On your phone only. Nothing is uploaded and there is no sign-in. You can expo
 Q: Is there an iPhone version?
 A: Not yet. Donation Value Guide & Tracker is on Android, in the United States, because the tax rules it checks are US rules.
 
-## Donation value guide
+## Goodwill and Salvation Army donation value guide, 2026
 
 Page: https://lonexa.ai/thriftworth/value/
 
-What is a used sofa, a bag of kids’ clothes or a box of books worth as a donation? The Salvation Army and several regional Goodwills publish guides with a low and a high figure for common items. Each page here puts those figures side by side, links every one to the guide it came from, and explains how to log the donation for your taxes.
+By the Salvation Army’s guide, a men’s shirt is worth $3–$12, a women’s dress $4–$20, a dresser with a mirror $21–$104 and a sofa $36–$207. Goodwill has no single list: each region prices its own stores. Look up what you gave, or add up the whole load, and see every guide side by side.
+
+Q: Is there an official Goodwill donation value guide for 2026?
+A: Not one for the whole country that we could find. Each regional Goodwill prices its own stores, and some publish a guide, so the figures differ. This page uses the guides from Goodwill of Central & Northern Arizona, Goodwill Northern New England and Goodwill Central Coast in California, plus the older list Goodwill Industries International compiled, which Goodwill of Wyoming still has on its site.
 
 Q: How much can I deduct for clothes and household items I donate?
-A: Their fair market value: what a buyer would pay for each item used, in its condition (IRS Publication 561). The Salvation Army and several regional Goodwills publish guides with a low and high figure for common items. This index links each item to the figures every guide prints. Clothing and household items generally have to be in good used condition or better.
+A: Their fair market value: what a buyer would pay for each item used, in its condition (IRS Publication 561). Clothing and household items generally have to be in good used condition or better. You have to itemize, and from tax year 2026 only the part of your year’s giving above 0.5% of your adjusted gross income counts.
 
-Q: Is there an official Goodwill donation value guide?
-A: Each regional Goodwill writes its own, based on what sells in its stores, so the figures differ. This index uses the guides from Goodwill of Central & Northern Arizona, Goodwill Northern New England, Goodwill Central Coast in California and Goodwill of Wyoming, alongside the Salvation Army guide.
+Q: Can I deduct Goodwill donations if I take the standard deduction?
+A: No. Starting with tax year 2026, people who don’t itemize can deduct up to $1,000 of gifts to charity, or $2,000 filing jointly, but only cash gifts. Donated clothes and furniture count only if you itemize on Schedule A.
+
+Q: Do Goodwill and the Salvation Army put a value on my receipt?
+A: No. The receipt shows that you gave; you choose the value of each item and keep a list of how you got there. Their guides show what similar items sell for in their stores.
 
 Q: When do I need Form 8283 or an appraisal?
 A: Form 8283 is required when your total deduction for noncash gifts in the year is more than $500. A qualified written appraisal is generally required when one item, or a group of similar items, is worth more than $5,000. See IRS Publication 526. This is general information, not tax advice.

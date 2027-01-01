@@ -43,7 +43,7 @@ export const APP_CODE = [
   { repo: 'lonexa-tallyvend', branch: 'main', files: domain('tallyvend', 'money', 'ledger', 'statement'),
     generators: ['scripts/tallyvend-profit-calculator.mjs'] },
   { repo: 'lonexa-thriftworth', branch: 'release/1.1.0-production', files: domain('thriftworth', 'sources', 'guide', 'rules', 'money'),
-    generators: ['scripts/thriftworth-goodwill-receipts.mjs'] },
+    generators: ['scripts/thriftworth-goodwill-receipts.mjs', 'scripts/thriftworth-values.mjs'] },
   // The downloadable spreadsheet (scripts/trainee-hours-excel.mjs) also reads rules.ts, but making it needs a zip
   // library this site doesn't have, so it isn't run here. Its test still fails if the rules change.
   { repo: 'lonexa-trainee-hours', branch: 'main', files: domain('trainee-hours', 'rules', 'engine'),

@@ -36,7 +36,7 @@
 
 ## Donating clothes and household items
 
-- [Donation value guide](https://lonexa.ai/thriftworth/value/): Low and high values for common items, from the Salvation Army and four regional Goodwill guides.
+- [Goodwill and Salvation Army donation value guide, 2026](https://lonexa.ai/thriftworth/value/): What each guide prints for common items, and a calculator that adds up your list.
 - [Jeans donation value](https://lonexa.ai/thriftworth/value/jeans/): What each guide prints for a used pair.
 - [Shoes donation value](https://lonexa.ai/thriftworth/value/shoes/): What each guide prints for used shoes.
 - [Winter coat donation value](https://lonexa.ai/thriftworth/value/winter-coat/): What each guide prints for a used coat.

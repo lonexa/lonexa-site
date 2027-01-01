@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <base target="_blank">
-<title>Donation value lookup | Lonexa</title>
+<title>Donation value calculator | Lonexa</title>
 <link rel="canonical" href="https://lonexa.ai/thriftworth/value/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,11 +18,15 @@
 <body class="clear-labels embed">
 <div class="doc">
   <div class="doc-inner">
-    <h1>Donation value lookup</h1>
+    <h1>Donation value calculator</h1>
+    <aside class="gov-disclaimer" role="note" aria-label="Disclaimer">
+      <strong>Disclaimer:</strong> ThriftWorth does not represent a government entity. It is an independent app made by Lonexa LLC, with no connection to the Internal Revenue Service (IRS) or any other agency, and the IRS has not reviewed or approved it. It files nothing for you and is not tax advice. (ThriftWorth is the name on your phone of our app, Donation Value Guide &amp; Tracker.) <a href="https://lonexa.ai/thriftworth/value/#sources">Sources&nbsp;&darr;</a>
+    </aside>
     <form class="calc" id="value-lookup" autocomplete="off">
-      <div class="calc-field"><label for="v-item">Look up one item</label><input id="v-item" name="item" type="search" maxlength="40"></div>
+      <div class="calc-field"><label for="v-item">What did you give?</label><input id="v-item" name="item" type="search" maxlength="40" placeholder="jeans, crib, lamp"></div>
       <div class="calc-out" id="value-lookup-out" aria-live="polite"></div>
-      <noscript><p>The lookup needs JavaScript. Every item is in the tables below.</p></noscript>
+      <div id="value-list" hidden></div>
+      <noscript><p>The calculator needs JavaScript. Every item is in the tables on this page.</p></noscript>
     </form>
     <p class="by">
       <a href="https://lonexa.ai/thriftworth/value/">How this is worked out</a> &nbsp;&middot;&nbsp;

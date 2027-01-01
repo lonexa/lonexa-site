@@ -26,7 +26,7 @@ export const TOPICS = [
   {
     id: 'donations', heading: 'Donating clothes and household items', app: 'thriftworth', appName: 'Donation Value Guide & Tracker',
     items: [
-      ['/thriftworth/value/', 'Donation value guide', 'Low and high values for common items, from the Salvation Army and four regional Goodwill guides.'],
+      ['/thriftworth/value/', 'Goodwill and Salvation Army donation value guide, 2026', 'What each guide prints for common items, and a calculator that adds up your list.'],
       ['/thriftworth/value/jeans/', 'Jeans donation value', 'What each guide prints for a used pair.'],
       ['/thriftworth/value/shoes/', 'Shoes donation value', 'What each guide prints for used shoes.'],
       ['/thriftworth/value/winter-coat/', 'Winter coat donation value', 'What each guide prints for a used coat.'],

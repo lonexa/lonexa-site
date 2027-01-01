@@ -12,7 +12,8 @@ import { fileURLToPath } from 'node:url';
 import { NEEDS, checkReceipt } from '../assets/daycare-dollars/receipt-check.js';
 import { FIELDS as STICKER_FIELDS, priceSticker } from '../assets/maker-cost/sticker.js';
 import { FIELDS as TUMBLER_FIELDS, priceTumbler } from '../assets/maker-cost/tumbler.js';
-import { find } from '../assets/thriftworth/value-lookup.js';
+import { centsEach, count as howMany, find, rowsFor, toCsv, total } from '../assets/thriftworth/value-lookup.js';
+import { GUIDE_ITEMS } from './thriftworth/guide.ts';
 import { VALUES } from '../assets/thriftworth/values.js';
 import { checkMonth } from '../assets/trainee-hours/rules-checker.js';
 import { bromideOunces, bromine } from '../assets/tubkeeper/bromine.js';
@@ -168,12 +169,56 @@ describe('donation lookup', () => {
     assert.deepEqual([find(''), find('zzzz')], [[], []]);
     for (const v of VALUES) assert.ok(find(v.name).includes(v), v.name);
   });
-  it('shows the same figures as the table on the page', () => {
-    const page = read('thriftworth/value/index.html');
-    for (const v of VALUES) {
-      const cell = (x) => (x ? x.replace('–', '&ndash;') : '&mdash;');
-      assert.ok(page.includes(`<a href="/thriftworth/value/${v.slug}/">`) && page.includes(`</a></td><td>${cell(v.sa)}</td><td>${cell(v.gw)}`), v.slug);
+  it('offers every Salvation Army row once, at the guide’s own figures', () => {
+    const sa = rowsFor('', VALUES).filter((r) => r.src === 'sa');
+    assert.equal(sa.length, GUIDE_ITEMS.length);
+    for (const g of GUIDE_ITEMS) {
+      const row = sa.find((r) => r.label === `${g.section} › ${g.name}`.replace(/'/g, '’'));
+      assert.deepEqual([row?.low, row?.high], [g.lowCents / 100, g.highCents / 100], g.id);
     }
+  });
+  it('leaves out rows that only share an item with what was typed', () => {
+    const jeans = rowsFor('jeans');
+    assert.ok(jeans.length >= 8 && !jeans.some((r) => /Snowsuit|Coat|Shoes/.test(r.label)));
+    assert.ok(rowsFor('couch').some((r) => r.label === 'Furniture › Sofa'));
+    assert.ok(rowsFor('kids shoes').length && rowsFor('kids shoes').every((r) => /^Children’s.*Shoe/.test(r.label)));
+    for (const v of VALUES) assert.ok(rowsFor(v.name).length, v.name);
+  });
+  it('prints every guide’s range for every item, and the whole Salvation Army list', () => {
+    const page = read('thriftworth/value/index.html');
+    const { items, sources } = JSON.parse(read('data/thriftworth-values.json'));
+    const usd = (n) => (Number.isInteger(n) ? `$${n.toLocaleString('en-US')}` : `$${n.toFixed(2)}`);
+    for (const item of items) {
+      const line = page.split('\n').find((l) => l.includes(`/thriftworth/value/${item.slug}/">`) && l.split('<td').length === 7);
+      const cells = line.split('<td').slice(2).map((c) => c.replace(/^[^>]*>|<.*$/g, ''));
+      assert.deepEqual(cells, Object.keys(sources).map((k) => {
+        const rows = item.rows.filter((r) => r[0] === k);
+        if (!rows.length) return '&mdash;';
+        const [lo, hi] = [Math.min(...rows.map((r) => r[3])), Math.max(...rows.map((r) => r[4]))];
+        return lo === hi ? usd(lo) : `${usd(lo)}&ndash;${usd(hi)}`;
+      }), item.slug);
+    }
+    const full = page.slice(page.indexOf('id="salvation-army"'), page.indexOf('id="which-figure"'));
+    for (const g of GUIDE_ITEMS) assert.ok(full.includes(`</td><td>${usd(g.lowCents / 100)}</td><td>${usd(g.highCents / 100)}</td>`), g.id);
+    assert.equal(full.match(/<tr><td>/g).length, GUIDE_ITEMS.length);
+  });
+  it('adds up a list by condition, leaves out bad counts, and writes it as a spreadsheet', () => {
+    const shirt = { src: 'sa', label: 'Men’s Clothing › Shirt', low: 3, high: 12 };
+    const list = [{ ...shirt, count: '5', condition: 'good' }, { ...shirt, count: '2', condition: 'new' }, { ...shirt, count: '', condition: 'good' }];
+    assert.deepEqual(total(list), { cents: 3900, pieces: 7, bad: true });
+    assert.equal(centsEach({ ...shirt, condition: 'between' }), 750);
+    assert.deepEqual(['0', '1.5', '-2', '12', '1000'].map(howMany), [null, null, null, 12, null]);
+    const csv = toCsv(list).trim().split('\r\n');
+    assert.equal(csv.length, 4);
+    assert.equal(csv[1], '"Men’s Clothing › Shirt","Salvation Army","3.00","12.00","Good","3.00","5","15.00"');
+    assert.match(csv[3], /"7","39\.00"$/);
+  });
+  it('states the 2026 tax rules with their sources and the disclaimer', () => {
+    const page = read('thriftworth/value/index.html');
+    assert.match(page, /class="gov-disclaimer"/);
+    const sources = page.slice(page.indexOf('id="sources"'));
+    for (const url of new Set(page.match(/https:\/\/www\.irs\.gov\/[^"<]+/g))) assert.ok(sources.includes(url), url);
+    assert.ok(page.includes('0.5% of your adjusted gross income') && page.includes('$16,100'));
   });
 });
 

@@ -11,7 +11,7 @@ export const EMBEDS = [
   { page: 'trainee-hours/supervision-percentage-calculator/', form: 'sup-calc', title: 'BCBA supervision percentage', topic: 'BCBA fieldwork', app: 'Trainee Hours', pkg: 'ai.lonexa.traineehours', height: 560 },
   { page: 'daycare-dollars/fsa-vs-child-care-credit/', form: 'fsa-calc', title: 'Dependent care FSA or child care credit?', topic: 'Daycare costs', app: 'Daycare Dollars', pkg: 'ai.lonexa.daycaredollars', height: 900, also: ['fsa-help'] },
   { page: 'daycare-dollars/fsa-receipt/', form: 'receipt-check', title: 'Will this daycare receipt work?', topic: 'Daycare costs', app: 'Daycare Dollars', pkg: 'ai.lonexa.daycaredollars', height: 760 },
-  { page: 'thriftworth/value/', form: 'value-lookup', title: 'Donation value lookup', topic: 'Donations', app: 'Donation Value Guide & Tracker', pkg: 'ai.lonexa.thriftworth', height: 420 },
+  { page: 'thriftworth/value/', form: 'value-lookup', title: 'Donation value calculator', topic: 'Donations', app: 'Donation Value Guide & Tracker', pkg: 'ai.lonexa.thriftworth', height: 420 },
   { page: 'vest-ledger/espp-rsu-cost-basis-calculator/', form: 'basis-calc', title: 'ESPP and RSU cost basis', topic: 'Stock plans', app: 'ESPP, RSU Tax Basis Calculator', pkg: 'ai.lonexa.vestledger', height: 900 },
   { page: 'work-months/trial-work-month-counter/', form: 'twp-form', title: 'Trial work month counter', topic: 'Working on SSDI', app: 'Work Months', pkg: 'ai.lonexa.workmonths', height: 760 },
   { page: 'steady-increment/progressive-overload-calculator/', form: 'po', title: 'Progressive overload calculator', topic: 'Lifting', app: 'Steady Increment', pkg: 'ai.lonexa.steadyincrement', height: 760 },

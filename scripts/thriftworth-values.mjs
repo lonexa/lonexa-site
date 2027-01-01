@@ -22,6 +22,8 @@
  */
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { GUIDE_ITEMS, GUIDE_SECTIONS } from './thriftworth/guide.ts';
+import { DISCLAIMER } from './thriftworth/sources.ts';
 
 const ROOT = new URL('../', import.meta.url);
 const DATA = JSON.parse(readFileSync(new URL('data/thriftworth-values.json', ROOT), 'utf8'));
@@ -37,6 +39,8 @@ const playHref = (dir) =>
 const IRS = {
   p561: 'https://www.irs.gov/publications/p561',
   p526: 'https://www.irs.gov/publications/p526',
+  p505: 'https://www.irs.gov/publications/p505',
+  tc506: 'https://www.irs.gov/taxtopics/tc506',
   f8283: 'https://www.irs.gov/forms-pubs/about-form-8283',
   ack: 'https://www.irs.gov/charities-non-profits/charitable-organizations/charitable-contributions-written-acknowledgments',
 };
@@ -149,7 +153,7 @@ const faqJsonLd = (faq) =>
 
 // ---------------------------------------------------------------- page shell
 
-function page({ dir, title, description, h1, body, ldjson, backHref, backLabel, script = '' }) {
+function page({ dir, title, description, h1, body, ldjson, backHref, backLabel, script = '', bodyClass = '' }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -178,7 +182,7 @@ function page({ dir, title, description, h1, body, ldjson, backHref, backLabel, 
 ${ldjson}
 </script>
 ${script}</head>
-<body>
+<body${bodyClass && ` class="${bodyClass}"`}>
 
 <div class="shell">
   <header class="masthead">
@@ -218,10 +222,15 @@ ${body}
 const taxSection = `
     <h2>How to log this for your taxes</h2>
     <p>
-      This only matters if you itemize deductions. It is general information,
+      This only matters if you itemize deductions. The new 2026 deduction for
+      people who don&rsquo;t itemize is for cash gifts only
+      (<a href="${IRS.tc506}">IRS Topic 506</a>). This is general information,
       not tax advice; your tax preparer has the final word.
     </p>
     <ul>
+      <li><strong>New for 2026:</strong> only the part of your year&rsquo;s giving
+        above 0.5% of your adjusted gross income counts. At $80,000 of income, the
+        first $400 doesn&rsquo;t (<a href="${IRS.p505}">Publication 505</a>).</li>
       <li><strong>Keep a list as you go:</strong> the date, the charity and
         drop-off location, each item, its condition and the value you chose.
         Keep the receipt the donation door gives you.</li>
@@ -359,16 +368,88 @@ ${sourcesSection(s.sources)}
 
 // ---------------------------------------------------------------- index page
 
+const sentence = (s) => s[0] + s.slice(1).toLowerCase();
+
+/** One Salvation Army row's range, from the guide itself. */
+const saRange = (id) => {
+  const g = GUIDE_ITEMS.find((x) => x.id === id);
+  if (!g) throw new Error(`no Salvation Army row ${id}`);
+  return `<span class="num">${rangeHtml(g.lowCents / 100, g.highCents / 100)}</span>`;
+};
+
+/** The item page that has this Salvation Army row; the narrowest one when several do. */
+const pageFor = (g) =>
+  ITEMS.filter((x) => x.rows.some(([src, section, label]) => src === 'sa' && section === g.section && label === g.name))
+    .sort((a, b) => a.rows.length - b.rows.length)[0];
+
+const GW_HEAD = { gwaz: 'Arizona', gwnne: 'Northern New England', gwcc: 'Central Coast, CA', gwwy: 'Wyoming (2012 list)' };
+
+/** Every item, one column per guide. */
+function sideBySide() {
+  return Object.entries(GROUPS)
+    .map(([key, label]) => `
+    <h3 id="${key}">${typo(label)}</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Item</th><th>Salvation Army</th>${GOODWILL.map((k) => `<th>${GW_HEAD[k]}</th>`).join('')}</tr>
+        </thead>
+        <tbody>
+${ITEMS.filter((x) => x.group === key)
+  .map((item) => {
+    const cells = SOURCE_ORDER.map((k) => {
+      const rows = item.rows.filter(([src]) => src === k);
+      return rows.length ? `<td class="num">${rangeHtml(Math.min(...rows.map((r) => r[3])), Math.max(...rows.map((r) => r[4])))}</td>` : '<td>&mdash;</td>';
+    });
+    return `          <tr><td><a href="/thriftworth/value/${item.slug}/">${typo(item.name)}</a></td>${cells.join('')}</tr>`;
+  })
+  .join('\n')}
+        </tbody>
+      </table>
+    </div>`)
+    .join('\n');
+}
+
+/** The Salvation Army's own list, in its own sections. */
+function salvationArmyList() {
+  return GUIDE_SECTIONS.map((section) => `
+    <h3>${typo(sentence(section))}</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Item</th><th>Low</th><th>High</th></tr>
+        </thead>
+        <tbody>
+${GUIDE_ITEMS.filter((g) => g.section === section)
+  .map((g) => {
+    const to = pageFor(g);
+    const name = to ? `<a href="/thriftworth/value/${to.slug}/">${typo(g.name)}</a>` : typo(g.name);
+    return `          <tr><td>${name}</td><td>${money(g.lowCents / 100)}</td><td>${money(g.highCents / 100)}</td></tr>`;
+  })
+  .join('\n')}
+        </tbody>
+      </table>
+    </div>`).join('\n');
+}
+
 function indexPage() {
   const dir = 'thriftworth/value/';
   const faq = [
     {
-      q: 'How much can I deduct for clothes and household items I donate?',
-      a: 'Their fair market value: what a buyer would pay for each item used, in its condition (IRS Publication 561). The Salvation Army and several regional Goodwills publish guides with a low and high figure for common items. This index links each item to the figures every guide prints. Clothing and household items generally have to be in good used condition or better.',
+      q: 'Is there an official Goodwill donation value guide for 2026?',
+      a: 'Not one for the whole country that we could find. Each regional Goodwill prices its own stores, and some publish a guide, so the figures differ. This page uses the guides from Goodwill of Central & Northern Arizona, Goodwill Northern New England and Goodwill Central Coast in California, plus the older list Goodwill Industries International compiled, which Goodwill of Wyoming still has on its site.',
     },
     {
-      q: 'Is there an official Goodwill donation value guide?',
-      a: 'Each regional Goodwill writes its own, based on what sells in its stores, so the figures differ. This index uses the guides from Goodwill of Central & Northern Arizona, Goodwill Northern New England, Goodwill Central Coast in California and Goodwill of Wyoming, alongside the Salvation Army guide.',
+      q: 'How much can I deduct for clothes and household items I donate?',
+      a: 'Their fair market value: what a buyer would pay for each item used, in its condition (IRS Publication 561). Clothing and household items generally have to be in good used condition or better. You have to itemize, and from tax year 2026 only the part of your year’s giving above 0.5% of your adjusted gross income counts.',
+    },
+    {
+      q: 'Can I deduct Goodwill donations if I take the standard deduction?',
+      a: 'No. Starting with tax year 2026, people who don’t itemize can deduct up to $1,000 of gifts to charity, or $2,000 filing jointly, but only cash gifts. Donated clothes and furniture count only if you itemize on Schedule A.',
+    },
+    {
+      q: 'Do Goodwill and the Salvation Army put a value on my receipt?',
+      a: 'No. The receipt shows that you gave; you choose the value of each item and keep a list of how you got there. Their guides show what similar items sell for in their stores.',
     },
     {
       q: 'When do I need Form 8283 or an appraisal?',
@@ -376,65 +457,87 @@ function indexPage() {
     },
   ];
 
-  const groups = Object.entries(GROUPS)
-    .map(([key, label]) => {
-      const rows = ITEMS.filter((x) => x.group === key)
-        .map((item) => {
-          const s = summary(item);
-          const sa = s.sa.length
-            ? rangeHtml(Math.min(...s.sa.map((r) => r.low)), Math.max(...s.sa.map((r) => r.high)))
-            : '&mdash;';
-          const gw = s.gw.length ? `${rangeHtml(s.gwLow, s.gwHigh)} <small>(${s.gwSources.length})</small>` : '&mdash;';
-          return `          <tr><td><a href="/thriftworth/value/${item.slug}/">${typo(item.name)}</a></td><td>${sa}</td><td>${gw}</td></tr>`;
-        })
-        .join('\n');
-      return `
-    <h2 id="${key}">${typo(label)}</h2>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>Item</th><th>Salvation Army</th><th>Goodwill guides</th></tr>
-        </thead>
-        <tbody>
-${rows}
-        </tbody>
-      </table>
-    </div>`;
-    })
-    .join('\n');
-
-  const body = `    <p class="updated">${ITEMS.length} items, every figure copied from a published guide, last read ${CHECKED_HTML}.</p>
+  const body = `    <p class="updated">Every figure is copied from the charities&rsquo; own guides. Last read ${CHECKED_HTML}.</p>
 
     <p class="lede">
-      What is a used sofa, a bag of kids&rsquo; clothes or a box of books worth
-      as a donation? The Salvation Army and several regional Goodwills publish
-      guides with a low and a high figure for common items. Each page here puts
-      those figures side by side, links every one to the guide it came from, and
-      explains how to log the donation for your taxes.
+      By the Salvation Army&rsquo;s guide, a men&rsquo;s shirt is worth
+      <strong>${saRange('men-shirt')}</strong>, a women&rsquo;s dress <strong>${saRange('women-dress')}</strong>,
+      a dresser with a mirror <strong>${saRange('furn-dresser-w-mirror')}</strong> and a sofa <strong>${saRange('furn-sofa')}</strong>.
+      Goodwill has no single list: each region prices its own stores. Look up what
+      you gave, or add up the whole load, and see every guide side by side.
     </p>
-    <p>
-      The table shows the widest range across each guide&rsquo;s rows for an item
-      (men&rsquo;s, women&rsquo;s and children&rsquo;s together, for clothing),
-      and in brackets how many Goodwill guides list it. Open an item for the
-      exact rows. An item a guide doesn&rsquo;t list is shown as &mdash;.
-    </p>
-    <p>
-      Have a whole bag? <a href="/thriftworth/bag-of-clothes-donation-value/">Add up a bag of clothes</a>.
-      Gave to Goodwill? <a href="/thriftworth/goodwill-donation-receipt/">Find your receipt page</a>.
-      Want a list to keep? Print our <a href="/thriftworth/donation-record-sheet/">donation record sheet</a>.
-      Used ItsDeductible? See <a href="/thriftworth/itsdeductible-alternative/">what can replace it</a>.
-    </p>
+    <aside class="gov-disclaimer" role="note" aria-label="Disclaimer">
+      <strong>Disclaimer:</strong> ${DISCLAIMER} (ThriftWorth is the name on your phone of our app, ${APP}.) <a href="#sources">Sources&nbsp;&darr;</a>
+    </aside>
+
+    <h2 id="calculator">Donation value calculator</h2>
     <form class="calc" id="value-lookup" autocomplete="off">
-      <div class="calc-field"><label for="v-item">Look up one item</label><input id="v-item" name="item" type="search" maxlength="40"></div>
+      <div class="calc-field"><label for="v-item">What did you give?</label><input id="v-item" name="item" type="search" maxlength="40" placeholder="jeans, crib, lamp"></div>
       <div class="calc-out" id="value-lookup-out" aria-live="polite"></div>
-      <noscript><p>The lookup needs JavaScript. Every item is in the tables below.</p></noscript>
+      <div id="value-list" hidden></div>
+      <noscript><p>The calculator needs JavaScript. Every item is in the tables on this page.</p></noscript>
     </form>
     <p>
-      Jump to:
+      What you type stays on this page and is gone when you close it. To keep a
+      running list with photos of your receipts, do this every time with
+      <a href="${playHref(dir)}">${APP}</a>, free on Google Play.
+    </p>
+    <p>
+      Jump to: <a href="#side-by-side">Goodwill and Salvation Army side by side</a> &middot;
+      <a href="#salvation-army">The Salvation Army&rsquo;s full list</a> &middot;
+      <a href="#which-figure">Which figure to use</a> &middot;
+      <a href="#taxes">2026 tax rules</a>
+    </p>
+
+    <h2 id="side-by-side">Goodwill and Salvation Army values side by side</h2>
+    <p>
+      The lowest and highest figure each guide prints for an item, with
+      men&rsquo;s, women&rsquo;s and children&rsquo;s together. Open an item for
+      the exact rows. &mdash; means that guide doesn&rsquo;t list it.
+    </p>
+    <p>
       ${Object.entries(GROUPS).map(([k, l]) => `<a href="#${k}">${typo(l)}</a>`).join(' &middot;\n      ')}
     </p>
-${groups}
-${taxSection}
+${sideBySide()}
+
+    <h2 id="salvation-army">Salvation Army donation value guide: the full list</h2>
+    <p>
+      All ${GUIDE_ITEMS.length} items in
+      <a href="${SOURCES.sa.url}">the Salvation Army&rsquo;s guide</a>, in its own
+      sections. Not every store takes every item, so call yours first about
+      anything big.
+    </p>
+${salvationArmyList()}
+
+    <h2 id="which-figure">Which figure to use</h2>
+    <ul>
+      <li><strong>Good used condition:</strong> near the low figure. <strong>Like new:</strong>
+        near the high one. The Salvation Army says to choose by &ldquo;your
+        item&rsquo;s relative age and quality.&rdquo;</li>
+      <li><strong>Goodwill or Salvation Army?</strong> Use the guide closest to where
+        you gave, if it has one. Regional prices differ: a used sofa tops out at
+        $125 in one Goodwill guide and $500 in another.</li>
+      <li><strong>Skip the &ldquo;30% of what you paid&rdquo; shortcut.</strong> One
+        Goodwill guide suggests it for items that aren&rsquo;t listed, but the IRS
+        says used clothing &ldquo;does not lend itself to fixed formulas or
+        methods&rdquo; (<a href="${IRS.p561}">Publication 561</a>). Check what the
+        same thing sells for used instead.</li>
+      <li><strong>Stained, torn or broken?</strong> Leave it off the list.</li>
+    </ul>
+    <p>
+      Have a whole bag? <a href="/thriftworth/bag-of-clothes-donation-value/">See what three example bags add up to</a>.
+      Gave to Goodwill? <a href="/thriftworth/goodwill-donation-receipt/">Find your receipt page</a>.
+      Want paper? Print our <a href="/thriftworth/donation-record-sheet/">donation record sheet</a>.
+      Used ItsDeductible? See <a href="/thriftworth/itsdeductible-alternative/">what can replace it</a>.
+    </p>
+${taxSection.replace('<h2>How to log this for your taxes</h2>', '<h2 id="taxes">Claiming it on your 2026 taxes</h2>')}
+    <p>
+      Will itemizing beat the standard deduction? For 2026 that is $16,100 if
+      you&rsquo;re single, $24,150 for a head of household and $32,200 for a married
+      couple filing jointly, before the extra for age 65 or blindness
+      (<a href="${IRS.p505}">Publication 505</a>). If your deductions, gifts
+      included, come to less, donated goods won&rsquo;t lower your federal tax.
+    </p>
 
     <h2>Logging donations on your phone</h2>
     <p>
@@ -442,9 +545,9 @@ ${taxSection}
       tracker. Once installed, it is called ThriftWorth on your phone.
       It has the Salvation Army guide built in: pick an item and its condition and
       it suggests a value from the guide&rsquo;s range, which you can change. It
-      keeps receipt photos, adds up the year against the IRS thresholds above, and
-      keeps everything on your phone with no account. Logging is free;
-      <strong>Pro is a one-time US$7.99 purchase</strong> for the Form
+      keeps receipt photos, adds up the year against the $250, $500 and $5,000
+      points above, and keeps everything on your phone with no account. Logging is
+      free; <strong>Pro is a one-time US$7.99 purchase</strong> for the Form
       8283 worksheet and per-drop-off statement PDFs.
     </p>
     <p style="margin-top:1.5rem">
@@ -453,38 +556,55 @@ ${taxSection}
 
     <h2>Questions</h2>
 ${faq.map(({ q, a }) => `    <h3>${typo(q)}</h3>\n    <p>${typo(a)}</p>`).join('\n')}
-${sourcesSection(SOURCE_ORDER)}
+${sourcesSection(SOURCE_ORDER).replace('<h2>Sources</h2>', '<h2 id="sources">Sources</h2>')}
+    <p>Tax rules, read the same day:</p>
+    <ul>
+      <li><a href="${IRS.p561}">IRS Publication 561</a>: how used clothing and household items are valued.</li>
+      <li><a href="${IRS.p526}">IRS Publication 526</a>: good used condition and which records to keep.</li>
+      <li><a href="${IRS.p505}">IRS Publication 505 (2026)</a>: the 0.5% rule and the 2026 standard deduction.</li>
+      <li><a href="${IRS.tc506}">IRS Topic 506</a>: the 2026 deduction for people who don&rsquo;t itemize is for cash gifts.</li>
+      <li><a href="${IRS.ack}">IRS: written acknowledgments</a>: gifts of $250 or more.</li>
+      <li><a href="${IRS.f8283}">IRS: About Form 8283</a>: who files it.</li>
+    </ul>
 `;
 
   return {
     dir,
     html: page({
       dir,
-      title: 'Donation value guide: what used clothes, furniture and more are worth | Lonexa',
-      description: `Donation values for ${ITEMS.length} common items, from the Salvation Army guide and four regional Goodwill guides, each figure linked to its source, plus how to log donations for taxes.`,
-      h1: 'Donation value guide: what used items are worth',
+      title: 'Goodwill & Salvation Army donation value guide 2026 | Lonexa',
+      description: `What Goodwill and the Salvation Army say used clothes, furniture and ${ITEMS.length} common items are worth, side by side, with a calculator that adds up your list for taxes.`,
+      h1: 'Goodwill and Salvation Army donation value guide, 2026',
       body,
       ldjson: faqJsonLd(faq),
       backHref: '/thriftworth/',
       backLabel: APP,
+      bodyClass: 'clear-labels',
       script: '<script type="module" src="/assets/thriftworth/value-lookup.js"></script>\n',
     }),
   };
 }
 
-/** assets/thriftworth/values.js: the index table's figures, for the lookup box. */
+/** assets/thriftworth/values.js: every row of every guide, for the calculator. */
 function lookupData() {
-  const list = ITEMS.map((item) => {
-    const s = summary(item);
-    return {
-      slug: item.slug,
-      name: plain(item.name),
-      words: [...new Set(item.rows.flatMap(([, , label]) => plain(label).toLowerCase().split(/[^a-z0-9’-]+/)))].filter((w) => w.length > 2).join(' '),
-      sa: s.sa.length ? range(Math.min(...s.sa.map((r) => r.low)), Math.max(...s.sa.map((r) => r.high))) : '',
-      gw: s.gw.length ? range(s.gwLow, s.gwHigh) : '',
-    };
-  });
-  return `// Made by scripts/thriftworth-values.mjs from data/thriftworth-values.json. Do not edit.\nexport const VALUES = ${JSON.stringify(list, null, 1)};\n`;
+  const row = ([src, section, label, low, high]) => [src, `${plain(section)} › ${plain(label)}`, low, high];
+  const list = ITEMS.map((item) => ({
+    slug: item.slug,
+    name: plain(item.name),
+    words: [...new Set(rowsOf(item).map((r) => plain(`${r.section} ${r.label}`).toLowerCase()).join(' ').split(/[^a-z0-9’-]+/).filter((w) => w.length > 2))].join(' '),
+    rows: rowsOf(item).map((r) => row([r.src, r.section, r.label, r.low, r.high])),
+  }));
+  // Salvation Army rows with no page of their own.
+  for (const g of GUIDE_ITEMS) {
+    if (!pageFor(g)) list.push({ slug: '', name: plain(g.name), words: '', rows: [row(['sa', g.section, g.name, g.lowCents / 100, g.highCents / 100])] });
+  }
+  const names = Object.fromEntries(SOURCE_ORDER.map((k) => [k, SOURCES[k].short + (k === 'gwwy' ? ' (2012 list)' : '')]));
+  return `// Made by scripts/thriftworth-values.mjs from data/thriftworth-values.json. Do not edit.
+export const GUIDES = ${JSON.stringify(names)};
+export const VALUES = [
+${list.map((v) => JSON.stringify(v)).join(',\n')}
+];
+`;
 }
 
 // ---------------------------------------------------------------- checks + write
