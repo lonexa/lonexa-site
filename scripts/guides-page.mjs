@@ -77,6 +77,7 @@ ${t.items.map(([path, label, text]) => `      <li><a href="${path}">${esc(label)
     <ul class="jump">
 ${jump}
     </ul>
+    <p>Getting ready to file? See our <a href="/tax-season/">free tax-season tools</a> for stock from work, daycare and donations.</p>
 ${sections}
   </div>
 </div>
