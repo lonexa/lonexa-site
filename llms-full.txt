@@ -1170,6 +1170,27 @@ Page: https://lonexa.ai/steady-increment/switch/
 
 The reason people do not change training apps is not the price. It is the years of logged sets. So: export from the app you are on, open the file here, and keep every one of them.
 
+## Export your data from Alpha Progression
+
+Page: https://lonexa.ai/steady-increment/export-alpha-progression/
+
+In Alpha Progression, open Profile > Settings > Account > Export data. Choose what you want and save the CSV file. The export is free, and your full workout history is in it.
+
+Q: How do I export my data from Alpha Progression?
+A: Open Profile, then Settings, Account and Export data. Pick your workouts, plans, custom exercises or measurements and save the CSV file.
+
+Q: Is the export free?
+A: Yes. Alpha Progression’s guide says CSV export is part of the free version, so you don’t need Pro.
+
+Q: Why is everything in one column in Excel?
+A: Excel split the file on commas, but the values are separated by semicolons. Import it with Data > From Text/CSV and set the delimiter to Semicolon.
+
+Q: Can I import the file back into Alpha Progression?
+A: No. Alpha Progression’s guide says it doesn’t have an import feature. Keep the file as a copy for yourself or for another app.
+
+Q: Can another app read the file?
+A: Only if it supports Alpha Progression’s layout, which isn’t a normal table. Otherwise, turn it into one row per set first, then check which columns the other app wants.
+
 ## Steady Increment and Hevy compared
 
 Page: https://lonexa.ai/steady-increment/vs-hevy/
@@ -1844,35 +1865,57 @@ A: Ripley, FieldworkABA and Trainee Hours all say they do. Trainee Hours shows t
 Q: Can I switch trackers partway through?
 A: Yes. Your signed monthly forms are the record that matters, so keep those. FieldworkABA says it can help move records from an older tracker. In Trainee Hours you would enter past sessions yourself.
 
-# Repair Count
+# Lemon Law & Car Repair Tracker
 
-Repair Count is an Android-only app for owners of a new car that keeps going back to the dealer that counts repair attempts for each defect and days in the shop beside the state’s lemon law numbers; it’s free for one car, with an optional one-time $6.99 Pro, and it doesn’t give legal advice.
+Lemon Law & Car Repair Tracker is an Android-only app for owners of a new car that keeps going back to the dealer that counts repair attempts for each defect and days in the shop beside the state’s lemon law numbers; it’s free for one car, with an optional one-time $6.99 Pro, and it doesn’t give legal advice.
 
+Called Repair Count on the phone.
 Google Play: https://play.google.com/store/apps/details?id=ai.lonexa.repaircount
 Page: https://lonexa.ai/repair-count/
 
 Disclaimer: Repair Count is not a government app and does not represent any state, attorney general or government agency. It is not affiliated with or endorsed by them, and it is not legal advice.
 
 Q: How many repair attempts does a lemon law need?
-A: It depends on the state. Many use three or four visits for the same defect, and some use a lower number for a dangerous one. Repair Count shows your state's number beside your own count, with a link to the official page it came from.
+A: It depends on the state. Many use three or four visits for the same defect, and some use a lower number for a dangerous one. The app shows your state's number beside your own count, with a link to the official page it came from.
 
 Q: How do I count days in the shop for a lemon law?
-A: Repair Count counts from drop-off through pick-up, both days included, unless your state says otherwise. Some states count business days instead of calendar days, and the app follows the state you pick. A day shared by two visits counts once.
+A: The app counts from drop-off through pick-up, both days included, unless your state says otherwise. Some states count business days instead of calendar days, and it follows the state you pick. A day shared by two visits counts once.
 
 Q: What should I keep from each repair visit?
-A: Ask for a copy of the repair order every time, with the dates and the mileage in and out, and your own words for the problem. Repair Count has a place for each of those, and Pro can keep a photo of the paper.
+A: Ask for a copy of the repair order every time, with the dates and the mileage in and out, and your own words for the problem. The app has a place for each of those, and Pro can keep a photo of the paper.
 
-Q: Can Repair Count tell me if my car is a lemon?
+Q: Can the app tell me if my car is a lemon?
 A: No. It is not a government app, not a law firm and not legal advice. It keeps a record and counts what you type in. Only your state's program, an arbitrator or a lawyer can say whether a law covers your car.
 
 Q: Does it work for a used car?
 A: You can log a used car and its visits and days are counted, but without state numbers. The numbers in the app are for cars, trucks and vans bought new.
 
-Q: How much does Repair Count cost?
+Q: How much does Lemon Law & Car Repair Tracker cost?
 A: It is free to download, and the free version covers one car with unlimited visits. Pro is optional and costs US$6.99 once: the PDF packet, photos of repair orders, reminders, more cars, a spreadsheet and a backup file. No subscription, no ads.
 
 Q: Who sees my repair record?
 A: Nobody but you, unless you share it. There is no sign-up, the record stays on your phone, and the app sends nothing to dealers, manufacturers or law firms.
+
+## Lemon law by state
+
+Page: https://lonexa.ai/repair-count/lemon-law-by-state/
+
+For a new car, most states look for 3 or 4 repairs of the same defect, or about 30 days in the shop, early in the car’s life. 18 of the 47 places below use a lower number when the defect is dangerous.
+
+Q: How many repairs before a car is a lemon?
+A: Usually three or four for the same defect, depending on the state. Some states use one or two for a dangerous defect, or for brakes or steering. A few also have a number for all defects together. Reaching the number doesn’t settle it: the state’s program, an arbitrator or a lawyer decides.
+
+Q: Is there a 30-day lemon law?
+A: Not in the sense of 30 days to return a car. In these laws, 30 is most often the number of days a new car has been in the shop for repairs, added up over all its visits.
+
+Q: Do the days have to be in a row?
+A: No. The states add up separate visits. In Kentucky, Mississippi and Missouri the days must be for the same defect.
+
+Q: Does the lemon law cover used cars?
+A: The numbers here are only for vehicles bought new. Some states have a separate law for used cars with different numbers, and others don’t. Ask your state attorney general’s consumer office.
+
+Q: What if the dealer says it couldn’t find the problem?
+A: Ask for a repair order anyway, with your description of the problem and the dates. Without one, it’s hard to show the visit happened. Whether that visit counts as a repair is a question for your state’s program or a lawyer.
 
 ## Count your car’s days in the shop
 
