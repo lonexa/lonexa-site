@@ -337,6 +337,10 @@ ${s.rows
       receipt, a photo or a comparable listing helps back up the figure.
     </p>${item.tip ? `\n    <p>${typo(item.tip)}</p>` : ''}
 ${taxSection}
+    <p>
+      Used ItsDeductible before it closed? <a href="/thriftworth/itsdeductible-alternative/">Compare
+      six ItsDeductible alternatives</a>, ours included.
+    </p>
 ${thriftworthSection(item, s, dir)}
 
     <h2>Questions</h2>
