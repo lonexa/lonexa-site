@@ -37,14 +37,22 @@ Most of these forms and sign-ups, and notifications, also keep a scrambled code 
 limit spam. Except for the contact form, they don't keep the IP address itself.
 
 Saved events, your kids' ages and the summer camp planner are kept on your phone. Your kids' age groups are also in a
-cookie, so the events list can start with the right ages. If you share a plan, its link holds the ages, camps
+cookie, so the events list can start with the right ages. If you have signed in on our website in the same browser, saved events
+and kids' ages are kept in your account too. If you share a summer camp plan, its link holds the ages, camps
 and weeks, so our website receives them when someone opens it.
+
+When you use your location, the rounded position becomes part of the page's address. Our website receives it, and anyone
+you send that link to can see it.
 
 ## Who else sees it
 
 We do not sell or trade your personal information. Companies that help us run the website, such as its hosting and
 email services, handle it for us and have to keep it confidential. If you ask a daycare for a tour, we send that
-daycare what you entered so it can answer you. Events, tips and display listings that we approve are shown on the website.
+daycare what you entered so it can answer you. Events, tips and display listings that we approve are shown on the website. A tip
+appears with the name and kids' ages you added.
+
+Maps come from OpenStreetMap, which receives your IP address and the area you're looking at. To put a holiday display on
+the map, we look up its address with OpenStreetMap.
 
 ## Cookies
 
