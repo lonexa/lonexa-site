@@ -176,6 +176,7 @@ describe(PAGE, () => {
   });
 
   it('links only to its own pages, /guides/ and in-page anchors on lonexa.ai', () => {
+    hrefs.delete('/tax-season/'); // the one page shared by the three tax apps
     const internal = [...hrefs].filter((h) => h.startsWith('/') || h.startsWith('#'));
     for (const h of internal) assert.match(h, /^(\/|\/guides\/|\/daycare-dollars\/(privacy|terms|fsa-receipt|provider-statement|fsa-vs-child-care-credit|daycare-expenses-turbotax|is-daycare-tax-deductible)\/|#[a-z0-9-]+)$/, h);
   });
