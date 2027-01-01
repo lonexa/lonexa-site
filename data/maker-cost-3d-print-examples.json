@@ -1,0 +1,7 @@
+{
+  "base": { "spoolPrice": "20.00", "spoolGrams": "1000", "grams": "80", "hours": "5", "minutes": "0", "pieces": "1", "failed": "10", "watts": "100", "kwh": "0.19", "printer": "400", "life": "4000", "hands": "10", "rate": "15", "extras": "0.75", "markup": "100", "market": "15" },
+  "plate": { "grams": "320", "hours": "18", "pieces": "4", "hands": "20" },
+  "fails": { "failed": "30" },
+  "long": { "grams": "160", "hours": "10" },
+  "sanded": { "hands": "30" }
+}

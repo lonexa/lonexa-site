@@ -57,6 +57,7 @@ export const TOPICS = [
   {
     id: 'handmade-prices', heading: 'Pricing handmade items', app: 'maker-cost', appName: 'Craft Cost Pricing Calculator',
     items: [
+      ['/maker-cost/3d-print-pricing-calculator/', '3D print pricing calculator', 'Filament, print time and failed prints in, a price out, with Etsy fees.'],
       ['/maker-cost/crochet-pricing-calculator/', 'Crochet pricing calculator', 'Yarn and hours in, a price out, with three worked examples.'],
       ['/maker-cost/candle-pricing-calculator/', 'Candle pricing calculator', 'What one candle costs you and what to charge, retail and wholesale.'],
       ['/maker-cost/pricing-worksheet/', 'Handmade pricing worksheet', 'One page to print or type into, from materials to what you keep.'],
