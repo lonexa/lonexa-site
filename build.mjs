@@ -19,6 +19,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { fileURLToPath } from 'node:url';
 
 import { notListed, renderGuides } from './scripts/guides-page.mjs';
+import { renderLlms } from './scripts/llms.mjs';
 import { SWITCHED, applyToHome, applyToPage, checkState, playReferrer } from './scripts/play-switch.mjs';
 import { withGuidesLink } from './scripts/site-footer.mjs';
 import { contentDates } from './scripts/sitemap-dates.mjs';
@@ -626,6 +627,16 @@ const PLAY_HREF = /href="(https:\/\/play\.google\.com\/store\/apps\/details\?id=
   writeFileSync(new URL('guides/index.html', import.meta.url), html);
   console.log('built guides/index.html');
   for (const path of missing) console.log(`  not on disk yet, left out: ${path}`);
+}
+
+/** /llms.txt and /llms-full.txt for AI assistants, from the same topics and the pages' own text. */
+{
+  const hidden = new Set(APPS.filter((app) => app.play === 'not live').map((app) => app.slug));
+  const read = (path) => (existsSync(`${ROOT}${path.slice(1)}index.html`) ? readFileSync(`${ROOT}${path.slice(1)}index.html`, 'utf8') : null);
+  const { short, full } = renderLlms({ hidden, read });
+  writeFileSync(ROOT + 'llms.txt', short);
+  writeFileSync(ROOT + 'llms-full.txt', full);
+  console.log(`llms.txt ${short.length} bytes, llms-full.txt ${full.length} bytes`);
 }
 
 const pages = findPages().sort();

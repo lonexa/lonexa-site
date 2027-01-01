@@ -1,4 +1,5 @@
-import { roundCents } from './money.ts';
+import { language, t } from '../i18n/index.ts';
+import { centsToInput, formatQty, roundCents } from './money.ts';
 
 /**
  * Where the item sells, what that place takes, and what is left. (Pro.)
@@ -49,6 +50,28 @@ export const CHANNELS: readonly { id: Channel; label: string }[] = [
   { id: 'booth', label: 'Craft booth' },
   { id: 'custom', label: 'My own fees' },
 ];
+
+/**
+ * The places to sell, in the phone's language. In Portuguese the seller's own
+ * fees come first: most sell on Elo7, Shopee or Mercado Livre, not Etsy.
+ */
+export function channels(): { id: Channel; label: string }[] {
+  const all = CHANNELS.map((c) => ({ id: c.id, label: t(c.label) }));
+  if (language() !== 'pt') return all;
+  const first = (id: Channel) => (id === 'custom' ? 0 : id === 'booth' ? 1 : 2);
+  return all.sort((a, b) => first(a.id) - first(b.id));
+}
+
+/** One place's name. Empty when there is none. */
+export function channelLabel(id: string | null): string {
+  const c = CHANNELS.find((x) => x.id === id);
+  return c ? t(c.label) : '';
+}
+
+/** "3% + 25¢", or "3% + 0,25" where there is no cent sign. */
+function rate(r: PctPlusFixed): string {
+  return language() === 'pt' ? `${formatQty(r.pct)}% + ${centsToInput(r.fixedCents)}` : `${r.pct}% + ${r.fixedCents}¢`;
+}
 
 /** A percentage of the order plus a fixed amount per order, in cents. */
 export interface PctPlusFixed {
@@ -127,46 +150,46 @@ export function feesFor(channel: Channel, orderCents: number, s: FeeSettings): F
   switch (channel) {
     case 'etsy': {
       const lines: FeeLine[] = [
-        { label: 'Listing fee', cents: ETSY.listingCents },
-        { label: `Transaction fee ${ETSY.transactionPct}%`, cents: roundCents(pctOf(order, ETSY.transactionPct)) },
+        { label: t('Listing fee'), cents: ETSY.listingCents },
+        { label: t('Transaction fee {n}%', { n: formatQty(ETSY.transactionPct) }), cents: roundCents(pctOf(order, ETSY.transactionPct)) },
         {
-          label: `Payment processing ${ETSY.processing.pct}% + ${ETSY.processing.fixedCents}¢`,
+          label: t('Payment processing {rate}', { rate: rate(ETSY.processing) }),
           cents: roundCents(pctOf(order, ETSY.processing.pct) + ETSY.processing.fixedCents),
         },
       ];
       if (s.etsyOffsiteAd) {
         lines.push({
-          label: `Offsite Ads ${ETSY.offsiteAdsPct}%`,
+          label: t('Offsite Ads {n}%', { n: ETSY.offsiteAdsPct }),
           cents: Math.min(ETSY.offsiteAdsCapCents, roundCents(pctOf(order, ETSY.offsiteAdsPct))),
         });
       }
       return lines;
     }
     case 'square':
-      return [cardLine('Square card fee', order, SQUARE_IN_PERSON)];
+      return [cardLine(t('Square card fee'), order, SQUARE_IN_PERSON)];
     case 'square-online':
-      return [cardLine('Square online fee', order, SQUARE_ONLINE)];
+      return [cardLine(t('Square online fee'), order, SQUARE_ONLINE)];
     case 'booth': {
       const lines: FeeLine[] = [];
       if (s.boothFeeCents > 0 && s.boothExpectedSales > 0) {
-        lines.push({ label: 'Booth fee share', cents: roundCents(s.boothFeeCents / s.boothExpectedSales) });
+        lines.push({ label: t('Booth fee share'), cents: roundCents(s.boothFeeCents / s.boothExpectedSales) });
       }
       const share = Math.min(100, Math.max(0, s.boothCardSharePct)) / 100;
       if (share > 0 && order > 0) {
         // Expected card fee per item: only the card share of sales pays it.
         const card = pctOf(order, SQUARE_IN_PERSON.pct) + SQUARE_IN_PERSON.fixedCents;
-        lines.push({ label: `Card fee on ${Math.round(share * 100)}% of sales`, cents: roundCents(card * share) });
+        lines.push({ label: t('Card fee on {n}% of sales', { n: Math.round(share * 100) }), cents: roundCents(card * share) });
       }
       return lines;
     }
     case 'custom':
-      return [cardLine('Fees', order, s.custom)];
+      return [cardLine(t('Fees'), order, s.custom)];
   }
 }
 
 function cardLine(label: string, order: number, r: PctPlusFixed): FeeLine {
   if (order <= 0) return { label, cents: 0 };
-  return { label: `${label} ${r.pct}% + ${r.fixedCents}¢`, cents: roundCents(pctOf(order, r.pct) + r.fixedCents) };
+  return { label: `${label} ${rate(r)}`, cents: roundCents(pctOf(order, r.pct) + r.fixedCents) };
 }
 
 export function netProfit(channel: Channel, sale: Sale, s: FeeSettings): NetResult {

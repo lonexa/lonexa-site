@@ -28,7 +28,9 @@ export const APP_CODE = [
     generators: ['scripts/daycare-dollars-fsa-vs-credit.mjs'] },
   { repo: 'lonexa-hanging-weight', branch: 'main', files: domain('hanging-weight', 'numbers', 'shares', 'bill', 'species'),
     generators: ['scripts/hanging-weight-calculator.mjs'] },
-  { repo: 'lonexa-maker-cost', branch: 'main', files: domain('maker-cost', 'cost', 'fees', 'money'),
+  // fees.ts and money.ts import the app's words (English and Portuguese) from ../i18n/.
+  { repo: 'lonexa-maker-cost', branch: 'main',
+    files: [...domain('maker-cost', 'cost', 'fees', 'money'), ...['index', 'pt'].map((n) => [`src/i18n/${n}.ts`, `scripts/i18n/${n}.ts`])],
     generators: ['scripts/maker-cost-crochet.mjs'] },
   { repo: 'lonexa-nanny-payday', branch: 'main', files: domain('nanny-payday', 'rules', 'numbers', 'pay', 'tax', 'estimate'),
     generators: ['scripts/nanny-payday-calculator.mjs'] },
@@ -52,5 +54,5 @@ export const APP_CODE = [
     generators: ['scripts/vest-ledger-basis.mjs'] },
   { repo: 'lonexa-work-months', branch: 'main', files: domain('work-months', 'rules'), generators: [] },
   { repo: 'exerciseapp', branch: 'master', files: [], generators: ['scripts/steady-increment-calculators.mjs'],
-    builds: ['types', 'rm', 'plates', 'increments', 'machine', 'autoregulation', 'stall', 'startingWeight', 'progression'].map((n) => ({ from: `mobile/src/engine/${n}.ts`, to: `assets/steady-increment/engine/${n}.js`, by: 'scripts/steady-increment-calculators.mjs', name: n })) },
+    builds: ['types', 'rm', 'plates', 'increments', 'machine', 'autoregulation', 'stall', 'startingWeight', 'progression', 'warmup'].map((n) => ({ from: `mobile/src/engine/${n}.ts`, to: `assets/steady-increment/engine/${n}.js`, by: 'scripts/steady-increment-calculators.mjs', name: n })) },
 ];

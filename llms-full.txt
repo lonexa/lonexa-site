@@ -1,0 +1,1849 @@
+# Lonexa
+
+> Lonexa LLC is a small independent software company in Richmond, Kentucky. It makes Android apps that each do one job, and
+> publishes free guides and calculators to go with them. No subscriptions in the apps below: each is free to download with one
+> optional one-time purchase.
+
+Please link the page a fact came from, so people can check details and changes. We make the apps named here, and the
+comparison pages say so.
+
+# Tubkeeper
+
+Tubkeeper is an Android-only app for hot tub owners that logs test readings and shows what is out of range, what to fix first and when to drain; it’s free for the log and range checks, with an optional one-time $6.99 Pro for exact doses and reminders, and it doesn’t read test strips for you.
+
+Google Play: https://play.google.com/store/apps/details?id=ai.lonexa.tubkeeper
+Page: https://lonexa.ai/tubkeeper/
+
+Q: What order should I add hot tub chemicals in?
+A: Generally alkalinity first, then pH, then calcium hardness, then sanitizer, one chemical at a time with a wait before retesting. Tubkeeper puts each test’s fixes in that order and says when a step has to wait for an earlier one. Always follow your product’s label.
+
+Q: How much chemical do I add for my hot tub’s gallons?
+A: It depends on the volume, how far the reading is off and the strength of your product. Tubkeeper works it out from the gallons you enter and the strength printed on your bottle, and splits a big correction into smaller rounds. Our free dose guides give the amounts for common tub sizes; in the app, Tubkeeper Pro adds the exact amount for every step.
+
+Q: Does it work with test strips and bromine?
+A: Yes. It works with test strips or liquid test kits, and with chlorine or bromine tubs of any size.
+
+Q: Is my hot tub water safe to soak in?
+A: Tubkeeper compares your latest readings with CDC guidance for hot tubs and says whether they are in range, and why not if they are not. It calculates from the readings you enter; it does not test water and cannot certify it as safe.
+
+Q: How often should I drain my hot tub?
+A: A common rule is the tub’s volume in gallons divided by three, divided by the average number of bathers per day, giving the number of days. Tubkeeper uses that, moves the date as you log who soaked, and never goes past the maximum interval you set.
+
+Q: How much does Tubkeeper cost?
+A: It is free to download, and logging, range checks, fix order, drain date, history and export are free. Tubkeeper Pro is a one-time US$6.99 in-app purchase that adds exact dose amounts and reminders. No subscription, no ads.
+
+Q: Is there an iPhone version?
+A: Not yet. Tubkeeper is on Android, in the United States (it uses gallons and °F).
+
+## Hot tub chemical dose chart by gallons
+
+Page: https://lonexa.ai/tubkeeper/dose/
+
+How much to add to a hot tub, by tub size. Readings are in ppm (parts per million, the number on your test strip). Every amount here is worked out by the same code as the Tubkeeper app, from the chemistry and your label’s strength, for a tub rather than a pool scaled down.
+
+Q: What order should I add hot tub chemicals in?
+A: Alkalinity first, then pH, then calcium hardness, then sanitizer, one product at a time with a test between. Alkalinity changes how far a pH dose moves the water, which is why it goes first. Tubkeeper puts every test’s fixes in that order.
+
+Q: How much chlorine do I put in my hot tub?
+A: It depends on your tub’s gallons. For 400 gallons, 8.1 g (0.29 oz) of 56% chlorine granules raises free chlorine by 3 ppm. The chart has other sizes, and the target is 3–5 ppm.
+
+Q: How much baking soda raises alkalinity in a hot tub?
+A: In 400 gallons, 25.4 g (0.90 oz) of baking soda raises total alkalinity by about 10 ppm. The target is 80–140 ppm.
+
+Q: Is there a free hot tub chemical calculator?
+A: Yes, the calculator on this page is free, runs in your browser and sends nothing anywhere. Tubkeeper for Android is free to download and works from your test strip; Pro is a one-time US$6.99.
+
+Q: Why grams and not teaspoons?
+A: A spoonful weighs different amounts from one product to the next, and label strengths differ, so Tubkeeper works in weight. A kitchen scale that reads to 1 g is the easy way to measure it.
+
+## How much chlorine granules to add
+
+Page: https://lonexa.ai/tubkeeper/dose/raise-chlorine-dichlor/
+
+Chlorine granules are sodium dichlor, the usual hot tub chlorine. Marquis Spas gives 3–5 ppm free chlorine as the target, and CDC says at least 3 ppm before a soak.
+
+Q: How much chlorine do I add to a hot tub?
+A: It depends on your tub’s gallons, the reading and the strength on your label. For a 400 gallon tub: with 56% chlorine granules (dichlor), 2.7 g (0.10 oz) raises free chlorine by 1 ppm and 8.1 g (0.29 oz) by 3 ppm. From 1 ppm up to Tubkeeper’s aim of 4 ppm is 8.1 g (0.29 oz). Add it, run the jets 15 minutes, test again.
+
+Q: How much chlorine to shock a 400 gallon hot tub?
+A: Tubkeeper does not work out a shock dose; follow the shock directions on your product’s label. For scale, each 1 ppm of free chlorine is 2.7 g (0.10 oz) of 56% granules in 400 gallons, and CDC says to stay out of the water above 10 ppm.
+
+Q: Can I use bleach or liquid chlorine instead?
+A: This page is for chlorine granules (dichlor), the product Tubkeeper’s dose code is built for, so it gives no bleach amount. Liquid chlorine is a different strength and does not add stabilizer.
+
+Q: I have a bromine tub. Does this work?
+A: Chlorine granules raise bromine quickly by turning the bromide already in the water back into bromine. From 2 to 5 ppm bromine in 400 gallons takes 3.6 g (0.13 oz) of granules, less than the same rise in chlorine.
+
+Q: Why grams and not teaspoons?
+A: A spoonful of granules or powder weighs different amounts from one product to the next, and the label strength differs too, so Tubkeeper works in weight. A kitchen scale that reads to 1 g is the easy way to measure it.
+
+## Chlorine for a 300 gallon hot tub
+
+Page: https://lonexa.ai/tubkeeper/dose/chlorine-300-gallon-hot-tub/
+
+For a 300 gallon hot tub: 2.0 g (0.07 oz) of chlorine granules raises free chlorine by 1 ppm, 6.1 g (0.21 oz) by 3 ppm and 10.1 g (0.36 oz) by 5 ppm.
+
+Q: How much chlorine do I add to a 300 gallon hot tub?
+A: With 56% chlorine granules (dichlor), 2.0 g (0.07 oz) raises free chlorine by 1 ppm and 6.1 g (0.21 oz) by 3 ppm. From 1 ppm up to Tubkeeper’s aim of 4 ppm is 6.1 g (0.21 oz). Add it, run the jets 15 minutes, test again.
+
+Q: How much chlorine to shock a 300 gallon hot tub?
+A: Tubkeeper does not work out a shock dose; follow the shock directions on your product’s label. For scale, each 1 ppm of free chlorine is 2.0 g (0.07 oz) of 56% granules in 300 gallons, and CDC says to stay out of the water above 10 ppm.
+
+Q: Can I use bleach or liquid chlorine instead?
+A: This page is for chlorine granules (dichlor), the product Tubkeeper’s dose code is built for, so it gives no bleach amount. Liquid chlorine is a different strength and does not add stabilizer.
+
+Q: I have a bromine tub. Does this work?
+A: Chlorine granules raise bromine quickly by turning the bromide already in the water back into bromine. From 2 to 5 ppm bromine in 300 gallons takes 2.7 g (0.10 oz) of granules, less than the same rise in chlorine.
+
+Q: Why grams and not teaspoons?
+A: A spoonful of granules or powder weighs different amounts from one product to the next, and the label strength differs too, so Tubkeeper works in weight. A kitchen scale that reads to 1 g is the easy way to measure it.
+
+## Chlorine for a 400 gallon hot tub
+
+Page: https://lonexa.ai/tubkeeper/dose/chlorine-400-gallon-hot-tub/
+
+For a 400 gallon hot tub: 2.7 g (0.10 oz) of chlorine granules raises free chlorine by 1 ppm, 8.1 g (0.29 oz) by 3 ppm and 13.5 g (0.48 oz) by 5 ppm.
+
+Q: How much chlorine do I add to a 400 gallon hot tub?
+A: With 56% chlorine granules (dichlor), 2.7 g (0.10 oz) raises free chlorine by 1 ppm and 8.1 g (0.29 oz) by 3 ppm. From 1 ppm up to Tubkeeper’s aim of 4 ppm is 8.1 g (0.29 oz). Add it, run the jets 15 minutes, test again.
+
+Q: How much chlorine to shock a 400 gallon hot tub?
+A: Tubkeeper does not work out a shock dose; follow the shock directions on your product’s label. For scale, each 1 ppm of free chlorine is 2.7 g (0.10 oz) of 56% granules in 400 gallons, and CDC says to stay out of the water above 10 ppm.
+
+Q: Can I use bleach or liquid chlorine instead?
+A: This page is for chlorine granules (dichlor), the product Tubkeeper’s dose code is built for, so it gives no bleach amount. Liquid chlorine is a different strength and does not add stabilizer.
+
+Q: I have a bromine tub. Does this work?
+A: Chlorine granules raise bromine quickly by turning the bromide already in the water back into bromine. From 2 to 5 ppm bromine in 400 gallons takes 3.6 g (0.13 oz) of granules, less than the same rise in chlorine.
+
+Q: Why grams and not teaspoons?
+A: A spoonful of granules or powder weighs different amounts from one product to the next, and the label strength differs too, so Tubkeeper works in weight. A kitchen scale that reads to 1 g is the easy way to measure it.
+
+## How much baking soda raises alkalinity
+
+Page: https://lonexa.ai/tubkeeper/dose/raise-alkalinity-baking-soda/
+
+Baking soda is sodium bicarbonate, the same chemical sold as alkalinity increaser. Marquis Spas gives 80–140 ppm total alkalinity as the target.
+
+Q: How much baking soda do I add to a hot tub?
+A: It depends on your tub’s gallons, the reading and the strength on your label. For a 400 gallon tub: 25.4 g (0.90 oz) of baking soda raises total alkalinity by about 10 ppm in 400 gallons, and 50.8 g (1.79 oz) by 20 ppm. From 70 up to Tubkeeper’s aim of 100 ppm is 76.3 g (2.69 oz). Add it, run the jets 15 minutes, test again.
+
+Q: Is baking soda the same as alkalinity increaser?
+A: Yes, if the label says sodium bicarbonate. Plain baking soda from the grocery store is the same chemical. Baking powder is not: it has other things in it, so do not use it.
+
+Q: Will baking soda raise my pH?
+A: A little. It is mainly for alkalinity. To raise pH on its own, use soda ash (pH up) once alkalinity is in range.
+
+Q: How much can I add at a time?
+A: Tubkeeper raises alkalinity at most 40 ppm per dose, then asks for a test before the next.
+
+Q: Why grams and not teaspoons?
+A: A spoonful of granules or powder weighs different amounts from one product to the next, and the label strength differs too, so Tubkeeper works in weight. A kitchen scale that reads to 1 g is the easy way to measure it.
+
+## How much pH down to add
+
+Page: https://lonexa.ai/tubkeeper/dose/lower-ph-dry-acid/
+
+pH down is dry acid, sodium bisulfate. Marquis Spas gives 7.4–7.6 as the target pH; CDC’s range for soaking is 7.0–7.8.
+
+Q: How much pH down for a hot tub?
+A: It depends on your tub’s gallons, the reading and the strength on your label. For a 400 gallon tub: with alkalinity at 100 ppm and the water at 100°F, 12.4 g (0.44 oz) of dry acid takes 400 gallons from pH 7.8 to 7.5. It takes more when alkalinity is higher and less when it is lower. Add it, run the jets 15 minutes, test again.
+
+Q: Why does the amount depend on my alkalinity?
+A: Alkalinity is what holds pH steady, so the acid has to use some of it up before pH moves. Higher alkalinity, more acid for the same change. Fix alkalinity first, then pH.
+
+Q: Does pH down lower alkalinity too?
+A: Yes. For the 400 gallon example above, the app’s note: Also lowers alkalinity by about 3 ppm.
+
+Q: How much can I add at a time?
+A: Tubkeeper moves pH at most 0.4 per dose. If pH is higher than that above the target, it is split into rounds with a test between.
+
+Q: Why grams and not teaspoons?
+A: A spoonful of granules or powder weighs different amounts from one product to the next, and the label strength differs too, so Tubkeeper works in weight. A kitchen scale that reads to 1 g is the easy way to measure it.
+
+## How much pH up to add
+
+Page: https://lonexa.ai/tubkeeper/dose/raise-ph-soda-ash/
+
+pH up is soda ash, sodium carbonate. Marquis Spas gives 7.4–7.6 as the target pH. If alkalinity is low too, raise that first with baking soda: it moves pH up a little on its own, and Tubkeeper waits for it before working out a pH dose.
+
+Q: How much pH up for a hot tub?
+A: It depends on your tub’s gallons, the reading and the strength on your label. For a 400 gallon tub: with alkalinity at 100 ppm and the water at 100°F, 18.4 g (0.65 oz) of soda ash takes 400 gallons from pH 7.2 to 7.5. Add it, run the jets 15 minutes, test again.
+
+Q: Should I use baking soda or soda ash to raise pH?
+A: Soda ash raises pH a lot and alkalinity a little; baking soda raises alkalinity a lot and pH a little. If alkalinity is low, start with baking soda. If alkalinity is fine and only pH is low, use soda ash.
+
+Q: Does pH up raise alkalinity too?
+A: Yes. For the 400 gallon example above, the app’s note: Also raises alkalinity by about 11 ppm.
+
+Q: How much can I add at a time?
+A: Tubkeeper moves pH at most 0.4 per dose, then asks for a test before the next.
+
+Q: Why grams and not teaspoons?
+A: A spoonful of granules or powder weighs different amounts from one product to the next, and the label strength differs too, so Tubkeeper works in weight. A kitchen scale that reads to 1 g is the easy way to measure it.
+
+## How much calcium hardness increaser to add
+
+Page: https://lonexa.ai/tubkeeper/dose/raise-calcium-hardness/
+
+Calcium hardness increaser is calcium chloride. Marquis Spas gives 150–250 ppm as the target; soft water can be hard on a tub’s parts.
+
+Q: How much calcium hardness increaser for a hot tub?
+A: It depends on your tub’s gallons, the reading and the strength on your label. For a 400 gallon tub: with 77% calcium chloride, 21.8 g (0.77 oz) raises calcium hardness by 10 ppm in 400 gallons and 109 g (3.85 oz) by 50 ppm. From 120 up to Tubkeeper’s aim of 200 ppm is 174 g (6.15 oz). Add it, run the jets 15 minutes, test again.
+
+Q: What if my hardness is too high?
+A: Nothing you add takes calcium out. Part-drain and top up with fresh water, or plan the next full drain sooner.
+
+Q: How much can I add at a time?
+A: Tubkeeper raises hardness at most 100 ppm per dose, then asks for a test before the next.
+
+Q: Why grams and not teaspoons?
+A: A spoonful of granules or powder weighs different amounts from one product to the next, and the label strength differs too, so Tubkeeper works in weight. A kitchen scale that reads to 1 g is the easy way to measure it.
+
+## How often to change hot tub water
+
+Page: https://lonexa.ai/tubkeeper/how-often-to-change-hot-tub-water/
+
+Every three to four months for most hot tubs, and every one to three months for an inflatable. The more people soak, and the smaller the tub, the sooner it needs changing.
+
+Q: How often should I change my hot tub water?
+A: Every three to four months for most built-in hot tubs, according to Jacuzzi, Hot Spring and Hydropool. Change it sooner if a lot of people use the tub: gallons divided by three, divided by the average number of soakers a day, gives the days.
+
+Q: How often should I change inflatable hot tub water?
+A: Every one to three months, says Bestway, which makes SaluSpa. Inflatable tubs hold less water, so the same number of people wears it out faster.
+
+Q: How often should I change hot tub water if it’s not used?
+A: The use formula never comes due for an empty tub, so go by the calendar. Three to four months is the usual advice, and Hydropool says a lightly used tub may stretch to six. Keep testing it in between.
+
+Q: Do I still have to change the water if it’s clear?
+A: Yes. Dissolved solids build up even in water that looks clear. Jacuzzi says to drain when total dissolved solids pass 1,500 ppm.
+
+## Hot tub chemical apps compared
+
+Page: https://lonexa.ai/tubkeeper/best-hot-tub-chemical-app/
+
+For a completely free app that walks you through each test, start with TubTest. If you own a pool too, Pool Math covers both. Our Tubkeeper suits someone who wants a clear “can we get in?” answer and a drain date that follows how much the tub is used.
+
+Q: Is there a free hot tub chemical calculator app?
+A: Yes. TubTest and Pool-Calculator are free with no ads and no paid tier. Tubkeeper is free for logging, range checks and the first dose of every test; the remaining doses are a one-time $6.99.
+
+Q: Can I use a pool app for my hot tub?
+A: Yes, if it lets you set the water up as a hot tub and enter a few hundred gallons. Pool-Calculator has separate hot tub ranges. Check that it covers bromine if that is what you use.
+
+Q: Can an app test hot tub water?
+A: Not these six. You test with strips or a drop kit and enter the readings; the app works out what they mean and how much to add.
+
+# Donation Value Guide & Tracker
+
+Donation Value Guide & Tracker is an Android-only app for people who give clothes and household items to charity that values each item from the Salvation Army’s guide and keeps the receipt photo; it’s free with no entry limit, with an optional one-time $7.99 Pro, and it doesn’t import ItsDeductible files or file taxes.
+
+Called ThriftWorth on the phone.
+Google Play: https://play.google.com/store/apps/details?id=ai.lonexa.thriftworth
+Page: https://lonexa.ai/thriftworth/
+
+Disclaimer: ThriftWorth does not represent a government entity. It is an independent app made by Lonexa LLC, with no connection to the Internal Revenue Service (IRS) or any other agency, and the IRS has not reviewed or approved it. It files nothing for you and is not tax advice.
+
+Q: How do I value clothing I donate to Goodwill or the Salvation Army?
+A: Fair market value is what the item would sell for used, in its condition. The app suggests a value from the Salvation Army Donation Value Guide for each item and condition, and you can change it. The Salvation Army does not set values and neither do we: you choose every figure.
+
+Q: What app can I use now that ItsDeductible is gone?
+A: Intuit announced it would discontinue ItsDeductible in October 2025. Donation Value Guide & Tracker is one option for the same job: logging noncash donations, valuing items from a guide and keeping receipts. It does not import ItsDeductible data, and it is a separate app from a different company.
+
+Q: Do I need receipts for donated items?
+A: The IRS asks for a written acknowledgment from the charity for any single contribution of $250 or more, and Form 8283 once your noncash donations pass $500 for the year. Donation Value Guide & Tracker reminds you at both points and keeps a photo of each receipt inside the app, so clearing your camera roll will not delete it.
+
+Q: Does Donation Value Guide & Tracker file my taxes?
+A: No. It keeps records and fills in a worksheet you can copy from. It is not tax advice and does not file anything. Whether you itemize, and what you can deduct, is between you and your tax preparer.
+
+Q: How much does Donation Value Guide & Tracker cost?
+A: It is free to download, and logging, valuing, photos, totals and spreadsheet export are free. Pro is a one-time US$7.99 in-app purchase that adds the Form 8283 worksheet PDF and the per-drop-off statements. No subscription.
+
+Q: Where is my donation data stored?
+A: On your phone only. Nothing is uploaded and there is no sign-in. You can export a spreadsheet of every donation at any time.
+
+Q: Is there an iPhone version?
+A: Not yet. Donation Value Guide & Tracker is on Android, in the United States, because the tax rules it checks are US rules.
+
+## Donation value guide
+
+Page: https://lonexa.ai/thriftworth/value/
+
+What is a used sofa, a bag of kids’ clothes or a box of books worth as a donation? The Salvation Army and several regional Goodwills publish guides with a low and a high figure for common items. Each page here puts those figures side by side, links every one to the guide it came from, and explains how to log the donation for your taxes.
+
+Q: How much can I deduct for clothes and household items I donate?
+A: Their fair market value: what a buyer would pay for each item used, in its condition (IRS Publication 561). The Salvation Army and several regional Goodwills publish guides with a low and high figure for common items. This index links each item to the figures every guide prints. Clothing and household items generally have to be in good used condition or better.
+
+Q: Is there an official Goodwill donation value guide?
+A: Each regional Goodwill writes its own, based on what sells in its stores, so the figures differ. This index uses the guides from Goodwill of Central & Northern Arizona, Goodwill Northern New England, Goodwill Central Coast in California and Goodwill of Wyoming, alongside the Salvation Army guide.
+
+Q: When do I need Form 8283 or an appraisal?
+A: Form 8283 is required when your total deduction for noncash gifts in the year is more than $500. A qualified written appraisal is generally required when one item, or a group of similar items, is worth more than $5,000. See IRS Publication 526. This is general information, not tax advice.
+
+## Jeans donation value
+
+Page: https://lonexa.ai/thriftworth/value/jeans/
+
+Salvation Army Donation Value Guide: children’s jeans, $4–$12. Three regional Goodwill guides range from $2 to $32, depending on the store and the exact item.
+
+Q: What value can I claim for a pair of donated jeans?
+A: Salvation Army Donation Value Guide: children’s jeans, $4–$12. Three regional Goodwill guides range from $2 to $32, depending on the store and the exact item. Pick a figure inside the range that fits the item’s age and condition. The IRS calls this fair market value: what a buyer would pay for it used (IRS Publication 561).
+
+Q: Does Goodwill or the Salvation Army set the value of a pair of donated jeans?
+A: No. The Salvation Army says it does not set a valuation on your donation, and Goodwill of Central & Northern Arizona says it cannot assign a tax value for you. You choose the value; the guides show what similar items sell for in their stores.
+
+Q: Do I need Form 8283 for a pair of donated jeans?
+A: Only if your total deduction for all noncash gifts in the year is more than $500. If one item, or a group of similar items, is worth more than $5,000, you generally also need a qualified written appraisal. IRS Publication 526 and the Form 8283 instructions have the details. This is general information, not tax advice.
+
+## Shoes donation value
+
+Page: https://lonexa.ai/thriftworth/value/shoes/
+
+Salvation Army Donation Value Guide: men’s shoes, $4–$26; women’s shoes, $2–$26; children’s shoes, $3–$9. Four regional Goodwill guides range from $1 to $30, depending on the store and the exact item.
+
+Q: What value can I claim for a donated pair of shoes?
+A: Salvation Army Donation Value Guide: men’s shoes, $4–$26; women’s shoes, $2–$26; children’s shoes, $3–$9. Four regional Goodwill guides range from $1 to $30, depending on the store and the exact item. Pick a figure inside the range that fits the item’s age and condition. The IRS calls this fair market value: what a buyer would pay for it used (IRS Publication 561).
+
+Q: Does Goodwill or the Salvation Army set the value of a donated pair of shoes?
+A: No. The Salvation Army says it does not set a valuation on your donation, and Goodwill of Central & Northern Arizona says it cannot assign a tax value for you. You choose the value; the guides show what similar items sell for in their stores.
+
+Q: Do I need Form 8283 for a donated pair of shoes?
+A: Only if your total deduction for all noncash gifts in the year is more than $500. If one item, or a group of similar items, is worth more than $5,000, you generally also need a qualified written appraisal. IRS Publication 526 and the Form 8283 instructions have the details. This is general information, not tax advice.
+
+## Winter coat donation value
+
+Page: https://lonexa.ai/thriftworth/value/winter-coat/
+
+Salvation Army Donation Value Guide: men’s overcoat, $16–$62; men’s raincoat, $5–$21; women’s coat, $10–$41 (1 more rows below). Four regional Goodwill guides range from $3 to $40, depending on the store and the exact item.
+
+Q: What value can I claim for a donated winter coat?
+A: Salvation Army Donation Value Guide: men’s overcoat, $16–$62; men’s raincoat, $5–$21; women’s coat, $10–$41 (1 more rows below). Four regional Goodwill guides range from $3 to $40, depending on the store and the exact item. Pick a figure inside the range that fits the item’s age and condition. The IRS calls this fair market value: what a buyer would pay for it used (IRS Publication 561).
+
+Q: Does Goodwill or the Salvation Army set the value of a donated winter coat?
+A: No. The Salvation Army says it does not set a valuation on your donation, and Goodwill of Central & Northern Arizona says it cannot assign a tax value for you. You choose the value; the guides show what similar items sell for in their stores.
+
+Q: Do I need Form 8283 for a donated winter coat?
+A: Only if your total deduction for all noncash gifts in the year is more than $500. If one item, or a group of similar items, is worth more than $5,000, you generally also need a qualified written appraisal. IRS Publication 526 and the Form 8283 instructions have the details. This is general information, not tax advice.
+
+## Books donation value
+
+Page: https://lonexa.ai/thriftworth/value/books/
+
+Salvation Army Donation Value Guide: book (hardback), $1–$3; book (paperback), $1–$2. Two regional Goodwill guides range from $0.59 to $3, depending on the store and the exact item.
+
+Q: What value can I claim for donated books?
+A: Salvation Army Donation Value Guide: book (hardback), $1–$3; book (paperback), $1–$2. Two regional Goodwill guides range from $0.59 to $3, depending on the store and the exact item. Pick a figure inside the range that fits the item’s age and condition. The IRS calls this fair market value: what a buyer would pay for it used (IRS Publication 561).
+
+Q: Does Goodwill or the Salvation Army set the value of donated books?
+A: No. The Salvation Army says it does not set a valuation on your donation, and Goodwill of Central & Northern Arizona says it cannot assign a tax value for you. You choose the value; the guides show what similar items sell for in their stores.
+
+Q: Do I need Form 8283 for donated books?
+A: Only if your total deduction for all noncash gifts in the year is more than $500. If one item, or a group of similar items, is worth more than $5,000, you generally also need a qualified written appraisal. IRS Publication 526 and the Form 8283 instructions have the details. This is general information, not tax advice.
+
+## Sofa donation value
+
+Page: https://lonexa.ai/thriftworth/value/sofa/
+
+Salvation Army Donation Value Guide: sofa, $36–$207; sleeper sofa (with mattress), $88–$311. Four regional Goodwill guides range from $30 to $500, depending on the store and the exact item.
+
+Q: What value can I claim for a donated sofa?
+A: Salvation Army Donation Value Guide: sofa, $36–$207; sleeper sofa (with mattress), $88–$311. Four regional Goodwill guides range from $30 to $500, depending on the store and the exact item. Pick a figure inside the range that fits the item’s age and condition. The IRS calls this fair market value: what a buyer would pay for it used (IRS Publication 561).
+
+Q: Does Goodwill or the Salvation Army set the value of a donated sofa?
+A: No. The Salvation Army says it does not set a valuation on your donation, and Goodwill of Central & Northern Arizona says it cannot assign a tax value for you. You choose the value; the guides show what similar items sell for in their stores.
+
+Q: Do I need Form 8283 for a donated sofa?
+A: Only if your total deduction for all noncash gifts in the year is more than $500. If one item, or a group of similar items, is worth more than $5,000, you generally also need a qualified written appraisal. IRS Publication 526 and the Form 8283 instructions have the details. This is general information, not tax advice.
+
+## What a bag of clothes is worth
+
+Page: https://lonexa.ai/thriftworth/bag-of-clothes-donation-value/
+
+There is no set amount per bag. You count the pieces and value each one. Our three example bags of 10 to 15 everyday pieces come to $35 to $148 a bag by the Salvation Army’s guide, and ordinary clothes in good condition sit near the low end.
+
+Q: How much is a bag of clothes worth as a donation?
+A: There is no set amount per bag. Count the pieces and value each one. In our three example bags of 10 to 15 everyday pieces, the Salvation Army guide’s figures add up to between $35 and $148 a bag, with ordinary good-condition clothes near the low end.
+
+Q: How much are 3 bags of clothes worth as a donation?
+A: Our three example bags hold 35 pieces and come to $116 at the low end of the Salvation Army guide and $417 at the high end. Your total depends on what was in them and its condition.
+
+Q: Can I write “3 bags of clothes” on my tax return?
+A: A bag count doesn’t show how you reached a value. Keep a list of what was in the bags, with each piece’s condition and the value you chose, along with the charity’s receipt.
+
+Q: Can I deduct donated clothes if I take the standard deduction?
+A: No. Starting with tax year 2026, people who don’t itemize can deduct some gifts to charity, but only cash gifts. Donated clothes count only if you itemize on Schedule A.
+
+## Donation record sheet
+
+Page: https://lonexa.ai/thriftworth/donation-record-sheet/
+
+A free donation log for clothes, books, furniture and household items. Print it blank, or type into it first and the totals add themselves. One page, 15 lines.
+
+Q: What should a donation log include?
+A: One line for each kind of item: the date you gave it, the charity’s name and address, what it was, its condition, how many, the value of each, how you decided that value, and whether you got a receipt.
+
+Q: Can I use it as a Goodwill or Salvation Army donation log sheet?
+A: Yes. It works for any charity: write that location’s name and address on the line. We aren’t affiliated with Goodwill or The Salvation Army.
+
+Q: Is this sheet a donation receipt?
+A: No. A receipt or written acknowledgment comes from the charity. This is your own list, to keep with it.
+
+Q: Is there an app that does this?
+A: Yes, ours: Donation Value Guide & Tracker for Android, called ThriftWorth on your phone. Logging drop-offs, valuing items, photos, the yearly total and spreadsheet export are free. Pro is a one-time purchase that adds two kinds of PDF for tax time.
+
+## Goodwill donation receipts by state
+
+Page: https://lonexa.ai/thriftworth/goodwill-donation-receipt/
+
+Each regional Goodwill handles its own receipts, so choose your state. Then open the page for the Goodwill you gave to.
+
+Q: How do I get a donation receipt from Goodwill?
+A: Ask the attendant when you drop off, before you leave. Some regional Goodwills also email one or offer a form on their site. Each regional Goodwill runs its own receipts, so use the page for the one you gave to.
+
+Q: Can I get a Goodwill receipt after I donated?
+A: Sometimes. Some regional Goodwills have an online form or donation account. Others give a receipt only on the day. Choose your state above to see what yours says.
+
+Q: Will Goodwill write the value on my receipt?
+A: Don’t expect it. Several regional Goodwills say they can’t set a value, and that the donor does. Keep your own list of what you gave and what each item was worth.
+
+Q: Is this an official Goodwill page?
+A: No. Lonexa LLC made it and is not affiliated with Goodwill. We can’t issue, look up or replace a receipt.
+
+## ItsDeductible alternatives compared
+
+Page: https://lonexa.ai/thriftworth/itsdeductible-alternative/
+
+Intuit closed ItsDeductible in October 2025. If you want to bring in your old ItsDeductible file or send a file to TurboTax Desktop, look at DeductIt, Deductible Duck or ItsDeducted. If you’d rather keep records on your phone with no account and no subscription, look at Donations Tracker, GiveTally or our Donation Value Guide & Tracker.
+
+Q: Is there a free ItsDeductible replacement?
+A: Yes, with limits that differ. DeductIt’s free plan has unlimited donations and ItsDeductible import. ItsDeducted is free up to $750 of tracked value and Deductible Duck up to $1,000. Ours logs donated goods free with no entry limit, but has no import.
+
+Q: Which ItsDeductible alternative works with TurboTax?
+A: DeductIt, Deductible Duck and ItsDeducted all say they export a TXF file for TurboTax Desktop. DeductIt charges for it. Ours does not make a TurboTax file.
+
+Q: Can I import my old ItsDeductible data?
+A: DeductIt, Deductible Duck and ItsDeducted say they import files exported from ItsDeductible. You need the file you saved before it closed. Ours cannot import it.
+
+# Craft Vendor Sales Tracker
+
+Craft Vendor Sales Tracker is an Android-only app for craft fair and market vendors that logs each sale and works out what a show paid per hour after the booth fee, travel and materials; it’s free for logging sales and settling up each show, with an optional one-time $12.99 Pro, and it doesn’t take card payments.
+
+Called Booth Log on the phone.
+Google Play: https://play.google.com/store/apps/details?id=ai.lonexa.boothlog
+Page: https://lonexa.ai/booth-log/
+
+Q: How do I keep track of sales at a craft show?
+A: Add your products once, with a price and what each costs to make. At the show, tap an item each time it sells and pick cash, card or other. Craft Vendor Sales Tracker keeps the running total and the count of each item, so at the end of the day you know what sold and what the cash tin should hold.
+
+Q: Does it work out my profit after the booth fee?
+A: Yes. When you settle up a show you enter the booth fee, travel and hours worked. Craft Vendor Sales Tracker takes those and your materials cost out of the takings, then shows the net and the net per hour, line by line.
+
+Q: Does it work without internet at the fair?
+A: Yes. Everything is stored on your phone, so it works with no signal at all. There is no sign-up and no cloud.
+
+Q: Does it take card payments?
+A: No. Keep your card reader. Craft Vendor Sales Tracker records that a sale was paid by card so your totals add up; it does not process the payment.
+
+Q: How much does Craft Vendor Sales Tracker cost?
+A: It is free to download, and selling, the pack list, stock checks and each show’s result are free. Pro is a one-time US$12.99 in-app purchase (local price in Canada, Australia and New Zealand) that adds the season ranking, yearly totals and accountant-ready exports. There is no subscription and there are no ads.
+
+Q: Is it for craft fairs only?
+A: It suits any vendor table: craft shows, art fairs, farmers markets, flea markets, holiday markets, artist alley and pop-ups.
+
+Q: Is there an iPhone version?
+A: Not yet. Craft Vendor Sales Tracker is on Android, in the US, Canada, Australia and New Zealand.
+
+## Craft fair profit calculator
+
+Page: https://lonexa.ai/booth-log/guides/
+
+Type in one show: sales, booth fee, miles, materials and hours. You get what the show paid you per hour after every cost, and the sales it takes just to break even.
+
+Q: How do I work out if a craft fair was worth it?
+A: Take your sales, subtract what the sold items cost you in materials, the booth fee and travel. That is the net. Divide it by every hour the show took, including setup and packing down. If that hourly figure is more than you would accept for your time, the show was worth it on money alone. In the example on this page, $480.00 in sales came to $28.64 an hour.
+
+Q: What counts as travel?
+A: Whatever getting there cost: fuel or a per-mile figure, tolls, parking, and a room if you stayed over. The calculator uses the IRS business rate of 76¢ a mile (for driving from 1 July 2026) as a stand-in for what driving costs; type your own if you prefer.
+
+Q: What should I put for materials?
+A: What the items you sold cost you to make, as a share of their price. If a $20 item takes $6 of supplies, that is 30%. Craft Vendor Sales Tracker works this out per item from the cost you enter for each product, frozen at the moment it sells.
+
+Q: Does the calculator save or send what I type?
+A: No. It runs in your browser, with no tracking, no cookies and nothing stored.
+
+## Craft fair break-even calculator
+
+Page: https://lonexa.ai/booth-log/guides/craft-fair-break-even/
+
+How many items you need to sell to cover the day.
+
+Q: How much do I need to sell at a craft fair to break even?
+A: Add the booth fee and travel, then divide by what each dollar of sales keeps after materials. With a $150.00 booth, 40 miles of driving and materials at 30% of the price, that is $258.00 in sales, or 11 items at $25.00.
+
+Q: What is the break-even sales formula in dollars?
+A: Break-even sales = fixed costs ÷ (1 − materials share). For a craft show the fixed costs are the booth fee and travel, and the materials share is what your items cost to make as a share of their price.
+
+Q: Do card fees change the break-even point?
+A: Yes, and most on cheap items, because the fixed part of the fee is the same on every sale. At 2.6% + 15¢, a $5.00 item that costs $1.50 to make loses $0.28 to the fee, and covering $180.40 takes 57 card sales instead of 52 cash ones.
+
+Q: Does Craft Vendor Sales Tracker show break-even during the show?
+A: Yes, and it is free. While you sell, it shows how many more of your best-margin item would cover the booth fee, travel and the materials already sold, and switches to "Costs covered" once you are there.
+
+Q: Why does break-even ignore my hours?
+A: Break-even is the point where the show stops costing you money. Paying yourself for your time comes on top: the per-hour figure is how you judge that part.
+
+## Kentucky craft fairs in 2027
+
+Page: https://lonexa.ai/booth-log/craft-fairs/kentucky/
+
+30 shows for vendors: 20 in Kentucky and 10 within about two hours in Ohio, Indiana and Tennessee. We read every row on the organizer’s own page on 14 December 2026. 10 have posted 2027 dates; for the rest, the row says expected and uses the 2026 pattern.
+
+Q: When do Kentucky craft fair applications open for 2027?
+A: Most open in January and close between February and May for spring and summer shows: Summerfair closes Feb 6, Woodland Art Fair usually runs Jan 1 to Mar 31, and St. James Court usually runs Jan 1 to May 1. Fall and holiday markets often open in spring and close in summer. The table above is sorted by deadline.
+
+Q: What does "expected" mean in the table?
+A: The organizer had not posted 2027 details when we checked, so the row moves the 2026 fair to the same weekend in 2027 and keeps the 2026 deadline’s calendar date. Treat it as a reminder to check the organizer’s page, not a promise.
+
+Q: How much is a booth at a Kentucky craft fair?
+A: On this list, from $20 a month at a small local market to $625 or more at St. James Court, plus application or jury fees of $15 to $40 at juried shows. Several Kentucky shows add 6% sales tax to the booth fee.
+
+Q: Is a big attendance number worth a bigger booth fee?
+A: Not on its own. Attendance is the organizer’s own figure and it is not sales. What matters is whether your sales cover the fee, travel and materials and leave an hourly rate you would accept.
+
+## How much change to bring
+
+Page: https://lonexa.ai/booth-log/how-much-change-for-a-craft-fair/
+
+Work out a starting cash box for your prices.
+
+Q: How much cash should I bring to a craft fair as a vendor?
+A: About $100 in small bills is a reasonable start for a one-day table. The mix matters more than the total: if most customers would pay $12 with a $20 bill, ten of them in a row need $80.00, as 10 fives and 30 ones.
+
+Q: Do I need coins for a craft fair?
+A: Not if every price is a whole dollar with any sales tax already in it. If you add tax at the table, or price in cents, bring at least a roll of quarters ($10.00) and some dimes, nickels and pennies.
+
+Q: What if someone pays with a $50 or $100 bill?
+A: One $12 sale paid with a $50 bill takes $38.00 out of your change: 3 tens, 1 five and 3 ones. You can put up a small sign saying you can't change large bills early in the day.
+
+Q: How do I know what my cash box should hold at the end?
+A: Starting change plus cash sales, minus anything you took out. Card and app payments don't count, so you need cash sales kept apart from the rest.
+
+## Card readers for craft fairs compared
+
+Page: https://lonexa.ai/booth-log/best-pos-for-craft-fairs/
+
+Lowest card fee and cheapest first reader: PayPal POS. Venues with bad signal: Square, which can hold card payments until you’re back online. No reader at all: all four can take a tap on your phone. The fees are close, so pick the one you’ll be comfortable using with a line at the table.
+
+Q: What is the best card reader for craft fairs?
+A: PayPal’s first reader is the cheapest here at $29, with the lowest card fee. Square’s costs $59 and can take payments offline, which is worth the difference if your fairs are in fields or basements.
+
+Q: Is Square good for craft shows?
+A: Yes. It has no monthly fee on the free plan, item buttons and an offline mode. It takes 2.6% plus 15 cents per card, so a $20 sale costs you about 67 cents.
+
+Q: Can I take cards at a craft fair without a card reader?
+A: Yes. Square, PayPal POS, SumUp and Venmo offer Tap to Pay on a phone, for contactless cards and phone wallets. Check that your own phone is supported before the day.
+
+Q: Does Craft Vendor Sales Tracker take card payments?
+A: No. Keep your card reader. Ours records that a sale was paid by card so your totals add up, then works out what the show earned.
+
+## Is a craft fair worth it?
+
+Page: https://lonexa.ai/booth-log/guides/is-a-craft-fair-worth-it/
+
+How to decide before you book.
+
+Q: Are craft fairs worth it?
+A: Some are and some are not, and the takings alone will not tell you which. Work out the net (sales minus materials, booth fee and travel) and divide by every hour the show took. In the example on this page the festival took in $1,180.00 and the Saturday market $390.00, but the market paid $35.79 an hour against the festival’s $21.39.
+
+Q: Can you make money at craft fairs?
+A: Yes, once sales cover the booth fee, travel and materials. Below that point you are paying to be there. The break-even guide shows how to find that point before you book.
+
+Q: What hourly figure makes a show worth it?
+A: That one is yours to pick: what you would accept for a day of your time. Craft Vendor Sales Tracker does not judge it for you; it gives you the per-hour figure for each show so you can compare shows with each other and with your own number.
+
+Q: Should I count setup and packing down?
+A: Yes. Craft Vendor Sales Tracker asks for hours worked including setup and packing down, because those hours are part of the show. Leaving them out makes every show look better than it was.
+
+## How much booth fee is too much?
+
+Page: https://lonexa.ai/booth-log/guides/how-much-booth-fee-is-too-much/
+
+The most to pay at the sales you expect.
+
+Q: How much is too much for a craft fair booth fee?
+A: A fee is too much when it pushes the show below the hourly figure you would accept. With $600.00 in expected sales, 60 miles of driving, 30% materials and a 9h day, the most you can pay and still clear $20.00 an hour is $194.44.
+
+Q: How much does a booth cost at a craft fair?
+A: It varies too much from show to show for one honest number, and we have not found a survey we trust. The useful question is the other way round: given what you expect to sell, how much can you pay? The table on this page answers that.
+
+Q: I organize a craft fair. How much should I charge vendors?
+A: This page is written from the vendor’s side, but the same table works for you: it shows what your fee leaves a vendor per hour at different levels of sales. A fee that leaves vendors a poor hourly rate is one they are unlikely to pay twice.
+
+Q: Should I pay a percentage of sales instead of a flat fee?
+A: Some shows charge a share of sales on top of, or instead of, a flat fee. Craft Vendor Sales Tracker records the booth fee as one dollar figure per show, so add any percentage to it once you know your sales.
+
+## Craft fair profit per hour
+
+Page: https://lonexa.ai/booth-log/guides/craft-fair-profit-per-hour/
+
+Which hours to count, with a worked example.
+
+Q: How much do craft fair vendors make an hour?
+A: There is no honest average: it depends on the show, what you sell and what it costs you to make. Your own figure is easy to get: net (sales minus materials, booth fee and travel) times 60, divided by the minutes the show took.
+
+Q: What hours should I count?
+A: Every hour the show took: setup, selling and packing down at least. Craft Vendor Sales Tracker asks for hours "including setup and packing down", because that is the time the show cost you. Count the drive too if it is long.
+
+Q: Is profit per hour the same as my hourly wage?
+A: Not quite. It is what the show paid for the time at the show. The hours you spent making the stock are paid for separately, by your prices. If you want those counted, include your time in each item’s cost.
+
+Q: Why rank shows by profit per hour instead of profit?
+A: Because a show clearing $300 over two days pays less for your time than one clearing $200 in an afternoon. Pro ranks a season’s shows this way for that reason.
+
+## How much can you make at a craft fair?
+
+Page: https://lonexa.ai/booth-log/guides/how-much-can-you-make-at-a-craft-fair/
+
+What you keep at each level of sales.
+
+Q: How much money can you make at a craft fair?
+A: What you keep is sales minus materials, booth fee and travel. With a $100.00 booth, 40 miles of driving and 30% materials, $800.00 in sales leaves $429.60, and $200.00 leaves a loss. How much you will sell depends on the show and your work, so nobody can honestly promise a figure.
+
+Q: How much do vendors make at craft fairs on average?
+A: We have not found a survey of craft fair sales we would trust, so we do not quote an average. Your own past shows are the best guide: Craft Vendor Sales Tracker keeps each show’s sales, costs and net, so after a few shows you have real numbers.
+
+Q: How can I make more money at craft fairs?
+A: Look at the three levers in the sum: sell more, spend less on materials per sale, and pick shows whose booth fee and drive are small next to what you sell there. Ranking past shows by profit per hour shows which shows to drop.
+
+## Craft show mileage
+
+Page: https://lonexa.ai/booth-log/guides/craft-fair-mileage/
+
+The 2026 IRS rates and what the drive costs you.
+
+Q: What is the IRS mileage rate for 2026?
+A: For business driving it is 72.5 cents a mile from 1 January 2026, raised to 76 cents a mile from 1 July 2026 because of fuel prices. The IRS publishes it on its standard mileage rates page.
+
+Q: How do I count mileage for a craft show?
+A: Count the whole trip, there and back, and multiply by the rate. Add tolls and parking separately. Craft Vendor Sales Tracker has one travel line per show; put the total there and it comes out of the net with the booth fee.
+
+Q: Can I deduct mileage to craft shows on my taxes?
+A: If selling is a business for you, driving to shows is usually a business expense, but the rules depend on your situation. This page is not tax advice; ask a tax professional. Pro’s season CSV and PDF list each show’s travel for whoever does your taxes.
+
+Q: Should I use the IRS rate or what I spent on gas?
+A: For judging a show, the IRS rate is closer to what driving really costs, because it includes wear and depreciation as well as fuel. Gas alone makes a long drive look cheaper than it is.
+
+## How much inventory to bring
+
+Page: https://lonexa.ai/booth-log/guides/how-much-inventory-to-bring-to-a-craft-show/
+
+Plan your stock from the sales you want.
+
+Q: How much inventory should I bring to a craft show?
+A: At the very least, enough to break even: with a $90.00 booth, 40 miles of driving, items at $18.00 and materials at 25%, that is 9 items, and you want plenty more than that on the table. Past that, the best guide is what sold at your last shows: count stock out and back in, and note what sold out.
+
+Q: Is there a rule like "bring 10 times the booth fee"?
+A: You will see rules like that quoted, but we have not found one based on real data, so we do not repeat it. Break-even gives you a hard floor from your own numbers, and your count-back from past shows gives you the rest.
+
+Q: How do I keep track of inventory at a craft show?
+A: Count each item out in the morning, record each sale, and count back in at the end. Out minus back is what left the table; compare it with what you recorded. Craft Vendor Sales Tracker does this for free with its pack list and count-back.
+
+Q: What if the count does not match my sales?
+A: Then either a sale was not recorded or something was miscounted, and the numbers cannot tell you which. Craft Vendor Sales Tracker reports the gap and its value at full price, and leaves the guessing to you.
+
+## How to track sales at a craft fair
+
+Page: https://lonexa.ai/booth-log/guides/how-to-track-sales-at-a-craft-fair/
+
+Paper, spreadsheet or phone, and what to write down.
+
+Q: How do I keep track of sales at a craft show?
+A: Write down, or tap, every sale as it happens: what sold, how many, the price and how it was paid. At the end of the day add it up by payment method (to check the cash box) and by item (to see what sold). Then take off materials, booth fee and travel for the net.
+
+Q: Is there a free craft fair sales tracker?
+A: Craft Vendor Sales Tracker is free to download and the selling, the per-show result and a CSV of everything are free, with no account. A paper sheet with columns for item, quantity, price and payment works too.
+
+Q: Do I need a card reader to track sales?
+A: No. A card reader records its own card payments, but not your cash ones, and it does not know your booth fee or materials. Craft Vendor Sales Tracker records every sale, whatever the payment, and does not take payments itself.
+
+Q: Why record cash and card separately?
+A: So you can check the cash box at the end of the day. In the example on this page, cash sales came to $63.00: that, plus your starting change, is what the box should hold.
+
+# Craft Cost Pricing Calculator
+
+Craft Cost Pricing Calculator is an Android-only app for people who sell handmade items that works out what one finished piece costs in materials and time and suggests a price at your markup; it’s free for unlimited products, with an optional one-time $6.99 Pro, and it doesn’t connect to Etsy or any shop.
+
+Called Maker Cost on the phone.
+Google Play: https://play.google.com/store/apps/details?id=ai.lonexa.makercost
+Page: https://lonexa.ai/maker-cost/
+
+Q: How do I price crafts to sell?
+A: Start from what one piece costs you: the share of each material it uses, your time at an hourly rate, machine time, and packaging. Then add a markup on that cost. Craft Cost Pricing Calculator does this sum for every product: at 100% markup a tumbler that costs $17.91 to make is suggested at $35.82. With Pro it also takes off marketplace fees and shipping so you see what you keep.
+
+Q: How do I work out the cost of one sheet, foot or blank from a bulk pack?
+A: Divide the pack price by the number of units in the pack. $14.99 for 12 sheets of vinyl is about $1.25 a sheet; $6.49 for a 25-yard ribbon spool is about 26 cents a yard. Craft Cost Pricing Calculator keeps the fraction, so half a sheet or 3 feet of transfer tape is costed exactly, and rounds only the final cost per item.
+
+Q: What fees does Etsy take on a sale?
+A: For US sellers Pro counts a $0.20 listing fee per sale, a 6.5% transaction fee on the item price plus shipping, and payment processing of 3% plus $0.25, as published when the rates were last checked (shown in the app with the date and source). Offsite Ads (15%, capped at $100 an order) can be switched on. Fees change and differ by country, so every rate can be edited.
+
+Q: Does it work for craft fairs and markets?
+A: Yes. With Pro you enter the booth fee and how many items you expect to sell, and the app spreads the fee over each sale, adds Square's in-person card fee for the share paid by card, and shows what each item leaves you. A price list PDF for the booth table is included.
+
+Q: How much does Craft Cost Pricing Calculator cost?
+A: It is free to download. The free version has no product or material limit: cost per item, a suggested price at your markup and your margin, in any currency. Pro costs US$6.99 once, as an in-app purchase, and adds marketplace fees and net profit, batches and stock, PDF and CSV exports and backup. No subscription, no ads.
+
+Q: Where are my prices stored?
+A: On your phone only. There is no account and no cloud copy, and the app does not connect to Etsy, Square or any shop. Uninstalling deletes your data, so save a backup file first (Pro) when you change phones.
+
+## Crochet pricing calculator
+
+Page: https://lonexa.ai/maker-cost/crochet-pricing-calculator/
+
+Price = yarn used + extras + (hours × your hourly pay), plus a markup if you have selling fees to cover. A hat with $4.72 of yarn, $0.50 of extras and 2 hours at $15 an hour comes to $35.22.
+
+Q: How much should I charge for a crochet item?
+A: Add the yarn you used, the extras such as eyes, stuffing and tags, and your hours times the hourly pay you want. That is your lowest fair price. Add a markup on top if you have booth, card or shop fees to cover. A hat with $4.72 of yarn, $0.50 of extras and 2 hours at $15 comes to $35.22.
+
+Q: How do I work out the cost of yarn in a crochet project?
+A: Divide the skein price by the yards (or grams) in the skein, then multiply by what you used. A $7.99 skein of 220 yards costs about 3.6 cents a yard, so 130 yards is $4.72. If you don't know the yards, weigh the finished piece on a kitchen scale and use grams for both numbers.
+
+Q: Is three times the cost of materials a good way to price crochet?
+A: It is quick, but it ignores your hours. Three times $4.72 of yarn is $14.16 for the hat. After the yarn and $0.50 of extras, that leaves $8.94 for 2 hours, or $4.47 an hour. Use it as a rough check, not as the price.
+
+Q: What hourly rate should I use?
+A: Use the least you would accept for an hour of this work. The examples here use $15 only to show the arithmetic. If the price comes out higher than buyers will pay, look at what you would earn per hour at their price, then decide if that piece is worth making.
+
+Q: Is there a crochet pricing calculator app?
+A: Craft Cost Pricing Calculator is our Android app, and it does this sum. You save each yarn once with its skein price, then build every product from your saved yarns and your minutes. Unlimited yarns and products are free, with no ads and no account. Etsy and Square fees, stock counts and PDFs are in Pro, $6.99 once.
+
+## Candle pricing calculator
+
+Page: https://lonexa.ai/maker-cost/candle-pricing-calculator/
+
+Price = (wax + fragrance oil + jar + wick + label + your time) plus a markup. A 6.5-ounce candle with $4.70 of supplies and $2.50 of your time costs you $7.20. At a 150% markup, that’s a price of $18.00.
+
+Q: How much should I charge for a homemade candle?
+A: Add up the wax, fragrance oil, jar, wick and label in one candle, plus your time, then add a markup. The made-up candle on this page has $4.70 of supplies and $2.50 of time, so it costs $7.20. At a 150% markup the price is $18.00.
+
+Q: How do I work out the cost of wax in one candle?
+A: Divide the price of the bag by the ounces in it, then multiply by the ounces in one candle. A $24.99 bag of 10 pounds is 160 ounces, about 15.6 cents an ounce, so 6.5 ounces costs $1.02. Weigh the wax on a scale: jar sizes are often given in fluid ounces, which measure space, not weight.
+
+Q: How much fragrance oil goes in one candle?
+A: Multiply the weight of the wax by the fragrance load. CandleScience, a candle supply shop, calls 6% a common amount. 6.5 ounces of wax at 6% takes 0.39 ounces of oil. Each wax has its own limit, so check the maker's page before you go higher.
+
+Q: Should candles be priced at 3 times cost?
+A: It works as a rough check if your time is in the cost. CandleScience describes a traditional formula of two times your cost for wholesale and three to four times for direct sales. If you multiply supplies alone, the price can look fine while your hours go unpaid.
+
+Q: Is there an app for candle pricing?
+A: Craft Cost Pricing Calculator is our Android app, and it does this sum. You save each supply once with its pack price, then build every candle from them and your minutes. Unlimited supplies and products are free, with no ads and no account. Etsy and Square fees, stock counts and PDFs are in Pro, $6.99 once.
+
+## Handmade pricing worksheet
+
+Page: https://lonexa.ai/maker-cost/pricing-worksheet/
+
+One page that takes you from what you paid for materials to what you keep on each sale. Print it blank and use a pencil, or type into it here and it adds up for you.
+
+Q: What is the formula for pricing handmade items?
+A: Materials + your time + machine time + packaging = what it costs you. Divide by how many items that made, then add your markup. The example tumbler costs $17.91 to make, so at 100% markup the price is $35.82. Then take off selling fees and shipping to see what you keep.
+
+Q: How do I work out the cost when I only used part of a pack?
+A: Divide the pack price by how many are in the pack, then multiply by how many you used. Half a sheet from a $14.99 pack of 12 costs $14.99 ÷ 12 × 0.5, or $0.62. Use the same unit in both boxes: sheets with sheets, feet with feet, grams with grams.
+
+Q: What if I make a batch?
+A: Enter the materials and minutes for the whole batch, then write how many items it made. The worksheet divides the total by that number, so a sheet of ten decals gets one tenth of the cost each.
+
+Q: How do I count a craft fair booth fee?
+A: Divide the fee by the number of items you expect to sell that day. A $60 booth and 30 sales is $2.00 on every item. If you sell fewer, each one carries more, so use a careful guess.
+
+Q: Is my hourly pay part of the profit?
+A: No. Your pay is in the cost, on line B, so what is left on line M comes after you have been paid for your time. If you put $0 for your pay, line M has to cover your time too.
+
+Q: Is there an app that does this worksheet?
+A: Yes. Craft Cost Pricing Calculator is our Android app and uses the same sums. The cost of one item and the suggested price are free, with no limit on products, no ads and no account. Selling fees and what you keep are in Pro, US$6.99 once.
+
+## Etsy fees in 2027
+
+Page: https://lonexa.ai/maker-cost/etsy-fees-2027/
+
+On a sale to a US shop, Etsy takes $0.20 to list the item, 6.5% of the price and shipping, and 3% + $0.25 to process the payment. If an Etsy ad on another site brought the buyer in, it also takes 15% (12% for bigger shops), never more than $100 an order. On a $35 candle with $6.50 shipping, that comes to $4.40 of the $41.50 the buyer pays.
+
+Q: How much does Etsy take from a sale?
+A: For a seller with a US bank account, Etsy takes a $0.20 listing fee, a 6.5% transaction fee on the item price plus shipping and gift wrap, and a 3% + $0.25 payment processing fee on the whole order including tax. On a $35 candle with $6.50 shipping that is $4.40 of a $41.50 order. If the sale came from an Offsite Ad, add 15% (12% for shops past $10,000 a year), capped at $100 an order.
+
+Q: What are Etsy's fees for 2027?
+A: As of 12 December 2026, Etsy's fee policy (last updated 5 October 2026) and Etsy Payments policy (last updated 24 November 2026) list the same core fees: $0.20 per listing, a 6.5% transaction fee, 3% + $0.25 payment processing for US sellers, and an Offsite Ads fee of 15% or 12%. Etsy had not published different rates for 2027 when we checked. Check etsy.com/legal/fees before relying on them.
+
+Q: Is there an Etsy fees calculator?
+A: You can work it out by hand: $0.20, plus 6.5% of the price and shipping, plus 3% of the order and $0.25, plus 15% of the order if an Offsite Ad sold it. Craft Cost Pricing Calculator, our Android app, does this sum for each product with Pro, takes off your shipping label and the cost to make the item, and shows what you keep and the lowest price that breaks even.
+
+Q: What is the Etsy Offsite Ads fee?
+A: Etsy advertises listings on other sites such as social networks and search engines. If a buyer clicks one of those ads and orders from your shop within 30 days, you pay 15% of that order, or 12% if your shop has made $10,000 or more in sales over the prior 365 days. The fee is never more than $100 per order. Shops under $10,000 can opt out; at $10,000 or more it is required.
+
+Q: Does Etsy charge fees on shipping?
+A: Yes. The 6.5% transaction fee applies to the price plus the amount you charge for shipping and gift wrap, and payment processing is charged on the total order including shipping and tax. Offsite Ads fees also include shipping. For US sellers, the transaction and Offsite Ads fees are not charged on sales tax.
+
+Q: Do I pay the Etsy listing fee if the item doesn't sell?
+A: Yes. The $0.20 listing fee is charged when you publish the listing, whether or not it sells, and a listing lasts four months. Auto-renew charges another $0.20 when it renews, and a multi-quantity listing is renewed for $0.20 each time one sells. A private listing is only charged when the buyer purchases it.
+
+## Craft pricing apps compared
+
+Page: https://lonexa.ai/maker-cost/best-craft-pricing-app/
+
+Crochet and sewing sums (yarn, fabric, bias tape): Tecydo. Quotes, orders and machine costs: Krafko. Stock and sales in one place: Handmade Inventory & Pricing. Unlimited products free with no ads: ours.
+
+Q: What is the best free app for pricing crafts?
+A: It depends on the limit you hit first. Ours has no product cap and no ads. Krafko’s calculator is free with ads. CraftCost is free for 3 products. Tecydo keeps the selling price with labor and margin in its paid version.
+
+Q: Which craft pricing app includes Etsy fees?
+A: CraftCost, Krafko, Tecydo and Handmade Inventory & Pricing all mention marketplace fees. Ours works out Etsy and Square fees in Pro, a one-time $6.99.
+
+Q: Do I need a craft pricing app or a spreadsheet?
+A: A spreadsheet is fine if you like building one. An app helps when material prices change often, or when you want to check a price at a market stall.
+
+# Cut Chaser
+
+Cut Chaser is an Android-only app for swim parents and swimmers that shows which USA Swimming motivational cut a time makes and how far it is to the next one; it’s free for one swimmer, with a one-time $7.99 Pro for more, and it doesn’t show live results or import times from meets.
+
+Google Play: https://play.google.com/store/apps/details?id=ai.lonexa.cutchaser
+Page: https://lonexa.ai/cut-chaser/
+
+Q: What are B, BB, A, AA, AAA and AAAA swim times?
+A: They are USA Swimming's age-group motivational time standards. Each event, age group, gender and course has six cuts, from B (the slowest) to AAAA (the fastest). Many meets use them for entry, and swimmers use them as goals. Cut Chaser has the 2024-2028 tables built in for short course yards, long course meters and short course meters, 10 & under to 17-18.
+
+Q: How far is my swimmer from the next cut?
+A: Type the time and Cut Chaser shows the cut it makes and the gap to the next one, to the hundredth. For example, a 10-year-old girl's 32.23 in the 50 yard freestyle makes BB and is 0.14 off the A cut of 32.09.
+
+Q: Which age group's standards apply to a swim?
+A: Cut Chaser judges each swim by the swimmer's age on the day it was swum. When a birthday is close, it shows a heads-up with the faster cuts of the next age group. Meets can set their own age-up date, so check each meet's announcement.
+
+Q: Can I add my LSC or championship meet cuts?
+A: Yes, with Pro. Add any meet's qualifying times, such as LSC championships, Sectionals or a high school league, and they appear beside the national cuts in every event and on the progress chart.
+
+Q: How much does Cut Chaser cost?
+A: It is free to download. For one swimmer, every swim, every best time, every national cut, every gap and a CSV export stay free. Cut Chaser Pro costs US$7.99 once, as an in-app purchase, and adds more swimmers, your own meet cuts, the progress chart with cut lines and a season summary PDF. No subscription, no ads.
+
+Q: Does it download meet results?
+A: No. You type in the times you care about, so nothing depends on a results feed or a login. There is no account; everything stays on your phone, and you can export it as a spreadsheet at any time.
+
+## USA Swimming motivational times
+
+Page: https://lonexa.ai/cut-chaser/times/
+
+USA Swimming publishes six motivational time standards for every age-group event: B, BB, A, AA, AAA and AAAA, from slowest to fastest. They exist to give young swimmers goals, and many meets use them for entry. This page explains them in plain words and links to the full 2024–2028 tables (as revised in 2025) for every age group, girls and boys, in short course yards and long course meters.
+
+Q: What are the USA Swimming motivational times?
+A: They are six time standards, B, BB, A, AA, AAA and AAAA, that USA Swimming publishes for every age-group event as goals for young swimmers. The current set covers 2024–2028 and was revised in 2025 to add the 50 back, breast and fly for 13 and over.
+
+Q: Which is faster, B or AAAA?
+A: AAAA is the fastest and B the slowest. In the girls 10 & under 50 yard free, B is 39.79 and AAAA is 28.29, 11.50 apart.
+
+Q: Are these the times for my LSC championship or Junior Olympics?
+A: No. Championship and invitational meets publish their own qualifying times in their meet announcement. These pages list USA Swimming’s national motivational times; for Kentucky’s state championship, see Kentucky swimming state cuts.
+
+Q: Where do these numbers come from?
+A: From USA Swimming’s own PDF, dated 10/10/2025, linked from its time standards page. A script copies them from Cut Chaser’s built-in table, and the site’s build fails if any number differs.
+
+## Swim cut card
+
+Page: https://lonexa.ai/cut-chaser/swim-cut-card/
+
+Type a time to see which motivational cut it makes, B to AAAA, and how far it is to the next one. Then save the card as a picture.
+
+## Swim time converter
+
+Page: https://lonexa.ai/cut-chaser/swim-time-converter/
+
+Type a time to see roughly what it is worth in the other two pools. The answer is an estimate, not an official time. It uses the formula SportsEngine Motion publishes for USA Swimming teams.
+
+Q: How do I convert a short course yards time to long course meters?
+A: For events up to 200, multiply the yards time by 1.11, then add turn time for every 50: 0.80 seconds in freestyle and IM, 0.70 in fly, 0.60 in backstroke and 1.00 in breaststroke. A 1:05.32 in the 100 yard free comes to about 1:14.11 in long course meters.
+
+Q: How do I convert a 500 yard free to a 400 meter free?
+A: Multiply the 500 yard time by 0.8925 for a 50-meter pool, or by 0.875 for a 25-meter pool. A 6:10.00 for 500 yards is roughly 5:30.23 for 400 long course meters.
+
+Q: Is a converted time official?
+A: No. It is an estimate. Some meets accept converted times for entry and many do not, so follow the meet announcement and use the method it names.
+
+Q: Why does another converter give a different answer?
+A: There is more than one set of factors. High schools and colleges have their own charts, and club software lets each team change its numbers. This page uses the formula SportsEngine Motion publishes for USA Swimming teams.
+
+## How to look up your swimmer’s times
+
+Page: https://lonexa.ai/cut-chaser/find-swim-times/
+
+For official best times, use USA Swimming’s Data Hub (Athlete & Meet Search). During a meet, check whether the host publishes results to the Meet Mobile app. If your club uses TeamUnify, its OnDeck results may have your swimmer’s times too. To see which cut a time makes, compare it with the time standards for your swimmer’s age group.
+
+Q: Where can I look up my swimmer's official times?
+A: On USA Swimming's Data Hub (data.usaswimming.org), under Athlete & Meet Search. USA Swimming describes it as a search of athlete times, event rankings, meet results and performance history.
+
+Q: Why isn't last weekend's meet showing yet?
+A: A very recent meet may not have been added yet. Until it is, use the results from the meet host, from Meet Mobile if the host publishes there, or from your club.
+
+Q: How do I know which cut a time makes?
+A: Find the table for the swimmer's age on the first day of the meet, their gender and the pool (yards or meters), then compare the time with each cut for that one event. Equal or faster makes it. A 32.23 in the 50 yard free for a 10-year-old girl beats the BB cut (35.99) and is 0.14 short of the A cut (32.09).
+
+## Kentucky swimming state cuts
+
+Page: https://lonexa.ai/cut-chaser/times/kentucky/
+
+These are Kentucky Swimming’s 2026–2027 state championship qualifying times: the cut a swimmer needs in an event to swim it at the Kentucky short course or long course championship. Kentucky publishes one sheet for four age groups (10 & under, 11–12, 13–14 and Senior), girls and boys, in short course yards, long course meters and short course meters.
+
+Q: What are the Kentucky swimming state cuts for 2026–2027?
+A: Kentucky Swimming’s championship qualifying times, revised Aug 13, 2026. For example, the 10 & under girls 50 yard free cut is 33.79 and the 10 & under boys cut is 34.49. Every event is on the age-group pages, in yards, long course meters and short course meters.
+
+Q: When is the qualifying window?
+A: Short course yards times count from Mar 19, 2026 to Mar 8, 2027; long course meters times from Jul 15, 2026 to Jul 11, 2027, as printed on the 2026–2027 sheet.
+
+Q: Can a long course time qualify for the short course state meet?
+A: Yes. A cut in any of the three courses (yards, long course meters, short course meters) during the qualifying period makes a swimmer eligible for that event, under Kentucky Swimming’s championship rules. Check the meet announcement for each meet’s details.
+
+Q: Are these the same as USA Swimming’s B, BB and A times?
+A: No. They are Kentucky’s own, worked out from past state meet results. For 10 & under to 13–14, a swim at the state cut makes USA Swimming’s BB (but not A) in 98 of 154 of the yards and long course events; see the national B to AAAA tables to compare.
+
+## What is a B time?
+
+Page: https://lonexa.ai/cut-chaser/times/what-is-a-b-time/
+
+A B time is the first rung of USA Swimming’s motivational ladder: the slowest of the six standards. For many young swimmers it is the first standard they make.
+
+Q: What is a B time for an 11–12 swimmer in the 50 free?
+A: 33.99 for girls and 32.79 for boys in short course yards, and 38.49 and 37.39 in long course meters.
+
+Q: Is there anything slower than a B?
+A: Not in USA Swimming’s motivational table: B is the slowest cut. A swim slower than B has no national cut yet. For 10 & under boys in the 50 yard free, B is 38.19.
+
+Q: Does a B in one event count for others?
+A: No. Every event, course and age group has its own B cut, so a swimmer can be B in one event and not another.
+
+## How to get a BB time
+
+Page: https://lonexa.ai/cut-chaser/times/how-to-get-a-bb-time/
+
+BB (said “double B”) is the second of USA Swimming’s six motivational standards: faster than B, slower than A. Of the six, it is the one families search for most.
+
+Q: What is a BB time for an 11–12 swimmer in the 50 free?
+A: 31.69 for girls and 30.49 for boys in short course yards, and 35.89 and 34.79 in long course meters.
+
+Q: Is BB faster than B?
+A: Yes. The ladder runs B, BB, A, AA, AAA, AAAA from slowest to fastest. For 10 & under girls in the 50 yard free, B is 39.79 and BB is 35.99.
+
+Q: Does a BB in one event count for others?
+A: No. Every event, course and age group has its own BB cut, so a swimmer can be BB in one event and not another.
+
+## What is an A time?
+
+Page: https://lonexa.ai/cut-chaser/times/what-is-an-a-time/
+
+An A time is the third of USA Swimming’s six motivational standards, in the middle of the ladder: faster than B and BB, slower than AA, AAA and AAAA. Clubs and meets talk about “A swimmers” and “A meets”, but the cut is always per event.
+
+Q: What is an A time for an 11–12 swimmer in the 50 free?
+A: 29.29 for girls and 28.09 for boys in short course yards, and 33.19 and 32.09 in long course meters.
+
+Q: Is A faster than BB?
+A: Yes. The ladder runs B, BB, A, AA, AAA, AAAA from slowest to fastest. For 10 & under girls in the 50 yard free, BB is 35.99 and A is 32.09.
+
+Q: Does an A in one event count for others?
+A: No. Every event, course and age group has its own A cut, so a swimmer can be A in one event and not another.
+
+## Age-up rules
+
+Page: https://lonexa.ai/cut-chaser/times/age-up-rules/
+
+For a whole meet, a swimmer’s age group is set by how old they are on the first day of that meet. A birthday during the meet changes nothing until the next meet.
+
+Q: Does a swimmer age up in the middle of a meet?
+A: No. USA Swimming rule 205.2.2 says age on the first day of the meet is the swimmer’s age for the entire meet, so a birthday on day 2 or 3 changes nothing until the next meet.
+
+Q: Is it age on the day of the race or the day of the meet?
+A: The first day of the meet. For a single-day meet the two are the same.
+
+Q: What if the meet is postponed?
+A: Under rule 102.7.4, a meet moved to start within 14 days of the original date keeps the original first day for ages. Moved further than that, the new first day counts.
+
+Q: Do times from the old age group still count?
+A: They stay on the swimmer’s record, but cuts are checked against the age group at the meet where the time was swum. A 35.99 50 yard free that was BB at 10 is no cut yet against the 11–12 cuts.
+
+## SCY and LCM explained
+
+Page: https://lonexa.ai/cut-chaser/times/scy-vs-lcm/
+
+SCY is short course yards: a 25-yard pool. LCM is long course meters: a 50-meter pool. USA Swimming publishes a separate set of motivational cuts for each, because the same race is slower in the long pool: it is longer (a meter is longer than a yard), and there are half as many walls to turn and push off.
+
+Q: What does SCY mean in swimming?
+A: Short course yards: races in a 25-yard pool. It is the usual course for US high school, college and winter club meets.
+
+Q: What does LCM mean in swimming?
+A: Long course meters: races in a 50-meter pool, the size used at the Olympics. Many US clubs race long course in the summer.
+
+Q: Is long course slower than short course?
+A: Yes, and the cuts show it. The girls 11–12 A cut in the 100 free is 1:03.99 in yards and 1:13.39 in meters, 9.40 apart.
+
+Q: Does a yards time count toward a long course cut?
+A: Not in USA Swimming’s motivational tables, and not in Cut Chaser. Each course has its own cuts.
+
+## Meet Mobile alternatives compared
+
+Page: https://lonexa.ai/cut-chaser/meet-mobile-alternative/
+
+For live results during a US meet, we didn’t find a full replacement: meets publish to Meet Mobile from the software that runs them. For everything after the meet, you have choices. Best times are free on USA Swimming’s Data Hub, and several apps show which cut a time makes without a Meet Mobile subscription.
+
+Q: Is Meet Mobile free?
+A: The download is free. Its Google Play listing says meet results need a subscription: $6.49 a month or $19.99 a year. Heat sheets are often free, but a host can charge for them.
+
+Q: Is there a free alternative to Meet Mobile?
+A: For official times after the meet, USA Swimming’s Data Hub is free. For checking cuts, Cut Chaser is free for one swimmer. For live results at a US meet, we didn’t find a free app that covers every meet.
+
+Q: Why can’t I find my meet on Meet Mobile?
+A: A meet appears only if the host publishes it from HY-TEK Meet Manager. Meet Mobile’s listing suggests asking the host to do that.
+
+# Steady Increment
+
+Steady Increment is a free, Android-only workout log for people who lift in a gym: it works out your next set using weights your equipment can actually load, with no ads or subscription, and it doesn’t have a watch app, a social feed or GPS for outdoor runs.
+
+Google Play: https://play.google.com/store/apps/details?id=ai.lonexa.steadyincrement
+Page: https://lonexa.ai/steady-increment/
+
+## Progressive overload calculator
+
+Page: https://lonexa.ai/steady-increment/progressive-overload-calculator/
+
+What to lift next session, from your last sets.
+
+Q: How much weight should I add for progressive overload?
+A: Usually the smallest step your equipment has. The American College of Sports Medicine’s 2009 guidance was to add 2 to 10% once you can do one or two reps more than planned. On 185 lb, a 5 lb step is about 3%. On a 40 lb machine, a 10 lb step is 25%, so this page has you add reps first.
+
+Q: How often should I increase the weight?
+A: When your reps earn it, not on a set day. Here that means every set reaches the top of your range. That could be the next session or several weeks away.
+
+Q: Should I add reps or weight first?
+A: Reps first, then weight, is how this calculator works. Either can work: in an 8-week study of 43 trained people, adding reps and adding weight gave similar gains in muscle and strength.
+
+Q: Do I have to train to failure?
+A: No. The American College of Sports Medicine’s 2026 review says going to failure isn’t required for the best results. If you tell this page you had no reps left, it holds the weight until you can finish with one to spare.
+
+## Barbell plate calculator
+
+Page: https://lonexa.ai/steady-increment/plate-calculator/
+
+Which plates go on each side, from the ones you own.
+
+Q: How much does the bar weigh?
+A: Most full-size gym barbells are 45 lb or 20 kg. Shorter, lighter and Smith machine bars vary, so check the end of the bar or ask the gym, then type that number in.
+
+Q: Should I take the load below or above?
+A: If the target was meant to be hard, take the one below. The one above is there for when you have reps to spare.
+
+Q: Can I mix pound and kilogram plates?
+A: Not on this page. It works in one unit at a time. A 20 kg plate is about 44.1 lb, so swapping one for a 45 lb plate changes the total by about 1 lb.
+
+## One rep max calculator
+
+Page: https://lonexa.ai/steady-increment/one-rep-max-calculator/
+
+An estimated max and a table of working weights.
+
+Q: How accurate is a one rep max calculator?
+A: Close enough to plan training, not to promise a lift. A 2006 study of 70 people found that sets of 5 predicted a tested max better than sets of 10 or 20, and advised using no more than 10 reps. It covered the bench press and leg press, so other lifts may be further off.
+
+Q: Why is my single not the same as the Epley number?
+A: Epley adds a little even at one rep: 225 becomes 232.5. If you lifted a weight once and had nothing left, that weight is your max, so this page shows it as the answer.
+
+Q: Which formula should I use?
+A: Pick one and stay with it, so that changes in the number come from you and not the formula. Epley and Brzycki give the same answer at 10 reps. Below 10, Epley is slightly higher.
+
+## How much a barbell weighs
+
+Page: https://lonexa.ai/steady-increment/bar-weights/
+
+Olympic, EZ curl, trap and other bars, from the makers’ own figures.
+
+Q: Is a barbell 45 lb or 44 lb?
+A: Both exist. Bars made in kilograms are 20 kg, which is 44.1 lb. Some bars are made to 45 lb to match pound plates. The gap is under 1 lb, so most people count either one as 45.
+
+Q: Does the bar count toward the weight you lift?
+A: Yes. The usual way to say what you lifted is bar plus plates, so a 45 lb bar with one 45 lb plate on each side is 135 lb.
+
+Q: How much does a Smith machine bar weigh?
+A: From 6 to 45 lb on the machines we checked, because many are counterbalanced. The Smith machine page lists them by brand and model.
+
+## Smith machine bar weight
+
+Page: https://lonexa.ai/steady-increment/smith-machine-bar-weight/
+
+By brand and model, and how to weigh one with no label.
+
+Q: Why is a Smith machine bar lighter than a barbell?
+A: Many have a counterbalance: weights or cables inside the frame pull up on the bar, so you hold less than it really weighs. Watson, for example, says its counterbalance takes the bar from 25 kg down to 5 kg.
+
+Q: Are any Smith machine bars 45 lb?
+A: Yes. Hoist lists 45 lb for its Dual Action Smith, and Life Fitness lists 45 lb for its Axiom Series Smith Rack.
+
+Q: How much is a plate on each side of a Smith machine?
+A: Two 45 lb plates are 90 lb, plus the bar. That makes 115 lb with a 25 lb bar and 135 lb with a 45 lb bar.
+
+## A free progressive overload app
+
+Page: https://lonexa.ai/steady-increment/progressive-overload-app/
+
+A progressive overload tracker usually records what you lifted and leaves the next step to you. Steady Increment works out the next set — weight and reps — from your own log, and only ever asks for a weight your gym can physically make.
+
+Q: How do I track progressive overload?
+A: Log every working set with its weight and reps, and decide the next target from that history rather than from memory. Steady Increment does the deciding: after each set it records the result and sets the next target using double progression, linear weight or linear reps.
+
+Q: Is Steady Increment really free?
+A: Yes. Every feature is free, with no ads, no subscription and no premium tier. The only in-app product is an optional tip, and it unlocks nothing.
+
+Q: Will it suggest weights my gym does not have?
+A: No. It models your bar, your plates and each machine’s smallest jump, learned from your own log, and snaps every recommendation onto a weight that exists. If 200 lb is not loadable on the rack you have, it asks for one you can make.
+
+Q: Can I bring my history from another workout app?
+A: Yes. It imports CSV exports from Hevy, Strong and Alpha Progression and keeps every set. How switching works →
+
+Q: Do I need an account or a connection?
+A: No. It works offline and you can start without an account. An account is only needed if you want to sync a second device.
+
+Q: Is there an iPhone version?
+A: Not yet. Steady Increment is on Android.
+
+## Switch from Alpha Progression, Strong or Hevy
+
+Page: https://lonexa.ai/steady-increment/switch/
+
+The reason people do not change training apps is not the price. It is the years of logged sets. So: export from the app you are on, open the file here, and keep every one of them.
+
+## Export your data from Alpha Progression
+
+Page: https://lonexa.ai/steady-increment/export-alpha-progression/
+
+In Alpha Progression, open Profile > Settings > Account > Export data. Choose what you want and save the CSV file. The export is free, and your full workout history is in it.
+
+Q: How do I export my data from Alpha Progression?
+A: Open Profile, then Settings, Account and Export data. Pick your workouts, plans, custom exercises or measurements and save the CSV file.
+
+Q: Is the export free?
+A: Yes. Alpha Progression’s guide says CSV export is part of the free version, so you don’t need Pro.
+
+Q: Why is everything in one column in Excel?
+A: Excel split the file on commas, but the values are separated by semicolons. Import it with Data > From Text/CSV and set the delimiter to Semicolon.
+
+Q: Can I import the file back into Alpha Progression?
+A: No. Alpha Progression’s guide says it doesn’t have an import feature. Keep the file as a copy for yourself or for another app.
+
+Q: Can another app read the file?
+A: Only if it supports Alpha Progression’s layout, which isn’t a normal table. Otherwise, turn it into one row per set first, then check which columns the other app wants.
+
+## Steady Increment and Hevy compared
+
+Page: https://lonexa.ai/steady-increment/vs-hevy/
+
+Hevy is the best free workout logger there is. It logs faster than this app, it has millions of users and a 4.9 rating, and its free tier is genuinely generous. If what you want is a clean set log with good history, use Hevy — that is not false modesty, it is the honest recommendation.
+
+## Steady Increment and Alpha Progression compared
+
+Page: https://lonexa.ai/steady-increment/vs-alpha-progression/
+
+Alpha Progression is a good app. This one was built by somebody who paid for it, used it for sixteen months, and then wrote an importer for its export format — so the comparison below is specific rather than dismissive.
+
+# Rabbit Breeding & Pedigree
+
+Rabbit Breeding & Pedigree is an Android-only app for meat, show and pet rabbit breeders that turns one breeding date into nest box, kindling and weaning reminders and keeps pedigrees; it’s free for three does, with a one-time $9.99 Pro for more, and it doesn’t sync between devices or give veterinary advice.
+
+Called Rabbitry Calendar on the phone.
+Google Play: https://play.google.com/store/apps/details?id=ai.lonexa.rabbitrycalendar
+Page: https://lonexa.ai/rabbitry-calendar/
+
+Q: When do I put the nest box in for a rabbit?
+A: Around day 28 after breeding, according to WabbitWiki. Rabbit Breeding & Pedigree uses day 28 unless you change it, and you can set anything from day 25 to day 30.
+
+Q: How long are rabbits pregnant?
+A: Generally 30 to 32 days. WabbitWiki says about 98 percent of normal litters arrive between 30 and 33 days after breeding. Rabbit Breeding & Pedigree marks day 31 as the due date and day 34 as a late check.
+
+Q: Do the reminders work without a signal?
+A: Yes. Turn reminders on and Android schedules them on your phone for 7 in the morning on each day something is due. Nothing is sent from a server, so they arrive with no Wi-Fi and no mobile signal.
+
+Q: Can I print a rabbit pedigree?
+A: Yes, with Pro. It makes a letter-size PDF of three generations, with ear number, variety and weight for each ancestor you have entered. Building and viewing pedigrees on screen is free.
+
+Q: How much does Rabbit Breeding & Pedigree cost?
+A: It is free to download. Three does get full calendars and reminders for free, and records and exports have no limit. Pro costs US$9.99 once and adds calendars for every doe and the pedigree PDF. No subscription, no ads.
+
+Q: Where are my records kept?
+A: In a database on your phone. There is no account and nothing to sync, and we hold no copy. You can export every rabbit and every litter as a spreadsheet at any time.
+
+## Rabbit gestation calculator
+
+Page: https://lonexa.ai/rabbitry-calendar/rabbit-gestation-calculator/
+
+A doe is due about 31 days after breeding. Put the nest box in on day 28. Bred on March 18, she is due April 18, and the box goes in on April 15.
+
+Q: How long is a rabbit pregnant?
+A: About 31 days. WabbitWiki puts it at 30 to 32 days and says about 98 percent of normal litters arrive between 30 and 33 days after breeding. A few come as early as day 29 or as late as day 35.
+
+Q: When should I put the nest box in?
+A: Around day 28, which is about 3 days before she is due. Utah State University Extension says to give it at least 3 days before the birth. If you wait for the due date, a doe who kindles early has nowhere to put the litter.
+
+Q: What if my rabbit is past her due date?
+A: Up to day 33 is normal, and a small number of litters come as late as day 35. Small litters tend to run longer. Count again from the day you saw them mate, and leave the nest box in. If she passes day 35, or strains, bleeds or stops eating at any point, call a vet who treats rabbits.
+
+Q: When can I palpate a doe?
+A: From day 10 to day 14 after breeding. The chart uses day 12. Feeling nothing does not prove she is open, so if you aren't sure, put the nest box in on day 28 anyway.
+
+Q: When do I take the nest box out and wean the kits?
+A: WabbitWiki says the box can come out once the kits are 18 days old. For weaning, Utah State says not before 4 weeks and Purina suggests 8 weeks unless you are very experienced. This page uses 6 weeks, in the middle.
+
+Q: Is there an app that reminds me of these dates?
+A: Rabbit Breeding & Pedigree is our Android app, and it uses the same date code as this page. Record a breeding and it can remind you at 7 in the morning on each day, even with no signal. Calendars for three does are free. Pro is US$9.99 once and covers every doe. No ads and no account.
+
+## Rabbit pedigree template and cage cards
+
+Page: https://lonexa.ai/rabbitry-calendar/rabbit-pedigree-template/
+
+A free printable rabbit pedigree, three generations on one US Letter page. Print it blank, or type in the rabbits first. There are rabbit cage cards too, eight to a page.
+
+Q: What goes on a rabbit pedigree?
+A: The rabbit, then its parents, grandparents and great-grandparents: 14 ancestors in all. The American Rabbit Breeders Association (ARBA) asks for the complete name, ear number, variety and weight of every animal before it will register a rabbit, and they must all be the same breed.
+
+Q: Is this an official ARBA form?
+A: No. It’s our own layout, and ARBA hasn’t reviewed it. ARBA’s instructions say a typed pedigree can be attached to a registration application, but a handwritten one can’t replace filling out the application’s own pedigree section. Ask your registrar before you rely on it.
+
+Q: Is there a Word, Excel or Google Docs version?
+A: No, only this page and the blank PDFs. To keep a typed pedigree as a file, press Print and choose Save as PDF.
+
+Q: What should I write on a rabbit cage card?
+A: Name or ear number, breed, variety, sex and birth date. For a bred doe, add the day she was bred and the day she’s due, so whoever is feeding knows when to look for a litter.
+
+Q: How is the due date worked out?
+A: It’s 31 days after the day she was bred, the same count as our gestation calculator. WabbitWiki gives 30 to 32 days as the usual range. If you count differently, type your own date over it.
+
+Q: Is there an app that makes rabbit pedigrees?
+A: Rabbit Breeding & Pedigree is our Android app. Link each rabbit to its sire and dam once, and it fills in the three-generation pedigree for you. Viewing pedigrees in the app is free. Saving one as a PDF is part of Pro, which costs US$9.99 once.
+
+## Rabbit breeding apps compared
+
+Page: https://lonexa.ai/rabbitry-calendar/best-rabbit-breeding-app/
+
+Free, with no limit on rabbits: Hutchwise, if ads don’t bother you. A big herd, or several devices: Everbreed, by subscription. Coat color genetics: Hare Raisers. No ads, no account and one payment: RabbitLog or ours.
+
+Q: What is the best free rabbit breeding app?
+A: Of the seven here, Hutchwise gives the most free: no limit on rabbits, reminders and a pedigree PDF, with ads. Ours is free without ads for three does’ calendars and unlimited records, with the pedigree PDF in Pro.
+
+Q: Is Everbreed free?
+A: No. The app is a free download, but it needs a paid Everbreed account: $4.99 to $19.99 a month depending on how many active breeders you have, after a 30-day trial.
+
+Q: Which rabbit pedigree app works offline?
+A: Hutchwise, RabbitLog and ours all say they keep records on the phone and work offline with no account.
+
+# Vending Machine Profit Tracker
+
+Vending Machine Profit Tracker is an Android-only app for small vending operators that works out what each machine really made from the cash, card sales and refills you type in; it’s free for unlimited machines, with an optional one-time $9.99 Pro, and it doesn’t connect to card readers or take payments.
+
+Called Tallyvend on the phone.
+Google Play: https://play.google.com/store/apps/details?id=ai.lonexa.tallyvend
+Page: https://lonexa.ai/tallyvend/
+
+Q: How do I work out profit on a vending machine?
+A: Add the cash and card sales, then take off card fees, the cost of the product you loaded and the site's commission. The app does that for every machine, this month, this year and all time, from what you type at each stop.
+
+Q: Do I need telemetry or a card reader?
+A: No. The app works from what you count and type at the machine. If a machine takes cards, enter the card sales and your reader's fee rate, and the app takes the fee off.
+
+Q: How does it know what sells?
+A: It estimates it. Units sold are taken as what you loaded minus what you pulled, which works best if you fill each coil back up at every stop. Best and worst sellers are part of Pro.
+
+Q: Can I give the site owner a commission statement?
+A: Yes, with Pro. It makes a PDF for each site and month, with each machine's sales, the terms, the total and whether it has been paid. Seeing what each owner is owed is free.
+
+Q: How much does Vending Machine Profit Tracker cost?
+A: It is free to download, with unlimited machines and locations. Pro costs US$9.99 once and adds statement PDFs, the cash meter check, best and worst sellers, tax-year spreadsheets and a backup file. No subscription, no ads.
+
+Q: Where is my route kept?
+A: In a database on your phone. There is no account, and the app has no server to send your records to. With Pro you can save it all to one file and open it on another phone.
+
+## Vending machine profit calculator
+
+Page: https://lonexa.ai/tallyvend/vending-machine-profit-calculator/
+
+What one machine leaves you each month after product, card fees, the location’s share and running costs. It also shows how many items you need to sell to break even, and how long the machine takes to pay for itself.
+
+Q: How do I calculate the profit on a vending machine?
+A: Take a month of cash and card sales. Subtract what the products cost you, the card fees, the location's share, and the month's share of gas, insurance, repairs and software. What is left is your profit before income tax.
+
+Q: How much does a vending machine make a month?
+A: It depends on the spot, and we don't have sales figures we can vouch for, so this page gives no average. Use a real count from the machine. If you are buying one, ask the seller for several months of card reader reports and collection records.
+
+Q: How long does it take a vending machine to pay for itself?
+A: Divide what you paid for the machine by what it leaves each month. In the made-up example here, $2,500 ÷ $111.10 is about 23 months. One slow season or one big repair makes it longer.
+
+Q: Does the calculator include sales tax?
+A: No. Type prices without sales tax. Whether snacks and drinks sold from a machine are taxed, and who pays it, depends on your state, so check with your state's tax office.
+
+Q: Is there an app that tracks this for each machine?
+A: Vending Machine Profit Tracker is our Android app for that. You type the cash, card sales and refills at each stop, and it shows profit per machine after product cost, card fees and the location's share. It's free to download with unlimited machines. An optional Pro unlock is US$9.99 once.
+
+## Where to put a vending machine
+
+Page: https://lonexa.ai/tallyvend/where-to-put-a-vending-machine/
+
+Put it indoors, where the same people stay for hours, come back most days, and have nothing else to eat or drink close by. A workplace break room is a good first place to ask. To get the spot, count the people, find out who decides, and offer to supply, fill and fix the machine.
+
+Q: What is the best place for a vending machine?
+A: Indoors, where the same people stay for hours, come back most days, and have nothing else to eat or drink close by. A workplace break room fits that best, so it is a good first place to ask. A smaller spot you can refill on your normal drive can beat a busier one across town.
+
+Q: How do you get vending machine locations?
+A: Make a list of places you already visit or drive past, count the people at each, and ask who decides about vending. Go in person at a quiet time, offer to supply, fill and fix the machine, and suggest a trial. Put what you agree in writing before you move a machine in.
+
+Q: Do you have to pay to put a vending machine somewhere?
+A: Sometimes. Some owners want a share of sales or a flat rent, and others are happy just to have the machine. There is no set rate. Agree on what the share is a percent of, when you pay it, and what record you give the owner.
+
+Q: Can you put a vending machine in a school?
+A: Yes, if the school or district agrees. Where a school takes part in the federal meal programs, food and drinks sold to students during the school day must meet the USDA Smart Snacks rules. The state or the district can add stricter rules, so ask the school's food service office first.
+
+## Vending machine contract template
+
+Page: https://lonexa.ai/tallyvend/vending-machine-contract-template/
+
+A free sample agreement between you and the place where your machine stands. Fill it in on this page and print it, edit the Word file, or print it blank. Two pages, plain English, no sign-up.
+
+Q: Do I need a contract to put a vending machine somewhere?
+A: A handshake can work, but a signed page settles the questions that cause arguments later: who owns the machine, what the location is paid and when, who fixes it, and how much notice either side gives before it goes. Even for one machine in a friend's shop, write down those four.
+
+Q: How much commission should I pay a location?
+A: There is no fixed rate. Two companies that sell vending machines publish ranges: VMFS USA says commissions usually fall between 5% and 25% of sales, and CandyMachines.com says 10% to 30% of gross sales. Work out what is left after product and card fees before you offer a number.
+
+Q: Is a percent of sales better than flat rent?
+A: A percent follows the sales, so a slow month costs you less. Flat rent is simpler and needs no sales report, but you owe it even when the machine sells little. On a new spot with no sales history, a percent is the smaller risk for you.
+
+Q: Who pays sales tax on vending machine sales?
+A: It depends on your state, and some states treat vending machine food differently from store food. This template has the operator report and pay it, because the operator takes the money. Check the rule with your state's tax office.
+
+Q: Is there an app that works out the commission each month?
+A: Vending Machine Profit Tracker is our Android app for that. You set each location to a percent of all sales, a percent of sales after card fees, a flat rent or nothing, and it works out what you owe each month. It's free to download with unlimited machines and locations. An optional Pro unlock, US$9.99 once, adds a commission statement PDF for each location and month.
+
+## Vending machine collection sheet
+
+Page: https://lonexa.ai/tallyvend/collection-sheet/
+
+A free route log for cash, card sales, meters and refills. Print it blank, or type into it first and the totals add themselves. One page, 14 machines.
+
+Q: What should a vending machine collection sheet include?
+A: The route and date, then one line per machine: the meter reading last time and now, cash collected, card sales, items loaded, items removed and notes. Add a totals line and the signature of whoever collected the money.
+
+Q: Should the cash match the meter exactly?
+A: It should be close. Coins that stay in the change tubes, a refund or a test purchase can move it a little either way. Look closer when one machine is short visit after visit, or short by much more than your others.
+
+Q: What if my machine has no meter?
+A: Leave the meter boxes empty and go by stock. If you fill the machine to the same level every time, items loaded minus items removed is about what sold. Multiply each product by its price and compare the total with cash plus card sales.
+
+Q: Is there an app that does this?
+A: Vending Machine Profit Tracker is our Android app for the same job. You type in cash, card sales, the meter and what you loaded, and it works out profit per machine after product cost, card fees and commission. It's free to download with unlimited machines. An optional Pro unlock, US$9.99 once, adds the cash-against-meter check, commission statement PDFs and spreadsheets.
+
+## Vending software for small routes compared
+
+Page: https://lonexa.ai/tallyvend/vending-machine-management-software/
+
+Warehouse stock, pick lists and live card-reader data: VendSoft. Matching card-reader exports to your cash counts: Roundkeep. Three machines or fewer: Vending Route is free and does the most. More machines, no monthly bill, and you only want to know the profit: ours.
+
+Q: Is there free vending machine management software?
+A: Yes, with limits. Vending Route and CoilRoute are free for up to 3 machines. Vending Machine Profit Tracker is free for any number, but it tracks money, not stock. VendSoft and Roundkeep offer trials and then start at $19 a month.
+
+Q: What is a cheaper alternative to VendSoft?
+A: Roundkeep costs less from 6 to 25 machines, at a flat $19 a month. If you only need profit and commissions, Vending Machine Profit Tracker is free. None of the cheaper ones matches VendSoft’s warehouse stock tracking and list of card-reader connections.
+
+Q: Do I need software for one vending machine?
+A: No. Write down cash, card sales, product cost and commission after each visit. Software starts to help when you can’t remember which machine earned what.
+
+Q: Does Vending Machine Profit Tracker track inventory?
+A: No. It records what you load at each stop so it can work out product cost and estimate what sells. It doesn’t keep a stock count of your machines or storage.
+
+# Daycare Dollars
+
+Daycare Dollars is an Android-only app for parents with a dependent care FSA that logs what they pay for care, keeps the receipts and shows what can be claimed back before the deadline; it’s free for one child and one provider, with an optional one-time $5.99 Pro, and it doesn’t file claims for you.
+
+Google Play: https://play.google.com/store/apps/details?id=ai.lonexa.daycaredollars
+Page: https://lonexa.ai/daycare-dollars/
+
+Disclaimer: Daycare Dollars is not a government app. It has no affiliation with the IRS, the U.S. Treasury or any government agency, or with any FSA administrator or employer. It files nothing for you, and its credit figures are estimates, not tax advice.
+
+Q: What is the dependent care FSA limit for 2027?
+A: $7,500 a year for a household, or $3,750 each if you are married and file separately. The 2025 tax law (Public Law 119-21, sec. 70404) raised it from $5,000 starting in 2026, and the same $7,500 applies in 2027 (IRS Publication 15-B). A married couple shares one limit, even if both of you have an FSA at work.
+
+Q: What counts as dependent care?
+A: Care for a child under 13 so that you (and your spouse) can work or look for work. Daycare, preschool, before- and after-school care and day camps count. Overnight camps, kindergarten and school tuition, summer school and tutoring do not, and neither does a sitter for a night out. Care after the 13th birthday does not count (IRS Publication 503).
+
+Q: Why won't my dependent care FSA pay back my whole claim?
+A: Unlike a health FSA, a dependent care FSA doesn't have to make your whole election available up front. It pays only for care that has already happened, and your plan can cap what comes back at what has come out of your paychecks so far. The rest is paid as later paychecks come in.
+
+Q: Can I use the dependent care FSA and the child care credit together?
+A: Not for the same dollar. The credit counts up to $3,000 of care for one child or $6,000 for two or more, and every tax-free dollar from a dependent care FSA lowers that cap by a dollar. With one child, $3,000 of tax-free FSA money leaves nothing for the credit; with two or more, $6,000 does. From 2026 the credit is up to 50% of the expenses, stepping down with income to 35% and then 20%.
+
+Q: Is Daycare Dollars from the IRS or my FSA administrator?
+A: No. Daycare Dollars is not a government app. It has no affiliation with the IRS, the U.S. Treasury or any government agency, or with any FSA administrator or employer. It files nothing for you, and its credit figures are estimates, not tax advice. You file claims with your administrator, then mark them in the app.
+
+Q: How much does Daycare Dollars cost?
+A: It is free to download, and the free version keeps the whole ledger for one child and one provider. Daycare Dollars Pro is one US$5.99 payment, not a subscription: claim packet PDFs, the Form 2441 provider sheet, CSV export, more children and providers, and deadline reminders. No ads and no account.
+
+## Dependent care FSA or child care credit?
+
+Page: https://lonexa.ai/daycare-dollars/fsa-vs-child-care-credit/
+
+For 2026 and 2027, one child usually points to the FSA, and two or more children often point to the credit. It depends on your income and what you pay for care.
+
+Q: Can I use a dependent care FSA and the child care credit in the same year?
+A: Yes, but not for the same dollar. The credit counts up to $3,000 of care for one child, or $6,000 for two or more, and every tax-free FSA dollar lowers that cap by a dollar. With one child, $3,000 of tax-free FSA money leaves nothing for the credit. With two or more, $6,000 does.
+
+Q: Are the 2026 and 2027 rules different?
+A: The FSA limit and the credit's rates are the same in both years. The 2025 tax law set them for tax years after 2025, with no end date and no yearly inflation increase. Tax brackets, the standard deduction and the Social Security wage limit do change, so the answer can differ a little. The IRS has published the 2026 Form 2441 and its instructions. It hasn't published the 2027 ones yet. For 2025, the FSA limit was $5,000 and the credit's top rate was 35%.
+
+Q: Can I join the FSA in the middle of the year?
+A: Usually not. You choose the amount during open enrollment or when you start a job. After that, your plan may let you change it only for certain events, such as a birth or adoption, a marriage or divorce, a change in either parent's job, or a change in the cost of care from someone who isn't a relative. Your plan decides which events it accepts. The credit has no enrollment: you claim it on your tax return.
+
+Q: What happens to FSA money I don't use?
+A: You lose it. FSA money has to be used for care during the plan year, or during a grace period of up to 2½ months if your plan has one. Whatever is left is forfeited. Put in only what you are sure to spend on care that counts.
+
+Q: What if I'm married and file separately?
+A: The FSA limit is $3,750 on each return, and you usually can't take the credit. You may still be able to take it if you lived apart from your spouse for the last six months of the year, your home was the child's main home for more than half the year, and you paid more than half the cost of keeping up that home. This calculator doesn't cover that exception.
+
+Q: Can I get the credit if I owe no income tax?
+A: No. This credit can't be more than the income tax you owe, so it can't turn into a refund by itself. FSA money still skips Social Security and Medicare tax. At a low income, the Child Tax Credit and the Earned Income Tax Credit matter too, so compare both ways in tax software.
+
+## Daycare receipt for an FSA claim
+
+Page: https://lonexa.ai/daycare-dollars/fsa-receipt/
+
+A receipt for a dependent care FSA (DCFSA) claim should show five things: who gave the care, which child, what kind of care, the dates of care, and the cost. It has to come from the provider, not from you. A daycare, a day camp or a babysitter can use the free template below.
+
+## Is daycare tax deductible?
+
+Page: https://lonexa.ai/daycare-dollars/is-daycare-tax-deductible/
+
+Usually not as a deduction: on a federal return, daycare and preschool usually count toward a tax credit instead, the child and dependent care credit. They count only when the care lets you (and your spouse, if you’re married) work or look for work.
+
+Q: Is preschool tax deductible?
+A: Preschool isn’t a deduction either, but it usually counts toward the same credit. The IRS treats nursery school, preschool and similar programs below kindergarten as care. From kindergarten on, tuition doesn’t count, though before- and after-school care may.
+
+Q: Can you claim daycare on taxes if one parent stays home?
+A: Usually not. If you’re married, the care has to let both of you work or look for work, and you generally both need earned income. There is an exception for a spouse who was a full-time student or couldn’t care for themselves.
+
+Q: How much of my childcare cost can count?
+A: Up to $3,000 of care for one child, or $6,000 for two or more. The credit is 20% to 50% of that, depending on income. Those numbers apply to 2026 and 2027. The care you count also can’t be more than you earned or, if you’re married, more than the lower earner made. The credit can lower the federal income tax you owe, but any part above that isn’t paid out to you.
+
+Q: Can I use a dependent care FSA and the credit?
+A: Yes, but not for the same care. A dependent care FSA can cover up to $7,500 in 2026 and 2027 ($3,750 if you’re married filing separately), and every tax-free dollar lowers the $3,000 or $6,000 the credit can use. Our FSA or credit calculator compares the two.
+
+Q: Can married parents who file separately claim it?
+A: Generally not. There is an exception if you lived apart for the last 6 months of the year, your home was the child’s main home for more than half the year, and you paid more than half the cost of keeping it up.
+
+Q: Are childcare expenses ever a deduction?
+A: Sometimes. Care for someone who can’t care for themselves may also be a medical expense, which you can deduct only if you itemize. You can’t use the same cost for both. State rules differ, so check with your state’s tax agency.
+
+## Year-end daycare statement
+
+Page: https://lonexa.ai/daycare-dollars/provider-statement/
+
+Parents who claim the child and dependent care credit, or who got dependent care benefits at work, list each care provider on IRS Form 2441. They need four things from you: your name, your address, your taxpayer ID and the amount they paid in the year. This one-page statement covers all four. The provider fills it in, signs it and gives it to the family.
+
+## Where to enter daycare costs in TurboTax
+
+Page: https://lonexa.ai/daycare-dollars/daycare-expenses-turbotax/
+
+It takes two entries. Copy box 10 when you enter your W-2. Then open the child and dependent care credit section and enter everything you paid for care. Do the second part even if you don’t expect a credit: without it, your FSA money can be taxed.
+
+Q: Do I enter the full amount or what the FSA didn’t cover?
+A: The full amount you paid, FSA money included. The program takes the FSA out itself using box 10. If you subtract it first, it gets counted twice.
+
+Q: My FSA isn’t in box 10. What do I do?
+A: Ask your employer. The IRS says dependent care benefits you got as an employee should be shown in box 10, so the W-2 may need correcting.
+
+Q: What if I didn’t use all the FSA money?
+A: Look for a question about money you forfeited or carried forward. That amount goes on line 14 of Form 2441, and it isn’t taxed as a benefit you received.
+
+Q: The daycare won’t give me its tax ID. Can I still file?
+A: Yes. Fill in what you know. The IRS says to enter “See Attached Statement” on the lines you can’t complete and attach a note saying the provider didn’t give you the information. If your software won’t accept that, ask its support how to attach the note.
+
+Q: We’re married filing separately. Do we still fill this in?
+A: If you had a dependent care FSA, yes: Form 2441 works out how much of it is tax-free. Most people who file separately can’t take the credit, with an exception for some parents who live apart.
+
+# ESPP, RSU Tax Basis Calculator
+
+ESPP, RSU Tax Basis Calculator is an Android-only app for people with ESPP or RSU shares from work that works out the corrected cost basis and Form 8949 line for each sale you type in; it’s free for one plan, with an optional one-time $9.99 Pro, and it doesn’t file your return or give tax advice.
+
+Called Vest Ledger on the phone.
+Google Play: https://play.google.com/store/apps/details?id=ai.lonexa.vestledger
+Page: https://lonexa.ai/vest-ledger/
+
+Disclaimer: Vest Ledger is not a government app. It is not affiliated with, endorsed by or acting for the Internal Revenue Service (IRS) or any government agency. It is not tax advice: every figure is worked out from what you type, and a tax professional or the IRS has the final word.
+
+Q: How do I work out the cost basis of ESPP shares?
+A: Add the price you paid to the amount taxed as pay. If you sell before the lot qualifies, that amount is the value on the purchase date minus the price paid. If you sell after, it is the smaller of the discount at the offering date or your actual gain. The app does this for each lot from the numbers on Form 3922.
+
+Q: Why is the cost basis on my 1099-B wrong for ESPP shares?
+A: For options granted after 2013, the basis brokers report does not include the amount you were already taxed on as pay. You add it back on Form 8949. The app shows the reported basis, the corrected basis and the adjustment for each sale.
+
+Q: What is a qualifying disposition for an ESPP?
+A: A sale that comes after both two years from the offering date and one year from the purchase date. The app shows the first day that clears both, and how many days are left.
+
+Q: What is the cost basis of RSU shares?
+A: The value per share on the day they vested, times the shares you kept. That value was taxed as pay, so it becomes your basis. Some 1099-Bs already show it and others leave it out, so compare before you adjust anything.
+
+Q: Does the app give tax advice or file my return?
+A: No. It is not a government app and not tax advice. Its figures are estimates from what you type, for you to check your forms against. It does not file returns or talk to the IRS. Ask a tax professional when your situation is unusual.
+
+Q: How much does ESPP, RSU Tax Basis Calculator cost?
+A: It is free to download, and the free version covers one plan with no limit on lots. Pro is optional and costs US$9.99 once: more plans, the Year view, a tax-season PDF, spreadsheets and a backup file. No subscription, no ads.
+
+Q: Where are my lots and sales kept?
+A: On your phone. There is no account and no sign-in, and your plans, lots and sales are never uploaded. With Pro you can save a backup file and restore it on a new phone.
+
+## ESPP and RSU cost basis calculator
+
+Page: https://lonexa.ai/vest-ledger/espp-rsu-cost-basis-calculator/
+
+Your broker’s 1099-B often shows a basis that leaves out what you already paid tax on as pay. For ESPP shares that is the usual case; for RSUs it depends on the broker. Enter one sale to see the corrected basis, the Form 8949 adjustment and your real gain or loss.
+
+Q: Does a too-low basis on my 1099-B mean my broker made a mistake?
+A: Usually not. For shares you bought through an ESPP, IRS instructions tell brokers not to add the income taxed as pay to the basis they report. Correcting it on Form 8949 is your job.
+
+Q: Does the basis on my 1099-B always need fixing for RSU shares?
+A: No. Compare box 1e with the value of the shares on the day they vested. If it already shows about that much, there is nothing to adjust. If it shows $0 or a lower figure, the difference is the adjustment. If the box is blank, the corrected basis goes in column (e) of Form 8949.
+
+Q: Do I need the adjustment if I sold ESPP shares at a loss?
+A: Sometimes. In a disqualifying sale, the discount at purchase is still taxed as pay, so your basis goes up and your capital loss is bigger. In a qualifying sale at a loss, nothing is taxed as pay and the price you paid is your basis.
+
+Q: What if my W-2 doesn’t include the ESPP income?
+A: You still have to report it. Publication 525 (2025 edition) says to enter stock option income that isn’t already in your wages on Schedule 1 (Form 1040), line 8k.
+
+Q: Does this page save what I type?
+A: No. The sums run in your browser. Nothing is sent or stored, and the numbers are gone when you close the page.
+
+## Form 3922, box by box
+
+Page: https://lonexa.ai/vest-ledger/form-3922/
+
+Form 3922 arrived because you bought shares through your employer’s stock purchase plan (ESPP) and the company has recorded their first transfer, for example into your brokerage account. If you bought but did not sell, you report nothing from it that year: keep the form, because its numbers set your cost basis when you do sell.
+
+Q: Do I send Form 3922 in with my tax return?
+A: No. The employee copy says to keep it for your records. The IRS gets its own copy from the company. You need its numbers when you sell.
+
+Q: Which box on Form 3922 is my cost basis?
+A: None of them alone. Start with box 5, the price you paid, and add the amount per share that is taxed as pay when you sell. In a disqualifying sale that usually brings you to box 4. Then multiply by the shares you sold.
+
+Q: I bought and sold in the same year. What then?
+A: Report the sale on that year’s return. Selling that soon is a disqualifying sale, so the pay part is box 4 minus box 5 for each share you sold, even if the price fell after you bought.
+
+Q: Why did I get more than one Form 3922?
+A: The company files one for each transfer of shares, so several purchases in a year can mean several forms. Work out each purchase separately, because the dates and prices differ.
+
+Q: Is Form 3921 the same thing?
+A: No. Form 3921 is a different form, for incentive stock options.
+
+## Where to enter the basis in tax software
+
+Page: https://lonexa.ai/vest-ledger/espp-rsu-cost-basis-turbotax/
+
+Enter the 1099-B exactly as printed. Then find the screen that says the basis is incorrect or missing, and type the corrected basis there. If you skip that screen, money already taxed as pay can be taxed again.
+
+Q: Can I just change the cost basis on the 1099-B screen?
+A: Not if your 1099-B says the basis was reported to the IRS. Enter box 1e as printed, then give the corrected basis on the next screen. That keeps your return matching what the broker sent and puts the difference in column (g).
+
+Q: What if I already filed without the adjustment?
+A: You may have paid tax twice on the same money. You can correct a filed return with Form 1040-X. The IRS page on amended returns explains how and by when.
+
+Q: Do I need the adjustment if the shares were sold the day they vested?
+A: Check box 1e. If it already shows about the value at vest, no. If it shows zero or less than that value, yes. If it is blank, enter the corrected basis yourself. With the right basis, a same-day sale usually leaves a small gain or loss, often just the fees.
+
+Q: Does Form 3922 go on my tax return?
+A: No. Keep it. It has the dates and prices you need to work out the basis when you sell.
+
+## Adjusted basis at E*TRADE, Fidelity and Schwab
+
+Page: https://lonexa.ai/vest-ledger/adjusted-cost-basis-etrade-fidelity-schwab/
+
+For ESPP shares, the basis on your 1099-B is usually too low, and the corrected one is on a separate page or left for you to work out. For RSUs, it depends on the broker: some forms are already right, and adjusting them again counts the same money twice.
+
+Q: Why doesn’t the 1099-B just show the right number?
+A: For ESPP shares, Fidelity and Schwab both say IRS rules keep the part taxed as pay out of the basis on the 1099-B. That is why a second document, or your own sum, is needed.
+
+Q: Does the supplement go to the IRS?
+A: It is information for you. The figures reach the IRS when you put the adjustment on Form 8949. Keep the supplement with your tax records.
+
+Q: The supplement and my W-2 don’t agree. Which is right?
+A: Ask your employer’s payroll or stock plan team before you file. E*TRADE says its figures come from your employer and that checking them against your W-2 is up to you.
+
+Q: I moved my shares to another broker. What now?
+A: The new broker may not know what was taxed as pay. Use the records from the plan account: Form 3922 for an ESPP, or the vest confirmation for RSUs.
+
+## RSU tracker apps compared
+
+Page: https://lonexa.ai/vest-ledger/best-rsu-tracker-app/
+
+iPhone, RSUs only: Vestward does the most for 99 cents. iPhone with an ESPP too: RSU Tracker. Android, to see what is about to vest: RSU Calculator, free with ads. Android, to fix the cost basis when you sell: ours. Everything beside a retirement plan, on a computer: GlidePath Money.
+
+Q: Is there a free RSU tracker app?
+A: Yes. RSU Calculator on Android is free with ads. RSU Tracker on iPhone is free for two grants. Ours on Android, ESPP, RSU Tax Basis Calculator, is free for one plan with no limit on lots.
+
+Q: Which app tracks both ESPP and RSUs?
+A: RSU Tracker on iPhone, GlidePath Money on a computer, and our app on Android. In ours, keeping an ESPP and an RSU plan side by side needs the one-time $9.99 Pro purchase.
+
+Q: Can I track RSUs in a spreadsheet?
+A: Yes. Keep the vest date, the value per share that day, the shares you kept and each sale. An app mostly saves you the ESPP date rules and the Form 8949 arithmetic.
+
+# Work Months
+
+Work Months is an Android-only app for people working while on SSDI or SSI that estimates whether each paycheck uses a trial work month or goes over the SGA earnings limit; it’s free, with an optional one-time $4.99 Pro, and it doesn’t report your wages to Social Security or decide your case.
+
+Google Play: https://play.google.com/store/apps/details?id=ai.lonexa.workmonths
+Page: https://lonexa.ai/work-months/
+
+Disclaimer: Work Months is not a government app. It is not affiliated with, endorsed by or acting for the Social Security Administration (SSA) or any government agency, and it sends nothing to SSA. Every result is an estimate; SSA makes the decision.
+
+Q: What counts as a trial work month in 2027?
+A: Social Security says a month counts toward the SSDI trial work period if your gross pay from a job, or your net earnings from self-employment (after business expenses), is over $1,270 in 2027 ($1,210 in 2026), or if you work more than 80 hours in your business. You have 9 trial work months inside any rolling 60 months (ssa.gov/oact/cola/twp.html, the Red Book and POMS DI 13010.060). Work Months checks every month against its own year's amount.
+
+Q: What is the SSDI earnings limit (SGA) for 2027?
+A: Substantial gainful activity (SGA) is $1,770 a month in 2027, or $2,950 a month if you are statutorily blind. In 2026 it was $1,690 and $2,830 (SSA 2027 COLA fact sheet). Work Months shows whether each month is over that line and what stage of the work rules you are in.
+
+Q: How does Work Months estimate my SSI check?
+A: It follows SSA's published steps: $20 of income is not counted, then the first $65 of wages and half of the rest are not counted, and what is left comes off the federal rate ($1,029 for an individual in 2027). It shows every step, and which later month's check the pay changes. It is an estimate for one person in their own household with no state supplement; SSA decides the real amount.
+
+Q: How much does Work Months cost?
+A: It is free to download, and the answer is free: unlimited paychecks, the verdict for every month, the 60-month grid and the SSI estimate. Work Months Pro costs US$4.99 once and adds work-expense deductions (IRWE, blind work expenses, subsidies), more than one employer, a PDF chart for a benefits counselor, CSV export and a backup file. No subscription, no ads.
+
+Q: Is Work Months from Social Security?
+A: No. It is an independent app from Lonexa LLC. It is not from or approved by the Social Security Administration, it does not report your wages to SSA, and every verdict says "Estimate, SSA decides." It is your own record to take to a benefits counselor or an SSA appointment.
+
+## 2026 and 2027 work limits
+
+Page: https://lonexa.ai/work-months/ssdi-2027-work-limits/
+
+Social Security’s earnings limits for people working on disability change on January 1, 2027. The SGA limit goes to $1,770 a month ($2,950 if blind), and a trial work month starts at over $1,270 (SSA 2027 COLA fact sheet). This page puts 2026 and 2027 side by side, links each number to the ssa.gov page it comes from, and says in plain words what each limit does.
+
+Q: What is the SGA limit for 2027?
+A: Substantial gainful activity (SGA) is $1,770 a month in 2027 for people who are not blind, up from $1,690 in 2026. For people who are statutorily blind it is $2,950 a month in 2027, up from $2,830 (SSA, 2027 COLA fact sheet, ssa.gov/cola/factsheets/2027.html).
+
+Q: How much can I earn in a trial work month in 2027?
+A: Any month with gross pay from a job over $1,270 in 2027 ($1,210 in 2026) counts as a trial work month. If you are self-employed, a month counts when your net earnings, after business expenses, are over that amount, or when you work more than 80 hours in the business. The trial work period ends after 9 such months inside a rolling 60 months. It applies to SSDI, not SSI (ssa.gov/oact/cola/twp.html; Red Book, Trial Work Period; POMS DI 13010.060).
+
+Q: How much of my wages does SSI count in 2027?
+A: SSI does not count the first $65 of earnings in a month, plus half of the remaining earnings, on top of a $20 general income exclusion that is applied first to unearned income. These amounts are the same in 2026 and 2027. What SSI counts comes off the federal payment standard, which is $1,029 a month for an individual in 2027, up from $994 (Red Book, Earned Income Exclusion; SSA 2027 COLA fact sheet).
+
+Q: How do I report wages to Social Security while on disability?
+A: Many people on SSDI or SSI can report wages online with myWageReport in their my Social Security account. SSI also has the SSA Mobile Wage Reporting app and an automated phone line, and SSI wages are due by the sixth day of the month after you are paid. Either program takes reports through 1-800-772-1213 or your local office (ssa.gov/disability/reporting/wages; ssa.gov/ssi/reporting/wages).
+
+## Trial work month log
+
+Page: https://lonexa.ai/work-months/trial-work-month-log/
+
+If you get SSDI (Social Security disability), a month in 2026 counts as a trial work month when you earn more than $1,210 before taxes. In 2027, it’s more than $1,270 (ssa.gov, Trial Work Period).
+
+Q: Does the trial work period reset after 5 years?
+A: Not by itself. Until you have used nine months, older ones drop off your count as they pass out of the 60-month window. Once nine fall inside one window, the trial work period is over, and you get only one during the same period of disability. You can get a new one if you later become entitled to disability benefits again, or after the first 24 months of payments when benefits are restarted through expedited reinstatement (SSA manual, DI 13010.035).
+
+Q: What happens after the 9-month trial work period?
+A: A 36-month re-entitlement period starts the next month. You are paid for months below the substantial gainful activity (SGA) level, and payment stops for months over it. The first time you go over, you are still paid for that month and the next two (Red Book). SGA is $1,690 a month in 2026 and $1,770 in 2027, or $2,830 and $2,950 if you are blind (SSA fact sheet).
+
+Q: When does a trial work period start?
+A: With your first month of work that counts, but never before the first month you are entitled to SSDI or the month you applied, whichever is later (Red Book).
+
+Q: Is there a trial work period for SSI?
+A: No. It applies to disability benefits based on a work record, such as SSDI, and not to SSI (ssa.gov). SSI counts wages in its own way; see the 2026 and 2027 work limits.
+
+# Trainee Hours
+
+Trainee Hours is an Android-only app for BCBA trainees that logs fieldwork and supervision hours and checks each month against the BACB’s 2022 and 2027 rules; it’s free for one supervisor, with an optional one-time $9.99 Pro, and it doesn’t replace the BACB’s official forms or send anything to the board.
+
+Google Play: https://play.google.com/store/apps/details?id=ai.lonexa.traineehours
+Page: https://lonexa.ai/trainee-hours/
+
+Disclaimer: Trainee Hours is not affiliated with, endorsed by or sponsored by the Behavior Analyst Certification Board (BACB). BCBA and BACB are the BACB’s marks, used here only to say which requirements the app checks.
+
+Q: What changes in the 2027 BACB fieldwork requirements?
+A: From January 1, 2027 the monthly cap rises from 130 to 160 hours, concentrated supervised fieldwork needs 7.5% supervision instead of 10%, and observation becomes 60 minutes a month (90 for concentrated) instead of one observation. The totals stay at 2,000 supervised or 1,500 concentrated hours within five years. Trainee Hours checks each month against both sets of numbers and links to the BACB documents they come from.
+
+Q: Which rules should I track, 2022 or 2027?
+A: The rules that apply depend on when you apply for the exam. If you apply on or after January 1, 2027, every month has to meet the 2027 rules, including months you logged earlier. Trainee Hours shows both verdicts for every month, side by side.
+
+Q: Does it fill in the Monthly Fieldwork Verification Form?
+A: With Pro, it makes printable sheets in the layout of the BACB's 2022 and 2027 monthly verification forms, one per supervisor, plus the final summary. They are worksheets, not the official forms: the BACB accepts only its current forms from bacb.com, so you copy the figures across and sign there.
+
+Q: Does Trainee Hours decide whether my hours count?
+A: No. It checks your logged sessions against the BACB's published numbers and says which ones a month meets. Your supervisor signs the forms and the BACB decides what counts. Where the BACB has not published a 2027 rule yet, the app says so rather than guess.
+
+Q: How much does Trainee Hours cost?
+A: It is free to download, and logging, both monthly checks and progress toward 2,000 or 1,500 hours are free. Trainee Hours Pro is a one-time US$9.99 in-app purchase that adds the printable sheets, CSV export and more than one supervisor. No subscription, no ads.
+
+Q: Is it affiliated with the BACB?
+A: No. Trainee Hours is an independent app from Lonexa LLC. It is not affiliated with, endorsed by or sponsored by the Behavior Analyst Certification Board.
+
+## 2022 and 2027 BACB fieldwork rules
+
+Page: https://lonexa.ai/trainee-hours/bacb-2027-fieldwork-rules/
+
+New BCBA fieldwork requirements took effect on January 1, 2027 (BACB Transition Guidance, p. 1). The monthly hour cap goes up, concentrated supervision goes down, and observation is counted in minutes instead of visits. This page puts the two rule sets side by side, links each number to the BACB page it comes from, and is plain about the one rule the BACB hasn’t settled yet.
+
+Q: Do the 2022 or the 2027 BACB fieldwork rules apply to me?
+A: It depends on when you apply, not on when you accrued the hours. The BACB says all supervised fieldwork must meet the requirements in place when you submit your certification application, and that if you do not apply and meet the current requirements before January 1, 2027, you must meet the new ones (BACB, Guidance for Meeting the BCBA Requirements During the 2027 Transition, pp. 1-2).
+
+Q: Does a month get split at January 1, 2027?
+A: No. The supervisory period is one calendar month (BCBA Handbook, p. 14), and January 1 is the first day of a month, so December 2026 and January 2027 are two separate months, each checked on its own. Which rule set a month is judged by depends on when you apply, so if you apply in 2027 your December 2026 month must meet the 2027 numbers too.
+
+Q: How many supervisor contacts are required under the 2027 rules?
+A: None. The BACB's March 2022 newsletter, which introduced the 2027 requirements, says the number of contacts per supervisory period requirement will be eliminated (p. 4), and the 2027 requirement tables list no contact minimum. If you apply under the 2022 requirements you still need 4 contacts a month, or 6 for concentrated (BCBA Handbook, p. 20).
+
+## Supervision percentage calculator
+
+Page: https://lonexa.ai/trainee-hours/supervision-percentage-calculator/
+
+Type one month’s hours to see what share was supervised, whether it reaches the 2022 and 2027 minimums, and how much more you need.
+
+Q: What percentage of BCBA fieldwork hours must be supervised?
+A: Each month, 5% for supervised fieldwork. For concentrated supervised fieldwork it is 10% under the 2022 requirements (BCBA Handbook, p. 19) and 7.5% under the 2027 requirements (2027 BCBA Requirements, p. 2).
+
+Q: How do I calculate my supervision percentage?
+A: Divide supervised hours by total fieldwork hours, then multiply by 100. The total is independent plus supervised hours (BCBA Handbook, p. 19). With 95 independent and 5 supervised hours, that is 5 ÷ 100, or 5%.
+
+Q: Which requirements apply to me, 2022 or 2027?
+A: The ones in place when you apply, whenever you did the hours. If you haven't applied yet, it is the 2027 set. The 2022 set applies only if you submitted your application before January 1, 2027 (BACB transition guidance, pp. 1–2).
+
+Q: Does time my supervisor spends observing me count as supervised hours?
+A: Only if they give you feedback in real time. If they watch a recording on their own and send feedback later, it can count as your observation, but not as supervised hours (BCBA Handbook, p. 20).
+
+## BCBA fieldwork log
+
+Page: https://lonexa.ai/trainee-hours/fieldwork-log/
+
+A free log for supervised and independent hours. Download the Excel tracker for your whole fieldwork, or print a one-page log for one month. You can also fill the log in here and the totals add themselves.
+
+Q: Is this an official BACB form?
+A: No. It is an unofficial personal log. The BACB lets supervisors and trainees make their own system for ongoing records (BCBA Handbook, p. 21), and this can be part of yours. It does not replace the Monthly or Final Fieldwork Verification Form. The BACB accepts only its own current versions of those (p. 22).
+
+Q: Does the BACB have its own fieldwork tracker?
+A: Not one you can download now. The BACB used to offer a spreadsheet, called the Experience Tracker and later the Fieldwork Tracker. On December 25, 2026 we couldn't find it on bacb.com. Copies on other sites were made before the 2027 rules. The BACB says you and your supervisor can make your own system (BACB, Documenting Fieldwork). If you're audited, you fill in the audit log the BACB gives you, not your own spreadsheet (BACB, Fieldwork Audit Process).
+
+Q: What does a BCBA fieldwork log need to include?
+A: For every session: the date, start time, end time, fieldwork type and whether the activity was restricted or unrestricted. Independent hours also need the supervisor's name. Supervised hours need individual or group, plus a short summary of the supervision. Observations need their own start and end times, the setting name and the supervisor's name (BCBA Handbook, p. 21). This log has a place for each one.
+
+Q: Do I follow the 2022 or the 2027 requirements?
+A: It depends on when you apply, not when you did the hours. If you apply on or after January 1, 2027, every month must meet the 2027 requirements, including months you logged earlier. The 2022 ones apply only if you submitted your application before that date (BACB transition guidance, pp. 1–2).
+
+Q: Does being observed with a client count as supervised time?
+A: Only if your supervisor gives you feedback in real time. Then it can count as an observation, a contact and supervised hours together. If they only watch, or give feedback later, mark the session independent and still fill in the observation times (BCBA Handbook, p. 20; BACB, Documenting Fieldwork).
+
+Q: Is there an app that does this?
+A: Trainee Hours is our Android app for the same job. You log each session on your phone, and it checks every month against the 2022 and 2027 numbers and says what is still missing. It's free to install, with no session limit. An optional Pro unlock, US$9.99 once, adds printable monthly and final sheets, CSV export and more than one supervisor. There is no iPhone version.
+
+## Monthly Fieldwork Verification Form
+
+Page: https://lonexa.ai/trainee-hours/monthly-fieldwork-verification-form/
+
+You and your supervisor complete one form for each month of fieldwork. Both of you sign it by the last day of the next month. Keep it, and don’t send it to the BACB unless they ask.
+
+Q: Who signs when I have multiple supervisors?
+A: At one organization, only the responsible supervisor is named on the monthly form and signs it, along with you. That person must be identified in your supervision contract. The final form is different: it lists everyone there who supervised you, but the responsible supervisor is still the only supervisor who signs.
+
+Q: Can we sign the form electronically?
+A: Yes. The BACB accepts electronic signatures, including Adobe Fill & Sign, DocuSign and an image of your signature, as long as the right person signs. It also accepts handwritten signatures on scanned forms.
+
+Q: How do I fix a mistake on a signed form?
+A: Within one calendar month of the supervisory period, make a new form and have everyone sign again. After that, you and your supervisor can correct the original, and everyone involved initials the changes. Your records need to support the correction.
+
+Q: I only filled in 2022 forms, but I’ll apply in 2027. What now?
+A: Complete both versions from here on. The BACB says an application under the 2027 rules needs 2027 monthly forms. In the documents we read, it doesn’t explain how to redo a month whose signing date has passed, so ask the BACB before you count on those hours.
+
+Q: Do I need a new form if my supervisor changes?
+A: Yes, if they supervise you on their own: the individual form is one per supervisor. At one organization with several supervisors, you complete one form for the organization, signed by the responsible supervisor.
+
+Q: What is the difference between the monthly and the final form?
+A: The monthly form covers one month and stays in your records. The final form adds up all the months under one supervisor or organization, and it is the one you submit when you apply. Unlike the monthly form, it has no signing deadline.
+
+## BCBA fieldwork trackers compared
+
+Page: https://lonexa.ai/trainee-hours/best-bcba-fieldwork-tracker/
+
+If your supervisor will log in and review your hours, use Ripley or FieldworkABA. Both track hours free and charge monthly for filled-in verification forms. If you want records on your own phone with no account or subscription, that is what our Trainee Hours is for.
+
+Q: What is the best free BCBA fieldwork tracker?
+A: Ripley and FieldworkABA both have free plans on the web, and Trainee Hours is free on Android. Pick Ripley or FieldworkABA if your supervisor will log in, and Trainee Hours if you want no account and a check against both rule sets.
+
+Q: Which fieldwork trackers support the 2027 BACB requirements?
+A: Ripley, FieldworkABA and Trainee Hours all say they do. Trainee Hours shows the 2022 and 2027 result for each month side by side.
+
+Q: Can I switch trackers partway through?
+A: Yes. Your signed monthly forms are the record that matters, so keep those. FieldworkABA says it can help move records from an older tracker. In Trainee Hours you would enter past sessions yourself.
+
+# Lemon Law & Car Repair Tracker
+
+Lemon Law & Car Repair Tracker is an Android-only app for owners of a new car that keeps going back to the dealer that counts repair attempts for each defect and days in the shop beside the state’s lemon law numbers; it’s free for one car, with an optional one-time $6.99 Pro, and it doesn’t give legal advice.
+
+Called Repair Count on the phone.
+Google Play: https://play.google.com/store/apps/details?id=ai.lonexa.repaircount
+Page: https://lonexa.ai/repair-count/
+
+Disclaimer: Repair Count is not a government app and does not represent any state, attorney general or government agency. It is not affiliated with or endorsed by them, and it is not legal advice.
+
+Q: How many repair attempts does a lemon law need?
+A: It depends on the state. Many use three or four visits for the same defect, and some use a lower number for a dangerous one. The app shows your state's number beside your own count, with a link to the official page it came from.
+
+Q: How do I count days in the shop for a lemon law?
+A: The app counts from drop-off through pick-up, both days included, unless your state says otherwise. Some states count business days instead of calendar days, and it follows the state you pick. A day shared by two visits counts once.
+
+Q: What should I keep from each repair visit?
+A: Ask for a copy of the repair order every time, with the dates and the mileage in and out, and your own words for the problem. The app has a place for each of those, and Pro can keep a photo of the paper.
+
+Q: Can the app tell me if my car is a lemon?
+A: No. It is not a government app, not a law firm and not legal advice. It keeps a record and counts what you type in. Only your state's program, an arbitrator or a lawyer can say whether a law covers your car.
+
+Q: Does it work for a used car?
+A: You can log a used car and its visits and days are counted, but without state numbers. The numbers in the app are for cars, trucks and vans bought new.
+
+Q: How much does Lemon Law & Car Repair Tracker cost?
+A: It is free to download, and the free version covers one car with unlimited visits. Pro is optional and costs US$6.99 once: the PDF packet, photos of repair orders, reminders, more cars, a spreadsheet and a backup file. No subscription, no ads.
+
+Q: Who sees my repair record?
+A: Nobody but you, unless you share it. There is no sign-up, the record stays on your phone, and the app sends nothing to dealers, manufacturers or law firms.
+
+## Lemon law by state
+
+Page: https://lonexa.ai/repair-count/lemon-law-by-state/
+
+For a new car, most states look for 3 or 4 repairs of the same defect, or about 30 days in the shop, early in the car’s life. 18 of the 47 places below use a lower number when the defect is dangerous.
+
+Q: How many repairs before a car is a lemon?
+A: Usually three or four for the same defect, depending on the state. Some states use one or two for a dangerous defect, or for brakes or steering. A few also have a number for all defects together. Reaching the number doesn’t settle it: the state’s program, an arbitrator or a lawyer decides.
+
+Q: Is there a 30-day lemon law?
+A: Not in the sense of 30 days to return a car. In these laws, 30 is most often the number of days a new car has been in the shop for repairs, added up over all its visits.
+
+Q: Do the days have to be in a row?
+A: No. The states add up separate visits. In Kentucky, Mississippi and Missouri the days must be for the same defect.
+
+Q: Does the lemon law cover used cars?
+A: The numbers here are only for vehicles bought new. Some states have a separate law for used cars with different numbers, and others don’t. Ask your state attorney general’s consumer office.
+
+Q: What if the dealer says it couldn’t find the problem?
+A: Ask for a repair order anyway, with your description of the problem and the dates. Without one, it’s hard to show the visit happened. Whether that visit counts as a repair is a question for your state’s program or a lawyer.
+
+## Count your car’s days in the shop
+
+Page: https://lonexa.ai/repair-count/dealership-has-had-my-car-for-a-month/
+
+If you bought the car new and it is there for a warranty repair, a month can matter. Many state lemon laws count the days a new car is out of service, and the most common number is 30. Find your state’s number, count your days, and get the dates in writing.
+
+Q: Do the days have to be in a row?
+A: Usually not. Most state pages count a total, so two weeks in March and three weeks in May add up. Kentucky, Mississippi and Missouri count only days for the same defect.
+
+Q: Do weekends count?
+A: It depends on the state. Where the number is in calendar days, weekends and holidays count. Where it is in business days they usually don’t, so 30 business days is about six weeks. Indiana counts Saturdays.
+
+Q: The dealer has had my car for 3 weeks. Is that enough?
+A: In most states, not yet. Three full weeks is 21 calendar days, or 15 business days if there is no holiday. Of the numbers on this page, only Maine, Massachusetts and Mississippi are that low.
+
+Q: What about 2 months?
+A: Two months without a break is past the day number of every state in our table, if the days fall inside the state’s time and mileage limits. Texas leaves out days when you had a comparable loaner.
+
+Q: Does this work for a used car?
+A: These numbers are for cars, trucks and vans bought new. Some states have a separate used-car law, so ask your state’s consumer office.
+
+## Lemon law numbers by state
+
+Page: https://lonexa.ai/repair-count/sources/
+
+The official page behind each state’s repair and day counts.

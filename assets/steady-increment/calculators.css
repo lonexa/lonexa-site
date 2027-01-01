@@ -42,6 +42,7 @@
   font: 500 0.6875rem/1 var(--mono); background: var(--brass-fill); color: var(--ink); border-radius: 2px;
 }
 .calc-page td { font-variant-numeric: tabular-nums; }
+#warm-rows td:last-child { text-align: left; }
 @media (max-width: 480px) { .calc-page .table-wrap th, .calc-page .table-wrap td { padding-block: 0.45rem; } }
 
 /* The bar weight pages (tables filled by scripts/steady-increment-bar-weights.mjs). */
