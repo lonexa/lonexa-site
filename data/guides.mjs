@@ -49,7 +49,7 @@ export const TOPICS = [
       ['/booth-log/guides/how-much-booth-fee-is-too-much/', 'How much booth fee is too much?', 'The most to pay at the sales you expect.'],
       ['/booth-log/guides/craft-fair-profit-per-hour/', 'Craft fair profit per hour', 'Which hours to count, with a worked example.'],
       ['/booth-log/guides/how-much-can-you-make-at-a-craft-fair/', 'How much can you make at a craft fair?', 'What you keep at each level of sales.'],
-      ['/booth-log/guides/craft-fair-mileage/', 'Craft show mileage', 'The 2026 IRS rates and what the drive costs you.'],
+      ['/booth-log/guides/craft-fair-mileage/', 'Craft show mileage', 'The 2027 and 2026 IRS rates and what the drive costs you.'],
       ['/booth-log/guides/how-much-inventory-to-bring-to-a-craft-show/', 'How much inventory to bring', 'Plan your stock from the sales you want.'],
       ['/booth-log/guides/how-to-track-sales-at-a-craft-fair/', 'How to track sales at a craft fair', 'Paper, spreadsheet or phone, and what to write down.'],
     ],

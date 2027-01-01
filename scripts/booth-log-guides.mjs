@@ -105,6 +105,7 @@ const val = (calc, args, field) => get(CALCS[calc](args), field);
 
 const money = (cents) => formatCents(cents);
 const IRS = IRS_RATE.cents;
+const EARLIER_RATES = IRS_RATE.earlier.map((r) => `${r.cents}&cent; for ${r.dates.replace(' 2026', '')}`).join(', ');
 
 /** A show as the pages describe it. All money in cents, hours in minutes. */
 const show = (o) => ({ boothFeeCents: 0, miles: 0, centsPerMile: IRS, otherTravelCents: 0, materialsPct: 30, minutes: 480, salesCents: 0, avgPriceCents: 0, ...o });
@@ -361,7 +362,7 @@ ${guides}
     <h2>Sources</h2>
     <ul>
       <li>The arithmetic: Craft Vendor Sales Tracker&rsquo;s own code (settle-up, net per hour and break-even), copied unchanged.</li>
-      <li>Mileage rate: <a href="${IRS_RATE.url}">IRS standard mileage rates</a>, ${IRS_RATE.earlierCents}&cent; a mile from ${IRS_RATE.earlierFrom} and ${IRS_RATE.cents}&cent; from ${IRS_RATE.from}.</li>
+      <li>Mileage rate: <a href="${IRS_RATE.url}">IRS standard mileage rates</a>, ${IRS_RATE.cents}&cent; a mile from ${IRS_RATE.from}. In 2026: ${EARLIER_RATES}.</li>
     </ul>`;
   return {
     dir,
@@ -587,16 +588,20 @@ function mileagePage() {
   const dir = `${BASE}${SLUGS.mileage}/`;
   const rows = MILES.map((m) => [
     String(m),
-    n('worthIt', show({ miles: m, centsPerMile: IRS_RATE.earlierCents }), 'travelCents'),
-    n('worthIt', show({ miles: m, centsPerMile: IRS_RATE.cents }), 'travelCents'),
+    n('worthIt', show({ miles: m }), 'travelCents'),
+    ...IRS_RATE.earlier.map((r) => n('worthIt', show({ miles: m, centsPerMile: r.cents }), 'travelCents')),
   ]);
   const near = show({ name: 'Nearby show', salesCents: 50000, boothFeeCents: 10000, miles: 30, materialsPct: 30, minutes: 480 });
   const far = show({ name: 'Far show', salesCents: 50000, boothFeeCents: 10000, miles: 260, materialsPct: 30, minutes: 480 });
   const farTime = show({ ...far, name: 'Far show, drive counted', minutes: 480 + 240 });
   const faq = [
     {
-      q: 'What is the IRS mileage rate for 2026?',
-      a: `For business driving it is ${IRS_RATE.earlierCents} cents a mile from ${IRS_RATE.earlierFrom}, raised to ${IRS_RATE.cents} cents a mile from ${IRS_RATE.from} because of fuel prices. The IRS publishes it on its standard mileage rates page.`,
+      q: 'What is the IRS mileage rate for 2027?',
+      a: `For business driving it is ${IRS_RATE.cents} cents a mile from ${IRS_RATE.from}. The IRS publishes it on its standard mileage rates page.`,
+    },
+    {
+      q: 'Which rate do I use on my 2026 tax return?',
+      a: 'The one for the day you drove, not the day you file: 72.5 cents a mile for January to June 2026, and 76 cents for July to December 2026.',
     },
     {
       q: 'How do I count mileage for a craft show?',
@@ -615,8 +620,8 @@ function mileagePage() {
 ${answer(`<strong>Short answer:</strong> miles there and back &times; ${IRS_RATE.cents}&cent; (the IRS business rate from ${IRS_RATE.from}) is a fair cost for the drive. A 100-mile round trip is ${n('worthIt', show({ miles: 100 }), 'travelCents')} before tolls or parking, and it comes straight off the show&rsquo;s profit like the booth fee does.`)}
 
     <h2>What the drive costs</h2>
-    <p>Round-trip miles at the two 2026 IRS business rates (<a href="${IRS_RATE.url}">IRS standard mileage rates</a>):</p>
-    ${table(['Miles, there and back', `${IRS_RATE.earlierCents}&cent; (from ${IRS_RATE.earlierFrom})`, `${IRS_RATE.cents}&cent; (from ${IRS_RATE.from})`], rows)}
+    <p>Round-trip miles at the IRS business rate (<a href="${IRS_RATE.url}">IRS standard mileage rates</a>). The 2026 columns are for your 2026 tax return:</p>
+    ${table(['Miles, there and back', `${IRS_RATE.cents}&cent; (from ${IRS_RATE.from})`, ...IRS_RATE.earlier.map((r) => `${r.cents}&cent; (${r.dates})`)], rows)}
 
     <h2>What it does to the show</h2>
     <p>Two shows with the same sales (${money(near.salesCents)}) and the same ${money(near.boothFeeCents)} booth fee. One is ${near.miles} miles there and back, the other ${far.miles}.</p>
@@ -629,13 +634,13 @@ ${answer(`<strong>Short answer:</strong> miles there and back &times; ${IRS_RATE
 ${calculator(far, 'Starts with the far show. ')}`;
   return {
     dir,
-    title: `Craft show mileage: the 2026 IRS rate (${IRS_RATE.cents}¢) and your profit`,
-    description: `Craft show mileage at the 2026 IRS rate: ${IRS_RATE.earlierCents}¢ a mile, then ${IRS_RATE.cents}¢ from July. What the drive costs and how it changes a show's profit per hour.`,
+    title: `Craft show mileage: the 2027 IRS rate (${IRS_RATE.cents}¢) and your profit`,
+    description: `Craft show mileage at the 2027 IRS rate, ${IRS_RATE.cents}¢ a mile, and both 2026 rates. What the drive costs and how it changes a show's profit per hour.`,
     h1: 'Craft show mileage: what the drive really costs',
     body,
     faq,
     linkText: 'Craft show mileage',
-    blurb: `the drive at the 2026 IRS rate of ${IRS_RATE.cents}¢ a mile`,
+    blurb: `the drive at the 2027 IRS rate of ${IRS_RATE.cents}¢ a mile`,
   };
 }
 

@@ -157,7 +157,7 @@ describe('the calculator gives the app’s answer', () => {
     for (const salesCents of [0, 9999, 31000, 48000, 123456])
       for (const boothFeeCents of [0, 4000, 17550])
         for (const miles of [0, 7, 42, 333])
-          for (const centsPerMile of [72.5, 76])
+          for (const centsPerMile of [72.5, 76, 76.5])
             for (const materialsPct of [0, 15, 30, 63])
               for (const minutes of [0, 45, 480, 1261])
                 for (const avgPriceCents of [0, 1799]) {
@@ -165,14 +165,14 @@ describe('the calculator gives the app’s answer', () => {
                   assert.deepEqual(calc.worthIt(v), reference(v), JSON.stringify(v));
                   n++;
                 }
-    assert.equal(n, 3840);
+    assert.equal(n, 5760);
   });
 
   it('maxBoothFee is the exact boundary by the app’s settleShow', () => {
     for (const salesCents of [10000, 40000, 60000, 90000, 250000])
       for (const target of [0, 1500, 2000, 3000, 9000])
         for (const minutes of [240, 540]) {
-          const s = { salesCents, miles: 60, centsPerMile: 76, otherTravelCents: 0, materialsPct: 30, minutes, avgPriceCents: 0 };
+          const s = { salesCents, miles: 60, centsPerMile: 76.5, otherTravelCents: 0, materialsPct: 30, minutes, avgPriceCents: 0 };
           assert.ok(isMaxFee(s, target, calc.maxBoothFee(s, target)), JSON.stringify({ s, target }));
         }
   });
@@ -196,20 +196,20 @@ describe('the calculator gives the app’s answer', () => {
 });
 
 describe('the break-even calculator', () => {
-  const v = { boothFeeCents: 15000, travelCents: 3040, priceCents: 2500, costCents: 750, cardMilliPct: 2600, cardFixedCents: 15 };
+  const v = { boothFeeCents: 15000, travelCents: 3060, priceCents: 2500, costCents: 750, cardMilliPct: 2600, cardFixedCents: 15 };
   const raw = Object.fromEntries(be.FIELDS.map(([name, , value]) => [name, value]));
 
-  it('hand-worked: $180.40 to cover, $25 items at $7.50, 2.6% + 15¢', () => {
-    // Fee 65¢ + 15¢ = 80¢; keeps $16.70; 180.40 / 16.70 = 10.8, so 11 items; 11 x 16.70 - 180.40 = 3.30.
-    assert.deepEqual(be.itemsToBreakEven(v).card, { feeCents: 80, keepsCents: 1670, items: 11, salesCents: 27500, leftOverCents: 330 });
+  it('hand-worked: $180.60 to cover, $25 items at $7.50, 2.6% + 15¢', () => {
+    // Fee 65¢ + 15¢ = 80¢; keeps $16.70; 180.60 / 16.70 = 10.8, so 11 items; 11 x 16.70 - 180.60 = 3.10.
+    assert.deepEqual(be.itemsToBreakEven(v).card, { feeCents: 80, keepsCents: 1670, items: 11, salesCents: 27500, leftOverCents: 310 });
     assert.deepEqual(be.readForm(raw).values, v, 'the form starts with this show');
     const d = be.describe(v);
     assert.equal(d.head + d.tail, '11 items to break even: $275.00 in sales.');
-    assert.match(d.notes[0], /\$3\.30 ahead/);
+    assert.match(d.notes[0], /\$3\.10 ahead/);
   });
 
   it('hand-worked: a $5 item, where the card fee adds items', () => {
-    // Fee 13¢ + 15¢ = 28¢; keeps $3.22; 180.40 / 3.22 = 56.02, so 57. Cash: 180.40 / 3.50 = 51.5, so 52.
+    // Fee 13¢ + 15¢ = 28¢; keeps $3.22; 180.60 / 3.22 = 56.09, so 57. Cash: 180.60 / 3.50 = 51.6, so 52.
     const r = be.itemsToBreakEven({ ...v, priceCents: 500, costCents: 150 });
     assert.equal(r.card.items, 57);
     assert.equal(r.cash.items, 52);
@@ -218,7 +218,7 @@ describe('the break-even calculator', () => {
   it('equals the app’s breakEven across a grid, and is the first whole item that covers the costs', () => {
     let n = 0;
     for (const boothFeeCents of [0, 4000, 17550])
-      for (const travelCents of [0, 3040])
+      for (const travelCents of [0, 3060])
         for (const priceCents of [300, 1799, 2500, 12000])
           for (const costCents of [0, 150, 750, 1799])
             for (const cardMilliPct of [0, 2290, 2600, 3500])
@@ -240,7 +240,7 @@ describe('the break-even calculator', () => {
     assert.equal(be.describe({ ...v, costCents: 2500 }).head, 'No break-even');
     const onlyCash = be.describe({ ...v, costCents: 2450 });
     assert.equal(onlyCash.head, 'No break-even');
-    assert.match(onlyCash.notes[0], /cash, it would take 361 items/);
+    assert.match(onlyCash.notes[0], /cash, it would take 362 items/);
     assert.equal(be.describe({ ...v, boothFeeCents: 0, travelCents: 0 }).head, 'Nothing to cover');
   });
 

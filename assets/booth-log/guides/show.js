@@ -31,15 +31,20 @@ import { divideCents, formatCents, parseCents } from './domain/money.js';
 import { formatDuration, parseHoursToMinutes } from './domain/time.js';
 
 /**
- * IRS business standard mileage rate, cents per mile. 72.5 for driving from
- * 1 January 2026, raised to 76 from 1 July 2026 (Notice 2026-10, then
- * Announcement 2026-11). https://www.irs.gov/tax-professionals/standard-mileage-rates
+ * IRS business standard mileage rate, cents per mile. 76.5 for driving from
+ * 1 January 2027 (Notice 2027-2, IR-2026-155). In 2026 it was 72.5 from
+ * 1 January, then 76 from 1 July (Notice 2026-10, Announcement 2026-11); the
+ * mileage page keeps both for 2026 tax returns.
+ * https://www.irs.gov/tax-professionals/standard-mileage-rates
  */
 export const IRS_RATE = {
-  cents: 76,
-  from: '1 July 2026',
-  earlierCents: 72.5,
-  earlierFrom: '1 January 2026',
+  cents: 76.5,
+  from: '1 January 2027',
+  year: 2027,
+  earlier: [
+    { cents: 72.5, dates: 'January to June 2026' },
+    { cents: 76, dates: 'July to December 2026' },
+  ],
   url: 'https://www.irs.gov/tax-professionals/standard-mileage-rates',
 };
 

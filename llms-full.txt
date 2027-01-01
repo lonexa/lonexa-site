@@ -459,10 +459,10 @@ Page: https://lonexa.ai/booth-log/guides/
 Type in one show: sales, booth fee, miles, materials and hours. You get what the show paid you per hour after every cost, and the sales it takes just to break even.
 
 Q: How do I work out if a craft fair was worth it?
-A: Take your sales, subtract what the sold items cost you in materials, the booth fee and travel. That is the net. Divide it by every hour the show took, including setup and packing down. If that hourly figure is more than you would accept for your time, the show was worth it on money alone. In the example on this page, $480.00 in sales came to $28.64 an hour.
+A: Take your sales, subtract what the sold items cost you in materials, the booth fee and travel. That is the net. Divide it by every hour the show took, including setup and packing down. If that hourly figure is more than you would accept for your time, the show was worth it on money alone. In the example on this page, $480.00 in sales came to $28.61 an hour.
 
 Q: What counts as travel?
-A: Whatever getting there cost: fuel or a per-mile figure, tolls, parking, and a room if you stayed over. The calculator uses the IRS business rate of 76¢ a mile (for driving from 1 July 2026) as a stand-in for what driving costs; type your own if you prefer.
+A: Whatever getting there cost: fuel or a per-mile figure, tolls, parking, and a room if you stayed over. The calculator uses the IRS business rate of 76.5¢ a mile (for driving from 1 January 2027) as a stand-in for what driving costs; type your own if you prefer.
 
 Q: What should I put for materials?
 A: What the items you sold cost you to make, as a share of their price. If a $20 item takes $6 of supplies, that is 30%. Craft Vendor Sales Tracker works this out per item from the cost you enter for each product, frozen at the moment it sells.
@@ -483,7 +483,7 @@ Q: What is the break-even sales formula in dollars?
 A: Break-even sales = fixed costs ÷ (1 − materials share). For a craft show the fixed costs are the booth fee and travel, and the materials share is what your items cost to make as a share of their price.
 
 Q: Do card fees change the break-even point?
-A: Yes, and most on cheap items, because the fixed part of the fee is the same on every sale. At 2.6% + 15¢, a $5.00 item that costs $1.50 to make loses $0.28 to the fee, and covering $180.40 takes 57 card sales instead of 52 cash ones.
+A: Yes, and most on cheap items, because the fixed part of the fee is the same on every sale. At 2.6% + 15¢, a $5.00 item that costs $1.50 to make loses $0.28 to the fee, and covering $180.60 takes 57 card sales instead of 52 cash ones.
 
 Q: Does Craft Vendor Sales Tracker show break-even during the show?
 A: Yes, and it is free. While you sell, it shows how many more of your best-margin item would cover the booth fee, travel and the materials already sold, and switches to "Costs covered" once you are there.
@@ -552,7 +552,7 @@ Page: https://lonexa.ai/booth-log/guides/is-a-craft-fair-worth-it/
 How to decide before you book.
 
 Q: Are craft fairs worth it?
-A: Some are and some are not, and the takings alone will not tell you which. Work out the net (sales minus materials, booth fee and travel) and divide by every hour the show took. In the example on this page the festival took in $1,180.00 and the Saturday market $390.00, but the market paid $35.79 an hour against the festival’s $21.39.
+A: Some are and some are not, and the takings alone will not tell you which. Work out the net (sales minus materials, booth fee and travel) and divide by every hour the show took. In the example on this page the festival took in $1,180.00 and the Saturday market $390.00, but the market paid $35.77 an hour against the festival’s $21.35.
 
 Q: Can you make money at craft fairs?
 A: Yes, once sales cover the booth fee, travel and materials. Below that point you are paying to be there. The break-even guide shows how to find that point before you book.
@@ -570,7 +570,7 @@ Page: https://lonexa.ai/booth-log/guides/how-much-booth-fee-is-too-much/
 The most to pay at the sales you expect.
 
 Q: How much is too much for a craft fair booth fee?
-A: A fee is too much when it pushes the show below the hourly figure you would accept. With $600.00 in expected sales, 60 miles of driving, 30% materials and a 9h day, the most you can pay and still clear $20.00 an hour is $194.44.
+A: A fee is too much when it pushes the show below the hourly figure you would accept. With $600.00 in expected sales, 60 miles of driving, 30% materials and a 9h day, the most you can pay and still clear $20.00 an hour is $194.14.
 
 Q: How much does a booth cost at a craft fair?
 A: It varies too much from show to show for one honest number, and we have not found a survey we trust. The useful question is the other way round: given what you expect to sell, how much can you pay? The table on this page answers that.
@@ -606,7 +606,7 @@ Page: https://lonexa.ai/booth-log/guides/how-much-can-you-make-at-a-craft-fair/
 What you keep at each level of sales.
 
 Q: How much money can you make at a craft fair?
-A: What you keep is sales minus materials, booth fee and travel. With a $100.00 booth, 40 miles of driving and 30% materials, $800.00 in sales leaves $429.60, and $200.00 leaves a loss. How much you will sell depends on the show and your work, so nobody can honestly promise a figure.
+A: What you keep is sales minus materials, booth fee and travel. With a $100.00 booth, 40 miles of driving and 30% materials, $800.00 in sales leaves $429.40, and $200.00 leaves a loss. How much you will sell depends on the show and your work, so nobody can honestly promise a figure.
 
 Q: How much do vendors make at craft fairs on average?
 A: We have not found a survey of craft fair sales we would trust, so we do not quote an average. Your own past shows are the best guide: Craft Vendor Sales Tracker keeps each show’s sales, costs and net, so after a few shows you have real numbers.
@@ -618,10 +618,13 @@ A: Look at the three levers in the sum: sell more, spend less on materials per s
 
 Page: https://lonexa.ai/booth-log/guides/craft-fair-mileage/
 
-The 2026 IRS rates and what the drive costs you.
+The 2027 and 2026 IRS rates and what the drive costs you.
 
-Q: What is the IRS mileage rate for 2026?
-A: For business driving it is 72.5 cents a mile from 1 January 2026, raised to 76 cents a mile from 1 July 2026 because of fuel prices. The IRS publishes it on its standard mileage rates page.
+Q: What is the IRS mileage rate for 2027?
+A: For business driving it is 76.5 cents a mile from 1 January 2027. The IRS publishes it on its standard mileage rates page.
+
+Q: Which rate do I use on my 2026 tax return?
+A: The one for the day you drove, not the day you file: 72.5 cents a mile for January to June 2026, and 76 cents for July to December 2026.
 
 Q: How do I count mileage for a craft show?
 A: Count the whole trip, there and back, and multiply by the rate. Add tolls and parking separately. Craft Vendor Sales Tracker has one travel line per show; put the total there and it comes out of the net with the booth fee.
