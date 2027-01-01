@@ -1080,6 +1080,27 @@ A: Reps first, then weight, is how this calculator works. Either can work: in an
 Q: Do I have to train to failure?
 A: No. The American College of Sports Medicine’s 2026 review says going to failure isn’t required for the best results. If you tell this page you had no reps left, it holds the weight until you can finish with one to spare.
 
+## 4-week progressive overload plan for beginners
+
+Page: https://lonexa.ai/steady-increment/4-week-progressive-overload-plan/
+
+Two full-body workouts and a log to print, on one sheet.
+
+Q: Is there a PDF of this progressive overload plan?
+A: Yes. The PDF is free, with no sign-up. It has two pages, one for each workout, so it fits on the front and back of one sheet of paper.
+
+Q: Can I do it two days a week?
+A: Yes. Keep switching between Workout A and Workout B. The 12 workouts then take six weeks instead of four.
+
+Q: Can I do this plan at home?
+A: Yes, if you have dumbbells and a bench. Use the dumbbell choice on each line. Every exercise in both workouts has one.
+
+Q: Should I add weight every week?
+A: Only when your reps earn it. On this plan that means all your sets reached 12 reps. Some exercises will go up within the four weeks and others won’t.
+
+Q: What should I do after four weeks?
+A: Print a new sheet and carry on from your last weights. Use three sets from the first workout this time. You don’t need a new plan while your reps or weights are still going up.
+
 ## Barbell plate calculator
 
 Page: https://lonexa.ai/steady-increment/plate-calculator/

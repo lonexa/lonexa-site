@@ -1,0 +1,48 @@
+/* /steady-increment/4-week-progressive-overload-plan/: the page on screen, and the
+   two sheets it prints instead (US Letter portrait, one workout on each side). */
+.plan-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin-block: 1.25rem; }
+.plan-actions button {
+  font: 600 1rem var(--display); padding: 0.75rem 1.25rem; cursor: pointer;
+  border: 1px solid var(--ink); border-radius: 2px; background: #fff; color: var(--ink);
+}
+.plan-note { border: 1px solid var(--rule); background: #fff; padding: 1rem 1.25rem; margin-block: 1.5rem; }
+.doc .plan-note p { margin: 0; }
+.doc .plan-note p + p { margin-top: 0.6rem; }
+.plan-page table td, .plan-page table th { text-align: left; }
+.plan-page .plan td { width: 50%; }
+.plan-weeks td:nth-child(2), .plan-example td .num { white-space: nowrap; }
+.doc .plan-pictures { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-block: 1rem 1.5rem; border: 0; }
+.plan-pictures img { width: 100%; height: auto; border: 1px solid var(--rule); background: #fff; }
+@media (max-width: 480px) { .doc .plan-pictures { grid-template-columns: 1fr; } }
+
+.plan-sheet { display: none; }
+
+@media print {
+  @page { margin: 0.45in; }
+  .masthead, footer, .plan-page { display: none !important; }
+  .shell, .doc, .calc-page { padding: 0; margin: 0; max-width: none; }
+  .plan-sheet { display: block; padding: 0; color: #000; font-family: var(--display); break-inside: avoid; }
+  .plan-sheet + .plan-sheet { break-before: page; }
+  .plan-sheet p, .plan-sheet li { max-width: none; color: #000; }
+  .ps-top { display: flex; align-items: flex-end; gap: 0.15in; font-size: 10pt; }
+  .doc .ps-top p { margin: 0; }
+  .ps-top .ps-title { font-size: 14pt; font-weight: 700; white-space: nowrap; }
+  .ps-name, .ps-date { flex: 1; border-bottom: 1px solid #000; }
+  .doc .ps-sched { display: flex; justify-content: space-between; margin: 0.12in 0 0; font-size: 10pt; }
+  .ps-sched i { display: inline-block; width: 0.24in; line-height: 0.22in; text-align: center; font-style: normal; border: 1px solid #999; color: #555; }
+  .ps-sched .here { border: 1.5px solid #000; color: #000; font-weight: 700; }
+  .doc .ps-rules { display: grid; grid-template-columns: 1fr 1fr; gap: 0.05in 0.25in; list-style: none; margin: 0.12in 0; padding: 0.1in 0.12in; border: 1px solid #000; font-size: 9.5pt; line-height: 1.25; }
+  .doc .ps-rules li { margin: 0; padding: 0; }
+  .doc .plan-sheet table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 0; font-size: 9pt; }
+  .doc .plan-sheet th, .doc .plan-sheet td { border: 1px solid #000; padding: 0.04in 0.05in; vertical-align: top; text-align: left; font-family: var(--display); color: #000; text-transform: none; letter-spacing: 0; }
+  .doc .plan-sheet thead th { font-size: 8.5pt; font-weight: 700; line-height: 1.2; }
+  .doc .plan-sheet th:first-child { width: 1.45in; }
+  .doc .plan-sheet tbody th { font-size: 10.5pt; font-weight: 700; line-height: 1.2; }
+  .plan-sheet small { display: block; font-size: 8pt; font-weight: 400; margin-top: 0.03in; }
+  .doc .plan-sheet tbody tr { height: 1.15in; }
+  .ps-w { height: 0.45in; font-size: 7.5pt; color: #444; }
+  .ps-r { display: flex; gap: 0.04in; }
+  .ps-r i { flex: 0 1 0.27in; height: 0.4in; border: 1px solid #777; }
+  .doc .ps-notes { margin: 0.12in 0 0; height: 0.75in; font-size: 9pt; border-bottom: 1px solid #999; }
+  .doc .ps-foot { margin: 0.08in 0 0; font-size: 8pt; line-height: 1.3; }
+}

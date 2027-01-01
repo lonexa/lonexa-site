@@ -89,6 +89,7 @@
 ## Lifting
 
 - [Progressive overload calculator](https://lonexa.ai/steady-increment/progressive-overload-calculator/): What to lift next session, from your last sets.
+- [4-week progressive overload plan for beginners](https://lonexa.ai/steady-increment/4-week-progressive-overload-plan/): Two full-body workouts and a log to print, on one sheet.
 - [Barbell plate calculator](https://lonexa.ai/steady-increment/plate-calculator/): Which plates go on each side, from the ones you own.
 - [One rep max calculator](https://lonexa.ai/steady-increment/one-rep-max-calculator/): An estimated max and a table of working weights.
 - [How much a barbell weighs](https://lonexa.ai/steady-increment/bar-weights/): Olympic, EZ curl, trap and other bars, from the makers’ own figures.

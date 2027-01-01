@@ -87,6 +87,7 @@ export const TOPICS = [
     id: 'lifting', heading: 'Lifting', app: 'steady-increment', appName: 'Steady Increment',
     items: [
       ['/steady-increment/progressive-overload-calculator/', 'Progressive overload calculator', 'What to lift next session, from your last sets.'],
+      ['/steady-increment/4-week-progressive-overload-plan/', '4-week progressive overload plan for beginners', 'Two full-body workouts and a log to print, on one sheet.'],
       ['/steady-increment/plate-calculator/', 'Barbell plate calculator', 'Which plates go on each side, from the ones you own.'],
       ['/steady-increment/one-rep-max-calculator/', 'One rep max calculator', 'An estimated max and a table of working weights.'],
       ['/steady-increment/bar-weights/', 'How much a barbell weighs', 'Olympic, EZ curl, trap and other bars, from the makers’ own figures.'],
