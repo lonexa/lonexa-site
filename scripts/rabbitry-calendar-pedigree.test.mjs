@@ -79,7 +79,7 @@ it('typed text never becomes markup, on either sheet', () => {
 });
 
 it('prints weights as the app does, and leaves the rest as typed', () => {
-  for (const [typed, out] of [['8 4', '8 lb 4 oz'], ['8.25', '8 lb 4 oz'], ['9', '9 lb'], ['3.7 kg', '3.7 kg'], ['', '']]) assert.equal(weightText(typed), out);
+  for (const [typed, out] of [['8 4', '8 lb 4 oz'], ['8.25', '8 lb 4 oz'], ['9', '9 lb'], ['3.7 kg', '3.7 kg'], ['3 kilos', '3 kilos'], ['850 g', '850 g'], ['12 oz', '12 oz'], ['8lb 4oz', '8 lb 4 oz'], ['', '']]) assert.equal(weightText(typed), out);
 });
 
 it('due dates are the gestation calculator’s', () => {
