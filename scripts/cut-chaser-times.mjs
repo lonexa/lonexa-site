@@ -39,11 +39,11 @@
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
+import { chartLayout, chartPdf, chartSvg } from './cut-chaser-chart.mjs';
 import { formatGap, formatTime, parseTime } from './cut-chaser/time.ts';
 import { AGE_GROUPS, AGE_GROUP_LABEL, ageGroupFor, ageOn, formatDate } from './cut-chaser/age.ts';
 import { compareEvents, eventLabel, GENDER_LABEL, splitEvent } from './cut-chaser/events.ts';
 import { standing } from './cut-chaser/cuts.ts';
-import { chartLayout, chartPdf, chartSvg } from './cut-chaser-chart.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const DATA = JSON.parse(readFileSync(new URL('data/cut-chaser-times.json', ROOT), 'utf8'));
