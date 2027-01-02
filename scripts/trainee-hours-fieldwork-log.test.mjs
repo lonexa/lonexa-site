@@ -157,11 +157,16 @@ it('has every column on every line, all the totals, and both blanks to circle', 
   assert.match(form, /Trainee initials[\s\S]*Supervisor initials/);
 });
 
-it('says it is unofficial, links the eight official forms, and keeps client details out', () => {
+it('says it is unofficial, links the official forms, and keeps client details out', () => {
   assert.match(plain(html.slice(html.indexOf('<h1>'), html.indexOf('<form'))), /unofficial personal log.*does not replace the BACB's Monthly or Final.*Leave out client names/);
   assert.match(form, /Does not replace the Monthly or Final Fieldwork Verification Form/);
   for (const which of ['Monthly', 'Final']) for (const who of ['Individual', 'Organization']) for (const y of ['2022', '2027']) {
-    assert.ok(html.includes(`href="https://www.bacb.com/wp-content/BACB-${which}-Fieldwork-Verification-Form-${who}-${y}"`), `${which} ${who} ${y}`);
+    // Two 2022 links went dead at bacb.com (seen 2027-01-02): the monthly PDF still has its own address, the final form has none.
+    const gone = y === '2022' && who === 'Individual';
+    const href = gone ? 'https://www.bacb.com/wp-content/uploads/2022/01/BACB-Monthly-Fieldwork-Verification-Form-Individual_240201-a.pdf'
+      : `https://www.bacb.com/wp-content/BACB-${which}-Fieldwork-Verification-Form-${who}-${y}`;
+    if (gone && which === 'Final') assert.ok(!html.includes(`Final-Fieldwork-Verification-Form-${who}-${y}`));
+    else assert.ok(html.includes(`href="${href}"`), `${which} ${who} ${y}`);
   }
   assert.doesNotMatch(html + script, /adjustment|prorat|government/i);
 });

@@ -224,47 +224,72 @@ export const PAGES = [
     link: 'Meet Mobile alternatives compared',
   },
   {
-    slug: 'trainee-hours', topic: 'best-bcba-fieldwork-tracker', pkg: 'ai.lonexa.traineehours', appHtml: 'Trainee Hours', checked: CHECKED,
-    title: 'Best BCBA fieldwork trackers (2026 and 2027 rules), compared',
-    description: 'Ripley, FieldworkABA, Trainee Hours and a plain spreadsheet compared: what is free, who fills in the verification forms, and which handle the 2027 rules.',
-    h1: 'The best BCBA fieldwork trackers, compared',
-    lede: 'If your <strong>supervisor will log in and review your hours</strong>, use <strong>Ripley</strong> or <strong>FieldworkABA</strong>. Both track hours free and charge monthly for filled-in verification forms. If you want records <strong>on your own phone with no account or subscription</strong>, that is what our <strong>Trainee Hours</strong> is for.',
-    stake: 'It has no supervisor login. The other two do.',
+    slug: 'trainee-hours', topic: 'best-bcba-fieldwork-tracker', pkg: 'ai.lonexa.traineehours', appHtml: 'Trainee Hours', checked: '2&nbsp;January&nbsp;2027',
+    title: 'Best app to track BCBA fieldwork hours: 8 compared for 2027',
+    description: 'The best app to track BCBA fieldwork hours depends on your supervisor and phone. Ripley, ABA Fieldwork Tracker and 6 more compared: cost, forms, 2027 rules.',
+    h1: 'The best app to track BCBA fieldwork hours',
+    lede: 'For most trainees, start with <strong>ABA Fieldwork Tracker</strong>. Its site says every feature is free, including the 2027 checks and the monthly form that you and your supervisor sign online. <strong>Ripley</strong> is the one to use if your supervisor is already on it. If you want a <strong>private log on an Android phone, with no account</strong>, that is what our <strong>Trainee Hours</strong> is for.',
+    stake: 'It has no supervisor login, no online signing and no iPhone version. We read the other trackers&rsquo; own pages; we haven&rsquo;t tested them.',
     disclaimer: 'Trainee Hours is not affiliated with, endorsed by or sponsored by the Behavior Analyst Certification Board (BACB). BCBA and BACB are the BACB&rsquo;s marks, used here only to say which requirements the app checks.',
-    tableTitle: 'Four ways to track fieldwork',
+    tableTitle: 'Eight ways to track BCBA fieldwork hours',
     rows: [
-      { name: 'Ripley Fieldwork Tracker', url: 'https://ripleyfieldworktracker.com/pricing/', good: 'Trainees whose supervisor wants a dashboard. Monthly requirement checks are free', cost: 'Free with 2 active supervisors. Filled-in monthly forms from $11.97 a month or $119.70 a year', know: 'Web, with an account. The final packet is in the $19.97 a month plan' },
-      { name: 'FieldworkABA', url: 'https://www.fieldworkaba.com/pricing', good: 'Forms and signatures in one place, with free PDF exports', cost: 'Free with 1 supervisor. Forms and e-signature $7.95 a month or $79.50 a year', know: 'Web, with an account. They will move old records over on Premium' },
-      { name: 'Your own spreadsheet', good: 'Full control and no cost', cost: 'Free', know: 'You write every rule yourself, and must update them for 2027' },
-      { name: 'Trainee Hours (ours)', good: 'Each month checked against the 2022 and the 2027 rules side by side, with what is still missing in plain words', cost: 'Free for unlimited sessions and one supervisor; Pro $9.99 once', know: 'Android only. No supervisor login. CSV and form-layout sheets are Pro' },
+      { name: 'ABA Fieldwork Tracker', url: 'https://abafieldworktracker.com/for-bcba-candidates/', good: 'Free forms. Monthly and final forms fill in from your hours, and you both sign online. Also covers BCaBA fieldwork and RBT supervision', cost: 'Free, no ads and no paid plan. Supervisors free too', know: 'Web, with an account. It runs in a phone&rsquo;s browser; its own phone app isn&rsquo;t out yet' },
+      { name: 'Ripley Fieldwork Tracker', url: 'https://ripleyfieldworktracker.com/pricing', good: 'Trainees whose supervisor already uses it. Hour tracking, monthly checks and supervisor dashboards are free', cost: 'Free with 2 active supervisors. Filled-in monthly forms from $11.97 a month or $119.70 a year', know: 'Web, with an account. The final packet is in the $19.97 a month plan' },
+      { name: 'FieldworkABA', url: 'https://www.fieldworkaba.com/pricing', good: 'Forms, signatures and BCBA exam practice in one account', cost: 'Free with 1 supervisor. Forms and e-signature $7.95 a month or $79.50 a year', know: 'Web, with an account. The free plan has PDF exports but not the BACB forms' },
+      { name: 'Fieldwise ABA', url: 'https://fieldwiseaba.com/pricing', good: 'Logging by voice, and supervisors who sign from an email link without an account', cost: 'Free for trainees and supervisors, forms included', know: 'You need an account. Its site says it runs on iPhone, Android and the web' },
+      { name: 'MGM Tracker', url: 'https://play.google.com/store/apps/details?id=com.mgmtherapyservices.fieldworktracker', good: 'An Android or iPhone app where your supervisor approves each session. In English and Spanish', cost: 'Free with the monthly form and signatures. Plus is $5.99 a month', know: 'You need an account. Hours count only once your supervisor approves them' },
+      { name: 'ABA Fieldwork Flow', url: 'https://apps.apple.com/us/app/aba-fieldwork-flow/id6802849267', good: 'iPhone and iPad users who want no account. It exports filled-in monthly forms', cost: 'Subscription needed, from $2.99', know: 'Apple only. Records stay on the device, with optional iCloud backup' },
+      { name: 'Your own spreadsheet', good: 'Full control and no cost. Our <a href="/trainee-hours/fieldwork-log/#excel">free Excel tracker</a> has the 2022 and 2027 limits built in', cost: 'Free', know: 'You keep it up to date yourself, and nobody can sign in it' },
+      { name: 'Trainee Hours (ours)', good: 'A private log on an Android phone. It checks each month and says what is still missing in plain words', cost: 'Free for unlimited sessions and one supervisor; Pro $9.99 once', know: 'Android only. No account, supervisor login or online signing. CSV and form-layout sheets are Pro' },
     ],
     sections: [
       ['Which one to pick', `<ul>
       <li><strong>Your university or employer already uses one:</strong> use that. Your supervisor knowing the tool is worth more than any feature here.</li>
-      <li><strong>You want forms filled in and signed online:</strong> FieldworkABA costs less per month than Ripley&rsquo;s plan with forms.</li>
-      <li><strong>You want supervisors to see your hours for nothing:</strong> Ripley&rsquo;s free plan includes supervisor dashboards.</li>
-      <li><strong>You log between sessions on a phone and want to know if this month counts:</strong> Trainee Hours.</li>
+      <li><strong>You want forms filled in and signed online for free:</strong> ABA Fieldwork Tracker or Fieldwise ABA. MGM Tracker&rsquo;s free plan includes the monthly form and signatures.</li>
+      <li><strong>You also want exam practice:</strong> FieldworkABA&rsquo;s $9.95 a month plan, or MGM Tracker&rsquo;s paid plans.</li>
+      <li><strong>You want an Android app, with a supervisor who approves hours in it:</strong> MGM Tracker.</li>
+      <li><strong>You want records on your own phone with no account:</strong> ABA Fieldwork Flow on an iPhone, Trainee Hours on Android.</li>
     </ul>`],
-      ['The 2027 question to ask any tracker', `<p>New BACB fieldwork requirements started on January 1, 2027, and it is <strong>the date you apply</strong> that decides which set you must meet, not the date of the session. If you haven’t applied yet, your earlier months have to meet the 2027 numbers too. All three trackers here say they support the 2027 rules. Ask whether yours shows <em>both</em> results for the same month, or makes you choose.</p>
-    <p>What changes is set out on our <a href="/trainee-hours/bacb-2027-fieldwork-rules/">2027 fieldwork rules page</a>, with the BACB document behind each number.</p>`],
-      ['What no tracker does for you', `<p>The BACB accepts only its own current verification forms, so whatever you use, the signed form is what counts. Keep a copy outside the tracker every month. That goes double for Trainee Hours: records live on your phone, so export them or save a backup before you change phones.</p>
-    <p>Prefer paper? Our <a href="/trainee-hours/fieldwork-log/">printable fieldwork log</a> is free and works in any browser.</p>`],
+      ['What the app has to check in 2027', `<p>The BACB&rsquo;s 2027 requirements apply to anyone who didn&rsquo;t submit their application before January 1, 2027, even for months worked earlier (<a href="https://www.bacb.com/BCBA-2027-transition-resource">BACB transition guidance, pp.&nbsp;1&ndash;2</a>). Each calendar month needs (<a href="https://www.bacb.com/bcba-handbook">BCBA Handbook, updated 1/2027, p.&nbsp;10</a>):</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Each month</th><th>Supervised</th><th>Concentrated</th></tr></thead>
+        <tbody>
+          <tr><td>Hours</td><td>20 to 160</td><td>20 to 160</td></tr>
+          <tr><td>Supervised share</td><td>5%</td><td>7.5%</td></tr>
+          <tr><td>Observed with a client</td><td>60 minutes</td><td>90 minutes</td></tr>
+          <tr><td>Group supervision</td><td>At most 50% of supervised hours</td><td>At most 50% of supervised hours</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Over all your months you need 2,000 supervised or 1,500 concentrated hours, with at least 60% of them unrestricted. If a supervised month goes over the cap or falls short on supervision, the Handbook has a table for reducing its hours to fit; concentrated hours can&rsquo;t be adjusted (<a href="https://www.bacb.com/bcba-handbook">p.&nbsp;20</a>). Our <a href="/trainee-hours/bacb-2027-fieldwork-rules/">2027 fieldwork rules page</a> sets out every change.</p>
+    <p>Trainee Hours checks these numbers, and the makers of the other trackers say theirs do too, except ABA Fieldwork Flow: its App Store listing doesn&rsquo;t say which year&rsquo;s rules it uses, so ask.</p>`],
+      ['What no app does for you', `<p>The BACB accepts only its own current verification forms, and each month&rsquo;s form must be signed by the last day of the next month (<a href="https://www.bacb.com/bcba-handbook">Handbook, p.&nbsp;19</a>). Whatever you use, keep a copy of every signed form outside it. That goes double for Trainee Hours: records live on your phone, so save a backup before you change phones.</p>
+    <p>Filling in the form by hand? <a href="/trainee-hours/monthly-fieldwork-verification-form/">Here it is line by line</a>. Prefer paper? Our <a href="/trainee-hours/fieldwork-log/">printable fieldwork log</a> is free.</p>`],
     ],
     faq: [
-      ['What is the best free BCBA fieldwork tracker?', 'Ripley and FieldworkABA both have free plans on the web, and Trainee Hours is free on Android. Pick Ripley or FieldworkABA if your supervisor will log in, and Trainee Hours if you want no account and a check against both rule sets.'],
-      ['Which fieldwork trackers support the 2027 BACB requirements?', 'Ripley, FieldworkABA and Trainee Hours all say they do. Trainee Hours shows the 2022 and 2027 result for each month side by side.'],
-      ['Can I switch trackers partway through?', 'Yes. Your signed monthly forms are the record that matters, so keep those. FieldworkABA says it can help move records from an older tracker. In Trainee Hours you would enter past sessions yourself.'],
+      ['What is the best free app to track BCBA fieldwork hours?', 'ABA Fieldwork Tracker and Fieldwise ABA both say every feature is free for trainees, including filled-in forms and online signatures. Ripley and FieldworkABA track hours free and charge for filled-in forms. Trainee Hours, our Android app, is free for one supervisor and needs no account.'],
+      ['Is there an Android app for BCBA fieldwork hours?', 'Yes. Trainee Hours and MGM Tracker are both on Google Play. MGM Tracker has supervisor approval and needs an account. Trainee Hours keeps a private log on your phone. Fieldwise ABA says it runs on Android too, and ABA Fieldwork Tracker works in the phone’s browser.'],
+      ['Ripley or ABA Fieldwork Tracker?', 'Both are websites that check each month against the 2027 rules and share your hours with your supervisor. ABA Fieldwork Tracker has no paid plan. Ripley charges from $11.97 a month for filled-in monthly forms. Pick the one your supervisor will use.'],
+      ['Does the BACB have its own fieldwork app?', 'We found none on bacb.com on January 2, 2027. The BACB lets you choose your own system for ongoing records, but you must use its official monthly and final forms.'],
+      ['Can I switch trackers partway through?', 'Yes. Your signed monthly forms are the record that matters, so keep those. ABA Fieldwork Tracker says it can read past months from signed forms you upload, and Ripley lets you add earlier months in bulk. In Trainee Hours you would enter past sessions yourself.'],
     ],
-    sourceNote: 'Each tracker&rsquo;s own pages, read 24 December 2026, and the BACB&rsquo;s documents. If anything here disagrees with bacb.com, bacb.com is right.',
+    sourceNote: 'Each tracker&rsquo;s own pages or store listing, and the BACB&rsquo;s documents, all read 2 January 2027. Prices are in US dollars and can change. If anything here disagrees with bacb.com, bacb.com is right.',
     sources: [
-      ['https://ripleyfieldworktracker.com/pricing/', 'Ripley Fieldwork Tracker: plans and prices'],
+      ['https://abafieldworktracker.com/for-bcba-candidates/', 'ABA Fieldwork Tracker: for BCBA and BCaBA candidates'],
+      ['https://abafieldworktracker.com/pricing/', 'ABA Fieldwork Tracker: pricing'],
+      ['https://ripleyfieldworktracker.com/pricing', 'Ripley Fieldwork Tracker: plans and prices'],
       ['https://www.fieldworkaba.com/pricing', 'FieldworkABA: plans and prices'],
-      ['https://www.bacb.com/bcba-2027-requirements', 'BACB: 2027 BCBA Requirements'],
+      ['https://www.fieldworkaba.com/', 'FieldworkABA: 2027 support'],
+      ['https://fieldwiseaba.com/pricing', 'Fieldwise ABA: pricing'],
+      ['https://play.google.com/store/apps/details?id=com.mgmtherapyservices.fieldworktracker', 'MGM Tracker on Google Play'],
+      ['https://mgmtracker.com/pricing', 'MGM Tracker: pricing'],
+      ['https://apps.apple.com/us/app/aba-fieldwork-flow/id6802849267', 'ABA Fieldwork Flow on the App Store'],
+      ['https://www.bacb.com/bcba-handbook', 'BACB: BCBA Handbook (updated 1/2027)'],
       ['https://www.bacb.com/BCBA-2027-transition-resource', 'BACB: guidance for the 2027 transition'],
-      ['https://www.bacb.com/bcba-handbook', 'BACB: BCBA Handbook'],
     ],
-    footer: 'Not affiliated with the Behavior Analyst Certification Board, Ripley or FieldworkABA.',
-    link: 'Fieldwork trackers compared',
+    footer: 'Not affiliated with the Behavior Analyst Certification Board or any tracker compared here.',
+    link: 'Apps to track BCBA fieldwork hours, compared',
   },
   {
     slug: 'maker-cost', topic: 'best-craft-pricing-app', pkg: 'ai.lonexa.makercost', appHtml: 'Craft Cost Pricing Calculator', navLabel: 'Pricing app', checked: CHECKED,

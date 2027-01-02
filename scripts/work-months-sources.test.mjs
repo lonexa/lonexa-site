@@ -127,6 +127,12 @@ function appFile(repo, ref, path) {
 const TH_DISCLAIMER =
   "Trainee Hours is not affiliated with, endorsed by or sponsored by the Behavior Analyst Certification Board (BACB). BCBA and BACB are the BACB's marks, used here only to say which requirements the app checks.";
 
+/** The BACB's short link to the 2022 individual monthly form is a 404 (2027-01-02): pages link the PDF's own address instead. */
+const MOVED = {
+  'https://www.bacb.com/wp-content/BACB-Monthly-Fieldwork-Verification-Form-Individual-2022':
+    'https://www.bacb.com/wp-content/uploads/2022/01/BACB-Monthly-Fieldwork-Verification-Form-Individual_240201-a.pdf',
+};
+
 const OTHER_APPS = [
   {
     app: 'ThriftWorth',
@@ -155,7 +161,7 @@ const OTHER_APPS = [
     vendored: [['scripts/trainee-hours/rules.ts', 'src/domain/rules.ts'], ['scripts/trainee-hours/engine.ts', 'src/domain/engine.ts']],
     disclaimer: TH_DISCLAIMER,
     listingHas: TH_DISCLAIMER,
-    urls: Object.values(TH_SOURCES),
+    urls: Object.values(TH_SOURCES).map((u) => MOVED[u] ?? u),
     urlPattern: /^https:\/\/www\.bacb\.com\//,
     pages: ['trainee-hours/index.html', 'trainee-hours/bacb-2027-fieldwork-rules/index.html', 'trainee-hours/fieldwork-log/index.html', 'trainee-hours/supervision-percentage-calculator/index.html'],
   },

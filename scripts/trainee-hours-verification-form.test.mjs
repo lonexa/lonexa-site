@@ -13,6 +13,12 @@ const text = (h) => h.replace(/<[^>]+>/g, '').replace(/&rsquo;/g, '’').replace
 
 const IND = 70 * 60 + 30, SUP = 6 * 60 + 15, OBS = 90, TOTAL = IND + SUP;
 
+/** The BACB's short link to the 2022 individual monthly form is a 404 (2027-01-02): pages link the PDF's own address instead. */
+const MOVED = {
+  'https://www.bacb.com/wp-content/BACB-Monthly-Fieldwork-Verification-Form-Individual-2022':
+    'https://www.bacb.com/wp-content/uploads/2022/01/BACB-Monthly-Fieldwork-Verification-Form-Individual_240201-a.pdf',
+};
+
 it('the example is the same month on both forms', () => {
   const hm = (m) => `${Math.floor(m / 60)} hh ${m % 60} mm`;
   const dec = (m) => (m / 60).toFixed(2);
@@ -54,7 +60,7 @@ it('opens with the disclaimer, and every BACB link outside the form table is a l
   assert.ok(page.indexOf('gov-disclaimer') < page.indexOf('<h1'));
   const sources = page.slice(page.indexOf('<section id="sources">'));
   for (const [, href] of page.matchAll(/href="(https:\/\/www\.bacb\.com\/[^"]+)"/g)) assert.ok(/Final-Fieldwork/.test(href) || sources.includes(`href="${href}"`), href);
-  for (const k of ['handbook', 'req2027', 'transition', 'mfvf2022', 'mfvf2027', 'documentingFaq']) assert.ok(sources.includes(`href="${SOURCES[k]}"`), k);
+  for (const k of ['handbook', 'req2027', 'transition', 'mfvf2022', 'mfvf2027', 'documentingFaq']) assert.ok(sources.includes(`href="${MOVED[SOURCES[k]] ?? SOURCES[k]}"`), k);
 });
 
 it('questions match their markup; the page is in the sitemap and linked from its sister pages', () => {

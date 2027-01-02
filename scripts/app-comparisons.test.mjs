@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { PAGES, feeCents, vendsoftMonthly, roundkeepMonthly } from '../data/app-comparisons.mjs';
 import { render, playUrl } from './app-comparisons.mjs';
+import { RULES } from './trainee-hours/rules.ts';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const plain = (s) => s.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
@@ -66,4 +67,15 @@ test('vending software prices: worked by hand', () => {
   assert.deepEqual([5, 25, 26, 100].map(roundkeepMonthly), [19, 19, 49, 49]);
   const page = read('tallyvend/vending-machine-management-software/index.html');
   for (const s of ['$228', '$318', '$588']) assert.ok(page.includes(s), s);
+});
+
+test('BCBA fieldwork: the 2027 numbers are the ones the app checks', () => {
+  const page = read('trainee-hours/best-bcba-fieldwork-tracker/index.html');
+  const { supervised: s, concentrated: c } = RULES['2027'];
+  const row = (label, f) => assert.ok(page.includes(`<tr><td>${label}</td><td>${f(s)}</td><td>${f(c)}</td></tr>`), label);
+  row('Hours', (r) => `${r.monthMinMinutes / 60} to ${r.monthMaxMinutes / 60}`);
+  row('Supervised share', (r) => `${r.supervisionPermille / 10}%`);
+  row('Observed with a client', (r) => `${r.minObservationMinutes} minutes`);
+  row('Group supervision', (r) => `At most ${r.groupMaxPermille / 10}% of supervised hours`);
+  assert.ok(page.includes(`${s.totalHours.toLocaleString('en-US')} supervised or ${c.totalHours.toLocaleString('en-US')} concentrated hours, with at least ${s.unrestrictedMinPermille / 10}% of them unrestricted`));
 });

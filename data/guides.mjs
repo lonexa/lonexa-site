@@ -149,7 +149,7 @@ export const TOPICS = [
       ['/trainee-hours/supervision-percentage-calculator/', 'Supervision percentage calculator', 'Check a month against both sets of rules.'],
       ['/trainee-hours/fieldwork-log/', 'BCBA fieldwork log', 'A free Excel tracker and a one-page monthly log.'],
       ['/trainee-hours/monthly-fieldwork-verification-form/', 'Monthly Fieldwork Verification Form', 'How to fill it in, for the 2022 and 2027 versions.'],
-      ['/trainee-hours/best-bcba-fieldwork-tracker/', 'BCBA fieldwork trackers compared', 'What is free, and which handle the 2027 rules.'],
+      ['/trainee-hours/best-bcba-fieldwork-tracker/', 'Best apps to track BCBA fieldwork hours', 'Eight compared: what is free, who signs online, and which work on Android.'],
     ],
   },
   {

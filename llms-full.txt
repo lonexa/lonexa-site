@@ -1655,6 +1655,9 @@ Page: https://lonexa.ai/trainee-hours/
 
 Disclaimer: Trainee Hours is not affiliated with, endorsed by or sponsored by the Behavior Analyst Certification Board (BACB). BCBA and BACB are the BACB’s marks, used here only to say which requirements the app checks.
 
+Q: What is the best app to track BCBA fieldwork hours?
+A: It depends on your supervisor and your phone. If your supervisor will sign online, start with a shared tracker: ABA Fieldwork Tracker says all of its features are free, and Ripley and FieldworkABA have free plans with paid forms. If you want a private log on an Android phone with no account, use Trainee Hours, our app. It has no supervisor login and no iPhone version.
+
 Q: What changes in the 2027 BACB fieldwork requirements?
 A: From January 1, 2027 the monthly cap rises from 130 to 160 hours, concentrated supervised fieldwork needs 7.5% supervision instead of 10%, and observation becomes 60 minutes a month (90 for concentrated) instead of one observation. The totals stay at 2,000 supervised or 1,500 concentrated hours within five years. Trainee Hours checks each month against both sets of numbers and links to the BACB documents they come from.
 
@@ -1665,7 +1668,7 @@ Q: Does it fill in the Monthly Fieldwork Verification Form?
 A: With Pro, it makes printable sheets in the layout of the BACB's 2022 and 2027 monthly verification forms, one per supervisor, plus the final summary. They are worksheets, not the official forms: the BACB accepts only its current forms from bacb.com, so you copy the figures across and sign there.
 
 Q: Does Trainee Hours decide whether my hours count?
-A: No. It checks your logged sessions against the BACB's published numbers and says which ones a month meets. Your supervisor signs the forms and the BACB decides what counts. Where the BACB has not published a 2027 rule yet, the app says so rather than guess.
+A: No. It checks your logged sessions against the BACB's published numbers and says which ones a month meets. Your supervisor signs the forms and the BACB decides what counts.
 
 Q: How much does Trainee Hours cost?
 A: It is free to download, and logging, both monthly checks and progress toward 2,000 or 1,500 hours are free. Trainee Hours Pro is a one-time US$9.99 in-app purchase that adds the printable sheets, CSV export and more than one supervisor. No subscription, no ads.
@@ -1677,16 +1680,16 @@ A: No. Trainee Hours is an independent app from Lonexa LLC. It is not affiliated
 
 Page: https://lonexa.ai/trainee-hours/bacb-2027-fieldwork-rules/
 
-New BCBA fieldwork requirements took effect on January 1, 2027 (BACB Transition Guidance, p. 1). The monthly hour cap goes up, concentrated supervision goes down, and observation is counted in minutes instead of visits. This page puts the two rule sets side by side, links each number to the BACB page it comes from, and is plain about the one rule the BACB hasn’t settled yet.
+New BCBA fieldwork requirements took effect on January 1, 2027 (BACB Transition Guidance, p. 1). The monthly hour cap goes up, concentrated supervision goes down, and observation is counted in minutes instead of visits. This page puts the two rule sets side by side, links each number to the BACB page it comes from, and covers the BACB’s new table for a month that misses a rule.
 
 Q: Do the 2022 or the 2027 BACB fieldwork rules apply to me?
 A: It depends on when you apply, not on when you accrued the hours. The BACB says all supervised fieldwork must meet the requirements in place when you submit your certification application, and that if you do not apply and meet the current requirements before January 1, 2027, you must meet the new ones (BACB, Guidance for Meeting the BCBA Requirements During the 2027 Transition, pp. 1-2).
 
 Q: Does a month get split at January 1, 2027?
-A: No. The supervisory period is one calendar month (BCBA Handbook, p. 14), and January 1 is the first day of a month, so December 2026 and January 2027 are two separate months, each checked on its own. Which rule set a month is judged by depends on when you apply, so if you apply in 2027 your December 2026 month must meet the 2027 numbers too.
+A: No. The supervisory period is one calendar month (BCBA Handbook, p. 17), and January 1 is the first day of a month, so December 2026 and January 2027 are two separate months, each checked on its own. Which rule set a month is judged by depends on when you apply, so if you apply in 2027 your December 2026 month must meet the 2027 numbers too.
 
 Q: How many supervisor contacts are required under the 2027 rules?
-A: None. The BACB's March 2022 newsletter, which introduced the 2027 requirements, says the number of contacts per supervisory period requirement will be eliminated (p. 4), and the 2027 requirement tables list no contact minimum. If you apply under the 2022 requirements you still need 4 contacts a month, or 6 for concentrated (BCBA Handbook, p. 20).
+A: None. The BACB's March 2022 newsletter, which introduced the 2027 requirements, says the number of contacts per supervisory period requirement will be eliminated (p. 4), and the 2027 requirement table lists no contact minimum (BCBA Handbook, p. 10). Applications submitted before January 1, 2027 needed 4 contacts a month, or 6 for concentrated.
 
 ## Supervision percentage calculator
 
@@ -1695,16 +1698,16 @@ Page: https://lonexa.ai/trainee-hours/supervision-percentage-calculator/
 Type one month’s hours to see what share was supervised, whether it reaches the 2022 and 2027 minimums, and how much more you need.
 
 Q: What percentage of BCBA fieldwork hours must be supervised?
-A: Each month, 5% for supervised fieldwork. For concentrated supervised fieldwork it is 10% under the 2022 requirements (BCBA Handbook, p. 19) and 7.5% under the 2027 requirements (2027 BCBA Requirements, p. 2).
+A: Each month, 5% for supervised fieldwork. For concentrated supervised fieldwork it is 10% under the 2022 requirements (BACB transition guidance, p. 3) and 7.5% under the 2027 requirements (BCBA Handbook, p. 17).
 
 Q: How do I calculate my supervision percentage?
-A: Divide supervised hours by total fieldwork hours, then multiply by 100. The total is independent plus supervised hours (BCBA Handbook, p. 19). With 95 independent and 5 supervised hours, that is 5 ÷ 100, or 5%.
+A: Divide supervised hours by total fieldwork hours, then multiply by 100. The total is independent plus supervised hours (BCBA Handbook, p. 17). With 95 independent and 5 supervised hours, that is 5 ÷ 100, or 5%.
 
 Q: Which requirements apply to me, 2022 or 2027?
 A: The ones in place when you apply, whenever you did the hours. If you haven't applied yet, it is the 2027 set. The 2022 set applies only if you submitted your application before January 1, 2027 (BACB transition guidance, pp. 1–2).
 
 Q: Does time my supervisor spends observing me count as supervised hours?
-A: Only if they give you feedback in real time. If they watch a recording on their own and send feedback later, it can count as your observation, but not as supervised hours (BCBA Handbook, p. 20).
+A: Only if they give you feedback in real time. If they watch a recording on their own and send feedback later, it can count as your observation, but not as supervised hours (BCBA Handbook, p. 17).
 
 ## BCBA fieldwork log
 
@@ -1713,19 +1716,19 @@ Page: https://lonexa.ai/trainee-hours/fieldwork-log/
 A free log for supervised and independent hours. Download the Excel tracker for your whole fieldwork, or print a one-page log for one month. You can also fill the log in here and the totals add themselves.
 
 Q: Is this an official BACB form?
-A: No. It is an unofficial personal log. The BACB lets supervisors and trainees make their own system for ongoing records (BCBA Handbook, p. 21), and this can be part of yours. It does not replace the Monthly or Final Fieldwork Verification Form. The BACB accepts only its own current versions of those (p. 22).
+A: No. It is an unofficial personal log. The BACB lets supervisors and trainees make their own system for ongoing records (BCBA Handbook, p. 18), and this can be part of yours. It does not replace the Monthly or Final Fieldwork Verification Form. The BACB accepts only its own current versions of those (p. 19).
 
 Q: Does the BACB have its own fieldwork tracker?
 A: Not one you can download now. The BACB used to offer a spreadsheet, called the Experience Tracker and later the Fieldwork Tracker. On December 25, 2026 we couldn't find it on bacb.com. Copies on other sites were made before the 2027 rules. The BACB says you and your supervisor can make your own system (BACB, Documenting Fieldwork). If you're audited, you fill in the audit log the BACB gives you, not your own spreadsheet (BACB, Fieldwork Audit Process).
 
 Q: What does a BCBA fieldwork log need to include?
-A: For every session: the date, start time, end time, fieldwork type and whether the activity was restricted or unrestricted. Independent hours also need the supervisor's name. Supervised hours need individual or group, plus a short summary of the supervision. Observations need their own start and end times, the setting name and the supervisor's name (BCBA Handbook, p. 21). This log has a place for each one.
+A: For every session: the date, start time, end time, fieldwork type and whether the activity was restricted or unrestricted. Independent hours also need the supervisor's name. Supervised hours need individual or group, plus a short summary of the supervision. Observations need their own start and end times, the setting name and the supervisor's name (BCBA Handbook, p. 19). This log has a place for each one.
 
 Q: Do I follow the 2022 or the 2027 requirements?
 A: It depends on when you apply, not when you did the hours. If you apply on or after January 1, 2027, every month must meet the 2027 requirements, including months you logged earlier. The 2022 ones apply only if you submitted your application before that date (BACB transition guidance, pp. 1–2).
 
 Q: Does being observed with a client count as supervised time?
-A: Only if your supervisor gives you feedback in real time. Then it can count as an observation, a contact and supervised hours together. If they only watch, or give feedback later, mark the session independent and still fill in the observation times (BCBA Handbook, p. 20; BACB, Documenting Fieldwork).
+A: Only if your supervisor gives you feedback in real time. Then it can count as an observation, a contact and supervised hours together. If they only watch, or give feedback later, mark the session independent and still fill in the observation times (BCBA Handbook, p. 17; BACB, Documenting Fieldwork).
 
 Q: Is there an app that does this?
 A: Trainee Hours is our Android app for the same job. You log each session on your phone, and it checks every month against the 2022 and 2027 numbers and says what is still missing. It's free to install, with no session limit. An optional Pro unlock, US$9.99 once, adds printable monthly and final sheets, CSV export and more than one supervisor. There is no iPhone version.
@@ -1754,20 +1757,26 @@ A: Yes, if they supervise you on their own: the individual form is one per super
 Q: What is the difference between the monthly and the final form?
 A: The monthly form covers one month and stays in your records. The final form adds up all the months under one supervisor or organization, and it is the one you submit when you apply. Unlike the monthly form, it has no signing deadline.
 
-## BCBA fieldwork trackers compared
+## Best apps to track BCBA fieldwork hours
 
 Page: https://lonexa.ai/trainee-hours/best-bcba-fieldwork-tracker/
 
-If your supervisor will log in and review your hours, use Ripley or FieldworkABA. Both track hours free and charge monthly for filled-in verification forms. If you want records on your own phone with no account or subscription, that is what our Trainee Hours is for.
+For most trainees, start with ABA Fieldwork Tracker. Its site says every feature is free, including the 2027 checks and the monthly form that you and your supervisor sign online. Ripley is the one to use if your supervisor is already on it. If you want a private log on an Android phone, with no account, that is what our Trainee Hours is for.
 
-Q: What is the best free BCBA fieldwork tracker?
-A: Ripley and FieldworkABA both have free plans on the web, and Trainee Hours is free on Android. Pick Ripley or FieldworkABA if your supervisor will log in, and Trainee Hours if you want no account and a check against both rule sets.
+Q: What is the best free app to track BCBA fieldwork hours?
+A: ABA Fieldwork Tracker and Fieldwise ABA both say every feature is free for trainees, including filled-in forms and online signatures. Ripley and FieldworkABA track hours free and charge for filled-in forms. Trainee Hours, our Android app, is free for one supervisor and needs no account.
 
-Q: Which fieldwork trackers support the 2027 BACB requirements?
-A: Ripley, FieldworkABA and Trainee Hours all say they do. Trainee Hours shows the 2022 and 2027 result for each month side by side.
+Q: Is there an Android app for BCBA fieldwork hours?
+A: Yes. Trainee Hours and MGM Tracker are both on Google Play. MGM Tracker has supervisor approval and needs an account. Trainee Hours keeps a private log on your phone. Fieldwise ABA says it runs on Android too, and ABA Fieldwork Tracker works in the phone’s browser.
+
+Q: Ripley or ABA Fieldwork Tracker?
+A: Both are websites that check each month against the 2027 rules and share your hours with your supervisor. ABA Fieldwork Tracker has no paid plan. Ripley charges from $11.97 a month for filled-in monthly forms. Pick the one your supervisor will use.
+
+Q: Does the BACB have its own fieldwork app?
+A: We found none on bacb.com on January 2, 2027. The BACB lets you choose your own system for ongoing records, but you must use its official monthly and final forms.
 
 Q: Can I switch trackers partway through?
-A: Yes. Your signed monthly forms are the record that matters, so keep those. FieldworkABA says it can help move records from an older tracker. In Trainee Hours you would enter past sessions yourself.
+A: Yes. Your signed monthly forms are the record that matters, so keep those. ABA Fieldwork Tracker says it can read past months from signed forms you upload, and Ripley lets you add earlier months in bulk. In Trainee Hours you would enter past sessions yourself.
 
 # Lemon Law & Car Repair Tracker
 

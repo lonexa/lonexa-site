@@ -25,7 +25,7 @@ export const OUT = fileURLToPath(new URL('../trainee-hours/fieldwork-log/bcba-fi
 export const deps = () => createRequire(`${process.env.XLSX_DEPS ?? '/tmp/xlsx'}/x.js`);
 
 /** The day the BACB documents below were last read against rules.ts. Change it only after reading them again. */
-export const CHECKED = '2026-12-25';
+export const CHECKED = '2027-01-02';
 const CHECKED_WORDS = new Date(`${CHECKED}T00:00:00Z`).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 
 export const LOG_FIRST = 3;
@@ -36,19 +36,19 @@ export const MONTH_LAST = 64; // 60 months: the five-year window
 const TYPES = { supervised: 'Supervised', concentrated: 'Concentrated' };
 const COLUMNS = ['2022', '2027'].flatMap((set) => Object.keys(TYPES).map((type) => [set, type]));
 const LIMITS = [
-  ['total', 'Hours needed to qualify', (r) => r.totalHours, '#,##0', 'Handbook p. 14; 2027 Requirements p. 2'],
-  ['min', 'Hours in a month, at least', (r) => r.monthMinMinutes / 60, '0', 'Handbook p. 16; 2027 Requirements p. 2'],
-  ['max', 'Hours in a month, at most', (r) => r.monthMaxMinutes / 60, '0', 'Handbook p. 16; 2027 Requirements p. 2'],
-  ['share', 'Supervised share of a month, at least', (r) => r.supervisionPermille / 1000, '0.0%', 'Handbook p. 19; 2027 Requirements p. 2'],
-  ['contacts', 'Supervisor contacts in a month, at least', (r) => r.minContacts, '0;-0;"No minimum"', 'Handbook p. 20; March 2022 Newsletter p. 4'],
-  ['observations', 'Observations in a month, at least', (r) => r.minObservations ?? 0, '0;-0;"Uses minutes"', 'Handbook p. 20; Transition Guidance p. 4'],
-  ['observed', 'Observed minutes in a month, at least', (r) => r.minObservationMinutes ?? 0, '0;-0;"Uses a count"', 'Transition Guidance p. 3; 2027 Requirements p. 2'],
-  ['group', 'Group share of supervised hours, at most', (r) => r.groupMaxPermille / 1000, '0%', 'Handbook p. 20; 2027 Requirements p. 2'],
-  ['unrestricted', 'Unrestricted share of all your hours, at least', (r) => r.unrestrictedMinPermille / 1000, '0%', 'Handbook p. 17; 2027 Requirements p. 2'],
+  ['total', 'Hours needed to qualify', (r) => r.totalHours, '#,##0', '2022: Transition Guidance p. 3. 2027: Handbook p. 10'],
+  ['min', 'Hours in a month, at least', (r) => r.monthMinMinutes / 60, '0', '2022: Transition Guidance p. 3. 2027: Handbook p. 10'],
+  ['max', 'Hours in a month, at most', (r) => r.monthMaxMinutes / 60, '0', '2022: Transition Guidance p. 3. 2027: Handbook p. 10'],
+  ['share', 'Supervised share of a month, at least', (r) => r.supervisionPermille / 1000, '0.0%', '2022: Transition Guidance p. 3. 2027: Handbook p. 10'],
+  ['contacts', 'Supervisor contacts in a month, at least', (r) => r.minContacts, '0;-0;"No minimum"', '2022: Old Handbook p. 20. 2027: Newsletter p. 4'],
+  ['observations', 'Observations in a month, at least', (r) => r.minObservations ?? 0, '0;-0;"Uses minutes"', '2022 and 2027: Transition Guidance p. 3'],
+  ['observed', 'Observed minutes in a month, at least', (r) => r.minObservationMinutes ?? 0, '0;-0;"Uses a count"', '2022: Transition Guidance p. 3. 2027: Handbook p. 10'],
+  ['group', 'Group share of supervised hours, at most', (r) => r.groupMaxPermille / 1000, '0%', '2022: Old Handbook p. 20. 2027: Handbook p. 10'],
+  ['unrestricted', 'Unrestricted share of all your hours, at least', (r) => r.unrestrictedMinPermille / 1000, '0%', 'Handbook p. 14'],
 ];
 const SOURCES = [
-  ['BCBA Handbook (updated 11/2026)', 'https://www.bacb.com/bcba-handbook'],
-  ['2027 BCBA Requirements (updated 02/2026)', 'https://www.bacb.com/bcba-2027-requirements'],
+  ['BCBA Handbook (updated 1/2027; “Old Handbook” is the 11/2026 edition it replaced)', 'https://www.bacb.com/bcba-handbook'],
+  ['2027 BCBA Requirements (this address now opens the Handbook)', 'https://www.bacb.com/bcba-2027-requirements'],
   ['Guidance for the 2027 transition (updated 01/2026)', 'https://www.bacb.com/BCBA-2027-transition-resource'],
   ['BACB Newsletter, March 2022', 'https://www.bacb.com/wp-content/Mar2022_Newsletter/'],
   ['Documenting Fieldwork: answers to FAQs (updated April 2026)', 'https://www.bacb.com/documenting-fieldwork-helpful-answers-to-your-faqs/'],
@@ -62,7 +62,7 @@ const STEPS = [
   'If a session runs past midnight, type the times as they were, such as 10:30 PM to 1:15 AM. It counts on the day it started. On the last day of a month, end the line at 12:00 AM and put the rest on a new line dated the next day.',
   'Use a separate copy of this file for each supervisor or organization, and for each fieldwork type, because each monthly form is checked on its own. The monthly maximum covers all your hours together, so add the copies up to check it.',
   'Keep client details out. No names, initials, birth dates, addresses or anything else that could identify a client, in any column.',
-  'A month that misses any rule adds 0 hours to your progress here. Under the 2022 rules, some supervised fieldwork months can be reduced to fit instead (Handbook p. 23), so ask your supervisor. Concentrated hours cannot be reduced to fit.',
+  'A month that misses any rule adds 0 hours to your progress here. Some supervised fieldwork months can be reduced to fit instead: the Handbook’s table on p. 20 says how, so go through it with your supervisor. Concentrated hours cannot be reduced to fit.',
   'Each month, go over the file with your supervisor and copy the totals to the official form. This file does not replace the BACB’s forms, or the audit log the BACB sends if you are audited.',
 ];
 
@@ -166,7 +166,7 @@ const TOTALS = [
   ['other', 'Hours from your other copies of this file', null, '#,##0.00', 'Type them in, for the same fieldwork type only: “Hours in months that meet every rule” from each copy.'],
   ['progress', 'Progress so far', (b) => `SUM(${b.good},${b.other})`, '#,##0.00', ''],
   ['left', 'Hours still to go', (b) => `IF(${b.need}="","",MAX(0,${b.need}-${b.progress}))`, '#,##0.00', ''],
-  ['part', 'Progress, %', (b) => `IF(${b.need}="","",MIN(1,ROUNDDOWN(ROUND(${b.progress}*60,0)*1000/(${b.need}*60),0)/1000))`, '0.0%', 'Mixing both types? Concentrated hours × 1.33, plus supervised hours, must reach 2,000 (Handbook p. 15). Work that out separately.'],
+  ['part', 'Progress, %', (b) => `IF(${b.need}="","",MIN(1,ROUNDDOWN(ROUND(${b.progress}*60,0)*1000/(${b.need}*60),0)/1000))`, '0.0%', 'Mixing both types? Concentrated hours × 1.33, plus supervised hours, must reach 2,000 (Handbook p. 12). Work that out separately.'],
   ['h2', 'Overall unrestricted share'],
   ['least', 'Unrestricted share needed', () => limit.unrestricted, '0%', 'Counted over all your fieldwork, not month by month.'],
   ['un', 'Unrestricted hours logged', () => `SUM(${mcol('V')})`, '#,##0.00', ''],
@@ -178,7 +178,7 @@ const TOTALS = [
   ['shareGoodMet', 'Is that enough?', (b) => share(b, `SUM(${b.unGood},${b.unOther})`, b.progress), '@', ''],
   ['h3', 'Dates and things to fix'],
   ['first', 'First month logged', () => `Months!$A$${MONTH_FIRST}`, 'mmmm yyyy', ''],
-  ['last', 'Last month of the five-year window', (b) => `IF(${b.first}="","",EDATE(${b.first},59))`, 'mmmm yyyy', 'All your hours must fall within five years, counted by calendar month (Handbook p. 16). Check this against your earliest copy.'],
+  ['last', 'Last month of the five-year window', (b) => `IF(${b.first}="","",EDATE(${b.first},59))`, 'mmmm yyyy', 'All your hours must fall within five years, counted by calendar month (Handbook p. 13). Check this against your earliest copy.'],
   ['unfinished', 'Lines not counted', () => `MAX(COUNTA(${col('A')}),COUNTA(${col('B')}),COUNTA(${col('C')}))-COUNT(${col('M')})`, '0', 'Should be 0. The “Check this line” column on the Log sheet says what each one needs.'],
   ['outside', 'Hours outside the five years on the Months sheet', (b) => `ROUND(SUM(${col('M')})/60-${b.logged},2)`, '#,##0.00', 'Should be 0. If not, look for a mistyped year on the Log sheet.'],
 ];
