@@ -35,7 +35,7 @@ function startCharts(views) {
     const view = views.find((v) => `#${v.id}` === location.hash);
     if (!view) return;
     view.open = true;
-    view.scrollIntoView();
+    document.getElementById('charts').scrollIntoView(); // the name box sits above both charts
   };
   window.addEventListener('hashchange', openFromHash);
   openFromHash();
