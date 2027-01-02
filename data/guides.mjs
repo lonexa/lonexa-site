@@ -88,7 +88,7 @@ export const TOPICS = [
       ['/steady-increment/one-rep-max-calculator/', 'One rep max calculator', 'An estimated max and a table of working weights.'],
       ['/steady-increment/bar-weights/', 'How much a barbell weighs', 'Olympic, EZ curl, trap and other bars, from the makers’ own figures.'],
       ['/steady-increment/smith-machine-bar-weight/', 'Smith machine bar weight', 'By brand and model, and how to weigh one with no label.'],
-      ['/steady-increment/progressive-overload-app/', 'A free progressive overload app', 'How Steady Increment picks your next set.'],
+      ['/steady-increment/progressive-overload-app/', 'Best progressive overload app: Jefit, Hevy and ours compared', 'How each one picks your next weight, what it costs and who it suits.'],
       ['/steady-increment/switch/', 'Switch from Alpha Progression, Strong or Hevy', 'Bring your training history with you.'],
       ['/steady-increment/export-alpha-progression/', 'Export your data from Alpha Progression', 'Where the export is, what’s in the file, and how to open it in Excel or Google Sheets.'],
       ['/steady-increment/vs-hevy/', 'Steady Increment and Hevy compared', 'What each does, and when Hevy is the better pick.'],

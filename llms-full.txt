@@ -1080,11 +1080,20 @@ A: Yes. Hoist lists 45 lb for its Dual Action Smith, and Life Fitness lists 45 l
 Q: How much is a plate on each side of a Smith machine?
 A: Two 45 lb plates are 90 lb, plus the bar. That makes 115 lb with a 25 lb bar and 135 lb with a 45 lb bar.
 
-## A free progressive overload app
+## Best progressive overload app: Jefit, Hevy and ours compared
 
 Page: https://lonexa.ai/steady-increment/progressive-overload-app/
 
-A progressive overload tracker usually records what you lifted and leaves the next step to you. Steady Increment works out the next set — weight and reps — from your own log, and only ever asks for a weight your gym can physically make.
+Pick Hevy if you want to choose the weight yourself and log with friends. Pick Jefit if you want a paid 12-week plan with deload weeks built in. Pick Steady Increment if you have an Android phone and want the next weight and reps worked out for you, free, in any plan you follow.
+
+Q: What is the best progressive overload app?
+A: It depends on what you want decided for you. Hevy is a good pick if you choose the weight yourself and want friends, a watch app or an iPhone app. Jefit Elite suits people who want a paid 12-week plan with deload weeks. Steady Increment, which we make, works out the next weight and reps free on Android, in any plan.
+
+Q: Is there a free app that tells you what weight to lift next?
+A: Yes. Steady Increment does it free on Android. Jefit’s own comparison says Boostcamp’s free version also fills in progressed weights. In Jefit and Hevy, automatic progression is part of the paid version.
+
+Q: Does Hevy do progressive overload automatically?
+A: Only with Hevy Pro, and only in the program Hevy Trainer builds for you. It raises the weight once every set reaches the top of the rep range. In your own routines, Hevy shows last time’s numbers and you decide.
 
 Q: How do I track progressive overload?
 A: Log every working set with its weight and reps, and decide the next target from that history rather than from memory. Steady Increment does the deciding: after each set it records the result and sets the next target using double progression, linear weight or linear reps.

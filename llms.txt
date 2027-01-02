@@ -90,7 +90,7 @@
 - [One rep max calculator](https://lonexa.ai/steady-increment/one-rep-max-calculator/): An estimated max and a table of working weights.
 - [How much a barbell weighs](https://lonexa.ai/steady-increment/bar-weights/): Olympic, EZ curl, trap and other bars, from the makers’ own figures.
 - [Smith machine bar weight](https://lonexa.ai/steady-increment/smith-machine-bar-weight/): By brand and model, and how to weigh one with no label.
-- [A free progressive overload app](https://lonexa.ai/steady-increment/progressive-overload-app/): How Steady Increment picks your next set.
+- [Best progressive overload app: Jefit, Hevy and ours compared](https://lonexa.ai/steady-increment/progressive-overload-app/): How each one picks your next weight, what it costs and who it suits.
 - [Switch from Alpha Progression, Strong or Hevy](https://lonexa.ai/steady-increment/switch/): Bring your training history with you.
 - [Export your data from Alpha Progression](https://lonexa.ai/steady-increment/export-alpha-progression/): Where the export is, what’s in the file, and how to open it in Excel or Google Sheets.
 - [Steady Increment and Hevy compared](https://lonexa.ai/steady-increment/vs-hevy/): What each does, and when Hevy is the better pick.

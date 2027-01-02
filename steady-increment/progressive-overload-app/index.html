@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Hand-written marketing page. Search terms checked 2026-12-05 against Google
      autocomplete and Play search. build.mjs never touches this file. Every claim,
-     and the price, must match the live app (see README.md). -->
-<title>Steady Increment: a free progressive overload app for Android</title>
-<meta name="description" content="Free progressive overload app and gym log for Android. It works out the weight and reps for your next set, snapped to what your gym can load. No ads, no account.">
+     and the price, must match the live app. Jefit and Hevy facts come from the pages
+     under Sources, read on the date shown; reread them all before moving the date. -->
+<title>Best progressive overload app: Jefit, Hevy and ours compared</title>
+<meta name="description" content="Which progressive overload app to pick: how Jefit, Hevy and Steady Increment choose your next weight, what each costs, and who each one suits. Checked January 2027.">
 <link rel="canonical" href="https://lonexa.ai/steady-increment/progressive-overload-app/">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Steady Increment: a progressive overload tracker">
-<meta property="og:description" content="Free progressive overload app and gym log for Android. It works out the weight and reps for your next set, snapped to what your gym can load. No ads, no account.">
+<meta property="og:title" content="Best progressive overload app: Jefit, Hevy and ours compared">
+<meta property="og:description" content="Which progressive overload app to pick: how Jefit, Hevy and Steady Increment choose your next weight, what each costs, and who each one suits. Checked January 2027.">
 <meta property="og:url" content="https://lonexa.ai/steady-increment/progressive-overload-app/">
 <meta property="og:image" content="https://lonexa.ai/assets/steady-increment/shot-01.png">
 
@@ -21,6 +22,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
+<style>
+/* All four columns fit a phone screen, so ours isn't hidden behind a swipe. */
+@media (max-width: 40rem) {
+  #compare table { font-size: 0.75rem; line-height: 1.4; table-layout: fixed; width: 100%; min-width: 0; }
+  #compare th, #compare td { padding: 0.5rem 0.2rem; letter-spacing: 0; overflow-wrap: break-word; }
+  #compare th { font-size: 0.6875rem; }
+}
+</style>
 
 <script type="application/ld+json">
 {
@@ -52,6 +61,30 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the best progressive overload app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on what you want decided for you. Hevy is a good pick if you choose the weight yourself and want friends, a watch app or an iPhone app. Jefit Elite suits people who want a paid 12-week plan with deload weeks. Steady Increment, which we make, works out the next weight and reps free on Android, in any plan."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a free app that tells you what weight to lift next?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Steady Increment does it free on Android. Jefit’s own comparison says Boostcamp’s free version also fills in progressed weights. In Jefit and Hevy, automatic progression is part of the paid version."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Hevy do progressive overload automatically?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only with Hevy Pro, and only in the program Hevy Trainer builds for you. It raises the weight once every set reaches the top of the rep range. In your own routines, Hevy shows last time’s numbers and you decide."
+      }
+    },
     {
       "@type": "Question",
       "name": "How do I track progressive overload?",
@@ -112,6 +145,7 @@
     <nav>
       <a href="/steady-increment/">Steady Increment</a>
       <a href="/steady-increment/switch/">Switch</a>
+      <a href="#compare">Compare</a>
       <a href="#faq">Questions</a>
     </nav>
   </header>
@@ -119,13 +153,13 @@
 
 <div class="shell">
   <div class="hero">
-    <p class="eyebrow">Steady Increment &middot; Android &middot; Progressive overload app</p>
-    <h1>A progressive overload app that does the progressing for you.</h1>
+    <p class="eyebrow">Jefit, Hevy and Steady Increment &middot; checked 2&nbsp;January&nbsp;2027</p>
+    <h1>The best progressive overload app depends on who picks your next weight.</h1>
     <p class="lede">
-      A progressive overload tracker usually records what you lifted and leaves the next step to you. <strong>Steady Increment works out the next set</strong> &mdash; weight and reps &mdash; from your own log, and only ever asks for a weight your gym can physically make.
+      <strong>Pick Hevy</strong> if you want to choose the weight yourself and log with friends. <strong>Pick Jefit</strong> if you want a paid 12-week plan with deload weeks built in. <strong>Pick Steady Increment</strong> if you have an Android phone and want the next weight and reps worked out for you, free, in any plan you follow.
     </p>
     <p>
-      <strong>Free &mdash; every feature.</strong> No ads, no subscription, no account needed. There is an optional tip in the app; it unlocks nothing.
+      We make Steady Increment, so weigh that. It&rsquo;s newer than the other two, and it has no iPhone or watch app.
     </p>
     <p>
       <a class="cta" href="https://play.google.com/store/apps/details?id=ai.lonexa.steadyincrement&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3Dsteady-increment-progressive-overload-app">Get it on Google Play &rarr;</a>
@@ -142,6 +176,65 @@
   <hr class="increment-rule">
 </div>
 
+<div class="shell">
+  <section id="compare">
+    <p class="section-label">Side by side</p>
+    <h2>Jefit, Hevy and Steady Increment compared</h2>
+    <p>Everything about Jefit and Hevy is from their own pages and store listings. &ldquo;Not stated&rdquo; means we didn&rsquo;t find it there, not that it&rsquo;s missing.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>&nbsp;</th><th>Jefit</th><th>Hevy</th><th>Steady Increment</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Picks your next weight and reps</td><td>Yes, with Elite (Load Progression)</td><td>Yes, with Pro (Hevy Trainer)</td><td>Yes, free</td></tr>
+          <tr><td>Works in a plan you wrote</td><td>Yes, with Elite</td><td>No, only in the program Trainer builds</td><td>Yes</td></tr>
+          <tr><td>When the weight goes up</td><td>Suggested from the weight and reps you logged</td><td>When every set reaches the top of the rep range</td><td>When every set reaches the top of the rep range and the next step isn&rsquo;t too big</td></tr>
+          <tr><td>Weights you can actually load</td><td>Adaptive Plan is built around your equipment. Exact weights: not stated</td><td>Uses the dumbbells, plates and bars you select</td><td>Your bar and plates, plus each machine&rsquo;s own steps, learned from your log</td></tr>
+          <tr><td>When a lift stalls</td><td>Deload weeks are scheduled with Elite</td><td>Shows a plateau indicator</td><td>Suggests a lighter session, then a new rep range, then a different exercise</td></tr>
+          <tr><td>Builds a program for you</td><td>Yes, with Elite</td><td>Yes, with Pro</td><td>No. 17 ready-made programs, or your own</td></tr>
+          <tr><td>Free version</td><td>Logging, full history and 2 routines of your own</td><td>Logging, 4 routines and 3 months of charts</td><td>Everything</td></tr>
+          <tr><td>Paid version (US)</td><td>$12.99 a month or $69.99 a year</td><td>$2.99 a month, $23.99 a year or $74.99 once</td><td>None. There&rsquo;s an optional tip</td></tr>
+          <tr><td>iPhone</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+          <tr><td>Watch app</td><td>Apple Watch and Wear OS</td><td>Apple Watch and Wear OS</td><td>No</td></tr>
+          <tr><td>Friends and social feed</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+          <tr><td>Google Play track record</td><td>5M+ downloads, 4.6 stars</td><td>5M+ downloads, 4.9 stars</td><td>500+ downloads, no rating shown yet</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Who should pick which</h3>
+    <ul>
+      <li><strong>Hevy:</strong> you train with friends, want your log on a watch or iPhone, or already know how you progress and just want last time&rsquo;s numbers beside today&rsquo;s. Pro is also the cheapest paid plan here. More in <a href="/steady-increment/vs-hevy/">Hevy and Steady Increment compared</a>.</li>
+      <li><strong>Jefit:</strong> you want a coach-style block that changes each week, with a deload every fourth week, and don&rsquo;t mind a subscription. Its library of 1,400+ exercises has video demos.</li>
+      <li><strong>Steady Increment:</strong> you lift on machines or a small home rack, follow your own plan, and don&rsquo;t want to pay to be told the next weight.</li>
+    </ul>
+    <p>Want a list from someone who doesn&rsquo;t sell an app? Garage Gym Reviews <a href="https://www.garagegymreviews.com/best-weightlifting-app">tested more than 50 training programs and apps</a> and made Boostcamp its top pick. We&rsquo;re not on that list.</p>
+  </section>
+  <hr class="increment-rule">
+</div>
+<div class="shell">
+  <section id="how">
+    <p class="section-label">How the next set is chosen</p>
+    <h2>What Steady Increment tells you to lift next</h2>
+    <p>Say your plan is 3 sets of 8 to 10 reps. These answers come from the app&rsquo;s own rules:</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Last session</th><th>Next session</th><th>Why</th></tr>
+        </thead>
+        <tbody>
+          <tr data-next="barbell 185 2.5 45 10,10,10"><td>Barbell, 185 lb: 10, 10, 10</td><td>190 lb for 8</td><td>Every set reached the top, so the weight goes up and the reps start over</td></tr>
+          <tr data-next="barbell 185 2.5 45 10,9,8"><td>Barbell, 185 lb: 10, 9, 8</td><td>185 lb for 9</td><td>Same weight, one more rep than your lowest set</td></tr>
+          <tr data-next="barbell 185 2.5 45 9,8,6"><td>Barbell, 185 lb: 9, 8, 6</td><td>180 lb for 8</td><td>One set fell well short, so it backs off one step</td></tr>
+          <tr data-next="machine 50 10 10 10,10,10"><td>Machine with 10 lb steps, 50 lb: 10, 10, 10</td><td>50 lb for 11</td><td>60 lb would be a 20% jump, so you add reps first</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The barbell rows assume your smallest plates are 2.5 lb. Try your own numbers in the <a href="/steady-increment/progressive-overload-calculator/">progressive overload calculator</a>, no app needed.</p>
+    <p>If a lift goes 5 sessions without a new best, the app calls it a stall. It suggests a lighter session first. If that doesn&rsquo;t work it suggests a different rep range, then a different exercise.</p>
+  </section>
+  <hr class="increment-rule">
+</div>
 <div class="shell">
   <section>
     <p class="section-label">Progressive overload, built in</p>
@@ -192,6 +285,18 @@
     <p class="section-label">Questions</p>
     <h2>Progressive overload app: common questions</h2>
     <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>What is the best progressive overload app?</h3></div>
+      <p>It depends on what you want decided for you. Hevy is a good pick if you choose the weight yourself and want friends, a watch app or an iPhone app. Jefit Elite suits people who want a paid 12-week plan with deload weeks. Steady Increment, which we make, works out the next weight and reps free on Android, in any plan.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>Is there a free app that tells you what weight to lift next?</h3></div>
+      <p>Yes. Steady Increment does it free on Android. Jefit&rsquo;s own comparison says Boostcamp&rsquo;s free version also fills in progressed weights. In Jefit and Hevy, automatic progression is part of the paid version.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
+      <div class="product-head"><h3>Does Hevy do progressive overload automatically?</h3></div>
+      <p>Only with Hevy Pro, and only in the program Hevy Trainer builds for you. It raises the weight once every set reaches the top of the rep range. In your own routines, Hevy shows last time&rsquo;s numbers and you decide.</p>
+    </div>
+    <div class="product" style="margin-top:2rem">
       <div class="product-head"><h3>How do I track progressive overload?</h3></div>
       <p>Log every working set with its weight and reps, and decide the next target from that history rather than from memory. Steady Increment does the deciding: after each set it records the result and sets the next target using double progression, linear weight or linear reps.</p>
     </div>
@@ -216,6 +321,16 @@
       <p>Not yet. Steady Increment is on Android.</p>
     </div>
   </section>
+  <section id="sources">
+    <p class="section-label">Sources</p>
+    <h2>Where the facts come from</h2>
+    <p>All read on 2&nbsp;January&nbsp;2027. Prices can change and sales come and go.</p>
+    <ul>
+      <li>Jefit: <a href="https://www.jefit.com/features">features and prices</a>, <a href="https://www.jefit.com/ai-workout-tracker/adaptive-plan">Adaptive Plan</a>, <a href="https://www.jefit.com/blog/best-progressive-overload-apps-for-beginners-in-2026-top-5-reviewed-and-compared">its own comparison of progressive overload apps</a> and <a href="https://play.google.com/store/apps/details?id=je.fit">Google Play</a></li>
+      <li>Hevy: <a href="https://help.hevyapp.com/hc/en-us/articles/45793537203991-How-does-progressive-overload-work-in-Hevy-Trainer">how progression works in Hevy Trainer</a>, <a href="https://help.hevyapp.com/hc/en-us/articles/43572343844247-How-Hevy-Trainer-Settings-Work">Trainer&rsquo;s equipment settings</a>, <a href="https://help.hevyapp.com/hc/en-us/articles/35119778922263-Hevy-Pro-Subscription-How-to-get-Pro-and-What-Does-It-Include">free and Pro</a>, <a href="https://play.google.com/store/apps/details?id=com.hevy">Google Play</a> and the <a href="https://apps.apple.com/us/app/hevy-workout-tracker-gym-log/id1458862350">App Store</a> (prices)</li>
+      <li>Garage Gym Reviews: <a href="https://www.garagegymreviews.com/best-weightlifting-app">best weightlifting apps</a></li>
+    </ul>
+  </section>
 </div>
 
 <section class="contact">
@@ -239,7 +354,7 @@
 
 <div class="shell">
   <footer>
-    <span>&copy; 2026 Lonexa LLC. A Kentucky limited liability company.</span>
+    <span>&copy; 2026 Lonexa LLC. Jefit and Hevy are trademarks of their owners; this page is not affiliated with them.</span>
     <span>
       <a href="/guides/">All guides</a> &nbsp;&middot;&nbsp;
       <a href="/steady-increment/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
