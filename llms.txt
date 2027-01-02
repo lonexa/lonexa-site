@@ -141,7 +141,7 @@
 
 ## Cars that keep going back for repair
 
-- [Lemon law by state](https://lonexa.ai/repair-count/lemon-law-by-state/): How many repairs and days in the shop 46 states and D.C. look for on a new car.
+- [How many repair attempts for lemon law by state](https://lonexa.ai/repair-count/lemon-law-by-state/): Repair attempts and days in the shop for all 50 states and D.C., with the law for each.
 - [Count your car’s days in the shop](https://lonexa.ai/repair-count/dealership-has-had-my-car-for-a-month/): Add up the days beside your state’s lemon law number.
 - [Lemon law numbers by state](https://lonexa.ai/repair-count/sources/): The official page behind each state’s repair and day counts.
 

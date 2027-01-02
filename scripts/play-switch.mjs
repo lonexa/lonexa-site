@@ -74,7 +74,7 @@ export const SWITCHED = {
         visits for each defect and days in the shop beside your state&rsquo;s lemon
         law numbers. It is not a government app and not legal advice; it counts
         what you type in. There is no account; the record stays on the phone.`,
-    links: [['/repair-count/lemon-law-by-state/', 'Lemon law by state'], ['/repair-count/sources/', 'Official sources']],
+    links: [['/repair-count/lemon-law-by-state/', 'Repair attempts by state'], ['/repair-count/sources/', 'Official sources']],
   },
   'nanny-payday': {
     pkg: 'ai.lonexa.nannypayday',

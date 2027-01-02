@@ -1800,14 +1800,17 @@ A: It is free to download, and the free version covers one car with unlimited vi
 Q: Who sees my repair record?
 A: Nobody but you, unless you share it. There is no sign-up, the record stays on your phone, and the app sends nothing to dealers, manufacturers or law firms.
 
-## Lemon law by state
+## How many repair attempts for lemon law by state
 
 Page: https://lonexa.ai/repair-count/lemon-law-by-state/
 
-For a new car, most states look for 3 or 4 repairs of the same defect, or about 30 days in the shop, early in the car’s life. 18 of the 47 places below use a lower number when the defect is dangerous.
+3 or 4 repair attempts for the same defect, depending on the state: 29 states and D.C. use 4, and 21 states use 3. In 19 of them, 1 or 2 is enough when the defect is dangerous.
 
-Q: How many repairs before a car is a lemon?
-A: Usually three or four for the same defect, depending on the state. Some states use one or two for a dangerous defect, or for brakes or steering. A few also have a number for all defects together. Reaching the number doesn’t settle it: the state’s program, an arbitrator or a lawyer decides.
+Q: How many repair attempts before a car is a lemon?
+A: Three or four for the same defect, depending on the state. Some states use one or two for a dangerous defect, or for brakes or steering. Arkansas, Kansas and Ohio also have a number for all defects together: 5, 10 and 8. Reaching the number doesn’t settle it: the state’s program, an arbitrator or a lawyer decides.
+
+Q: Which states need only one repair attempt?
+A: For a dangerous defect: Arkansas, the District of Columbia, Georgia, Hawaii, Iowa, New Jersey, Ohio, Oregon, Virginia and West Virginia. Idaho, Maine, Maryland and Minnesota also use one, but only when the brakes or steering fail. Some of them still give the maker a final try after that.
 
 Q: Is there a 30-day lemon law?
 A: Not in the sense of 30 days to return a car. In these laws, 30 is most often the number of days a new car has been in the shop for repairs, added up over all its visits.

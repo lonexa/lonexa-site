@@ -1,6 +1,6 @@
 /**
  * The state picker on /repair-count/lemon-law-by-state/. It puts your own two
- * counts beside the numbers on the state's page and draws no conclusion.
+ * counts beside the numbers in the state's law and draws no conclusion.
  * Nothing is sent or stored.
  */
 
@@ -11,14 +11,14 @@ export function readCount(s) {
   return /^\d{1,3}$/.test(t) ? Number(t) : NaN;
 }
 
-/** "3 of 4 repairs", and whether the number on the state's page is reached. */
+/** "3 of 4 repairs", and whether the number in the state's law is reached. */
 export function compare(state, visits, days) {
   const out = [];
   const add = (have, need, what, over) => {
     if (have === null) return;
     if (Number.isNaN(have)) { out.push(`${what}: type a whole number.`); return; }
     const left = need - have;
-    out.push(`${what}: you have ${have}, and the page says ${over ? `more than ${need - 1}` : need}. ${left > 0 ? `That is ${left} short.` : 'That number is reached.'}`);
+    out.push(`${what}: you have ${have}, and the law says ${over ? `more than ${need - 1}` : need}. ${left > 0 ? `That is ${left} short.` : 'That number is reached.'}`);
   };
   add(visits, state.attempts, 'Repairs for the same defect');
   add(days, state.days, `${state.business ? 'Business days' : 'Days'} in the shop${state.same ? ' for the same defect' : ''}`, state.over);
@@ -39,11 +39,7 @@ function start() {
     daysLabel.textContent = 'Days in the shop, in all';
     if (!code) return;
     const s = states.find((x) => x.code === code);
-    if (!s) {
-      const name = form.elements.state.selectedOptions[0].textContent;
-      box.append(el('p', `We have no number for ${name}. Its official page could not be opened and read for our app, so we don’t show one. Ask the state attorney general’s consumer office.`));
-      return;
-    }
+    if (!s) return;
     if (s.business || s.same) daysLabel.textContent = `${s.business ? 'Business days' : 'Days'} in the shop${s.same ? ', same defect' : ''}`;
     box.append(el('h3', s.name));
     const ul = document.createElement('ul');
@@ -54,7 +50,7 @@ function start() {
     if (mine.length) { const p = el('p', 'Reaching a number does not make a car a lemon by itself, and being short of one does not rule it out. The state’s program, an arbitrator or a lawyer decides.'); p.className = 'calc-note'; box.append(p); }
     if (s.notice) { const p = el('p', ` ${s.notice}`); p.prepend(el('strong', 'Telling the manufacturer:')); box.append(p); }
     if (s.note) box.append(el('p', s.note));
-    const p = el('p', 'Official page: ');
+    const p = el('p', s.official ? 'Official source: ' : 'Source: ');
     const a = el('a', s.cite); a.href = s.url; p.append(a); box.append(p);
   };
   form.addEventListener('input', show);
