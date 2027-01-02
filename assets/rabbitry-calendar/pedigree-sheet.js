@@ -60,6 +60,8 @@ export function gridRows() {
 /** "8 4" and "8.25" print as "8 lb 4 oz", as in the app. Anything else, such as "3.7 kg", prints as typed. */
 export function weightText(typed) {
   const t = trim(typed);
+  // The app's code reads kilograms and grams too; this sheet keeps them the way the breeder wrote them.
+  if (/\d\s*(?:kgs?|kilos?|g|grams?)\b/i.test(t)) return t;
   return formatOz(parseWeight(t)) || t;
 }
 
