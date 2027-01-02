@@ -19,9 +19,11 @@ it('shows the DISCLAIMER word for word before the h1', () => {
 it('sources are .gov pages, three of them the app\'s own', () => {
   const section = html.slice(html.indexOf('<section id="sources">'));
   const urls = [...section.slice(0, section.indexOf('</section>')).matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
-  assert.equal(urls.length, 4);
-  for (const u of urls) assert.match(u, /^https:\/\/www\.(irs|govinfo)\.gov\//);
+  assert.equal(urls.length, 8);
+  for (const u of urls) assert.match(u, /^https:\/\/www\.(irs|govinfo|fsafeds)\.gov\//);
   for (const k of ['pub503', 'form2441', 'cafeteriaRegs']) assert.ok(urls.includes(R.SOURCE_URLS[k]), k);
+  // Every FSAFEDS page linked in the text is listed as a source.
+  for (const [, u] of html.matchAll(/href="(https:\/\/www\.fsafeds\.gov[^"]*)"/g)) assert.ok(urls.includes(u), u);
 });
 
 it('the age limit is the app\'s, and the only price is Pro\'s', () => {
