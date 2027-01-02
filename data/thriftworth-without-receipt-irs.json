@@ -1,0 +1,50 @@
+{
+  "read": "2027-01-02",
+  "pages": [
+    {
+      "url": "https://www.irs.gov/publications/p526",
+      "title": "Publication 526 (2025), Charitable Contributions",
+      "says": [
+        "Except as provided below, no deduction will be allowed for a noncash contribution of less than $250 unless you get and keep a receipt from the qualified organization showing:",
+        "If it is impractical to get a receipt (for example, if you leave property at a charity’s unattended drop site), you may satisfy the substantiation requirements by maintaining reliable written records for each item of the donated property.",
+        "The name and address of the qualified organization to which you contributed; The date and location of the charitable contribution; A description of the property in sufficient detail under the circumstances",
+        "If you claim a deduction for clothing or a household item, a description of the condition of the clothing or item. The FMV of the property at the time of the contribution and how you figured the FMV.",
+        "You can claim a deduction for a contribution of $250 or more only if you have a contemporaneous written acknowledgment of your contribution from the qualified organization, or certain payroll deduction records.",
+        "In figuring whether your contribution is $250 or more, don’t combine separate contributions.",
+        "If you claim a deduction of at least $250 but not more than $500 for a noncash charitable contribution, you must get and keep a contemporaneous written acknowledgment of your contribution from the qualified organization.",
+        "In figuring whether your deduction is $500 or more, combine your claimed deductions for all similar items of property donated to any qualified organization during the year.",
+        "If you claim a deduction over $500 but not over $5,000 for a noncash charitable contribution, you must complete Form 8283, Section A, and have the CWA, earlier.",
+        "If you claim a deduction of over $5,000 for a noncash charitable contribution, you must have the contemporaneous written acknowledgement (see CWA, earlier), obtain a qualified written appraisal of the donated property from a qualified appraiser, and complete Form 8283, Section B.",
+        "You must get it on or before the earlier of: The date you file your return for the year you make the contribution; or The due date, including extensions, for filing the return.",
+        "You can’t take a deduction for clothing or household items you donate unless the clothing or household items are in good used condition or better.",
+        "FMV is the price at which property would change hands between a willing buyer and a willing seller",
+        "The FMV of used clothing and other personal items is usually far less than the price you paid for them. There are no fixed formulas or methods for finding the value of items of clothing.",
+        "Generally, to deduct a charitable contribution, you must itemize deductions on Schedule A (Form 1040)."
+      ]
+    },
+    {
+      "url": "https://www.irs.gov/taxtopics/tc506",
+      "title": "Topic no. 506, Charitable contributions (updated 1 January 2027)",
+      "says": [
+        "If you itemize deductions, you can deduct charitable contributions on Schedule A (Form 1040), Itemized Deductions. The deduction is limited.",
+        "If you do not itemize, you may deduct up to $1,000 ($2,000 if filing jointly) of your cash contributions to certain qualified organizations.",
+        "For contributions of cash, check, or other monetary gift (regardless of amount), you must maintain a record of the contribution: a bank record or a written communication from the qualified organization containing the name of the organization, the amount, and the date of the contribution.",
+        "For any contribution of $250 or more (including contributions of cash or property), you must obtain and keep in your records a contemporaneous written acknowledgment from the qualified organization"
+      ]
+    },
+    {
+      "url": "https://www.irs.gov/forms-pubs/about-form-8283",
+      "title": "About Form 8283, Noncash Charitable Contributions",
+      "says": [
+        "Individuals, partnerships, and corporations file Form 8283 to report information about noncash charitable contributions when the amount of their deduction for all noncash gifts is more than $500."
+      ]
+    },
+    {
+      "url": "https://www.irs.gov/instructions/i8283",
+      "title": "Instructions for Form 8283 (12/2025)",
+      "says": [
+        "Similar items of property are items of the same general category or type, such as coin collections, paintings, books, clothing, jewelry, nonpublicly traded stock, land, or buildings."
+      ]
+    }
+  ]
+}

@@ -34,6 +34,7 @@ export const TOPICS = [
       ['/thriftworth/bag-of-clothes-donation-value/', 'What a bag of clothes is worth', 'Count the pieces and add up your own bag.'],
       ['/thriftworth/donation-record-sheet/', 'Donation record sheet', 'A one-page log to print blank or type into.'],
       ['/thriftworth/goodwill-donation-receipt/', 'Goodwill donation receipts by state', 'Find your regional Goodwill’s receipt page, and what to do about a lost receipt.'],
+      ['/thriftworth/goodwill-donation-without-receipt/', 'Goodwill donations without a receipt', 'How much you can claim, and the written records the IRS asks for instead.'],
       ['/thriftworth/itsdeductible-alternative/', 'ItsDeductible alternatives compared', 'Six replacements since it closed, and which can import your old file.'],
     ],
   },

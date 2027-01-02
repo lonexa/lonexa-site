@@ -44,6 +44,7 @@
 - [What a bag of clothes is worth](https://lonexa.ai/thriftworth/bag-of-clothes-donation-value/): Count the pieces and add up your own bag.
 - [Donation record sheet](https://lonexa.ai/thriftworth/donation-record-sheet/): A one-page log to print blank or type into.
 - [Goodwill donation receipts by state](https://lonexa.ai/thriftworth/goodwill-donation-receipt/): Find your regional Goodwill’s receipt page, and what to do about a lost receipt.
+- [Goodwill donations without a receipt](https://lonexa.ai/thriftworth/goodwill-donation-without-receipt/): How much you can claim, and the written records the IRS asks for instead.
 - [ItsDeductible alternatives compared](https://lonexa.ai/thriftworth/itsdeductible-alternative/): Six replacements since it closed, and which can import your old file.
 
 ## Craft fairs

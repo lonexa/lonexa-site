@@ -176,7 +176,7 @@ ${lost('limited').map(said).join('\n')}
     <ul>
 ${lost('no-copy').map(said).join('\n')}
     </ul>
-    <p>If yours isn&rsquo;t listed, search your email for its name, then call the store where you gave. Have the date and a list of what you donated ready.</p>
+    <p>If yours isn&rsquo;t listed, search your email for its name, then call the store where you gave. Have the date and a list of what you donated ready. Nothing in writing? See <a href="/thriftworth/goodwill-donation-without-receipt/">how much you can claim without a receipt</a>.</p>
 
     <h2 id="irs">What a receipt should show</h2>
     <p><strong>Not tax advice, and not a government site.</strong> These points come from four irs.gov pages we read on ${day(DATA.irsRead)}. Publication 526 was the edition for 2025 returns.</p>

@@ -408,6 +408,24 @@ A: Don’t expect it. Several regional Goodwills say they can’t set a value, a
 Q: Is this an official Goodwill page?
 A: No. Lonexa LLC made it and is not affiliated with Goodwill. We can’t issue, look up or replace a receipt.
 
+## Goodwill donations without a receipt
+
+Page: https://lonexa.ai/thriftworth/goodwill-donation-without-receipt/
+
+The IRS gives no flat amount you can claim without a receipt. For donated goods worth less than $250, you can use your own written records only if a receipt was impractical to get, such as at an unattended drop site. You then claim what the items were worth used. At $250 or more, you need a written acknowledgment from Goodwill.
+
+Q: How much can I claim for donations to Goodwill without a receipt?
+A: The IRS gives no flat amount. For a donation of goods worth less than $250 you normally need a receipt. If getting one was impractical, such as at an unattended drop site, you can claim the fair market value using your own written records. At $250 or more you need a written acknowledgment from the charity.
+
+Q: Can I claim $500 in donations without a receipt?
+A: Not as a general rule. None of the IRS pages listed below lets you claim $500 without a receipt. $500 is the point where Form 8283 comes in: you file it when your deduction for all noncash gifts is more than $500.
+
+Q: What if I lost my Goodwill receipt?
+A: The IRS exception is for receipts that were impractical to get, and its example is an unattended drop site. It doesn’t mention lost receipts. Ask the Goodwill you gave to whether it can replace yours.
+
+Q: Can I claim cash donations without a receipt?
+A: You need a bank record or something in writing from the charity showing its name, the amount and the date, whatever the amount. So a bank record can take the place of a receipt, but cash with no record can’t be claimed.
+
 ## ItsDeductible alternatives compared
 
 Page: https://lonexa.ai/thriftworth/itsdeductible-alternative/

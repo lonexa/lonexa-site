@@ -37,7 +37,7 @@ describe('Google Play names', () => {
   it('the ThriftWorth value and bag pages use the Google Play name', () => {
     const { name, storeName } = apps.find((a) => a.slug === 'thriftworth');
     const items = JSON.parse(read('data/thriftworth-values.json')).items.map((i) => `value/${i.slug}/`);
-    for (const dir of ['bag-of-clothes-donation-value/', 'value/', ...items]) {
+    for (const dir of ['bag-of-clothes-donation-value/', 'goodwill-donation-without-receipt/', 'value/', ...items]) {
       const page = read(`thriftworth/${dir}index.html`);
       assert.ok(page.includes(`<a href="/thriftworth/">${esc(storeName)}</a>`), `${dir} link to the app`);
       const left = page
