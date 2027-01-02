@@ -9,6 +9,11 @@ npm run build   # regenerates the legal pages, sitemap.xml and robots.txt
 npm test        # builds, runs the tests and checks every internal link
 ```
 
+After a merge, run `npm test` and commit every file it rewrote, even when nothing
+clashed. Some pages are generated from others (`/embed/` pages, `guides/`,
+`sitemap.xml`), and the site serves the committed copies, so a clean merge can
+still leave them out of date.
+
 ## App code
 
 Some calculators run the same code as our apps. Those files are copies, listed in
