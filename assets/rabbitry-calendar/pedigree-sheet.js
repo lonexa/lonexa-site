@@ -60,7 +60,8 @@ export function gridRows() {
 /** "8 4" and "8.25" print as "8 lb 4 oz", as in the app. Anything else, such as "3.7 kg", prints as typed. */
 export function weightText(typed) {
   const t = trim(typed);
-  return formatOz(parseWeight(t)) || t;
+  // The app's parseWeight also reads kilograms and grams; this sheet has no units setting, so those stay as written.
+  return /g|kilo/i.test(t) ? t : formatOz(parseWeight(t)) || t;
 }
 
 const FIELDS = ['ear', 'name', 'variety', 'weight'];
