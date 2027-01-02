@@ -31,12 +31,15 @@
   #cut-drawing .waste { fill: none; stroke: var(--muted); stroke-dasharray: 5 4; }
   #cut-error { color: #B3261E; }
   #cut-error:empty, #cut-dates:empty { display: none; }
+  #cut { padding-block: 0; }
+  #nest-out td:last-child { white-space: nowrap; }
   #cut-print { cursor: pointer; }
   #cut-print:disabled { opacity: 0.5; cursor: default; }
   @media screen and (max-width: 40rem) {
     .sizes td, .sizes th, .ranges td, .ranges th, .cuts-all td, .cuts-all th, #cut-sheet td, #cut-sheet th { padding-inline: 0.25rem; }
     .sizes th, .ranges th, .cuts-all th, #cut-sheet th { letter-spacing: 0; }
     .sizes .alt { font-size: 0.8125rem; }
+    .cuts-all td, .cuts-all th { padding-inline: 0.15rem; }
   }
   @media print {
     body > *:not(#main), #main .doc-inner > *:not(#cut), #cut .no-print { display: none !important; }
@@ -46,6 +49,7 @@
     #cut h3 { margin: 0 0 4pt; font-size: 14pt; }
     #cut h4 { margin: 8pt 0 2pt; }
     #cut p, #cut li { font-size: 10pt; line-height: 1.35; margin-block: 2pt; }
+    #cut ol { padding-left: 18pt; }
     #cut table { margin: 6pt 0; font-size: 10pt; line-height: 1.25; }
     #cut td, #cut th { padding: 3pt 6pt; }
     #cut-drawing svg { max-width: 110mm; margin-block: 4pt; }
@@ -78,7 +82,7 @@
       "name": "When do I take the nest box out?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "About 18 days after the birth. Penn State gives a wide range, 5 to 21 days. Oregon State says 2 to 3 weeks and Hawaii says 3 to 4 weeks. By then the kits can see, move around and climb back in."
+        "text": "About 18 days after the birth. Penn State gives a wide range, 5 to 21 days. Oregon State says 2 to 3 weeks and Hawaii says 3 to 4 weeks. Oregon State says to keep the kits in the box until they can see and move on their own."
       }
     },
     {
@@ -200,9 +204,9 @@
       <table class="cuts-all">
         <thead><tr><th>Piece</th><th>Qty</th><th>Small</th><th>Medium</th><th>Large</th><th>Giant</th></tr></thead>
         <tbody>
-          <tr><td>Side</td><td>2</td><td data-cut="small.Side">15 × 9 1/2</td><td data-cut="medium.Side">17 × 10 1/2</td><td data-cut="large.Side">19 × 12 1/2</td><td data-cut="giant.Side">21 × 14 1/2</td></tr>
-          <tr><td>Back</td><td>1</td><td data-cut="small.Back">9 × 9 1/2</td><td data-cut="medium.Back">10 × 10 1/2</td><td data-cut="large.Back">12 × 12 1/2</td><td data-cut="giant.Back">12 × 14 1/2</td></tr>
-          <tr><td>Front</td><td>1</td><td data-cut="small.Front">9 × 5 1/2</td><td data-cut="medium.Front">10 × 5 1/2</td><td data-cut="large.Front">12 × 7 1/2</td><td data-cut="giant.Front">12 × 8 1/2</td></tr>
+          <tr><td>Side</td><td>2</td><td data-cut="small.Side">15 × 9½</td><td data-cut="medium.Side">17 × 10½</td><td data-cut="large.Side">19 × 12½</td><td data-cut="giant.Side">21 × 14½</td></tr>
+          <tr><td>Back</td><td>1</td><td data-cut="small.Back">9 × 9½</td><td data-cut="medium.Back">10 × 10½</td><td data-cut="large.Back">12 × 12½</td><td data-cut="giant.Back">12 × 14½</td></tr>
+          <tr><td>Front</td><td>1</td><td data-cut="small.Front">9 × 5½</td><td data-cut="medium.Front">10 × 5½</td><td data-cut="large.Front">12 × 7½</td><td data-cut="giant.Front">12 × 8½</td></tr>
           <tr><td>Floor</td><td>1</td><td data-cut="small.Floor">14 × 9</td><td data-cut="medium.Floor">16 × 10</td><td data-cut="large.Floor">18 × 12</td><td data-cut="giant.Floor">20 × 12</td></tr>
           <tr><td>Top board</td><td>1</td><td data-cut="small.Top board">10 × 6</td><td data-cut="medium.Top board">11 × 6</td><td data-cut="large.Top board">13 × 6</td><td data-cut="giant.Top board">13 × 6</td></tr>
         </tbody>
@@ -291,7 +295,7 @@
       <h3>When do I put the nest box in with my rabbit?</h3>
       <p>Day 28 after breeding, about 3 days before she is due. Penn State, Maine, Mississippi State and Washington State all say day 28. Texas A&amp;M says 25 to 28 and Nebraska says 27. Much earlier and she may use it as a toilet.</p>
       <h3>When do I take the nest box out?</h3>
-      <p>About 18 days after the birth. Penn State gives a wide range, 5 to 21 days. Oregon State says 2 to 3 weeks and Hawaii says 3 to 4 weeks. By then the kits can see, move around and climb back in.</p>
+      <p>About 18 days after the birth. Penn State gives a wide range, 5 to 21 days. Oregon State says 2 to 3 weeks and Hawaii says 3 to 4 weeks. Oregon State says to keep the kits in the box until they can see and move on their own.</p>
       <h3>What if she hasn&rsquo;t kindled by her due date?</h3>
       <p>Leave the box in. Washington State says to leave it until day 35, and Nebraska says day 34. Check the breeding date again. If she strains, bleeds or stops eating, call a vet who treats rabbits.</p>
       <h3>How big a nest box does a Flemish Giant need?</h3>

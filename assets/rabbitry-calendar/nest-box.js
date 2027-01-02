@@ -70,14 +70,17 @@ export function cutList({ length, width, height, lip }, t = 0.5) {
 }
 
 const gcd = (a, b) => (b ? gcd(b, a % b) : a);
-/** 12.75 -> "12 3/4", to the nearest sixteenth. */
+const GLYPHS = { '1/2': '½', '1/4': '¼', '3/4': '¾', '1/8': '⅛', '3/8': '⅜', '5/8': '⅝', '7/8': '⅞' };
+/** 12.75 -> "12¾", 8.0625 -> "8 1/16", to the nearest sixteenth. */
 export function inches(n) {
   const s = Math.round(n * 16);
   const whole = Math.floor(s / 16);
   const r = s % 16;
   if (!r) return String(whole);
   const g = gcd(r, 16);
-  return `${whole ? `${whole} ` : ''}${r / g}/${16 / g}`;
+  const part = `${r / g}/${16 / g}`;
+  if (GLYPHS[part]) return `${whole || ''}${GLYPHS[part]}`;
+  return `${whole ? `${whole} ` : ''}${part}`;
 }
 export const cm = (n) => Math.round(n * 2.54);
 export const mm = (n) => Math.round(n * 25.4);
@@ -86,12 +89,12 @@ export const mm = (n) => Math.round(n * 25.4);
 export function sideDrawing(list) {
   const s = list.pieces[0];
   const k = 300 / s.a;
-  const [x, y, w, h] = [70, 34, 300, s.b * k];
+  const [x, y, w, h] = [90, 34, 300, s.b * k];
   const fx = x + s.flat * k;
   const fy = y + (s.b - s.frontEdge) * k;
   const base = y + h;
   const label = (tx, ty, text, anchor = 'middle') => `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${anchor}">${text} in</text>`;
-  return `<svg viewBox="0 0 440 ${(base + 32).toFixed(0)}" role="img" aria-label="Side panel: ${inches(s.a)} inches long, ${inches(s.b)} inches tall at the back, flat for ${inches(s.flat)} inches, then sloping to ${inches(s.frontEdge)} inches at the front">`
+  return `<svg viewBox="0 0 480 ${(base + 32).toFixed(0)}" role="img" aria-label="Side panel: ${inches(s.a)} inches long, ${inches(s.b)} inches tall at the back, flat for ${inches(s.flat)} inches, then sloping to ${inches(s.frontEdge)} inches at the front">`
     + `<path class="waste" d="M${fx.toFixed(1)} ${y}H${x + w}V${fy.toFixed(1)}"/>`
     + `<path class="panel" d="M${x} ${y}H${fx.toFixed(1)}L${x + w} ${fy.toFixed(1)}V${base.toFixed(1)}H${x}Z"/>`
     + label((x + fx) / 2, y - 10, inches(s.flat)) + label(x - 8, y + h / 2 + 5, inches(s.b), 'end')

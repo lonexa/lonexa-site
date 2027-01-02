@@ -115,7 +115,7 @@ describe('nest box cut list', () => {
     }
   });
   it('writes fractions and millimeters', () => {
-    assert.deepEqual([12.5, 12.75, 0.5, 9, 8.0625, 7.99].map(inches), ['12 1/2', '12 3/4', '1/2', '9', '8 1/16', '8']);
+    assert.deepEqual([12.5, 12.75, 0.5, 9, 8.0625, 7.99].map(inches), ['12½', '12¾', '½', '9', '8 1/16', '8']);
     assert.equal(mm(12.5), 318);
   });
   it('refuses a box that can’t be built', () => {
