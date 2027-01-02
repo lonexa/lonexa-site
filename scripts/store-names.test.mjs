@@ -59,6 +59,7 @@ describe('Google Play names', () => {
 
   // What the page says once about the installed name; anything else must be the app's own disclaimer.
   for (const [slug, topic, installed] of [
+    ['cut-chaser', '', 'Once installed, the app is called Cut Chaser on your phone.'],
     ['vest-ledger', '', 'Once installed, the app is called Vest Ledger on your phone.'],
     ['vest-ledger', 'espp-rsu-cost-basis-calculator/', 'Once installed, it is called Vest Ledger on your phone.'],
     ['vest-ledger', 'espp-rsu-cost-basis-turbotax/', 'Once installed, it is called Vest Ledger on your phone.'],

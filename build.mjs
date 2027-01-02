@@ -117,6 +117,7 @@ const APPS = [
     // Local profile: no account and no server, so no /delete/.
     slug: 'cut-chaser',
     name: 'Cut Chaser',
+    storeName: 'Swim Times & Standards Tracker',
     docs: ['privacy', 'terms'],
   },
   {

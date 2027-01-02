@@ -799,27 +799,28 @@ A: CraftCost, Krafko, Tecydo and Handmade Inventory & Pricing all mention market
 Q: Do I need a craft pricing app or a spreadsheet?
 A: A spreadsheet is fine if you like building one. An app helps when material prices change often, or when you want to check a price at a market stall.
 
-# Cut Chaser
+# Swim Times & Standards Tracker
 
-Cut Chaser is an Android-only app for swim parents and swimmers that shows which USA Swimming motivational cut a time makes and how far it is to the next one; it’s free for one swimmer, with a one-time $7.99 Pro for more, and it doesn’t show live results or import times from meets.
+Swim Times & Standards Tracker is an Android-only app for swim parents and swimmers that shows which USA Swimming motivational cut a time makes and how far it is to the next one; it’s free for one swimmer, with a one-time $7.99 Pro for more, and it doesn’t show live results or import times from meets.
 
+Called Cut Chaser on the phone.
 Google Play: https://play.google.com/store/apps/details?id=ai.lonexa.cutchaser
 Page: https://lonexa.ai/cut-chaser/
 
 Q: What are B, BB, A, AA, AAA and AAAA swim times?
-A: They are USA Swimming's age-group motivational time standards. Each event, age group, gender and course has six cuts, from B (the slowest) to AAAA (the fastest). Many meets use them for entry, and swimmers use them as goals. Cut Chaser has the 2024-2028 tables built in for short course yards, long course meters and short course meters, 10 & under to 17-18.
+A: They are USA Swimming's age-group motivational time standards. Each event, age group, gender and course has six cuts, from B (the slowest) to AAAA (the fastest). Many meets use them for entry, and swimmers use them as goals. The app has the 2024-2028 tables built in for short course yards, long course meters and short course meters, 10 & under to 17-18.
 
 Q: How far is my swimmer from the next cut?
-A: Type the time and Cut Chaser shows the cut it makes and the gap to the next one, to the hundredth. For example, a 10-year-old girl's 32.23 in the 50 yard freestyle makes BB and is 0.14 off the A cut of 32.09.
+A: Type the time and the app shows the cut it makes and the gap to the next one, to the hundredth. For example, a 10-year-old girl's 32.23 in the 50 yard freestyle makes BB and is 0.14 off the A cut of 32.09.
 
 Q: Which age group's standards apply to a swim?
-A: Cut Chaser judges each swim by the swimmer's age on the day it was swum. When a birthday is close, it shows a heads-up with the faster cuts of the next age group. Meets can set their own age-up date, so check each meet's announcement.
+A: The app judges each swim by the swimmer's age on the day it was swum. When a birthday is close, it shows a heads-up with the faster cuts of the next age group. Meets can set their own age-up date, so check each meet's announcement.
 
 Q: Can I add my LSC or championship meet cuts?
 A: Yes, with Pro. Add any meet's qualifying times, such as LSC championships, Sectionals or a high school league, and they appear beside the national cuts in every event and on the progress chart.
 
-Q: How much does Cut Chaser cost?
-A: It is free to download. For one swimmer, every swim, every best time, every national cut, every gap and a CSV export stay free. Cut Chaser Pro costs US$7.99 once, as an in-app purchase, and adds more swimmers, your own meet cuts, the progress chart with cut lines and a season summary PDF. No subscription, no ads.
+Q: How much does Swim Times & Standards Tracker cost?
+A: It is free to download. For one swimmer, every swim, every best time, every national cut, every gap and a CSV export stay free. Pro costs US$7.99 once, as an in-app purchase, and adds more swimmers, your own meet cuts, the progress chart with cut lines and a season summary PDF. No subscription, no ads.
 
 Q: Does it download meet results?
 A: No. You type in the times you care about, so nothing depends on a results feed or a login. There is no account; everything stays on your phone, and you can export it as a spreadsheet at any time.

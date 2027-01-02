@@ -65,7 +65,7 @@ export const TOPICS = [
     ],
   },
   {
-    id: 'swimming', heading: 'Swimming', app: 'cut-chaser', appName: 'Cut Chaser',
+    id: 'swimming', heading: 'Swimming', app: 'cut-chaser', appName: 'Swim Times & Standards Tracker',
     items: [
       ['/cut-chaser/times/', 'USA Swimming motivational times', 'B to AAAA tables for girls and boys, 10 & under to 17–18.'],
       ['/cut-chaser/swim-cut-card/', 'Swim cut card', 'Type a time, see the cut it makes and save a picture.'],
