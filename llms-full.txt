@@ -828,7 +828,7 @@ A: No. You type in the times you care about, so nothing depends on a results fee
 
 Page: https://lonexa.ai/cut-chaser/times/
 
-USA Swimming publishes six motivational time standards for every age-group event: B, BB, A, AA, AAA and AAAA, from slowest to fastest. They exist to give young swimmers goals, and many meets use them for entry. This page explains them in plain words and links to the full 2024–2028 tables (as revised in 2025) for every age group, girls and boys, in short course yards and long course meters.
+USA Swimming motivational times are six time standards for each age-group event, from B (the slowest) through BB, A, AA and AAA to AAAA (the fastest). These are the 2024–2028 times, as revised in 2025.
 
 Q: What are the USA Swimming motivational times?
 A: They are six time standards, B, BB, A, AA, AAA and AAAA, that USA Swimming publishes for every age-group event as goals for young swimmers. The current set covers 2024–2028 and was revised in 2025 to add the 50 back, breast and fly for 13 and over.
@@ -838,6 +838,9 @@ A: AAAA is the fastest and B the slowest. In the girls 10 & under 50 yard free, 
 
 Q: Are these the times for my LSC championship or Junior Olympics?
 A: No. Championship and invitational meets publish their own qualifying times in their meet announcement. These pages list USA Swimming’s national motivational times; for Kentucky’s state championship, see Kentucky swimming state cuts.
+
+Q: Can I print the motivational times for just one age group?
+A: Yes. Pick the age, girls or boys, and yards or meters at the top of this page. Each chart is a one-page PDF with every individual event from B to AAAA and a blank column for your own best times. USA Swimming’s own PDF, linked below, has every age group together, and relays.
 
 Q: Where do these numbers come from?
 A: From USA Swimming’s own PDF, dated 10/10/2025, linked from its time standards page. A script copies them from Cut Chaser’s built-in table, and the site’s build fails if any number differs.

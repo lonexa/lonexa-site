@@ -681,8 +681,9 @@ writeFileSync(ROOT + 'sitemap.xml', sitemap);
 console.log(`sitemap.xml          ${urls.length} URLs`);
 for (const path of notListed(urls.map((u) => u.loc.slice(ORIGIN.length)))) console.log(`  not on /guides/ (add it to data/guides.mjs): ${path}`);
 
-// /demos/ holds sample pages (each also noindex); keep crawlers out.
-writeFileSync(ROOT + 'robots.txt', `User-agent: *\nAllow: /\nDisallow: /demos/\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
+// /demos/ holds sample pages (each also noindex); keep crawlers out. The swim time chart PDFs repeat
+// their table page, so that page is the one to list.
+writeFileSync(ROOT + 'robots.txt', `User-agent: *\nAllow: /\nDisallow: /demos/\nDisallow: /cut-chaser/times/*.pdf$\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 console.log('robots.txt');
 
 if (failed) process.exit(1);

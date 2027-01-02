@@ -1,0 +1,20 @@
+/* Printable swim time charts on cut-chaser/times/ (scripts/cut-chaser-times.mjs). */
+.doc .chart-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-block: 1rem; }
+.chart-actions button.cta { border: 0; cursor: pointer; }
+.doc .chart-actions a.cta { border-bottom: 0; }
+.doc .chart-actions a.cta:hover { color: var(--deep); }
+.chart-picker { margin-bottom: 1rem; }
+.chart-view, .chart-list { border: 1px solid var(--rule); background: var(--surface); padding: 0 1rem; margin-block: 0.75rem; }
+.chart-view summary, .chart-list summary { cursor: pointer; padding-block: 0.75rem; font-weight: 600; }
+.chart-view svg.chart { display: block; width: 100%; height: auto; border: 1px solid var(--rule); background: #fff; margin-bottom: 1rem; }
+.chart-name label { display: block; font-weight: 600; }
+.chart-name input { font: inherit; font-size: 1rem; width: 100%; max-width: 20rem; padding: 0.5rem 0.625rem; border: 1px solid var(--rule); border-radius: 2px; background: #fff; color: var(--ink); }
+.chart-name .small { display: block; }
+
+#chart-sheet { display: none; }
+@media print {
+  .chart-printing body > :not(#chart-sheet) { display: none !important; }
+  .chart-printing #chart-sheet { display: block; }
+  #chart-sheet svg { display: block; width: 100%; height: auto; max-height: 99.5vh; }
+  #chart-sheet * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

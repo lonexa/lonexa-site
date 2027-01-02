@@ -4,6 +4,9 @@
  *   cut-chaser/times/index.html                 the hub: B to AAAA in plain words
  *   cut-chaser/times/<girls|boys>-<age>/        one table page per age group and gender (10),
  *                                               SCY and LCM tables for every event
+ *   cut-chaser/times/<girls|boys>-<age>/*.pdf   two one-page charts to print, yards and meters (20),
+ *                                               drawn by scripts/cut-chaser-chart.mjs; the same charts are
+ *                                               in the table page as its print view
  *   cut-chaser/times/<question>/                one explainer per question with real search demand
  *
  * Run it, then build.mjs (sitemap + the Play-link referrer check), then the test:
@@ -38,8 +41,9 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 import { formatGap, formatTime, parseTime } from './cut-chaser/time.ts';
 import { AGE_GROUPS, AGE_GROUP_LABEL, ageGroupFor, ageOn, formatDate } from './cut-chaser/age.ts';
-import { compareEvents, eventLabel, GENDER_LABEL } from './cut-chaser/events.ts';
+import { compareEvents, eventLabel, GENDER_LABEL, splitEvent } from './cut-chaser/events.ts';
 import { standing } from './cut-chaser/cuts.ts';
+import { chartLayout, chartPdf, chartSvg } from './cut-chaser-chart.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const DATA = JSON.parse(readFileSync(new URL('data/cut-chaser-times.json', ROOT), 'utf8'));
@@ -58,6 +62,9 @@ const POOL = { scy: '25-yard pool', lcm: '50-meter pool' };
 
 const TS_PAGE = 'https://www.usaswimming.org/times/popular-resources/time-standards';
 const RULEBOOK = 'https://www.usaswimming.org/docs/default-source/governance/governance-lsc-website/rules_policies/rulebooks/2026-rulebook.pdf';
+/** Which standards these are, as printed on every chart. */
+const VERSION = '2024–2028';
+const REVISED = '10/10/2025';
 const PRICE = 'US$7.99';
 const CHECKED_LONG = formatDate(DATA.checked).replace(/ /g, '&nbsp;');
 
@@ -202,7 +209,7 @@ const faqJsonLd = (faq) =>
     2,
   ).replace(/</g, '\\u003c');
 
-function page({ dir, title, description, h1, body, faq, backHref = `/${BASE}`, backLabel = 'All USA Swimming time standards' }) {
+function page({ dir, title, description, h1, body, faq, charts = false, backHref = `/${BASE}`, backLabel = 'All USA Swimming time standards' }) {
   const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -223,7 +230,7 @@ function page({ dir, title, description, h1, body, faq, backHref = `/${BASE}`, b
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
-
+${charts ? '<link rel="stylesheet" href="/assets/cut-chaser/time-charts.css">\n<script type="module" src="/assets/cut-chaser/time-charts.js"></script>\n<noscript><style>.needs-js { display: none; }</style></noscript>\n' : ''}
 <script type="application/ld+json">
 ${faqJsonLd(faq)}
 </script>
@@ -283,6 +290,87 @@ ${rows.join('\n')}
         </tbody>
       </table>
     </div>`;
+}
+
+// ---------------------------------------------------------------- printable charts
+
+const CHART_COURSE = { scy: 'yards', lcm: 'meters' };
+const plainName = (g, ag) => `${gl(g)} ${AGE_GROUP_LABEL[ag]}`;
+export const chartFile = (c, ag, g) => `${tableDir(g, ag)}${GSLUG[g]}-${AGE_SLUG[ag]}-${CHART_COURSE[c]}-swim-time-chart-2024-2028.pdf`;
+
+function chartOf(c, ag, g) {
+  return chartLayout({
+    title: `${plainName(g, ag)} swim time chart`,
+    course: CHART_COURSE[c],
+    courseNote: `${COURSE_LONG[c][0].toUpperCase()}${COURSE_LONG[c].slice(1)} (${COURSE_SHORT[c]}), ${POOL[c]}`,
+    levels: LEVELS,
+    rows: eventsOf(c, ag, g).map((e) => ({
+      label: eventLabel(e),
+      stroke: splitEvent(e).stroke,
+      cuts: LEVELS.map((l) => ({ time: row(c, ag, g, e)[l], key: `${c}|${ag}|${g}|${e}|${l}` })),
+    })),
+    version: VERSION,
+    revised: REVISED,
+    pdfPage: pageOf(c, ag, g),
+  });
+}
+
+/** Every chart as a PDF: { path, pdf }. */
+export function allCharts() {
+  return COURSES.flatMap((c) =>
+    AGE_GROUPS.flatMap((ag) =>
+      ['F', 'M'].map((g) => ({
+        c, ag, g,
+        path: chartFile(c, ag, g),
+        pdf: chartPdf(chartOf(c, ag, g), {
+          title: `${plainName(g, ag)} swim time chart, ${CHART_COURSE[c]}, ${VERSION}`,
+          subject: `USA Swimming motivational times, B to AAAA, revision dated ${REVISED}. Not affiliated with USA Swimming.`,
+        }),
+      })),
+    ),
+  );
+}
+
+/** The chart section of a table page: a PDF and a print view for each course. */
+function chartSection(g, ag) {
+  const one = (c) => {
+    const word = CHART_COURSE[c];
+    return `
+    <details class="chart-view" id="chart-${word}">
+      <summary>${word === 'yards' ? 'Yards' : 'Meters'} chart (${COURSE_SHORT[c]}): see it or print it</summary>
+      <p class="chart-actions"><button type="button" class="cta needs-js" data-print="${word}">Print this chart</button> <a href="/${chartFile(c, ag, g)}">${tableName(g, ag)} ${word} chart (PDF)</a></p>
+${chartSvg(chartOf(c, ag, g), `${plainName(g, ag)} ${word} swim time chart: every individual event, B to AAAA. The same times are in the table on this page.`)}
+    </details>`;
+  };
+  return `
+    <h2 id="charts">Print it: one page for the fridge or swim bag</h2>
+    <p>Every individual event for ${name2(g, ag)}, B to AAAA, on one letter page that prints in black and white, with a blank &ldquo;My best time&rdquo; column to write in. PDF: <a href="/${chartFile('scy', ag, g)}">yards</a> or <a href="/${chartFile('lcm', ag, g)}">meters</a>.</p>
+    <p class="chart-name needs-js"><label for="chart-name">Name on the chart (optional)</label><input id="chart-name" type="text" maxlength="30" autocomplete="off"><span class="small">Stays on this page. Leave it empty to write it by hand.</span></p>${one('scy')}${one('lcm')}`;
+}
+const name2 = (g, ag) => tableName(g, ag).toLowerCase();
+
+/** The hub's picker. Without JavaScript the full list of PDFs below it does the same job. */
+function chartPicker() {
+  const option = (value, label) => `<option value="${value}">${label}</option>`;
+  const start = { c: 'scy', ag: AGE_GROUPS[0], g: 'F' };
+  return `
+    <h2 id="charts">Print a one-page chart</h2>
+    <form class="calc chart-picker needs-js" id="chart-picker" autocomplete="off">
+      <div class="calc-fields">
+        <div class="calc-field"><label for="p-age">Age group</label><select id="p-age">${AGE_GROUPS.map((ag) => option(AGE_SLUG[ag], AGL(ag))).join('')}</select></div>
+        <div class="calc-field"><label for="p-gender">Girls or boys</label><select id="p-gender">${['F', 'M'].map((g) => option(GSLUG[g], gl(g))).join('')}</select></div>
+        <div class="calc-field"><label for="p-course">Yards or meters</label><select id="p-course">${option('yards', 'Yards (SCY)')}${option('meters', 'Meters (LCM)')}</select></div>
+      </div>
+      <p class="chart-actions"><a class="cta" id="p-pdf" href="/${chartFile(start.c, start.ag, start.g)}">Open the PDF</a> <a id="p-view" href="/${tableDir(start.g, start.ag)}#chart-yards">Print view, with a name</a></p>
+      <p class="calc-note" id="p-said" aria-live="polite">${tableName(start.g, start.ag)}, yards: every individual event, B to AAAA, on one letter page.</p>
+    </form>
+    <details class="chart-list">
+      <summary>All 20 charts (PDF)</summary>
+      <ul>
+${AGE_GROUPS.flatMap((ag) => ['F', 'M'].map((g) => `        <li>${tableName(g, ag)}: ${COURSES.map((c) => `<a href="/${chartFile(c, ag, g)}">${CHART_COURSE[c]}</a>`).join(', ')}</li>`)).join('\n')}
+      </ul>
+    </details>
+    <p class="small">Times from USA Swimming&rsquo;s ${VERSION.replace('–', '&ndash;')} standards, revision dated ${REVISED}. Lonexa is not affiliated with USA Swimming.</p>`;
 }
 
 function tableGrid() {
@@ -375,13 +463,14 @@ function hubPage() {
   };
   const exampleSwim = [...ex, 'A', 14];
   const body = `
-    <p class="lede">USA Swimming publishes six <strong>motivational time standards</strong> for every age-group event: B, BB, A, AA, AAA and AAAA, from slowest to fastest. They exist to give young swimmers goals, and many meets use them for entry. This page explains them in plain words and links to the full 2024&ndash;2028 tables (as revised in 2025) for every age group, girls and boys, in short course yards and long course meters.</p>
+    <p class="lede"><strong>USA Swimming motivational times</strong> are six time standards for each age-group event, from B (the slowest) through BB, A, AA and AAA to AAAA (the fastest). These are the 2024&ndash;2028 times, as revised in 2025.</p>
+${chartPicker()}
 
     <h2>B to AAAA in plain words</h2>
     <ul>
 ${LEVELS.map((l) => `      <li><strong><a href="/${BASE}${LEVEL_PAGES[l].slug}/">${l}</a></strong>: ${words[l]}</li>`).join('\n')}
     </ul>
-    <p>Each cut is a single time for one event, one course, one age group and one gender. A swim <strong>makes</strong> a cut when it is equal to or faster than it. So a swimmer is never &ldquo;an A swimmer&rdquo; across the board: they might have an A in the 50 free, a BB in the 100 back and no cut yet in the 200 fly.</p>
+    <p>USA Swimming sets them to give young swimmers goals, and many meets use them for entry. Each cut is a single time for one event, one course, one age group and one gender. A swim <strong>makes</strong> a cut when it is equal to or faster than it. So a swimmer is never &ldquo;an A swimmer&rdquo; across the board: they might have an A in the 50 free, a BB in the 100 back and no cut yet in the 200 fly.</p>
 
     <h2>What the ladder looks like</h2>
     <p>Girls 10 &amp; under, 50 yard freestyle. Each step is faster than the one before:</p>
@@ -396,7 +485,7 @@ ${ladder.join('\n')}
     <p>A 10-year-old girl who swims ${time(exampleSwim)} has made ${madeSpan(exampleSwim, ...ex)} and is ${gap(exampleSwim, [...ex, 'A'])} off the A of ${cut(...ex, 'A')}. That gap, to the hundredth, is what Cut Chaser shows after every swim.</p>${cardLine()}
 
     <h2>The full tables</h2>
-    <p>Every event, B to AAAA, short course yards and long course meters on one page per age group:</p>
+    <p>Every individual event, B to AAAA, short course yards and long course meters on one page per age group:</p>
 ${tableGrid()}
     <p>Which table applies is decided by the swimmer&rsquo;s age on the <strong>first day of the meet</strong> (<a href="/${BASE}age-up-rules/">age-up rules</a>), and by the pool: a time swum in yards is only compared with yards cuts (<a href="/${BASE}scy-vs-lcm/">SCY vs LCM</a>).</p>
 
@@ -430,16 +519,21 @@ ${sources({ pages: `pages ${coursePages('scy')} (short course yards) and ${cours
       a: `No. Championship and invitational meets publish their own qualifying times in their meet announcement. These pages list USA Swimming&rsquo;s national motivational times; for Kentucky&rsquo;s state championship, see <a href="/${BASE}kentucky/">Kentucky swimming state cuts</a>.`,
     },
     {
+      q: 'Can I print the motivational times for just one age group?',
+      a: 'Yes. Pick the age, girls or boys, and yards or meters at the top of this page. Each chart is a one-page PDF with every individual event from B to AAAA and a blank column for your own best times. USA Swimming&rsquo;s own PDF, linked below, has every age group together, and relays.',
+    },
+    {
       q: 'Where do these numbers come from?',
       a: 'From USA Swimming&rsquo;s own PDF, dated 10/10/2025, linked from its time standards page. A script copies them from Cut Chaser&rsquo;s built-in table, and the site&rsquo;s build fails if any number differs.',
     },
   ];
   return page({
     dir,
-    title: 'USA Swimming motivational times 2024–2028: B, BB, A, AA, AAA, AAAA explained | Cut Chaser',
-    description: 'USA Swimming’s age-group motivational time standards in plain words: what B, BB, A, AA, AAA and AAAA mean, with full SCY and LCM tables for girls and boys, 10 & under to 17–18.',
-    h1: 'USA Swimming motivational times, B to AAAA, in plain words',
+    title: 'USA Swimming Motivational Times 2024–2028: Charts by Age | Cut Chaser',
+    description: 'USA Swimming motivational times for every age group, B to AAAA, in yards and meters. Print a one-page chart for your swimmer, see the full tables, and learn what each level means.',
+    h1: 'USA Swimming motivational times 2024&ndash;2028, B to AAAA',
     body,
+    charts: true,
     faq,
     backHref: '/cut-chaser/',
     backLabel: 'Cut Chaser',
@@ -493,7 +587,7 @@ function tablePage(g, ag) {
 
   const borderline = F('scy', 'BB', 1);
   const body = `
-    <p class="lede">These are USA Swimming&rsquo;s 2024&ndash;2028 age-group motivational times for <strong>${name.toLowerCase()}</strong>, as revised in 2025: every event, all six cuts from B to AAAA, in short course yards and long course meters. A swimmer uses this table at any meet where they are ${AGES_IN[ag]} on the first day.</p>
+    <p class="lede">These are USA Swimming&rsquo;s 2024&ndash;2028 age-group motivational times for <strong>${name.toLowerCase()}</strong>, as revised in 2025: every individual event, all six cuts from B to AAAA, in short course yards and long course meters. A swimmer uses this table at any meet where they are ${AGES_IN[ag]} on the first day.</p>
 
     <h2>At a glance</h2>
     <ul>
@@ -502,6 +596,7 @@ function tablePage(g, ag) {
       <li>The ${gl(other).toLowerCase()}&rsquo; A cut in the ${ev(focus)} (SCY) at this age is ${cut('scy', ag, other, focus, 'A')}, ${gap(F('scy', 'A'), ['scy', ag, other, focus, 'A'])} ${refCs(['scy', ag, other, focus, 'A']) < refCs(F('scy', 'A')) ? 'faster' : 'slower'} than the ${gl(g).toLowerCase()}&rsquo; ${cut(...F('scy', 'A'))} (<a href="/${tableDir(other, ag)}">${tableName(other, ag)} table</a>).</li>
       <li>${eventDiff('scy', ag, g)} ${eventDiff('lcm', ag, g)}</li>
     </ul>${cardLine(g, ag)}
+${chartSection(g, ag)}
 
     <h2>Short course yards (SCY)</h2>
 ${standardsTable('scy', ag, g)}
@@ -547,6 +642,7 @@ ${sources({ pages: `page ${pageOf('scy', ag, g)} (short course yards) and page $
     description: `USA Swimming’s 2024–2028 motivational times for ${stripTags(name).toLowerCase()}: every event, B, BB, A, AA, AAA and AAAA, in short course yards and long course meters, from USA Swimming’s own PDF.`,
     h1: `${name} swim time standards: B to AAAA`,
     body,
+    charts: true,
     faq,
   });
 }
@@ -833,5 +929,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     mkdirSync(new URL(dir, ROOT), { recursive: true });
     writeFileSync(new URL(`${dir}index.html`, ROOT), html);
   }
-  console.log(`${BASE}  ${pages.length} pages`);
+  const charts = allCharts();
+  for (const { path, pdf } of charts) writeFileSync(new URL(path, ROOT), pdf);
+  console.log(`${BASE}  ${pages.length} pages, ${charts.length} PDF charts`);
 }

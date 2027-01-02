@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /demos/
+Disallow: /cut-chaser/times/*.pdf$
 
 Sitemap: https://lonexa.ai/sitemap.xml

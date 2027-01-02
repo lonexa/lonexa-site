@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="generator" content="scripts/cut-chaser-times.mjs from Cut Chaser's rules/standards-citations.csv (checked 2026-12-10)">
-<title>USA Swimming motivational times 2024–2028: B, BB, A, AA, AAA, AAAA explained | Cut Chaser</title>
-<meta name="description" content="USA Swimming’s age-group motivational time standards in plain words: what B, BB, A, AA, AAA and AAAA mean, with full SCY and LCM tables for girls and boys, 10 &amp; under to 17–18.">
+<title>USA Swimming Motivational Times 2024–2028: Charts by Age | Cut Chaser</title>
+<meta name="description" content="USA Swimming motivational times for every age group, B to AAAA, in yards and meters. Print a one-page chart for your swimmer, see the full tables, and learn what each level means.">
 <link rel="canonical" href="https://lonexa.ai/cut-chaser/times/">
 
 <meta property="og:type" content="article">
-<meta property="og:title" content="USA Swimming motivational times 2024–2028: B, BB, A, AA, AAA, AAAA explained | Cut Chaser">
-<meta property="og:description" content="USA Swimming’s age-group motivational time standards in plain words: what B, BB, A, AA, AAA and AAAA mean, with full SCY and LCM tables for girls and boys, 10 &amp; under to 17–18.">
+<meta property="og:title" content="USA Swimming Motivational Times 2024–2028: Charts by Age | Cut Chaser">
+<meta property="og:description" content="USA Swimming motivational times for every age group, B to AAAA, in yards and meters. Print a one-page chart for your swimmer, see the full tables, and learn what each level means.">
 <meta property="og:url" content="https://lonexa.ai/cut-chaser/times/">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,6 +18,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/cut-chaser/time-charts.css">
+<script type="module" src="/assets/cut-chaser/time-charts.js"></script>
+<noscript><style>.needs-js { display: none; }</style></noscript>
 
 <script type="application/ld+json">
 {
@@ -50,6 +53,14 @@
     },
     {
       "@type": "Question",
+      "name": "Can I print the motivational times for just one age group?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Pick the age, girls or boys, and yards or meters at the top of this page. Each chart is a one-page PDF with every individual event from B to AAAA and a blank column for your own best times. USA Swimming’s own PDF, linked below, has every age group together, and relays."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Where do these numbers come from?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -76,9 +87,36 @@
 <div class="shell doc">
   <div class="doc-inner">
     <a class="backlink" href="/cut-chaser/">&larr; Cut Chaser</a>
-    <h1>USA Swimming motivational times, B to AAAA, in plain words</h1>
+    <h1>USA Swimming motivational times 2024&ndash;2028, B to AAAA</h1>
 
-    <p class="lede">USA Swimming publishes six <strong>motivational time standards</strong> for every age-group event: B, BB, A, AA, AAA and AAAA, from slowest to fastest. They exist to give young swimmers goals, and many meets use them for entry. This page explains them in plain words and links to the full 2024&ndash;2028 tables (as revised in 2025) for every age group, girls and boys, in short course yards and long course meters.</p>
+    <p class="lede"><strong>USA Swimming motivational times</strong> are six time standards for each age-group event, from B (the slowest) through BB, A, AA and AAA to AAAA (the fastest). These are the 2024&ndash;2028 times, as revised in 2025.</p>
+
+    <h2 id="charts">Print a one-page chart</h2>
+    <form class="calc chart-picker needs-js" id="chart-picker" autocomplete="off">
+      <div class="calc-fields">
+        <div class="calc-field"><label for="p-age">Age group</label><select id="p-age"><option value="10-under">10 &amp; under</option><option value="11-12">11&ndash;12</option><option value="13-14">13&ndash;14</option><option value="15-16">15&ndash;16</option><option value="17-18">17&ndash;18</option></select></div>
+        <div class="calc-field"><label for="p-gender">Girls or boys</label><select id="p-gender"><option value="girls">Girls</option><option value="boys">Boys</option></select></div>
+        <div class="calc-field"><label for="p-course">Yards or meters</label><select id="p-course"><option value="yards">Yards (SCY)</option><option value="meters">Meters (LCM)</option></select></div>
+      </div>
+      <p class="chart-actions"><a class="cta" id="p-pdf" href="/cut-chaser/times/girls-10-under/girls-10-under-yards-swim-time-chart-2024-2028.pdf">Open the PDF</a> <a id="p-view" href="/cut-chaser/times/girls-10-under/#chart-yards">Print view, with a name</a></p>
+      <p class="calc-note" id="p-said" aria-live="polite">Girls 10 &amp; under, yards: every individual event, B to AAAA, on one letter page.</p>
+    </form>
+    <details class="chart-list">
+      <summary>All 20 charts (PDF)</summary>
+      <ul>
+        <li>Girls 10 &amp; under: <a href="/cut-chaser/times/girls-10-under/girls-10-under-yards-swim-time-chart-2024-2028.pdf">yards</a>, <a href="/cut-chaser/times/girls-10-under/girls-10-under-meters-swim-time-chart-2024-2028.pdf">meters</a></li>
+        <li>Boys 10 &amp; under: <a href="/cut-chaser/times/boys-10-under/boys-10-under-yards-swim-time-chart-2024-2028.pdf">yards</a>, <a href="/cut-chaser/times/boys-10-under/boys-10-under-meters-swim-time-chart-2024-2028.pdf">meters</a></li>
+        <li>Girls 11&ndash;12: <a href="/cut-chaser/times/girls-11-12/girls-11-12-yards-swim-time-chart-2024-2028.pdf">yards</a>, <a href="/cut-chaser/times/girls-11-12/girls-11-12-meters-swim-time-chart-2024-2028.pdf">meters</a></li>
+        <li>Boys 11&ndash;12: <a href="/cut-chaser/times/boys-11-12/boys-11-12-yards-swim-time-chart-2024-2028.pdf">yards</a>, <a href="/cut-chaser/times/boys-11-12/boys-11-12-meters-swim-time-chart-2024-2028.pdf">meters</a></li>
+        <li>Girls 13&ndash;14: <a href="/cut-chaser/times/girls-13-14/girls-13-14-yards-swim-time-chart-2024-2028.pdf">yards</a>, <a href="/cut-chaser/times/girls-13-14/girls-13-14-meters-swim-time-chart-2024-2028.pdf">meters</a></li>
+        <li>Boys 13&ndash;14: <a href="/cut-chaser/times/boys-13-14/boys-13-14-yards-swim-time-chart-2024-2028.pdf">yards</a>, <a href="/cut-chaser/times/boys-13-14/boys-13-14-meters-swim-time-chart-2024-2028.pdf">meters</a></li>
+        <li>Girls 15&ndash;16: <a href="/cut-chaser/times/girls-15-16/girls-15-16-yards-swim-time-chart-2024-2028.pdf">yards</a>, <a href="/cut-chaser/times/girls-15-16/girls-15-16-meters-swim-time-chart-2024-2028.pdf">meters</a></li>
+        <li>Boys 15&ndash;16: <a href="/cut-chaser/times/boys-15-16/boys-15-16-yards-swim-time-chart-2024-2028.pdf">yards</a>, <a href="/cut-chaser/times/boys-15-16/boys-15-16-meters-swim-time-chart-2024-2028.pdf">meters</a></li>
+        <li>Girls 17&ndash;18: <a href="/cut-chaser/times/girls-17-18/girls-17-18-yards-swim-time-chart-2024-2028.pdf">yards</a>, <a href="/cut-chaser/times/girls-17-18/girls-17-18-meters-swim-time-chart-2024-2028.pdf">meters</a></li>
+        <li>Boys 17&ndash;18: <a href="/cut-chaser/times/boys-17-18/boys-17-18-yards-swim-time-chart-2024-2028.pdf">yards</a>, <a href="/cut-chaser/times/boys-17-18/boys-17-18-meters-swim-time-chart-2024-2028.pdf">meters</a></li>
+      </ul>
+    </details>
+    <p class="small">Times from USA Swimming&rsquo;s 2024&ndash;2028 standards, revision dated 10/10/2025. Lonexa is not affiliated with USA Swimming.</p>
 
     <h2>B to AAAA in plain words</h2>
     <ul>
@@ -89,7 +127,7 @@
       <li><strong><a href="/cut-chaser/times/what-is-an-aaa-time/">AAA</a></strong>: &ldquo;Triple A&rdquo;. Near the top.</li>
       <li><strong><a href="/cut-chaser/times/what-is-an-aaaa-time/">AAAA</a></strong>: &ldquo;Quad A&rdquo;. The fastest of the six.</li>
     </ul>
-    <p>Each cut is a single time for one event, one course, one age group and one gender. A swim <strong>makes</strong> a cut when it is equal to or faster than it. So a swimmer is never &ldquo;an A swimmer&rdquo; across the board: they might have an A in the 50 free, a BB in the 100 back and no cut yet in the 200 fly.</p>
+    <p>USA Swimming sets them to give young swimmers goals, and many meets use them for entry. Each cut is a single time for one event, one course, one age group and one gender. A swim <strong>makes</strong> a cut when it is equal to or faster than it. So a swimmer is never &ldquo;an A swimmer&rdquo; across the board: they might have an A in the 50 free, a BB in the 100 back and no cut yet in the 200 fly.</p>
 
     <h2>What the ladder looks like</h2>
     <p>Girls 10 &amp; under, 50 yard freestyle. Each step is faster than the one before:</p>
@@ -110,7 +148,7 @@
     <p>Got a new time? <a href="/cut-chaser/swim-cut-card/">Make a swim cut card</a>: type the time, see the cut it makes, and save a picture of it.</p>
 
     <h2>The full tables</h2>
-    <p>Every event, B to AAAA, short course yards and long course meters on one page per age group:</p>
+    <p>Every individual event, B to AAAA, short course yards and long course meters on one page per age group:</p>
 
     <div class="table-wrap">
       <table>
@@ -167,6 +205,8 @@
     <p>AAAA is the fastest and B the slowest. In the girls 10 &amp; under 50 yard free, B is <span class="t" data-cut="scy|10U|F|50 free|B">39.79</span> and AAAA is <span class="t" data-cut="scy|10U|F|50 free|AAAA">28.29</span>, <span class="t" data-gap="scy|10U|F|50 free|B~scy|10U|F|50 free|AAAA">11.50</span> apart.</p>
     <h3>Are these the times for my LSC championship or Junior Olympics?</h3>
     <p>No. Championship and invitational meets publish their own qualifying times in their meet announcement. These pages list USA Swimming&rsquo;s national motivational times; for Kentucky&rsquo;s state championship, see <a href="/cut-chaser/times/kentucky/">Kentucky swimming state cuts</a>.</p>
+    <h3>Can I print the motivational times for just one age group?</h3>
+    <p>Yes. Pick the age, girls or boys, and yards or meters at the top of this page. Each chart is a one-page PDF with every individual event from B to AAAA and a blank column for your own best times. USA Swimming&rsquo;s own PDF, linked below, has every age group together, and relays.</p>
     <h3>Where do these numbers come from?</h3>
     <p>From USA Swimming&rsquo;s own PDF, dated 10/10/2025, linked from its time standards page. A script copies them from Cut Chaser&rsquo;s built-in table, and the site&rsquo;s build fails if any number differs.</p>
   </div>

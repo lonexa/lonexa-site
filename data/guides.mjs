@@ -67,7 +67,7 @@ export const TOPICS = [
   {
     id: 'swimming', heading: 'Swimming', app: 'cut-chaser', appName: 'Cut Chaser',
     items: [
-      ['/cut-chaser/times/', 'USA Swimming motivational times', 'B to AAAA tables for girls and boys, 10 & under to 17–18.'],
+      ['/cut-chaser/times/', 'USA Swimming motivational times', 'B to AAAA for girls and boys, 10 & under to 17–18, with a one-page chart to print.'],
       ['/cut-chaser/swim-cut-card/', 'Swim cut card', 'Type a time, see the cut it makes and save a picture.'],
       ['/cut-chaser/swim-time-converter/', 'Swim time converter', 'Estimate a time between yards and meters.'],
       ['/cut-chaser/find-swim-times/', 'How to look up your swimmer’s times', 'Where official times are kept, and how to check a cut.'],

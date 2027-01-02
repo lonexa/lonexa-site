@@ -71,7 +71,7 @@
 
 ## Swimming
 
-- [USA Swimming motivational times](https://lonexa.ai/cut-chaser/times/): B to AAAA tables for girls and boys, 10 & under to 17–18.
+- [USA Swimming motivational times](https://lonexa.ai/cut-chaser/times/): B to AAAA for girls and boys, 10 & under to 17–18, with a one-page chart to print.
 - [Swim cut card](https://lonexa.ai/cut-chaser/swim-cut-card/): Type a time, see the cut it makes and save a picture.
 - [Swim time converter](https://lonexa.ai/cut-chaser/swim-time-converter/): Estimate a time between yards and meters.
 - [How to look up your swimmer’s times](https://lonexa.ai/cut-chaser/find-swim-times/): Where official times are kept, and how to check a cut.
