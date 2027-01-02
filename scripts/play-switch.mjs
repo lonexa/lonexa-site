@@ -69,7 +69,7 @@ export const SWITCHED = {
   },
   'repair-count': {
     pkg: 'ai.lonexa.repaircount',
-    pages: ['repair-count/', 'repair-count/dealership-has-had-my-car-for-a-month/', 'repair-count/lemon-law-by-state/'],
+    pages: ['repair-count/', 'repair-count/dealership-has-had-my-car-for-a-month/', 'repair-count/lemon-law-by-state/', 'repair-count/kentucky-lemon-law/'],
     card: `A repair log for a car that keeps going back to the dealer: count repair
         visits for each defect and days in the shop beside your state&rsquo;s lemon
         law numbers. It is not a government app and not legal advice; it counts
@@ -98,6 +98,7 @@ export const storeUrl = (pkg) => `https://play.google.com/store/apps/details?id=
 const CAMPAIGNS = {
   'tallyvend/where-to-put-a-vending-machine/': 'tallyvend-locations',
   'daycare-dollars/is-daycare-tax-deductible/': 'daycare-dollars-deductible',
+  'repair-count/kentucky-lemon-law/': 'repair-count-kentucky',
 };
 export const campaign = (dir) => CAMPAIGNS[dir] ?? (dir.replace(/\/$/, '').split('/').join('-') || 'home');
 

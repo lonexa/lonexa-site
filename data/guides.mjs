@@ -157,6 +157,7 @@ export const TOPICS = [
     note: 'Lonexa is not a government agency, and these pages are not legal advice.',
     items: [
       ['/repair-count/lemon-law-by-state/', 'Lemon law by state', 'How many repairs and days in the shop 46 states and D.C. look for on a new car.'],
+      ['/repair-count/kentucky-lemon-law/', 'Kentucky lemon law', 'What it covers, its repair, day and mileage numbers, used cars, and a counter for your own visits.'],
       ['/repair-count/dealership-has-had-my-car-for-a-month/', 'Count your car’s days in the shop', 'Add up the days beside your state’s lemon law number.'],
       ['/repair-count/sources/', 'Lemon law numbers by state', 'The official page behind each state’s repair and day counts.'],
     ],

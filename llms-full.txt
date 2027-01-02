@@ -1821,6 +1821,27 @@ A: The numbers here are only for vehicles bought new. Some states have a separat
 Q: What if the dealer says it couldn’t find the problem?
 A: Ask for a repair order anyway, with your description of the problem and the dates. Without one, it’s hard to show the visit happened. Whether that visit counts as a repair is a question for your state’s program or a lawyer.
 
+## Kentucky lemon law
+
+Page: https://lonexa.ai/repair-count/kentucky-lemon-law/
+
+Kentucky’s lemon law covers new cars, trucks and vans bought or leased in Kentucky. It names 4 repairs of the same problem, or 30 days out of service for the same problem, within the first 12 months or 12,000 miles, whichever comes first. It does not cover used cars.
+
+Q: How many repairs does Kentucky’s lemon law name?
+A: Four or more for the same problem, if the problem is still there. Thirty calendar days out of service for the same problem is the other number. Either one has to happen within the first 12 months or 12,000 miles, whichever comes first.
+
+Q: Does Kentucky have a lemon law for used cars?
+A: No. The law covers new vehicles, and the attorney general’s office says there is no used car lemon law in Kentucky. A used car may still have a manufacturer’s or dealer’s warranty.
+
+Q: Do the 30 days have to be in a row?
+A: No. The law counts a cumulative total of calendar days, so separate visits add up and weekends count. The days must be for the same problem.
+
+Q: Does it cover a leased car?
+A: Yes, if it was leased new in Kentucky. The law’s definition of a buyer includes a Kentucky resident who leases a new vehicle in the state.
+
+Q: Is the dealer responsible?
+A: Not under this law. It puts the duty on the manufacturer and says it creates no liability for a dealer. Your written report goes to the manufacturer, not only to the dealer.
+
 ## Count your car’s days in the shop
 
 Page: https://lonexa.ai/repair-count/dealership-has-had-my-car-for-a-month/

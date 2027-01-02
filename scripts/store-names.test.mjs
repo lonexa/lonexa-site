@@ -67,6 +67,7 @@ describe('Google Play names', () => {
     ['vest-ledger', 'best-rsu-tracker-app/', 'On your phone it is called Vest Ledger.'],
     ['repair-count', '', 'Once installed, the app is called Repair Count on your phone.'],
     ['repair-count', 'lemon-law-by-state/', 'Once installed, it is called Repair Count on your phone.'],
+    ['repair-count', 'kentucky-lemon-law/', 'Once installed, it is called Repair Count on your phone.'],
     ['repair-count', 'dealership-has-had-my-car-for-a-month/', 'Once installed, it is called Repair Count on your phone.'],
     ['tallyvend', 'vending-machine-management-software/', 'On the phone the app is called Tallyvend.'],
   ]) {
