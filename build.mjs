@@ -204,6 +204,12 @@ const APPS = [
   },
   {
     // A game with one save on the phone and nothing on a server.
+    slug: 'pay-the-troll',
+    name: 'Pay the Troll',
+    docs: ['privacy', 'terms'],
+  },
+  {
+    // A game with one save on the phone and nothing on a server.
     slug: 'late-bloomers',
     name: 'Late Bloomers',
     docs: ['privacy', 'terms'],
