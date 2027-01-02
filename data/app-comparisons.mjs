@@ -267,44 +267,77 @@ export const PAGES = [
     link: 'Fieldwork trackers compared',
   },
   {
-    slug: 'maker-cost', topic: 'best-craft-pricing-app', pkg: 'ai.lonexa.makercost', appHtml: 'Craft Cost Pricing Calculator', navLabel: 'Pricing app', checked: CHECKED,
-    title: 'Best craft pricing calculator apps for Android (2026)',
-    description: 'Six craft pricing apps compared: free limits, ads, Etsy fees, stock tracking and one-time prices, for crochet, candles, vinyl, jewelry and more.',
-    h1: 'The best craft pricing calculator apps',
-    lede: '<strong>Crochet and sewing sums</strong> (yarn, fabric, bias tape): Tecydo. <strong>Quotes, orders and machine costs:</strong> Krafko. <strong>Stock and sales in one place:</strong> Handmade Inventory &amp; Pricing. <strong>Unlimited products free with no ads:</strong> ours.',
+    slug: 'maker-cost', topic: 'best-craft-pricing-app', pkg: 'ai.lonexa.makercost', appHtml: 'Craft Cost Pricing Calculator', navLabel: 'Pricing app', checked: '2&nbsp;January&nbsp;2027',
+    title: 'Best craft pricing app: 9 for Android, plus iPhone and web (2027)',
+    description: 'Nine craft pricing apps for Android compared, plus iPhone and web: what is free, product limits, ads, Etsy fees and one-time prices for handmade sellers.',
+    h1: 'The best craft pricing apps, compared',
+    lede: 'The best craft pricing app depends on what you can put up with. <strong>Every feature free, with ads:</strong> Makerledger. <strong>Unlimited products free with no ads:</strong> ours, with Etsy fees in a one-time $6.99 Pro. <strong>Crochet and sewing sums:</strong> Tecydo. <strong>Quotes for 3D printing and laser work:</strong> Krafko or CraftPricer. <strong>iPhone:</strong> Craft Price Calculator. <strong>A computer:</strong> CraftsTrack or Craftybase.',
     stake: 'It is new and has no Google Play rating yet.',
-    tableTitle: 'Six apps side by side',
+    tableTitle: 'Nine Android craft pricing apps side by side',
     rows: [
+      { name: 'Makerledger', url: play('com.fernhartlabs.craftpricingcalculator'), good: 'The most for free: materials with waste, labor, machine time, overhead, stock, and fee presets for Etsy, Amazon Handmade, Shopify, Square and craft fairs', cost: 'Free with ads; $2.99 once removes them', know: 'Released October 2026. 50+ installs, no Google Play rating shown' },
       { name: 'Craft Pricing Calculator', url: play('co.uk.handmadeaberdeenshire.craftpricingcalculator'), good: 'One quick sum: materials, hours, a markup', cost: 'Free with ads; in-app purchases $1.49 to $1.99', know: 'The most installed here, out since 2013. 3.0 stars from 419 ratings' },
       { name: 'Tecydo', url: play('com.akynoapps.craftcalculator'), good: 'Crochet, knitting and sewing: 14 calculators for yarn, fabric, elastic and more', cost: 'Free with ads; PRO $12.99 once', know: 'Selling price with labor and margin is in PRO' },
       { name: 'Krafko', url: play('com.makerverse.app'), good: '3D printing, laser and small workshops: machine power and wear, quotes, orders', cost: 'Calculator free with ads; Pro by subscription', know: 'Invoicing, analytics and catalog export need a video ad or Pro' },
+      { name: 'CraftPricer', url: play('com.appsbylogik.craftpricer'), good: 'Custom jobs: machine time, wear, a mess-up percentage and customer quote PDFs', cost: 'Free with ads; in-app purchases $2.99 to $24.99', know: 'Unlimited saved jobs and PDFs are in Pro' },
       { name: 'CraftCost', url: play('com.codeensis.craftcost'), good: 'A clear cost and margin screen, Etsy and eBay fee presets, PDF price sheets', cost: 'Free for 3 products; Pro by subscription or one payment', know: 'Free also limits you to 5 of your own materials' },
+      { name: 'Handmade Pricing Calculator', url: play('dev.mdwalid.craft_pricing'), good: 'Everything on one screen, several hourly rates, wholesale and retail prices, booth fees', cost: 'Free with ads; Pro $4.99 once', know: 'Free saves 3 products and 20 materials' },
       { name: 'Handmade Inventory &amp; Pricing', url: play('com.SakkanoKanri'), good: 'Photos of supplies, stock counts, sales and best sellers', cost: 'Free with ads and in-app purchases', know: 'More of a stock app than a calculator' },
       { name: 'Craft Cost Pricing Calculator (ours)', good: 'Cost per piece from pack prices, your time and machine time, then a price at your markup', cost: 'Free, no ads, no product limit; Pro $6.99 once', know: 'Etsy and Square fees, stock and PDFs are Pro. Android only' },
     ],
     sections: [
+      ['On an iPhone or a computer', `<p>Ours is Android only. These aren&rsquo;t:</p>
+    <ul>
+      <li><strong><a href="https://apps.apple.com/us/app/craft-price-calculator/id6446635931">Craft Price Calculator</a> (iPhone and iPad):</strong> materials, fees and a profit margin. Free with in-app purchases; tracking sales needs a subscription. 4.3 stars from 146 ratings in the US App Store.</li>
+      <li><strong><a href="https://craftstrack.app/">CraftsTrack</a> (web):</strong> pricing with stock, batches, sales and invoices. Free for 5 products and 10 materials; Pro is 299.99 Singapore dollars a year. Its <a href="https://craftstrack.app/tools/craft-pricing-calculator">one-product calculator</a> needs no sign-up.</li>
+      <li><strong><a href="https://craftybase.com/handmade-craft-business-software">Craftybase</a> (web), now being renamed Stocksmith:</strong> brings in orders from Etsy and Shopify and tracks stock. The cheapest plan is $24 a month, or $20 a month paid yearly, for one sales channel. 14-day free trial.</li>
+      <li><strong><a href="https://tools.puida.com/business/commerce/maker-calc/">MakerCalc</a> (web):</strong> free calculators for jewelry, quilting, 3D printing, vinyl, laser work, candles and soap, with Etsy fees.</li>
+    </ul>`],
       ['Which one to pick', `<ul>
       <li><strong>You price one thing, once:</strong> you don&rsquo;t need an app. Use a free web page such as our <a href="/maker-cost/crochet-pricing-calculator/">crochet pricing calculator</a>, or print our <a href="/maker-cost/pricing-worksheet/">pricing worksheet</a>.</li>
-      <li><strong>You have dozens of products:</strong> check the free limit first. CraftCost stops at 3; ours has no cap.</li>
-      <li><strong>You sell on Etsy:</strong> CraftCost includes fee presets free for its 3 products. Ours puts them in Pro.</li>
+      <li><strong>You have dozens of products:</strong> check the free limit first. CraftCost and Handmade Pricing Calculator stop at 3 saved products, CraftsTrack at 5. Ours has no cap.</li>
+      <li><strong>You sell on Etsy:</strong> Makerledger has Etsy fees free. CraftCost does too, for its 3 products. Ours puts them in Pro.</li>
       <li><strong>You need invoices and orders:</strong> Krafko. Ours doesn&rsquo;t make invoices.</li>
+      <li><strong>You want your Etsy orders brought in:</strong> Craftybase. Ours doesn&rsquo;t connect to any shop.</li>
     </ul>`],
+      ['What a craft pricing app should count', `<p>Six things go into a handmade price. Leave one out and the price comes out too low.</p>
+    <ul>
+      <li><strong>Materials</strong>, at the share of the pack you used.</li>
+      <li><strong>Waste:</strong> offcuts, spills and failed pieces.</li>
+      <li><strong>Your time</strong>, at an hourly rate.</li>
+      <li><strong>Machine time:</strong> power, blades and wear.</li>
+      <li><strong>Packaging and overhead</strong>, such as labels, insurance or studio rent.</li>
+      <li><strong>Selling fees:</strong> the marketplace, the card payment or the booth.</li>
+    </ul>
+    <p>Makerledger has its own fields for waste and monthly overhead. Ours doesn&rsquo;t: you count waste in the amount of material, and put a share of overhead under other costs.</p>`],
       ['Test any of them with one product', `<p>Take something you have already made and know well. Say a $14.99 pack of 12 vinyl sheets, and a decal that uses one sheet and 10 minutes of your time at $15 an hour. That is $1.25 of vinyl plus $2.50 of time, so <strong>$3.75</strong> before packaging. If an app gives you a very different figure, it is leaving out your time or counting the whole pack.</p>
-    <p>Then add the selling fees, which are easy to forget. Our page on <a href="/maker-cost/etsy-fees-2027/">Etsy fees</a> has worked examples.</p>`],
+    <p>Then add the selling fees, which are easy to forget. Double that cost to $7.50 and sell it on Etsy in the US with free shipping: the listing, transaction and payment fees come to about <strong>$1.17</strong>. That leaves about <strong>$2.58</strong>, before postage. Our page on <a href="/maker-cost/etsy-fees-2027/">Etsy fees</a> has more worked examples.</p>`],
       ['What ours does', `<p>Enter what you paid for a pack and it works out the cost per sheet, foot, ounce or blank. Build a product from those, add your minutes and your machine&rsquo;s minutes, and it shows what one piece costs and what to charge. It warns you in red when a price is below cost. Numbers stay on your phone with no account. On the phone the app is called Maker Cost.</p>`],
     ],
     faq: [
-      ['What is the best free app for pricing crafts?', 'It depends on the limit you hit first. Ours has no product cap and no ads. Krafko’s calculator is free with ads. CraftCost is free for 3 products. Tecydo keeps the selling price with labor and margin in its paid version.'],
-      ['Which craft pricing app includes Etsy fees?', 'CraftCost, Krafko, Tecydo and Handmade Inventory &amp; Pricing all mention marketplace fees. Ours works out Etsy and Square fees in Pro, a one-time $6.99.'],
+      ['What is the best craft pricing app?', 'No single app is best for everyone. On Android, Makerledger gives you every feature free with ads. Ours, Craft Cost Pricing Calculator, is free for unlimited products with no ads, and Etsy fees are in its one-time $6.99 Pro. On an iPhone, try Craft Price Calculator. On a computer, try CraftsTrack, or Craftybase if you want orders brought in from Etsy or Shopify.'],
+      ['What is the best free app for pricing crafts?', 'It depends on the limit you hit first. Makerledger has every feature free, with ads. Ours has no product cap and no ads, but fees are in Pro. Krafko’s calculator is free with ads. CraftCost and Handmade Pricing Calculator stop at 3 saved products. Tecydo keeps the selling price with labor and margin in its paid version.'],
+      ['Which craft pricing app includes Etsy fees?', 'Makerledger includes them free. CraftCost, CraftPricer, Handmade Pricing Calculator and Handmade Inventory &amp; Pricing mention Etsy fees too, and Krafko and Tecydo cover marketplace fees in general. Ours works out Etsy and Square fees in Pro, a one-time $6.99.'],
+      ['Is there a craft pricing app for iPhone?', 'Yes. Craft Price Calculator is free with in-app purchases, with 4.3 stars from 146 ratings in the US App Store. CraftsTrack runs in a web browser. Ours is Android only.'],
       ['Do I need a craft pricing app or a spreadsheet?', 'A spreadsheet is fine if you like building one. An app helps when material prices change often, or when you want to check a price at a market stall.'],
     ],
-    sourceNote: 'Each app&rsquo;s Google Play listing, read 24 December 2026. Ratings are Google Play&rsquo;s for the United States that day. The vinyl example is made up.',
+    sourceNote: 'Each app&rsquo;s own store listing or website, read 2 January 2027. Ratings and prices are the ones shown in the United States that day. We didn&rsquo;t test the other apps. The vinyl example is made up; its Etsy fees use the US rates in our app, checked 7 December 2026.',
     sources: [
+      [play('com.fernhartlabs.craftpricingcalculator'), 'Makerledger: Craft Pricing'],
+      ['https://fernhartlabs.com/apps/makerledger/', 'Makerledger&rsquo;s website'],
       [play('co.uk.handmadeaberdeenshire.craftpricingcalculator'), 'Craft Pricing Calculator'],
       [play('com.akynoapps.craftcalculator'), 'Craft Calculator - Tecydo'],
       [play('com.makerverse.app'), 'Krafko: Craft Price Calculator'],
+      [play('com.appsbylogik.craftpricer'), 'CraftPricer'],
       [play('com.codeensis.craftcost'), 'CraftCost: Handmade Pricing'],
+      [play('dev.mdwalid.craft_pricing'), 'Handmade Pricing Calculator'],
       [play('com.SakkanoKanri'), 'Handmade Inventory &amp; Pricing'],
+      ['https://apps.apple.com/us/app/craft-price-calculator/id6446635931', 'Craft Price Calculator on the App Store'],
+      ['https://craftstrack.app/', 'CraftsTrack'],
+      ['https://craftstrack.app/tools/craft-pricing-calculator', 'CraftsTrack&rsquo;s free calculator'],
+      ['https://craftybase.com/handmade-craft-business-software', 'Craftybase'],
+      ['https://stocksmith.io/pricing/', 'Craftybase (Stocksmith) prices'],
+      ['https://tools.puida.com/business/commerce/maker-calc/', 'MakerCalc'],
     ],
     footer: 'Not affiliated with Etsy, Square or any app compared here.',
     link: 'Craft pricing apps compared',

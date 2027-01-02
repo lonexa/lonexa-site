@@ -61,7 +61,7 @@ export const TOPICS = [
       ['/maker-cost/candle-pricing-calculator/', 'Candle pricing calculator', 'What one candle costs you and what to charge, retail and wholesale.'],
       ['/maker-cost/pricing-worksheet/', 'Handmade pricing worksheet', 'One page to print or type into, from materials to what you keep.'],
       ['/maker-cost/etsy-fees-2027/', 'Etsy fees in 2027', 'Every fee in plain words, with three worked examples.'],
-      ['/maker-cost/best-craft-pricing-app/', 'Craft pricing apps compared', 'Six Android apps: free limits, ads and prices.'],
+      ['/maker-cost/best-craft-pricing-app/', 'Craft pricing apps compared', 'Nine Android apps, plus iPhone and web: free limits, ads and prices.'],
     ],
   },
   {

@@ -67,7 +67,7 @@
 - [Candle pricing calculator](https://lonexa.ai/maker-cost/candle-pricing-calculator/): What one candle costs you and what to charge, retail and wholesale.
 - [Handmade pricing worksheet](https://lonexa.ai/maker-cost/pricing-worksheet/): One page to print or type into, from materials to what you keep.
 - [Etsy fees in 2027](https://lonexa.ai/maker-cost/etsy-fees-2027/): Every fee in plain words, with three worked examples.
-- [Craft pricing apps compared](https://lonexa.ai/maker-cost/best-craft-pricing-app/): Six Android apps: free limits, ads and prices.
+- [Craft pricing apps compared](https://lonexa.ai/maker-cost/best-craft-pricing-app/): Nine Android apps, plus iPhone and web: free limits, ads and prices.
 
 ## Swimming
 

@@ -67,3 +67,12 @@ test('vending software prices: worked by hand', () => {
   const page = read('tallyvend/vending-machine-management-software/index.html');
   for (const s of ['$228', '$318', '$588']) assert.ok(page.includes(s), s);
 });
+
+test('craft pricing: the Etsy example matches the app’s own fee code', async () => {
+  const { netProfit, DEFAULT_FEE_SETTINGS } = await import('../assets/maker-cost/domain/fees.js');
+  const cost = 1499 / 12 + 250;
+  assert.equal(Math.round(cost), 375);
+  const r = netProfit('etsy', { priceCents: 750, shippingChargedCents: 0, shippingCostCents: 0, itemCostCents: 375 }, DEFAULT_FEE_SETTINGS);
+  const page = read('maker-cost/best-craft-pricing-app/index.html');
+  for (const c of [r.feesCents, r.netCents]) assert.ok(page.includes(`<strong>$${(c / 100).toFixed(2)}</strong>`), `${c}`);
+});

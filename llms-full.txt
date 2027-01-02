@@ -688,6 +688,9 @@ A: For US sellers Pro counts a $0.20 listing fee per sale, a 6.5% transaction fe
 Q: Does it work for craft fairs and markets?
 A: Yes. With Pro you enter the booth fee and how many items you expect to sell, and the app spreads the fee over each sale, adds Square's in-person card fee for the share paid by card, and shows what each item leaves you. A price list PDF for the booth table is included.
 
+Q: Is there a free craft pricing app with no product limit?
+A: Yes, this one. Craft Cost Pricing Calculator gives you the cost per item and a suggested price for as many products and materials as you like, free and with no ads. Etsy, Square and booth fees are in Pro, US$6.99 once. If you want Etsy fees free and don’t mind ads, our comparison of craft pricing apps lists others.
+
 Q: How much does Craft Cost Pricing Calculator cost?
 A: It is free to download. The free version has no product or material limit: cost per item, a suggested price at your markup and your margin, in any currency. Pro costs US$6.99 once, as an in-app purchase, and adds marketplace fees and net profit, batches and stock, PDF and CSV exports and backup. No subscription, no ads.
 
@@ -788,13 +791,19 @@ A: Yes. The $0.20 listing fee is charged when you publish the listing, whether o
 
 Page: https://lonexa.ai/maker-cost/best-craft-pricing-app/
 
-Crochet and sewing sums (yarn, fabric, bias tape): Tecydo. Quotes, orders and machine costs: Krafko. Stock and sales in one place: Handmade Inventory & Pricing. Unlimited products free with no ads: ours.
+The best craft pricing app depends on what you can put up with. Every feature free, with ads: Makerledger. Unlimited products free with no ads: ours, with Etsy fees in a one-time $6.99 Pro. Crochet and sewing sums: Tecydo. Quotes for 3D printing and laser work: Krafko or CraftPricer. iPhone: Craft Price Calculator. A computer: CraftsTrack or Craftybase.
+
+Q: What is the best craft pricing app?
+A: No single app is best for everyone. On Android, Makerledger gives you every feature free with ads. Ours, Craft Cost Pricing Calculator, is free for unlimited products with no ads, and Etsy fees are in its one-time $6.99 Pro. On an iPhone, try Craft Price Calculator. On a computer, try CraftsTrack, or Craftybase if you want orders brought in from Etsy or Shopify.
 
 Q: What is the best free app for pricing crafts?
-A: It depends on the limit you hit first. Ours has no product cap and no ads. Krafko’s calculator is free with ads. CraftCost is free for 3 products. Tecydo keeps the selling price with labor and margin in its paid version.
+A: It depends on the limit you hit first. Makerledger has every feature free, with ads. Ours has no product cap and no ads, but fees are in Pro. Krafko’s calculator is free with ads. CraftCost and Handmade Pricing Calculator stop at 3 saved products. Tecydo keeps the selling price with labor and margin in its paid version.
 
 Q: Which craft pricing app includes Etsy fees?
-A: CraftCost, Krafko, Tecydo and Handmade Inventory & Pricing all mention marketplace fees. Ours works out Etsy and Square fees in Pro, a one-time $6.99.
+A: Makerledger includes them free. CraftCost, CraftPricer, Handmade Pricing Calculator and Handmade Inventory & Pricing mention Etsy fees too, and Krafko and Tecydo cover marketplace fees in general. Ours works out Etsy and Square fees in Pro, a one-time $6.99.
+
+Q: Is there a craft pricing app for iPhone?
+A: Yes. Craft Price Calculator is free with in-app purchases, with 4.3 stars from 146 ratings in the US App Store. CraftsTrack runs in a web browser. Ours is Android only.
 
 Q: Do I need a craft pricing app or a spreadsheet?
 A: A spreadsheet is fine if you like building one. An app helps when material prices change often, or when you want to check a price at a market stall.
