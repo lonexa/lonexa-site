@@ -1193,6 +1193,30 @@ A: WabbitWiki says the box can come out once the kits are 18 days old. For weani
 Q: Is there an app that reminds me of these dates?
 A: Rabbit Breeding & Pedigree is our Android app, and it uses the same date code as this page. Record a breeding and it can remind you at 7 in the morning on each day, even with no signal. Calendars for three does are free. Pro is US$9.99 once and covers every doe. No ads and no account.
 
+## Rabbit nest box size by breed
+
+Page: https://lonexa.ai/rabbitry-calendar/rabbit-nest-box-size/
+
+A New Zealand or other large doe needs a box about 18 × 12 × 12 inches inside. Put it in on day 28 after breeding, about 3 days before she is due.
+
+Q: What size should a rabbit nest box be?
+A: For a large breed such as a New Zealand, about 18 inches long, 12 wide and 12 high inside, with a front lip of 6 to 8 inches. Nebraska’s 4-H manual calls that size generally recommended. Small breeds need about 14 by 9 by 9 inches. In every size she should be able to get in and turn around, with little room to spare, so the kits stay together and warm.
+
+Q: When do I put the nest box in with my rabbit?
+A: Day 28 after breeding, about 3 days before she is due. Penn State, Maine, Mississippi State and Washington State all say day 28. Texas A&M says 25 to 28 and Nebraska says 27. Much earlier and she may use it as a toilet.
+
+Q: When do I take the nest box out?
+A: About 18 days after the birth. Penn State gives a wide range, 5 to 21 days. Oregon State says 2 to 3 weeks and Hawaii says 3 to 4 weeks. By then the kits can see, move around and climb back in.
+
+Q: What if she hasn’t kindled by her due date?
+A: Leave the box in. Washington State says to leave it until day 35, and Nebraska says day 34. Check the breeding date again. If she strains, bleeds or stops eating, call a vet who treats rabbits.
+
+Q: How big a nest box does a Flemish Giant need?
+A: We found no university, 4-H or ARBA source that gives a size for giant breeds. The largest published boxes are 20 inches long and 12 wide, so treat that as the minimum. Nebraska’s rule is a few inches longer and wider than the doe, so measure her and build to that.
+
+Q: Can I use a cardboard box?
+A: Texas A&M and Alabama Extension both say never to use one. Wood or metal can be washed and disinfected between litters. If a doe kindles early and cardboard is all you have, WabbitWiki says it will do for a short time but goes soggy.
+
 ## Rabbit pedigree template and cage cards
 
 Page: https://lonexa.ai/rabbitry-calendar/rabbit-pedigree-template/

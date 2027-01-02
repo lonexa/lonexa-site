@@ -44,7 +44,8 @@ export function monthChart(month) {
   return rows;
 }
 
-if (typeof document !== 'undefined') {
+// nest-box.js imports gestation() and usDay(), so only start the form on its own page.
+if (typeof document !== 'undefined' && document.getElementById('gestation-calc')) {
   const el = (tag, text, cls) => {
     const n = document.createElement(tag);
     if (text !== undefined) n.textContent = text;

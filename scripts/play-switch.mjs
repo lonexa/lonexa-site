@@ -98,6 +98,7 @@ export const storeUrl = (pkg) => `https://play.google.com/store/apps/details?id=
 const CAMPAIGNS = {
   'tallyvend/where-to-put-a-vending-machine/': 'tallyvend-locations',
   'daycare-dollars/is-daycare-tax-deductible/': 'daycare-dollars-deductible',
+  'rabbitry-calendar/rabbit-nest-box-size/': 'rabbitry-nest-box',
 };
 export const campaign = (dir) => CAMPAIGNS[dir] ?? (dir.replace(/\/$/, '').split('/').join('-') || 'home');
 

@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Hand-written page. Sizes and the cut list come from assets/rabbitry-calendar/nest-box.js, the published
+     figures from data/rabbitry-nest-box-sources.json, and the dates from the app's own code.
+     scripts/rabbitry-calendar-nest-box.test.mjs checks every number marked data-size, data-range, data-cut or data-day. -->
+<title>Rabbit nest box size: dimensions by breed and when to put it in | Lonexa</title>
+<meta name="description" content="Rabbit nest box dimensions for small, medium, large and giant breeds, in inches and cm. Pick a breed and breeding date for the size, the day to put the box in and the day to take it out. Free cut list to print.">
+<link rel="canonical" href="https://lonexa.ai/rabbitry-calendar/rabbit-nest-box-size/">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Rabbit nest box size by breed, and when to put it in">
+<meta property="og:description" content="Rabbit nest box dimensions for small, medium, large and giant breeds, in inches and cm. Pick a breed and breeding date for the size, the day to put the box in and the day to take it out. Free cut list to print.">
+<meta property="og:url" content="https://lonexa.ai/rabbitry-calendar/rabbit-nest-box-size/">
+<meta property="og:image" content="https://lonexa.ai/assets/rabbitry-calendar/1-due-this-week.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .alt { color: var(--muted); font-size: 0.875rem; }
+  .sizes td, .cuts-all td { font-variant-numeric: tabular-nums; }
+  .sizes td + td, .cuts-all td + td, #cut-sheet td + td { white-space: nowrap; }
+  #cut-drawing svg { width: 100%; max-width: 27rem; height: auto; display: block; margin-block: 1rem; }
+  #cut-drawing text { font: 500 14px var(--mono); fill: var(--ink); }
+  #cut-drawing .panel { fill: #fff; stroke: var(--ink); stroke-width: 2; }
+  #cut-drawing .waste { fill: none; stroke: var(--muted); stroke-dasharray: 5 4; }
+  #cut-error { color: #B3261E; }
+  #cut-error:empty, #cut-dates:empty { display: none; }
+  #cut-print { cursor: pointer; }
+  #cut-print:disabled { opacity: 0.5; cursor: default; }
+  @media screen and (max-width: 40rem) {
+    .sizes td, .sizes th, .ranges td, .ranges th, .cuts-all td, .cuts-all th, #cut-sheet td, #cut-sheet th { padding-inline: 0.25rem; }
+    .sizes th, .ranges th, .cuts-all th, #cut-sheet th { letter-spacing: 0; }
+    .sizes .alt { font-size: 0.8125rem; }
+  }
+  @media print {
+    body > *:not(#main), #main .doc-inner > *:not(#cut), #cut .no-print { display: none !important; }
+    @page { margin: 12mm; }
+    .doc, #cut { margin: 0; padding: 0; }
+    .doc-inner { max-width: none; }
+    #cut h3 { margin: 0 0 4pt; font-size: 14pt; }
+    #cut h4 { margin: 8pt 0 2pt; }
+    #cut p, #cut li { font-size: 10pt; line-height: 1.35; margin-block: 2pt; }
+    #cut table { margin: 6pt 0; font-size: 10pt; line-height: 1.25; }
+    #cut td, #cut th { padding: 3pt 6pt; }
+    #cut-drawing svg { max-width: 110mm; margin-block: 4pt; }
+  }
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What size should a rabbit nest box be?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a large breed such as a New Zealand, about 18 inches long, 12 wide and 12 high inside, with a front lip of 6 to 8 inches. Nebraska’s 4-H manual calls that size generally recommended. Small breeds need about 14 by 9 by 9 inches. In every size she should be able to get in and turn around, with little room to spare, so the kits stay together and warm."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When do I put the nest box in with my rabbit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Day 28 after breeding, about 3 days before she is due. Penn State, Maine, Mississippi State and Washington State all say day 28. Texas A&M says 25 to 28 and Nebraska says 27. Much earlier and she may use it as a toilet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When do I take the nest box out?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "About 18 days after the birth. Penn State gives a wide range, 5 to 21 days. Oregon State says 2 to 3 weeks and Hawaii says 3 to 4 weeks. By then the kits can see, move around and climb back in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if she hasn’t kindled by her due date?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Leave the box in. Washington State says to leave it until day 35, and Nebraska says day 34. Check the breeding date again. If she strains, bleeds or stops eating, call a vet who treats rabbits."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How big a nest box does a Flemish Giant need?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We found no university, 4-H or ARBA source that gives a size for giant breeds. The largest published boxes are 20 inches long and 12 wide, so treat that as the minimum. Nebraska’s rule is a few inches longer and wider than the doe, so measure her and build to that."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use a cardboard box?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Texas A&M and Alabama Extension both say never to use one. Wood or metal can be washed and disinfected between litters. If a doe kindles early and cardboard is all you have, WabbitWiki says it will do for a short time but goes soggy."
+      }
+    }
+  ]
+}
+</script>
+<script type="module" src="/assets/rabbitry-calendar/nest-box.js"></script>
+</head>
+<body>
+
+<div class="shell">
+  <header class="masthead">
+    <a class="wordmark" href="/">Lonexa<span class="dot">.</span></a>
+    <nav>
+      <a href="/rabbitry-calendar/">Rabbit Breeding &amp; Pedigree</a>
+      <a href="#faq">Questions</a>
+    </nav>
+  </header>
+</div>
+
+<div class="shell doc" id="main">
+  <div class="doc-inner">
+    <a class="backlink" href="/rabbitry-calendar/">&larr; Rabbit Breeding &amp; Pedigree</a>
+    <h1>Rabbit nest box size by breed, and when to put it in</h1>
+
+    <p class="lede">
+      <strong>A New Zealand or other large doe needs a box about 18 &times; 12 &times; 12 inches inside. Put it in on day <span data-day="nest_box">28</span> after breeding</strong>, about 3 days before she is due.
+    </p>
+
+    <div class="table-wrap">
+      <table class="sizes">
+        <thead><tr><th>Breed size</th><th>Length</th><th>Width</th><th>Height</th><th>Front lip</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Small</strong><br><span class="alt">under 4.4 lb</span></td><td><span data-size="small.length">14</span> in<br><span class="alt">36 cm</span></td><td><span data-size="small.width">9</span> in<br><span class="alt">23 cm</span></td><td><span data-size="small.height">9</span> in<br><span class="alt">23 cm</span></td><td><span data-size="small.lip">5</span> in<br><span class="alt">13 cm</span></td></tr>
+          <tr><td><strong>Medium</strong><br><span class="alt">4.4 to 8.8 lb</span></td><td><span data-size="medium.length">16</span> in<br><span class="alt">41 cm</span></td><td><span data-size="medium.width">10</span> in<br><span class="alt">25 cm</span></td><td><span data-size="medium.height">10</span> in<br><span class="alt">25 cm</span></td><td><span data-size="medium.lip">5</span> in<br><span class="alt">13 cm</span></td></tr>
+          <tr><td><strong>Large</strong><br><span class="alt">8.8 to 11.9 lb</span></td><td><span data-size="large.length">18</span> in<br><span class="alt">46 cm</span></td><td><span data-size="large.width">12</span> in<br><span class="alt">30 cm</span></td><td><span data-size="large.height">12</span> in<br><span class="alt">30 cm</span></td><td><span data-size="large.lip">7</span> in<br><span class="alt">18 cm</span></td></tr>
+          <tr><td><strong>Giant</strong><br><span class="alt">over 11.9 lb</span></td><td>≥ <span data-size="giant.length">20</span> in<br><span class="alt">≥ 51 cm</span></td><td>≥ <span data-size="giant.width">12</span> in<br><span class="alt">≥ 30 cm</span></td><td>≥ <span data-size="giant.height">14</span> in<br><span class="alt">≥ 36 cm</span></td><td>≥ <span data-size="giant.lip">8</span> in<br><span class="alt">≥ 20 cm</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">
+      Inside measurements. Height is at the back. The lip is the low front edge she steps over. The weight groups are the <a href="https://arba.net/arba-recommendations-for-the-care-of-rabbits-and-cavies/">American Rabbit Breeders Association&rsquo;s (ARBA)</a>. No source we found gives a giant size, so that row is the largest published figures, as a minimum.
+    </p>
+
+    <h2>Find her box size and dates</h2>
+    <form class="calc" id="nest-form" autocomplete="off">
+      <div class="calc-fields">
+        <div class="calc-field"><label for="n-breed">Breed</label><select id="n-breed" name="breed"><option value="">Not listed</option></select></div>
+        <div class="calc-field"><label for="n-weight">Or her adult weight</label><input id="n-weight" name="weight" type="number" inputmode="decimal" min="0" step="any"></div>
+        <div class="calc-field"><label for="n-unit">Weight in</label><select id="n-unit" name="unit"><option value="lb">Pounds</option><option value="kg">Kilograms</option></select></div>
+        <div class="calc-field"><label for="n-bred">Day she was bred</label><input id="n-bred" name="bred" type="date"></div>
+      </div>
+      <div class="calc-out" id="nest-out" aria-live="polite"></div>
+      <noscript><p>The picker needs JavaScript. The tables on this page work without it.</p></noscript>
+    </form>
+    <p class="small">The day she was bred counts as day 0. Nothing you type leaves this page. For palpation and weaning dates too, use the <a href="/rabbitry-calendar/rabbit-gestation-calculator/">rabbit gestation calculator</a>.</p>
+
+    <h2>When to put the nest box in, and take it out</h2>
+    <ul>
+      <li><strong>In: day <span data-day="nest_box">28</span>.</strong> <a href="https://extension.psu.edu/rabbit-production">Penn State</a>, <a href="https://extension.umaine.edu/publications/1044e/">Maine</a>, <a href="https://www.poultry.msstate.edu/pdf/extension/rabbit_production.pdf">Mississippi State</a> and <a href="https://wpcdn.web.wsu.edu/wp-ecommerce/uploads/sites/2/product-3270-sku-EM077E.pdf">Washington State</a> all say day 28. <a href="https://extension.unl.edu/sites/unl.edu.ianr.extension/files/media/file/Rabbits%20Rabbits%20Rabbits%204H04300.docx">Nebraska</a> says 27, <a href="https://agrilifeextension.tamu.edu/wp-content/uploads/2025/03/Rabbit-Project-Reference-Manual.pdf">Texas A&amp;M</a> says 25 to 28, and a <a href="https://novascotia.ca/thinkfarm/documents/Manual-Rabbit.pdf">Nova Scotia 4-H manual</a> says about 25. It also warns that she will soil a box that goes in too soon.</li>
+      <li><strong>Due: day <span data-day="due">31</span>.</strong> A few days either side is normal. If nothing has happened, leave the box in until <a href="https://extension.unl.edu/sites/unl.edu.ianr.extension/files/media/file/Rabbits%20Rabbits%20Rabbits%204H04300.docx">day 34</a> or <a href="https://wpcdn.web.wsu.edu/wp-ecommerce/uploads/sites/2/product-3270-sku-EM077E.pdf">day 35</a>.</li>
+      <li><strong>Out: <span data-day="box_out">18</span> days after the birth</strong>, from <a href="https://www.wabbitwiki.com/wiki/Pregnant">WabbitWiki</a>. The others differ: <a href="https://extension.psu.edu/rabbit-production">5 to 21 days</a> at Penn State, <a href="https://extension.oregonstate.edu/sites/default/files/documents/ec1655.pdf">2 to 3 weeks</a> at Oregon State, <a href="https://www.ctahr.hawaii.edu/oc/freepubs/pdf/C1-499.pdf">3 to 4 weeks</a> in Hawaii.</li>
+    </ul>
+
+    <h2>Where the sizes come from</h2>
+    <p>Good sources disagree by a few inches. This is the spread among those that name a breed size:</p>
+    <div class="table-wrap">
+      <table class="ranges">
+        <thead><tr><th>Inches</th><th>Length</th><th>Width</th><th>Height</th><th>Lip</th></tr></thead>
+        <tbody>
+          <tr><td>Small</td><td data-range="small.length">12 to 14</td><td data-range="small.width">9 to 12</td><td data-range="small.height">9 to 10</td><td data-range="small.lip">5</td></tr>
+          <tr><td>Medium</td><td data-range="medium.length">14 to 16</td><td data-range="medium.width">9 to 10</td><td data-range="medium.height">8 to 10</td><td data-range="medium.lip">5</td></tr>
+          <tr><td>Large</td><td data-range="large.length">18 to 20</td><td data-range="large.width">11 to 12</td><td data-range="large.height">12 to 14</td><td data-range="large.lip">6 to 8</td></tr>
+          <tr><td>Giant</td><td colspan="4">None found</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><a href="https://lancaster.unl.edu/sites/unl.edu.ianr.extension.lancaster/files/media/file/Rabbit-Nesting-Box-Building-Instructions.pdf">Nebraska Extension&rsquo;s nest box handout</a>: 14 &times; 9 &times; 9 with a 5 inch front for small to medium rabbits, 20 &times; 11 &times; 12 with a 7 inch front for large ones.</li>
+      <li><a href="https://extension.unl.edu/sites/unl.edu.ianr.extension/files/media/file/Rabbits%20Rabbits%20Rabbits%204H04300.docx">Nebraska&rsquo;s 4-H rabbit manual</a>: 14 &times; 10 &times; 10 for small breeds like the Dutch, 18 &times; 12 &times; 14 for larger breeds like the New Zealand. It also calls 18 &times; 12, at least 12 high, with a 6 to 8 inch front, the generally recommended size.</li>
+      <li><a href="https://wpcdn.web.wsu.edu/wp-ecommerce/uploads/sites/2/product-3270-sku-EM077E.pdf">Washington State&rsquo;s 4-H leader guide</a>: 12 &times; 12 for small breeds, 12 &times; 20 for larger ones. No height given.</li>
+      <li><a href="https://www.merckvetmanual.com/exotic-and-laboratory-animals/rabbits/housing-of-rabbits">Merck Veterinary Manual</a>: 16 &times; 10 &times; 8 for medium-sized rabbits.</li>
+    </ul>
+    <p>
+      Others give one size and don&rsquo;t say which breeds it suits: 16 &times; 10 &times; 8 from <a href="https://agrilifeextension.tamu.edu/wp-content/uploads/2025/03/Rabbit-Project-Reference-Manual.pdf">Texas A&amp;M</a> and <a href="https://extension.umaine.edu/publications/1044e/">Maine</a>, 18 &times; 12 &times; 10 from <a href="https://www.poultry.msstate.edu/pdf/extension/rabbit_production.pdf">Mississippi State</a>, 18 &times; 12 and at least 12 high from <a href="https://www.aces.edu/wp-content/uploads/2019/06/4HYD-2094_RabbitProjectProductionManual_2019_060419L.pdf">Alabama</a>, 20 &times; 12 &times; 12 from <a href="https://novascotia.ca/thinkfarm/documents/Manual-Rabbit.pdf">Nova Scotia</a>, and a shallow 18 &times; 11 &times; 5 from <a href="https://www.ctahr.hawaii.edu/oc/freepubs/pdf/C1-499.pdf">Hawaii</a>.
+    </p>
+    <p>
+      Breed groups overlap too. Nebraska counts the Dutch as small, while ARBA&rsquo;s table puts it with the medium breeds, so either box will do for one. For a giant doe, use Nebraska&rsquo;s rule: a few inches longer and wider than she is. Don&rsquo;t go much bigger than that in any size. Merck says the box should be small enough to keep the kits warm.
+    </p>
+
+    <h2>Cut list for a plain wooden box</h2>
+    <p>
+      Five kinds of panel, six pieces, all straight cuts. This is our own simple design, sized to the table above. These are the pieces in &frac12; inch plywood, in inches:
+    </p>
+    <div class="table-wrap">
+      <table class="cuts-all">
+        <thead><tr><th>Piece</th><th>Qty</th><th>Small</th><th>Medium</th><th>Large</th><th>Giant</th></tr></thead>
+        <tbody>
+          <tr><td>Side</td><td>2</td><td data-cut="small.Side">15 × 9 1/2</td><td data-cut="medium.Side">17 × 10 1/2</td><td data-cut="large.Side">19 × 12 1/2</td><td data-cut="giant.Side">21 × 14 1/2</td></tr>
+          <tr><td>Back</td><td>1</td><td data-cut="small.Back">9 × 9 1/2</td><td data-cut="medium.Back">10 × 10 1/2</td><td data-cut="large.Back">12 × 12 1/2</td><td data-cut="giant.Back">12 × 14 1/2</td></tr>
+          <tr><td>Front</td><td>1</td><td data-cut="small.Front">9 × 5 1/2</td><td data-cut="medium.Front">10 × 5 1/2</td><td data-cut="large.Front">12 × 7 1/2</td><td data-cut="giant.Front">12 × 8 1/2</td></tr>
+          <tr><td>Floor</td><td>1</td><td data-cut="small.Floor">14 × 9</td><td data-cut="medium.Floor">16 × 10</td><td data-cut="large.Floor">18 × 12</td><td data-cut="giant.Floor">20 × 12</td></tr>
+          <tr><td>Top board</td><td>1</td><td data-cut="small.Top board">10 × 6</td><td data-cut="medium.Top board">11 × 6</td><td data-cut="large.Top board">13 × 6</td><td data-cut="giant.Top board">13 × 6</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section id="cut" hidden>
+      <div class="no-print">
+        <h3>Print a cut list for your box</h3>
+        <p>It starts from the size you picked. Change any inside measurement, for example for a giant doe or a taller winter box.</p>
+        <form class="calc" id="cut-form" autocomplete="off">
+          <div class="calc-fields">
+            <div class="calc-field"><label for="c-length">Inside length, inches</label><input id="c-length" name="length" type="number" inputmode="decimal" step="any"></div>
+            <div class="calc-field"><label for="c-width">Inside width, inches</label><input id="c-width" name="width" type="number" inputmode="decimal" step="any"></div>
+            <div class="calc-field"><label for="c-height">Height at the back, inches</label><input id="c-height" name="height" type="number" inputmode="decimal" step="any"></div>
+            <div class="calc-field"><label for="c-lip">Front lip, inches</label><input id="c-lip" name="lip" type="number" inputmode="decimal" step="any"></div>
+            <div class="calc-field"><label for="c-thick">Plywood</label><select id="c-thick" name="thick"><option value="0.5">1/2 inch</option><option value="0.75">3/4 inch</option></select></div>
+          </div>
+          <p id="cut-error" role="alert"></p>
+          <p style="margin-bottom:0"><button type="button" class="cta" id="cut-print">Print the cut list</button></p>
+        </form>
+      </div>
+      <div id="cut-sheet">
+        <h3 id="cut-title"></h3>
+        <p id="cut-dates"></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Piece</th><th>Qty</th><th>Inches</th><th>mm</th></tr></thead>
+            <tbody id="cut-body"></tbody>
+          </table>
+        </div>
+        <p>Side panel, cut two the same. The dashed corner is waste.</p>
+        <div id="cut-drawing"></div>
+        <ol>
+          <li>Cut the pieces. On each side, mark the flat part at the back and the front height, join the marks, and cut off the corner.</li>
+          <li>Drill &frac14; inch drain holes across the floor.</li>
+          <li>Stand the two sides against the long edges of the floor, flush at the bottom, and screw them on.</li>
+          <li>Screw the back and front between the sides, against the ends of the floor.</li>
+          <li>Screw the top board over the flat part at the back. It doubles as a handle.</li>
+          <li>Sand every edge she&rsquo;ll climb over. Check that the box fits through the cage door.</li>
+        </ol>
+        <p>Use untreated wood, with no paint or varnish. Put the pieces together dry before you screw them, because plywood is often a little thinner than its label.</p>
+        <p><strong>Bedding:</strong> straw, hay or pine shavings. 2 to 4 inches in summer, 6 to 8 in winter. <strong>After each litter:</strong> throw out the bedding, scrub, disinfect and dry in the sun.</p>
+      </div>
+    </section>
+
+    <p>
+      Untreated, unpainted wood is <a href="https://lancaster.unl.edu/sites/unl.edu.ianr.extension.lancaster/files/media/file/Rabbit-Nesting-Box-Building-Instructions.pdf">Nebraska&rsquo;s advice</a>, because rabbits chew the box. Merck warns that splintered edges help cause mastitis when the doe hops in and out. The drain holes follow a <a href="https://archive.org/details/commercialrabbitraisingrich">USDA rabbit handbook</a>. Nebraska uses a pegboard floor and Maine uses screen wire for the same reason, while Mississippi State says an all-wire floor is too cold in winter.
+    </p>
+
+    <h2>Bedding</h2>
+    <ul>
+      <li>Straw, hay, pine shavings and shredded paper <a href="https://wpcdn.web.wsu.edu/wp-ecommerce/uploads/sites/2/product-3270-sku-EM077E.pdf">all work</a>, and some breeders put straw over shavings. <a href="https://extension.usu.edu/small-acreage-livestock/research/basic-rabbit-selection-and-breeding-consideration">Utah State</a> says to avoid sawdust.</li>
+      <li>Washington State uses 2 to 4 inches in summer and 6 to 8 in winter. Mississippi State fills the box two-thirds full.</li>
+      <li>She adds her own fur just before the birth. If she hasn&rsquo;t pulled any soon after, <a href="https://www.poultry.msstate.edu/pdf/extension/rabbit_production.pdf">Mississippi State</a> says to add clean fur from another doe&rsquo;s nest, especially in cold weather.</li>
+      <li>Replace bedding that gets wet or dirty.</li>
+    </ul>
+
+    <h2>Cleaning between litters</h2>
+    <ul>
+      <li><a href="https://agrilifeextension.tamu.edu/wp-content/uploads/2025/03/Rabbit-Project-Reference-Manual.pdf">Throw out</a> the used nesting material.</li>
+      <li>Scrub the box with soap and water, disinfect it, and <a href="https://extension.unl.edu/sites/unl.edu.ianr.extension/files/media/file/Rabbits%20Rabbits%20Rabbits%204H04300.docx">set it in the sun</a> to dry.</li>
+      <li><a href="https://www.merckvetmanual.com/exotic-and-laboratory-animals/rabbits/housing-of-rabbits">Merck</a> says to disinfect it again just before it goes back in. For rabbit equipment it suggests household bleach at 1 ounce to 1 quart of water. Never mix bleach with other cleaners, and let the box dry fully.</li>
+    </ul>
+
+    <h2>Winter litters</h2>
+    <ul>
+      <li>Put a piece of <a href="https://extension.unl.edu/sites/unl.edu.ianr.extension/files/media/file/Rabbits%20Rabbits%20Rabbits%204H04300.docx">insulation board under the box</a>. Kits burrow down to the floor, and that is where they chill.</li>
+      <li>Fill the box <a href="https://agrilifeextension.tamu.edu/wp-content/uploads/2025/03/Rabbit-Project-Reference-Manual.pdf">completely with clean straw</a>, so she has to burrow in to make her nest.</li>
+      <li>If you cover the whole top, Nebraska says to leave an opening at the back for air and make the box 3 inches taller. Nova Scotia adds two or three holes so damp air can get out.</li>
+      <li>Check the nest daily and take out anything wet.</li>
+    </ul>
+
+    <h2>Get reminded on day 28</h2>
+    <p>
+      Rabbit Breeding &amp; Pedigree, our free Android app, uses the same dates as this page and can remind you the morning a nest box is due in or out. Calendars for three does are free.
+    </p>
+    <p>
+      <a class="cta" href="https://play.google.com/store/apps/details?id=ai.lonexa.rabbitrycalendar&amp;referrer=utm_source%3Dlonexa.ai%26utm_medium%3Dweb%26utm_campaign%3Drabbitry-nest-box">Get it on Google Play &rarr;</a>
+    </p>
+
+    <section id="faq">
+      <h2>Questions</h2>
+      <h3>What size should a rabbit nest box be?</h3>
+      <p>For a large breed such as a New Zealand, about 18 inches long, 12 wide and 12 high inside, with a front lip of 6 to 8 inches. Nebraska&rsquo;s 4-H manual calls that size generally recommended. Small breeds need about 14 by 9 by 9 inches. In every size she should be able to get in and turn around, with little room to spare, so the kits stay together and warm.</p>
+      <h3>When do I put the nest box in with my rabbit?</h3>
+      <p>Day 28 after breeding, about 3 days before she is due. Penn State, Maine, Mississippi State and Washington State all say day 28. Texas A&amp;M says 25 to 28 and Nebraska says 27. Much earlier and she may use it as a toilet.</p>
+      <h3>When do I take the nest box out?</h3>
+      <p>About 18 days after the birth. Penn State gives a wide range, 5 to 21 days. Oregon State says 2 to 3 weeks and Hawaii says 3 to 4 weeks. By then the kits can see, move around and climb back in.</p>
+      <h3>What if she hasn&rsquo;t kindled by her due date?</h3>
+      <p>Leave the box in. Washington State says to leave it until day 35, and Nebraska says day 34. Check the breeding date again. If she strains, bleeds or stops eating, call a vet who treats rabbits.</p>
+      <h3>How big a nest box does a Flemish Giant need?</h3>
+      <p>We found no university, 4-H or ARBA source that gives a size for giant breeds. The largest published boxes are 20 inches long and 12 wide, so treat that as the minimum. Nebraska&rsquo;s rule is a few inches longer and wider than the doe, so measure her and build to that.</p>
+      <h3>Can I use a cardboard box?</h3>
+      <p>Texas A&amp;M and Alabama Extension both say never to use one. Wood or metal can be washed and disinfected between litters. If a doe kindles early and cardboard is all you have, WabbitWiki says it will do for a short time but goes soggy.</p>
+    </section>
+    <p class="small">Sources read January 2, 2027. This is general husbandry guidance, not veterinary advice.</p>
+  </div>
+</div>
+
+<div class="shell">
+  <footer>
+    <span>&copy; 2027 Lonexa LLC. Not affiliated with ARBA, 4-H or any university or publisher named here.</span>
+    <span>
+      <a href="/guides/">All guides</a> &nbsp;&middot;&nbsp;
+      <a href="/rabbitry-calendar/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
+      <a href="/rabbitry-calendar/terms/">Terms</a>
+    </span>
+  </footer>
+</div>
+
+</body>
+</html>

@@ -99,6 +99,7 @@ export const TOPICS = [
     id: 'rabbits', heading: 'Rabbits', app: 'rabbitry-calendar', appName: 'Rabbit Breeding & Pedigree',
     items: [
       ['/rabbitry-calendar/rabbit-gestation-calculator/', 'Rabbit gestation calculator', 'Due date, nest box date and a breeding chart to print.'],
+      ['/rabbitry-calendar/rabbit-nest-box-size/', 'Rabbit nest box size by breed', 'Dimensions, a cut list to print, and when the box goes in and comes out.'],
       ['/rabbitry-calendar/rabbit-pedigree-template/', 'Rabbit pedigree template and cage cards', 'Three generations on one page, blank or typed in.'],
       ['/rabbitry-calendar/best-rabbit-breeding-app/', 'Rabbit breeding apps compared', 'Seven apps by price, pedigrees and herd limits.'],
     ],

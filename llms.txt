@@ -99,6 +99,7 @@
 ## Rabbits
 
 - [Rabbit gestation calculator](https://lonexa.ai/rabbitry-calendar/rabbit-gestation-calculator/): Due date, nest box date and a breeding chart to print.
+- [Rabbit nest box size by breed](https://lonexa.ai/rabbitry-calendar/rabbit-nest-box-size/): Dimensions, a cut list to print, and when the box goes in and comes out.
 - [Rabbit pedigree template and cage cards](https://lonexa.ai/rabbitry-calendar/rabbit-pedigree-template/): Three generations on one page, blank or typed in.
 - [Rabbit breeding apps compared](https://lonexa.ai/rabbitry-calendar/best-rabbit-breeding-app/): Seven apps by price, pedigrees and herd limits.
 
