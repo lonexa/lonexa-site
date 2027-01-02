@@ -230,7 +230,8 @@ const taxSection = `
         (<a href="${IRS.p526}">Publication 526</a>).</li>
       <li><strong>$250 or more in one gift:</strong> you need a written
         acknowledgment from the charity
-        (<a href="${IRS.ack}">IRS: written acknowledgments</a>).</li>
+        (<a href="${IRS.ack}">IRS: written acknowledgments</a>).
+        Lost it? See <a href="/thriftworth/goodwill-donation-without-receipt/">how much you can claim without a receipt</a>.</li>
       <li><strong>More than $500 in noncash gifts for the year:</strong> file
         <a href="${IRS.f8283}">Form 8283</a> with your return.</li>
       <li><strong>More than $5,000 for one item or a group of similar items</strong>
@@ -420,7 +421,7 @@ ${rows}
     </p>
     <p>
       Have a whole bag? <a href="/thriftworth/bag-of-clothes-donation-value/">Add up a bag of clothes</a>.
-      Gave to Goodwill? <a href="/thriftworth/goodwill-donation-receipt/">Find your receipt page</a>, or see <a href="/thriftworth/goodwill-donation-without-receipt/">what you can claim without one</a>.
+      Gave to Goodwill? <a href="/thriftworth/goodwill-donation-receipt/">Find your receipt page</a>.
       Want a list to keep? Print our <a href="/thriftworth/donation-record-sheet/">donation record sheet</a>.
       Used ItsDeductible? See <a href="/thriftworth/itsdeductible-alternative/">what can replace it</a>.
     </p>
