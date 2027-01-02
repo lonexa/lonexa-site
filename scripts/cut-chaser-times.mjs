@@ -345,7 +345,7 @@ ${chartSvg(chartOf(c, ag, g), `${plainName(g, ag)} ${word} swim time chart: ever
   return `
     <h2 id="charts">Print it: one page for the fridge or swim bag</h2>
     <p>Every individual event for ${name2(g, ag)}, B to AAAA, on one letter page that prints in black and white, with a blank &ldquo;My best time&rdquo; column to write in. PDF: <a href="/${chartFile('scy', ag, g)}">yards</a> or <a href="/${chartFile('lcm', ag, g)}">meters</a>.</p>
-    <p class="chart-name needs-js"><label for="chart-name">Name on the chart (optional)</label><input id="chart-name" type="text" maxlength="30" autocomplete="off"><span class="small">Stays on this page. Leave it empty to write it by hand.</span></p>${one('scy')}${one('lcm')}`;
+    <p class="chart-name needs-js" id="print-yards"><span id="print-meters"></span><label for="chart-name">Name on the chart (optional)</label><input id="chart-name" type="text" maxlength="30" autocomplete="off"><span class="small">Stays on this page. Leave it empty to write it by hand.</span></p>${one('scy')}${one('lcm')}`;
 }
 const name2 = (g, ag) => tableName(g, ag).toLowerCase();
 
@@ -361,7 +361,7 @@ function chartPicker() {
         <div class="calc-field"><label for="p-gender">Girls or boys</label><select id="p-gender">${['F', 'M'].map((g) => option(GSLUG[g], gl(g))).join('')}</select></div>
         <div class="calc-field"><label for="p-course">Yards or meters</label><select id="p-course">${option('yards', 'Yards (SCY)')}${option('meters', 'Meters (LCM)')}</select></div>
       </div>
-      <p class="chart-actions"><a class="cta" id="p-pdf" href="/${chartFile(start.c, start.ag, start.g)}">Open the PDF</a> <a id="p-view" href="/${tableDir(start.g, start.ag)}#chart-yards">Print view, with a name</a></p>
+      <p class="chart-actions"><a class="cta" id="p-pdf" href="/${chartFile(start.c, start.ag, start.g)}">Open the PDF</a> <a id="p-view" href="/${tableDir(start.g, start.ag)}#print-yards">Print view, with a name</a></p>
       <p class="calc-note" id="p-said" aria-live="polite">${tableName(start.g, start.ag)}, yards: every individual event, B to AAAA, on one letter page.</p>
     </form>
     <details class="chart-list">

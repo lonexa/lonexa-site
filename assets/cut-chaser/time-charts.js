@@ -4,7 +4,7 @@
 /** Where the picker's choices lead. */
 export function chartLinks(age, gender, course) {
   const dir = `/cut-chaser/times/${gender}-${age}/`;
-  return { pdf: `${dir}${gender}-${age}-${course}-swim-time-chart-2024-2028.pdf`, view: `${dir}#chart-${course}` };
+  return { pdf: `${dir}${gender}-${age}-${course}-swim-time-chart-2024-2028.pdf`, view: `${dir}#print-${course}` };
 }
 
 function startPicker(form) {
@@ -32,10 +32,9 @@ function startCharts(views) {
   window.addEventListener('pageshow', fill);
 
   const openFromHash = () => {
-    const view = views.find((v) => `#${v.id}` === location.hash);
-    if (!view) return;
-    view.open = true;
-    document.getElementById('charts').scrollIntoView(); // the name box sits above both charts
+    // #print-yards and #print-meters sit above the name box, so the browser lands there by itself.
+    const view = views.find((v) => v.id === location.hash.replace('#print-', 'chart-'));
+    if (view) view.open = true;
   };
   window.addEventListener('hashchange', openFromHash);
   openFromHash();
