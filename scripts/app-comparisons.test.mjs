@@ -62,13 +62,6 @@ test('craft fair card fees: worked by hand', () => {
   assert.match(page, /<em>not<\/em> a POS/);
 });
 
-test('vending software prices: worked by hand', () => {
-  assert.deepEqual([5, 10, 25, 26, 30].map(vendsoftMonthly), [19, 26.5, 49, 49, 49]);
-  assert.deepEqual([5, 25, 26, 100].map(roundkeepMonthly), [19, 19, 49, 49]);
-  const page = read('tallyvend/vending-machine-management-software/index.html');
-  for (const s of ['$228', '$318', '$588']) assert.ok(page.includes(s), s);
-});
-
 test('BCBA fieldwork: the 2027 numbers are the ones the app checks', () => {
   const page = read('trainee-hours/best-bcba-fieldwork-tracker/index.html');
   const { supervised: s, concentrated: c } = RULES['2027'];
@@ -78,4 +71,11 @@ test('BCBA fieldwork: the 2027 numbers are the ones the app checks', () => {
   row('Observed with a client', (r) => `${r.minObservationMinutes} minutes`);
   row('Group supervision', (r) => `At most ${r.groupMaxPermille / 10}% of supervised hours`);
   assert.ok(page.includes(`${s.totalHours.toLocaleString('en-US')} supervised or ${c.totalHours.toLocaleString('en-US')} concentrated hours, with at least ${s.unrestrictedMinPermille / 10}% of them unrestricted`));
+});
+
+test('vending software prices: worked by hand', () => {
+  assert.deepEqual([5, 10, 25, 26, 30].map(vendsoftMonthly), [19, 26.5, 49, 49, 49]);
+  assert.deepEqual([5, 25, 26, 100].map(roundkeepMonthly), [19, 19, 49, 49]);
+  const page = read('tallyvend/vending-machine-management-software/index.html');
+  for (const s of ['$228', '$318', '$588']) assert.ok(page.includes(s), s);
 });
